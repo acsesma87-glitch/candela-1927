@@ -87,35 +87,16 @@ DAYS[9]=[
     f.paco=1;save();persona('Paco, el tabernero','Le debe un favor a Aitor (la noche de la sidrería de Tolosa).');
     persona('Íñigo Arrieta','Se pegó con unos marineros de Bermeo en El Ancla a las 22:30; se fue sangrando hacia el Casino.');
     await pista('pelea9','La pelea de Íñigo en El Ancla','Paco: Íñigo llegó bebido a las 22:30 y se pegó con unos marineros de Bermeo bajo la escalera. La sangre bajo la escalera era de esa pelea. Se fue a las once, sangrando, hacia el Casino.');
-    nar('Así que la sangre de El Ancla era de Íñigo. Y de ahí, al Casino, a discutir con su padre.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)})}},
+    nar('Así que la sangre de El Ancla era de Íñigo. Y de ahí, al Casino, a discutir con su padre.');narBtn('Volver a casa',()=>goScene(4))}},
   {id:'escalera9',tool:'mano',x:60,y:420,r:60,once:false,act:async()=>{await bubble('La silla rota sigue bajo la escalera. Nadie se ha molestado en recogerla.',3600)}},
  ],
- enter:async()=>{const f=d9();if(f.paco){nar('Paco ya ha hablado.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)});return}
+ enter:async()=>{const f=d9();if(f.paco){nar('Paco ya ha hablado.');narBtn('Volver a casa',()=>goScene(4));return}
    nar('Paco limpia la barra con el mismo trapo de siempre. Nos ve entrar y no cambia la cara.')}},
-
-// ===== En casa: atar cabos con Aitor =====
-{svg:SVG.cocinaMesa,dark:.05,laikaHome:560,ekiHome:150,cartel:'ALTAMAR<br>CASA DEL SERENO',
- enter:async()=>{const f=d9();
-   if(!f.cabos){nar('Aitor se quita la chaqueta buena como quien se quita un castigo. Pone dos tazas de caldo y se sienta. Laika y Eki, junto a la estufa.');await sleep(1200);
-     await talk('Aitor','A ver, detective. Íñigo dijo que volvió a casa a medianoche. ¿Qué hacía a esa hora, de verdad?');
-     for(;;){const c=await choose(null,null,['Estaba en su cama','Seguía en el Casino','Estaba en El Ancla']);
-       if(c===1){await talk('Aitor','En el Casino. Hasta la una en punto, según el crupier. Y luego, en coche.');break}
-       await talk('Aitor',c===0?'¿En su cama? Eso es lo que dice él. ¿Y el crupier?':'En El Ancla estuvo antes, de diez y media a once. Luego se fue.');
-       await talk('Aitor','Piénsalo otra vez.')}
-     await talk('Aitor','¿Y por qué iba a mentir en la hora?');
-     for(;;){const c=await choose(null,null,['Para tapar la pelea de El Ancla','Para tapar lo que hizo después de la una','Porque estaba borracho y no se acuerda']);
-       if(c===1){await talk('Aitor','Eso. La pelea fue antes, eso no lo esconde. Lo que esconde es lo que hizo después de la una… con el coche.');break}
-       await talk('Aitor',c===0?'La pelea fue a las diez y media. Mintiendo en la medianoche no la tapa.':'Borracho estaba. Pero de la hora se acuerda muy bien: la dice siempre igual.');
-       await talk('Aitor','Otra vez.')}
-     await talk('Candela','Debía doce mil quinientas pesetas, su padre le iba a dejar sin nada y esa noche discutieron a gritos. Y a la una cogió el coche.');
-     await talk('Aitor','(Mira la taza un rato.) No me gusta decirlo, Candela. Pero si yo fuera Ibarra, ya le habría puesto las esposas.');endTalk();
-     f.cabos=1;save();await pista('cabos9','Atando cabos con Aitor','Íñigo mintió en la hora: no volvió a medianoche, se fue del Casino a la una en coche. Debía 12.500 pesetas, su padre lo iba a desheredar y discutieron esa noche. La sangre de El Ancla era de su pelea.')}
-   nar('Fuera llueve sobre el puerto. Aitor se queda mirando por la ventana, muy callado.');narBtn('Irse a dormir',()=>goScene(5))}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===9).length}.<br>Íñigo debía una fortuna, mintió en la hora y a la una cogió el coche de la familia.`);
-   await sleep(5000);narAdd('Todo señala a Íñigo. Demasiado bien, quizá.<br><br>Mañana, las caballerizas: si el coche salió esa noche, alguien tuvo que sacarlo.');
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón. Yo no puedo dormir.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===9).length}.<br>Íñigo dijo que volvió a medianoche. Mentira: se fue del Casino a la una, en el coche de la familia. Debía doce mil quinientas pesetas y su padre le había avisado: «Es la última vez».`);
+   await sleep(5000);narAdd('La sangre de El Ancla era de su pelea, no de su padre. Pero ¿adónde fue con el coche a la una?<br><br>Todo señala a Íñigo. Demasiado bien, quizá. Mañana, las caballerizas: si el coche salió esa noche, alguien tuvo que sacarlo.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 9 resuelto. Mañana, las caballerizas.')})}},
 ];
 FACES['El crupier']=FACE_CRUPIER;FACES['El cajero']=FACE_CRUPIER;FACES['Un jugador']=FACE_JUGADOR;
