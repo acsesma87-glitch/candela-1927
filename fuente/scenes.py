@@ -1540,6 +1540,114 @@ def espejo():
     return wrap(b)
 SVG['espejo'] = espejo()
 
+# ======================= DÍA 10: LAS CABALLERIZAS =======================
+G_ESQUELA = f'<rect x="60" y="8" width="130" height="90" fill="none" stroke="{ink}" stroke-width="3"/><path d="M125 22v24M113 32h24" stroke="{ink}" stroke-width="3"/><g fill="{ink}">' + ''.join(f'<rect x="78" y="{56+k*9}" width="{94-k*10}" height="3"/>' for k in range(4)) + '</g>'
+G_CABALLO = f'<path d="M40 100 L60 60 Q70 30 100 24 Q130 20 160 34 L210 30 Q220 40 210 50 L180 56 Q170 70 180 100 M100 24 l-4 -14 10 10" fill="none" stroke="{ink}" stroke-width="6" stroke-linejoin="round"/>'
+SVG['periodico10'] = diario('Sábado, 10 de diciembre de 1927', 'LA CONSERVERA ARRIETA PAGA LA ESQUELA DE SU DUEÑO',
+  'Diez días sin Don Julián', G_ESQUELA,
+  ['Los obreros de la conservera Arrieta han','pagado de su bolsillo una esquela por su','patrón. «Era duro, pero pagaba», dice una','encargada. La familia no ha querido','hacer declaraciones.'],
+  'Se subasta un pura sangre', G_CABALLO,
+  ['La familia Arrieta pone a la venta a «Beltza»,','yegua de carreras, en las Caballerizas','Iriondo. Precio de salida: 9.000 pesetas.','En el puerto se comenta que hacen falta','duros en el palacete. Y con urgencia.'],
+  [('CABALLERIZAS IRIONDO', ['Subasta del pura sangre «Beltza». Sábado, mediodía.','Se aceptan pagarés de casas solventes.']),
+   ('EL MONTE DE PIEDAD', ['Préstamos sobre alhajas. Discreción absoluta.'])],
+  'ECOS DEL BARRIO',
+  ['Cierto señorito de buena familia paga en duros','las rondas de El Ancla. Doña Puri pregunta, con','toda la inocencia del mundo, de dónde salen','tantos duros con el muelle parado.'],
+  'Viento sur. Cielo tapado. Pleamar a las 7:30.')
+
+import math as _m10
+def _rueda(cx):
+    r=f'<circle cx="{cx}" cy="126" r="22" fill="#080808"/><circle cx="{cx}" cy="126" r="16" fill="none" stroke="#3a3a3a" stroke-width="1"/>'
+    r+=''.join(f'<path d="M{cx} 126 l{16*_m10.cos(_m10.radians(a)):.1f} {16*_m10.sin(_m10.radians(a)):.1f}" stroke="#4a4a4a" stroke-width="1"/>' for a in range(0,360,30))
+    return r+f'<circle cx="{cx}" cy="126" r="4" fill="#6a6a6a"/>'
+COCHE20=('<ellipse cx="112" cy="148" rx="122" ry="9" fill="#000" opacity=".6"/>'
+ '<path d="M150 78 h58 q8 0 8 8 v26 h-66z" fill="#101216"/><rect x="206" y="72" width="12" height="44" rx="2" fill="#4a4a48"/><path d="M208 76v36M212 76v36M216 76v36" stroke="#22221f" stroke-width="1"/>'
+ '<path d="M36 116 V44 q0 -8 8 -8 h96 q8 0 10 8 l2 72z" fill="#14161a"/><path d="M46 46 h40 v34 h-40z M94 46 h44 v34 h-44z" fill="#2a3a44" opacity=".7"/><path d="M30 38 h126 v-6 h-126z" fill="#0c0d10"/>'
+ '<path d="M0 116 h220 v6 h-220z" fill="#2a2a2a"/><path d="M14 118 q30 -42 62 0 M146 118 q30 -42 62 0" fill="#0e1014"/>'
+ +_rueda(45)+_rueda(177)+
+ '<path d="M222 78 v-10" stroke="#3a3a3a" stroke-width="2"/><circle cx="224" cy="64" r="7" fill="#c8c0a0"/><circle cx="224" cy="64" r="7" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
+ '<path d="M30 142 q14 6 30 0 M162 142 q14 6 30 0" stroke="#6a5a3a" stroke-width="4" opacity=".7"/>')
+def caballerizas(ibarra=False):
+    b = ''.join(f'<rect x="{x}" y="0" width="58" height="330" fill="{"#2a1c10" if (x//58)%2 else "#24180e"}"/><path d="M{x+14} 0 q5 150 -2 330" stroke="#1a1008" stroke-width="1.2" fill="none"/>' for x in range(0,812,58))
+    b += '<rect y="0" width="800" height="26" fill="#140c06"/>' + ''.join(f'<rect x="{x}" y="0" width="22" height="70" fill="#120a04"/>' for x in (120,400,680))
+    b += '<path d="M60 90 q20 40 0 80 q-20 -40 0 -80z" fill="none" stroke="#4a3018" stroke-width="5"/><circle cx="60" cy="86" r="4" fill="#3a3a3a"/><path d="M90 80 v70 M84 150 h12" stroke="#5a4a32" stroke-width="3"/>'
+    b += '<rect y="330" width="800" height="170" fill="#2a1e12"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#1a1208" stroke-width="2"/>' for y in range(348,500,24))
+    b += ''.join(f'<path d="M{x} {y} l{dx} -3" stroke="#b89a52" stroke-width="1.4" opacity=".55"/>' for x, y, dx in [(100,470,14),(140,480,-10),(300,460,12),(330,488,16),(520,474,-12),(560,490,14),(700,468,10),(60,440,10),(250,440,-8)])
+    for x, col, crin, m, n in ((150,'#4a2e1a','#1a100a',True,'Txiki'),(330,'#2a2420','#0e0c0a',False,'Beltza')):
+        b += f'<rect x="{x-80}" y="160" width="160" height="200" fill="#120a04"/><path d="M{x-80} 160 h160" stroke="#3a2614" stroke-width="8"/>'
+        b += f'<g class="a-resp" transform="translate({x-6} 270) scale(.85)">{PJ.caballo(col,crin,m)}</g>'
+        b += f'<rect x="{x-80}" y="268" width="160" height="92" fill="#3a2614"/><path d="M{x-80} 268 l160 92 M{x+80} 268 l-160 92" stroke="#24160a" stroke-width="6"/><rect x="{x-80}" y="268" width="160" height="92" fill="none" stroke="#24160a" stroke-width="6"/>'
+        b += f'<text x="{x}" y="150" text-anchor="middle" font-size="11" fill="#b8963e" font-family="Georgia" font-style="italic">{n}</text>'
+    # el mapa de caminos clavado en la pared y la libreta de Tomás colgada de un clavo
+    b += '<g transform="rotate(-3 495 210)"><rect x="440" y="160" width="110" height="84" fill="#d8cca8"/>' + ''.join(f'<path d="M{a} {c} L{d} {e}" stroke="#3a2a1a" stroke-width="1"/>' for a,c,d,e in [(452,226,470,180),(470,180,500,206),(452,226,500,206),(500,206,530,176),(470,180,530,176),(500,206,512,234),(512,234,540,234),(540,234,470,180),(530,176,512,234)]) + ''.join(f'<circle cx="{x}" cy="{y}" r="2.4" fill="#3a2a1a"/>' for x,y in [(452,226),(470,180),(500,206),(530,176),(512,234),(540,234),(526,206)]) + '<circle cx="495" cy="164" r="3" fill="#8a1d14"/></g>'
+    b += '<circle cx="580" cy="200" r="2.6" fill="#6a6a6a"/><path d="M580 200 l-4 10 h8z" fill="none" stroke="#6a6a6a"/><g transform="rotate(4 580 230)"><rect x="566" y="208" width="30" height="42" fill="#e8e0c8"/><path d="M566 208 v42" stroke="#8a2a20" stroke-width="2.4"/>' + ''.join(f'<path d="M570 {216+k*6}h22" stroke="#6a6a8a" stroke-width=".7"/>' for k in range(5)) + '</g>'
+    # balas de paja (debajo, algo escondido) y el coche de los Arrieta
+    b += ''.join(f'<rect x="{x}" y="{y}" width="70" height="38" rx="4" fill="#8a7038"/><path d="M{x} {y+12}h70M{x} {y+26}h70" stroke="#6a5226" stroke-width="2"/>' for x, y in ((440,404),(500,404),(468,368)))
+    b += '<path d="M430 446 q60 -20 140 0 v8 h-140z" fill="#a8884a" opacity=".8"/>'
+    b += f'<g transform="translate(560 300)">{COCHE20}</g>'
+    if not ibarra:
+        b += fig(PJ.tomas(-1), 520, 470, 1.0, True, who='Tomás')
+        b += candela(60, 486, 1/1.6)
+        b += aitor(120, 492, .5)
+    else:
+        # llega el comisario con el guardia civil; Tomás, acorralado contra el coche
+        b += fig(PJ.tomas(-1), 660, 470, 1.0, True, who='Tomás')
+        b += fig(PJ.ibarra(1), 320, 480, 1.0, who='Comisario Ibarra')
+        b += fig(PJ.guardia(1), 230, 486, .98, who='El guardia civil')
+        b += candela(450, 486, 1/1.6)
+        b += aitor(530, 492, .5)
+    b += '<path d="M400 0V120" stroke="#000" stroke-width="2"/><path d="M390 120h20l4 30h-28z" fill="#1a140c"/><rect x="393" y="126" width="14" height="18" fill="#ffd88a"/>'
+    b += '<path d="M560 0 L640 0 L760 330 L600 330Z" fill="#e8e0c8" opacity=".05"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .62, [(400,300,360,260,1),(80,400,110,160,.8),(680,380,140,120,.7),(500,210,90,70,.6)], [(400,136,300,'warm',.5,20)], tono=.08)
+    return wrap(b)
+SVG['caballerizas'] = caballerizas(); SVG['caballerizasI'] = caballerizas(True)
+
+def paja():
+    import random as _r; _r.seed(10)
+    b = '<rect width="800" height="500" fill="#2a1e12"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#1a1208" stroke-width="3"/>' for y in range(20,500,46))
+    # debajo de la paja: la camisa de Íñigo, hecha un gurruño, con sangre, iniciales y un gemelo
+    b += '<g id="camisa"><path d="M250 180 Q300 140 380 150 Q470 140 540 190 Q580 250 540 320 Q470 370 390 360 Q300 372 250 320 Q220 250 250 180Z" fill="#e8e2d4"/>'
+    b += '<path d="M260 200 Q320 230 300 300 M380 160 Q400 260 370 350 M470 170 Q450 250 520 320" stroke="#c8c0b0" stroke-width="4" fill="none"/>'
+    b += '<path d="M320 200 q30 -10 50 12 q10 30 -16 44 q-34 6 -44 -20z" fill="#6a1a14" opacity=".85"/><path d="M430 270 q20 -6 30 8 q4 18 -14 22 q-20 2 -22 -14z" fill="#7a2018" opacity=".8"/><circle cx="380" cy="300" r="6" fill="#6a1a14" opacity=".8"/>'
+    b += '<text x="476" y="214" font-size="14" fill="#3a4a8a" font-family="Georgia" font-style="italic">I. A.</text>'
+    b += '<g transform="translate(520 290)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#c8c8c0"/><circle r="3" fill="#8a8a82"/></g></g>'
+    # la paja por encima, a puñados (se aparta con el dedo)
+    for i in range(34):
+        x = 230 + (i % 7) * 54 + _r.randint(-14, 14); y = 150 + (i // 7) * 48 + _r.randint(-10, 10)
+        g = f'<g class="brizna" data-i="{i}"><ellipse cx="{x}" cy="{y}" rx="52" ry="30" fill="#8a7038"/>'
+        g += ''.join(f'<path d="M{x-40+_r.randint(0,80)} {y-20+_r.randint(0,40)} l{_r.randint(-24,24)} {_r.randint(-8,8)}" stroke="{_r.choice(["#c8a858","#a8883c","#d8b868"])}" stroke-width="2" />' for _ in range(14))
+        b += g + '</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .45, [(400,260,330,250,1)], [(400,-30,460,'warm',.3,0)], tono=.06)
+    return wrap(b)
+SVG['paja'] = paja()
+
+MAPA_N = {'Cab':(110,330,'Caballerizas'),'Pal':(200,150,'Palacete'),'Cas':(330,280,'Casino'),'Mon':(470,140,'El Monte'),'Pue':(380,420,'Puerto'),'Far':(545,425,'Faro'),'Dis':(520,280,'Dispensario')}
+MAPA_E = [('Cab','Pal','1,5'),('Cab','Cas','3'),('Pal','Cas','2,5'),('Cas','Mon','2'),('Mon','Pal','6,5'),('Cas','Pue','1,5'),('Pue','Far','3'),('Far','Pal','4'),('Mon','Pue','2,5'),('Dis','Pue','1'),('Dis','Mon','2'),('Far','Cab','4,5')]
+def mapa():
+    ink2 = '#2a1e12'
+    b = '<rect width="800" height="500" fill="#1c140c"/>' + ''.join(f'<path d="M0 {y}q400 8 800 0" stroke="#140e08" stroke-width="2" fill="none"/>' for y in range(0,500,22))
+    b += '<rect x="48" y="48" width="580" height="430" fill="#000" opacity=".4"/><rect x="40" y="40" width="580" height="430" fill="#ddd0ae"/><rect x="40" y="40" width="580" height="430" fill="#000" filter="url(#paperT)" opacity=".5"/>'
+    b += f'<text x="330" y="74" text-anchor="middle" font-family="Georgia" font-size="18" fill="{ink2}" letter-spacing="3">ALTAMAR · CAMINOS</text>'
+    b += '<path d="M600 470 Q560 400 610 300 Q640 200 600 60 L620 40 L620 470Z" fill="#6a8a90" opacity=".45"/>'
+    for a, c, km in MAPA_E:
+        x1, y1, _ = MAPA_N[a]; x2, y2, _ = MAPA_N[c]
+        b += f'<path class="tramo" data-e="{a}-{c}" d="M{x1} {y1} L{x2} {y2}" stroke="{ink2}" stroke-width="2.4" opacity=".8"/>'
+    for a, c, km in MAPA_E:
+        x1, y1, _ = MAPA_N[a]; x2, y2, _ = MAPA_N[c]; mx, my = (x1+x2)/2, (y1+y2)/2
+        b += f'<rect x="{mx-13}" y="{my-9}" width="26" height="15" rx="3" fill="#ddd0ae"/><text x="{mx}" y="{my+3}" text-anchor="middle" font-size="10.5" fill="#6a1a14" font-family="Georgia" font-style="italic">{km}</text>'
+    for k, (x, y, n) in MAPA_N.items():
+        b += f'<circle cx="{x}" cy="{y}" r="7" fill="{ink2}"/><circle cx="{x}" cy="{y}" r="3" fill="#ddd0ae"/><text x="{x}" y="{y-13}" text-anchor="middle" font-size="12" fill="{ink2}" font-family="Georgia" font-weight="bold">{n}</text>'
+    b += f'<text x="60" y="458" font-size="9" fill="{ink2}" font-family="Georgia" font-style="italic">Distancias en kilómetros. Caballerizas Iriondo.</text>'
+    b += '<g transform="rotate(5 700 250)"><rect x="632" y="126" width="160" height="230" fill="#000" opacity=".4"/><rect x="626" y="120" width="160" height="230" fill="#e8e0c8"/><path d="M626 120 v230" stroke="#8a2a20" stroke-width="3"/>'
+    b += ''.join(f'<path d="M632 {150+k*14}h148" stroke="#9ab0c0" stroke-width=".6"/>' for k in range(14))
+    L = ['Coche Arrieta','30-XI  8 noche','  al guardar: 12.408,5','1-XII  6 mañana','  la señora a misa,','  ida y vuelta: 2 km','1-XII  8 mañana','  12.423,5']
+    b += ''.join(f'<text x="640" y="{146+k*21}" font-size="{11 if k==0 else 10}" fill="#2a2a4a" font-family="Special Elite,Courier New" font-weight="{"bold" if k==0 else "normal"}">{t}</text>' for k, t in enumerate(L)) + '</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .3, [(400,260,440,300,1)], tono=.03)
+    return wrap(b)
+SVG['mapa'] = mapa()
+
 if __name__ == '__main__':
     for k, v in SVG.items():
         open(__import__('os').path.join('/tmp', f'{k}.svg'), 'w').write(v)

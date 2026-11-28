@@ -250,3 +250,24 @@ def crupier(L):  # de frente, tras la ruleta: chaleco, pajarita y rastrillo
     s+=head(0,-128,13,L)+eye(-4,-129)+eye(5,-129)+'<path d="M-7 -121 q7 -4 14 0" stroke="#1a1410" stroke-width="2.4" fill="none"/>'
     s+='<path d="M-13 -130 Q-13 -144 0 -144 Q13 -144 13 -132 Q4 -140 -4 -139 Q-10 -137 -13 -130Z" fill="#0a0a0a"/><path d="M-12 -138 h24" stroke="#3a3a3a" stroke-width=".8"/>'
     return s
+
+def caballo(col,crin,mancha=False):  # cabeza y cuello de perfil asomando por la media puerta
+    L=1
+    s=P('M-26 0 C-28 -46 -18 -86 2 -104 Q14 -112 28 -104 L66 -70 Q74 -62 68 -54 Q62 -48 52 -52 L36 -60 Q22 -58 18 -70 Q14 -48 14 0Z',col,L)
+    s+=f'<ellipse cx="28" cy="-72" rx="14" ry="12" fill="{col}"/><ellipse cx="28" cy="-72" rx="14" ry="12" fill="#000" opacity=".18"/>'
+    s+=f'<path d="M-26 0 C-28 -46 -18 -86 2 -104 Q-6 -92 -10 -80 Q-20 -50 -18 0Z" fill="{crin}"/><path d="M2 -104 q-8 6 -4 14 q2 -8 9 -10z" fill="{crin}"/>'
+    s+=f'<path d="M6 -106 l-3 -14 9 10z M14 -110 l2 -14 5 12z" fill="{col}"/><path d="M14 -110 l2 -14 5 12z" fill="#000" opacity=".25"/>'
+    s+='<circle cx="34" cy="-90" r="2.4" fill="#0a0a0a"/><ellipse cx="64" cy="-60" rx="2" ry="1.4" fill="#0a0a0a"/>'
+    s+='<path d="M30 -100 L52 -66 L40 -60 L24 -72" stroke="#1a100a" stroke-width="2.2" fill="none" opacity=".6"/>'
+    if mancha: s+='<path d="M36 -96 L60 -66 L55 -63 L32 -92Z" fill="#d8d0c0" opacity=".75"/>'
+    return s
+def tomas(L):  # mozo de cuadras, de perfil, con la horca
+    s='<ellipse cx="2" rx="26" ry="5" fill="#000" opacity=".55"/>'
+    s+='<path d="M-4 -60 L-10 -2 M6 -60 L12 -2" stroke="#3a3024" stroke-width="9" stroke-linecap="round"/><path d="M-12 -2h12M10 -2h12" stroke="#120c08" stroke-width="5" stroke-linecap="round"/>'
+    s+=P('M-14 -56 L-10 -108 Q2 -116 12 -106 L14 -56Z','#5a4a32',L)
+    s+='<path d="M-12 -98 L12 -98 L14 -56 L-14 -56Z" fill="#3a2a1a" opacity=".5"/>'
+    s+=S('M6 -100 Q20 -86 30 -70','#5a4a32',9,L)+f'<circle cx="31" cy="-69" r="5" fill="{SK}"/>'
+    s+='<path d="M-30 -20 L60 -110" stroke="#6a4a2a" stroke-width="3.4"/><path d="M58 -112 l12 -12 M62 -108 l14 -10 M54 -116 l10 -14" stroke="#7a7a7a" stroke-width="2.2"/>'
+    s+=f'<rect x="-2" y="-118" width="10" height="10" fill="#b38d77"/><circle cx="4" cy="-128" r="13" fill="{SK}"/><path d="M4 -141 A13 13 0 0 0 4 -115Z" fill="#000" opacity=".4"/><path d="M16 -130 l4 4 -4 1" fill="{SK}"/><circle cx="10" cy="-131" r="1.4" fill="#111"/>'
+    s+='<path d="M-11 -132 Q-10 -146 4 -146 Q18 -146 19 -134 L26 -132 L-11 -130Z" fill="#2a2620"/>'
+    return s
