@@ -884,7 +884,7 @@ DAYS[1]=[
    else nar('La cocina huele a café y a leña. Aitor tiene su cuaderno de ronda abierto encima de la mesa.')}},
 
 // ===== Escena 3 · El portal =====
-{svg:SVG.portal,laikaHome:230,ekiHome:350,dark:.5,
+{svg:SVG.portal,dark:.5,
  spots:[
   {id:'papel',tool:'linterna',x:505,y:460,act:async()=>{await bubble('Algo blanco asoma por debajo del felpudo. La esquina de un papel.',3000);nar('Hay un papel debajo del felpudo.<br><br><i>Tócalo con la mano para cogerlo.</i>')}},
   {id:'coger',tool:'mano',x:505,y:462,r:55,when:()=>found('papel'),once:false,act:async()=>{next()}},
@@ -913,7 +913,7 @@ DAYS[1]=[
    if(found('eta'))narBtn('Al faro',alFaro)}},
 
 // ===== Escena 4 · El faro =====
-{svg:SVG.faro,perra:.67,laikaHome:600,ekiHome:680,dark:.15,cartel:'ALTAMAR<br>EL FARO',
+{svg:SVG.faro,dark:.15,cartel:'ALTAMAR<br>EL FARO',
  ekiSpots:[
   {who:'El guardia',x:190,y:300,act:async()=>{await bubble('Eki va corriendo a saludar al guardia. Él, muy serio, le rasca detrás de las orejas.',3400);ekiLog('El guardia civil','saludo y rascada de orejas.')}},
   {who:'El comisario',x:532,y:300,act:async()=>{await bubble('Eki va derecha al comisario y le olisquea los bolsillos del gabán. Parece que le ha caído bien.',3600);ekiLog('Comisario Ibarra','le cae bien (sobre todo sus bolsillos).')}},
@@ -1033,7 +1033,7 @@ DAYS[2]=[
  enter:async()=>{persona('Doña Leonor','Dicen que el seguro de vida de Don Julián se subió hace apenas un mes.');nar('Aitor deja el periódico encima de la mesa sin decir nada. Ya sale en portada.<br><br><i>Léelo bien: la letra pequeña también cuenta.</i>');narBtn('Ir al muelle',async()=>{narPaso('Los estibadores se juntan en el muelle a mediodía. Si alguien sabe qué pasa en el puerto de noche, son ellos.');await sleep(5000);next()})}},
 
 // ===== El muelle =====
-{svg:SVG.muelle,perra:.9,laikaHome:590,ekiHome:690,dark:.06,cartel:'ALTAMAR<br>EL MUELLE',
+{svg:SVG.muelle,perra:.9,laikaHome:75,ekiHome:170,dark:.06,cartel:'ALTAMAR<br>EL MUELLE',
  ekiSpots:[
   {who:'Los estibadores',x:175,y:330,act:async()=>{await bubble('Eki va de estibador en estibador recogiendo caricias. Uno le da un trozo de pan duro.',3600);ekiLog('Los estibadores','saluda a todos, uno por uno.')}},
   {who:'Mateo',x:592,y:330,act:async()=>{await bubble('Eki se tira panza arriba a los pies de Mateo. El Rubio, muy serio, se agacha a rascarle la tripa.',3800);ekiLog('Mateo «el Rubio»','le encanta. Panza arriba y todo.')}},
@@ -1116,7 +1116,7 @@ DAYS[3]=[
    narBtn('Ir a El Ancla',async()=>{narPaso('Si Mateo no estuvo en El Ancla hasta el cierre, el tabernero lo sabrá. En Altamar, los taberneros lo saben todo.');await sleep(5000);goScene(1)})}},
 
 // ===== Taberna El Ancla =====
-{svg:SVG.taberna,perra:.65,laikaHome:640,ekiHome:718,dark:.08,cartel:'ALTAMAR<br>TABERNA EL ANCLA',
+{svg:SVG.taberna,dark:.08,cartel:'ALTAMAR<br>TABERNA EL ANCLA',
  ekiSpots:[
   {who:'Paco',x:400,y:240,act:async()=>{await bubble('Eki se pone de pie contra la barra. Paco le da un trozo de chorizo «porque es sábado».',4000);ekiLog('Paco, el tabernero','le cae genial (y le da chorizo).')}},
   {who:'Un marinero',x:110,y:360,act:async()=>{await bubble('Eki va a saludar al marinero de la barra. Él le hace un nudo con una cuerdita para que juegue.',4000);ekiLog('Los marineros de El Ancla','saluda a todos.')}},
@@ -2233,7 +2233,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 156';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 157';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
