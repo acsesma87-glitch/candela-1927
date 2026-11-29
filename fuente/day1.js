@@ -12,7 +12,7 @@ DAYS[1]=[
    narBtn('Pasar la página',next)}},
 
 // ===== Escena 1 · La estación del Topo =====
-{svg:SVG.topo,ekiHome:600,dark:.08,laikaHome:395,laikaStand:1,cartel:'DONOSTIA<br>ESTACIÓN DEL TOPO',
+{svg:SVG.topo,solaLaika:1,dark:.08,laikaHome:395,laikaStand:1,cartel:'DONOSTIA<br>ESTACIÓN DEL TOPO',
  spots:[
   {id:'aitor',tool:'mano',x:690,y:250,r:80,glow:()=>!D(1).flags.saludo,act:async()=>{
     const f=D(1).flags;

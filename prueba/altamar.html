@@ -706,7 +706,7 @@ function docShow(html){AU.sfx('papel');return new Promise(r=>{$('#docP').innerHT
 
 // ================= Laika =================
 const LK=$('#laika'),FL=$('#flipL');
-function laikaHome(){if(!SC||SC.laikaHome==null||(SC.tools&&!SC.tools.includes('laika')&&!SC.sleep)||(S.tools.includes('eki')&&SC.ekiHome==null)){LK.classList.remove('on');return}
+function laikaHome(){if(!SC||SC.laikaHome==null||(SC.tools&&!SC.tools.includes('laika')&&!SC.sleep)||(S.tools.includes('eki')&&SC.ekiHome==null&&!SC.solaLaika)){LK.classList.remove('on');return}
   const W=st.clientWidth,dw=W*.125;LK.getAnimations().forEach(a=>a.cancel());LK.style.transform=`translateX(${SC.laikaHome*K()-dw/2}px)`;FL.style.transform=SC.laikaFlip?'scaleX(-1)':'none';LK.classList.remove('run','sniff','lie');LK.classList.add('on');if(!SC.laikaStand)LK.classList.add('lie')}
 async function laika(){
   if(busy||!SC||(SC.tools&&!SC.tools.includes('laika')))return;busy=true;st.classList.add('dogs');$('#tLaika').disabled=true;$('#tLaika').classList.remove('new');
@@ -816,7 +816,7 @@ DAYS[1]=[
    narBtn('Pasar la página',next)}},
 
 // ===== Escena 1 · La estación del Topo =====
-{svg:SVG.topo,ekiHome:600,dark:.08,laikaHome:395,laikaStand:1,cartel:'DONOSTIA<br>ESTACIÓN DEL TOPO',
+{svg:SVG.topo,solaLaika:1,dark:.08,laikaHome:395,laikaStand:1,cartel:'DONOSTIA<br>ESTACIÓN DEL TOPO',
  spots:[
   {id:'aitor',tool:'mano',x:690,y:250,r:80,glow:()=>!D(1).flags.saludo,act:async()=>{
     const f=D(1).flags;
@@ -2230,7 +2230,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 153';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 154';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
