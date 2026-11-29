@@ -87,11 +87,11 @@ DAYS[10]=[
     await bubble('Beltza, la yegua de la subasta, mira hacia la puerta. Ni caso me hace.',3600)}},
   {id:'aitor10',tool:'mano',x:120,y:400,r:45,once:false,act:async()=>{await talk('Aitor','(Con la nariz arrugada.) Yo de aquí no me muevo. Aquí huele a… caballo.');endTalk()}},
  ],
- enter:async()=>{const f=d10();if(f.confiesa&&!f.ibarra){await llegaIbarra10();return}if(f.ibarra){swapSvg(SVG.caballerizasI);nar('Ibarra se ha llevado la camisa. Y a Íñigo.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)});return}
+ enter:async()=>{const f=d10();if(f.confiesa&&!f.ibarra){await llegaIbarra10();return}if(f.ibarra){swapSvg(SVG.caballerizasI);SC.laikaHome=300;SC.ekiHome=395;laikaHome();ekiHome();nar('Ibarra se ha llevado la camisa. Y a Íñigo.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)});return}
    nar(f.tomas1?'Tomás echa paja sin mirarnos. Los caballos resoplan en la penumbra.':'Las caballerizas: dos caballos asomados por las medias puertas, balas de paja, el olor a cuero… y al fondo, el coche negro de los Arrieta. Un mozo echa paja con la horca.')}},
 
 // ===== La paja =====
-{svg:SVG.paja,pre:()=>pajaPinta(),dark:0,tools:['mano','linterna','lupa'],
+{svg:SVG.paja,lupaIni:[110,440],pre:()=>pajaPinta(),dark:0,tools:['mano','linterna','lupa'],
  spots:[
   {id:'camisaLupa',tool:'lupa',x:400,y:255,w:300,h:200,when:()=>d10().camisaVista,act:async()=>{
     await bubble('Sangre seca en el pecho y en el puño. Unas iniciales bordadas: «I. A.». Y un gemelo de plata todavía puesto.',5200);
@@ -134,8 +134,18 @@ DAYS[10]=[
    await sleep(5000);narAdd('Pero el coche hizo trece kilómetros, y caben dos caminos. Si Íñigo fue a El Monte, no pudo dejar a su padre en las rocas.<br><br>¿Y si fue al faro?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 10 resuelto. Íñigo, en el calabozo.')})}},
 ];
+// Llegan Ibarra y el guardia: primero nos apartamos a la derecha (con las perras) y luego entran ellos por la izquierda
+async function entradaIbarra10(){const mov=[...document.querySelectorAll('.vmov')],pol=mov.filter(g=>g.querySelector('[data-who="Comisario Ibarra"],[data-who="El guardia civil"]')),nos=mov.filter(g=>!pol.includes(g));
+  mov.forEach(g=>{g.style.transition='none';g.style.transform=`translateX(${g.dataset.dx}px)`});void st.offsetWidth;
+  const va=(gs,ms)=>{gs.forEach(g=>{g.style.transition=`transform ${ms}ms ease-in-out`;g.style.transform='none'});return sleep(ms)};
+  await sleep(500);await Promise.all([va(nos,1800),perrasA(300,395,1800)]);await sleep(200);await va(pol,1900);await sleep(300)}
+function perrasA(lh,eh,ms){const k=K(),W=st.clientWidth,s=dogS(),dl=W*.125*s,de=W*.17*s;
+  const a=[[LK,SC.laikaHome*k-dl/2,lh*k-dl/2],[EK,SC.ekiHome*k-de/2,eh*k-de/2]];SC.laikaHome=lh;SC.ekiHome=eh;ekiX=eh*k-de/2;
+  return Promise.all(a.filter(([el])=>el.classList.contains('on')).map(([el,f,t])=>{const lie=el.classList.contains('lie');el.classList.remove('lie');el.classList.add('run');
+    const an=el.animate([{transform:`translateX(${f}px)`},{transform:`translateX(${t}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
+    return an.finished.then(()=>{el.style.transform=`translateX(${t}px)`;an.cancel();el.classList.remove('run');if(lie)el.classList.add('lie')})}))}
 async function llegaIbarra10(){const f=d10();await sleep(600);
-  AU.sfx('golpe');swapSvg(SVG.caballerizasI);await sleep(900);
+  AU.sfx('golpe');swapSvg(SVG.caballerizasI);await entradaIbarra10();
   await talk('Comisario Ibarra','(Entrando con el guardia civil.) ¡Vaya, la señorita argentina! Doña Leonor me ha dicho que su hijo tenía tratos con este mozo. ¿Qué tenemos aquí?');
   await talk('Candela','Comisario, esa camisa…');
   await talk('Comisario Ibarra','(Le arranca la camisa a Tomás de las manos y la levanta al trasluz.) Sangre. Las iniciales del señorito. Escondida en la paja. Caso cerrado, señorita: el hijo, por la herencia.');

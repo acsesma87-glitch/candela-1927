@@ -1590,11 +1590,13 @@ def caballerizas(ibarra=False):
         b += aitor(120, 492, .5)
     else:
         # llega el comisario con el guardia civil; Tomás, acorralado contra el coche
-        b += fig(PJ.tomas(-1), 660, 470, 1.0, True, who='Tomás')
-        b += fig(PJ.ibarra(1), 320, 480, 1.0, who='Comisario Ibarra')
-        b += fig(PJ.guardia(1), 230, 486, .98, who='El guardia civil')
-        b += candela(450, 486, 1/1.6)
-        b += aitor(530, 492, .5)
+        # data-dx: de dónde vienen (para la entrada animada: nosotros nos apartamos a la derecha y entran ellos)
+        mv = lambda dx, g: f'<g class="vmov" data-dx="{dx}">{g}</g>'
+        b += mv(-150, fig(PJ.tomas(-1), 670, 470, 1.0, True, who='Tomás'))
+        b += mv(-420, fig(PJ.ibarra(1), 240, 480, 1.0, who='Comisario Ibarra'))
+        b += mv(-420, fig(PJ.guardia(1), 150, 486, .98, who='El guardia civil'))
+        b += mv(-410, candela(470, 486, 1/1.6))
+        b += mv(-430, aitor(550, 492, .5))
     b += '<path d="M400 0V120" stroke="#000" stroke-width="2"/><path d="M390 120h20l4 30h-28z" fill="#1a140c"/><rect x="393" y="126" width="14" height="18" fill="#ffd88a"/>'
     b += '<path d="M560 0 L640 0 L760 330 L600 330Z" fill="#e8e0c8" opacity=".05"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
