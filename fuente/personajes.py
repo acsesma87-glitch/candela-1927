@@ -305,3 +305,26 @@ def candela_sentada(L):  # sentada de perfil mirando a la derecha; mismo abrigo,
     # sombrero con la cinta roja
     s+='<ellipse cx="5" cy="-143" rx="19" ry="4.5" fill="#2a2420"/><path d="M-6 -144 Q-6 -158 5 -158 Q16 -158 16 -144Z" fill="#3a322b"/><path d="M-6 -148h22" stroke="#7a2018" stroke-width="3"/>'
     return s
+
+# ---- Día 12 ----
+def candela_perfil(L, lupa=True):  # de pie, de perfil mirando a la derecha; mismo abrigo, pelo y sombrero
+    c='#6e6248'; c2='#5e5440'; ln='#4e4434'
+    s='<ellipse cx="2" rx="24" ry="4.5" fill="#000" opacity=".55"/>'
+    s+='<path d="M-2 -44 V-4 M6 -44 V-4" stroke="#2a2420" stroke-width="6" stroke-linecap="round"/><path d="M-5 -3h11M3 -3h12" stroke="#140c08" stroke-width="4.5" stroke-linecap="round"/>'
+    # brazo de atrás con el maletín
+    s+=S('M-6 -112 Q-14 -88 -12 -66',c2,8,L)+f'<circle cx="-12" cy="-64" r="4.5" fill="{SK}"/><rect x="-24" y="-60" width="24" height="19" rx="2" fill="#4a2e1a"/><path d="M-18 -60v-4h12v4" stroke="#2a1a0e" stroke-width="2" fill="none"/>'
+    s+=P('M-15 -42 L-12 -118 Q0 -128 12 -118 L15 -42Z',c,L)
+    s+=f'<path d="M-14 -80 h29" stroke="{ln}" stroke-width="3.5"/><path d="M10 -120 L14 -104 L6 -102Z" fill="{ln}"/><path d="M13 -118 V-42" stroke="{ln}" stroke-width="1.5"/>'
+    if lupa:  # brazo levantado con la lupa
+        s+=S('M6 -112 L14 -90',c2,8,L)+S('M14 -90 L24 -112',c2,7,L)+f'<circle cx="25" cy="-114" r="4.2" fill="{SK}"/><path d="M26 -118 l3 -6" stroke="#3a2614" stroke-width="2.6"/><circle cx="31" cy="-130" r="6" fill="#cfe0e4" opacity=".55" stroke="#b8963e" stroke-width="2"/>'
+    else:
+        s+=S('M6 -112 Q16 -90 14 -66',c2,8,L)+f'<circle cx="14" cy="-64" r="4.5" fill="{SK}"/>'
+    o=-6  # cabeza un poco más arriba que sentada
+    s+=f'<g transform="translate(0 {o})">'
+    s+=f'<rect x="0" y="-122" width="9" height="12" fill="#b38d77"/><circle cx="5" cy="-132" r="12" fill="{SK}"/><path d="M5 -144 A12 12 0 0 0 5 -120Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M16 -134 l3.5 4 -3.5 1" fill="{SK}"/><circle cx="11" cy="-135" r="1.3" fill="#111"/><path d="M10 -125 Q13 -123 16 -126" stroke="#8a4a3a" stroke-width="1.4" fill="none"/>'
+    s+='<path d="M8 -144 Q-4 -147 -10 -136 Q-15 -114 -12 -92 Q-6 -86 1 -92 Q-2 -104 -1 -116 Q0 -126 3 -132 Q5 -138 9 -141Z" fill="#2e1e14"/><path d="M-4 -132 Q-8 -112 -6 -96" stroke="#3e2a1c" stroke-width="1.4" fill="none"/>'
+    s+='<path d="M-7 -138 Q-5 -146 5 -146 Q15 -146 17 -139 Q8 -142 -7 -138Z" fill="#2e1e14"/>'
+    s+='<ellipse cx="5" cy="-143" rx="19" ry="4.5" fill="#2a2420"/><path d="M-6 -144 Q-6 -158 5 -158 Q16 -158 16 -144Z" fill="#3a322b"/><path d="M-6 -148h22" stroke="#7a2018" stroke-width="3"/>'
+    s+='</g>'
+    return s

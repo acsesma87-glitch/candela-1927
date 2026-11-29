@@ -1805,3 +1805,99 @@ def ventana11():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .3, [(400,220,320,240,.9)], [], tono=.12))
 SVG['ventana11'] = ventana11()
+
+# ======================= DÍA 12: CASO CERRADO =======================
+_BRAZOS_ESTUFA = ''' <path d="M200 222q20 30 58 50" stroke="#22252b" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <circle cx="262" cy="276" r="9" fill="url(#skin)"/>
+ <path d="M210 220q22 34 56 64" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <circle cx="270" cy="288" r="9" fill="url(#skin)"/>'''
+assert _BRAZOS_ESTUFA in AITOR_PERFIL
+AITOR_QUIETO = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q8 50 6 96" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="210" cy="322" r="9" fill="url(#skin)"/>')
+AITOR_QT = f'<g filter="url(#desA)">{AITOR_QUIETO.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
+def aitor_quieto(x, y, s=1):
+    return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_QT, "Aitor", x)}</g>'
+CAND_P = PJ.NF(PJ.candela_perfil); CAND_PS = PJ.NF(lambda L: PJ.candela_perfil(L, False))
+
+G_SELLO = f'<g transform="rotate(-8 130 60)"><rect x="40" y="25" width="180" height="70" fill="none" stroke="{ink}" stroke-width="6"/><text x="130" y="72" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="30" fill="{ink}">CERRADO</text></g>'
+G_ESPOSAS_AB = f'<g fill="none" stroke="{ink}" stroke-width="6"><circle cx="80" cy="64" r="26"/><path d="M196 64 a26 26 0 1 1 -10 -20"/><path d="M106 64 h26" stroke-dasharray="6 4"/></g>'
+SVG['periodico12'] = diario('Lunes, 12 de diciembre de 1927', 'CASO CERRADO: EL FARERO, CULPABLE',
+  'Anselmo confesó en una nota', G_SELLO,
+  ['El farero de Altamar apareció ahorcado','al alba. Dejó una nota: «No puedo vivir','con esta culpa». Para el comisario Ibarra,','fue él quien empujó a Don Julián.','«Asunto terminado», declaró.'],
+  'Íñigo Arrieta sale del calabozo', G_ESPOSAS_AB,
+  ['El hijo del difunto quedó libre anoche.','No quiso hacer declaraciones. Su madre,','Doña Leonor, tampoco: la familia guarda','luto y silencio. El entierro de Anselmo,','mañana, en la parroquia de San Pedro.'],
+  [('COMANDANCIA DE MARINA', ['Se busca farero para Altamar.','Razón: Comandancia del puerto.']),
+   ('BAJAMAR', ['Hoy, a las 14:50. Rocas al descubierto.'])],
+  'ECOS DEL BARRIO',
+  ['Doña Puri, que ayer decía que el farero','«había visto algo», hoy dice que «siempre','tuvo cara de culpable». Doña Puri cambia','de opinión con la marea.'],
+  'Lluvia fina. Bajamar a las 14:50.')
+
+def faro12():
+    b = _faro_fondo()
+    # la puertecilla de la leñera
+    b += '<rect x="512" y="300" width="70" height="106" fill="#2a1a0c"/><rect x="518" y="306" width="58" height="96" fill="#3e2a16"/><path d="M518 330 h58 M518 372 h58" stroke="#2a1a0c" stroke-width="3"/><circle cx="568" cy="356" r="3" fill="#8a6a3a"/><text x="547" y="296" text-anchor="middle" font-family="Georgia" font-size="11" fill="#b09a70">LEÑA</text>'
+    # Anselmo colgado de la escalera, en sombra; solo el resplandor de la estufa lo dibuja
+    b += '<g class="a-balanceo"><path d="M742 30 V118" stroke="#9a8460" stroke-width="3"/>'
+    b += '<g fill="#08080a" stroke="#ff8a30" stroke-opacity=".35" stroke-width="2"><circle cx="742" cy="130" r="12"/><path d="M728 146 Q742 138 756 146 L760 232 H724Z"/><path d="M732 232 L730 300 M752 232 L756 298" stroke="#08080a" stroke-width="9" stroke-opacity="1"/><path d="M726 152 L720 222 M758 152 L764 220" stroke="#08080a" stroke-width="8" stroke-opacity="1"/></g>'
+    b += '<path d="M726 302 h10 M750 300 h10" stroke="#08080a" stroke-width="6"/></g>'
+    b += '<path d="M700 404 l22 -6 l4 10 l-22 6z" fill="#2a1a0c"/>'
+    # la nota a máquina, encima de la mesa
+    b += '<rect x="396" y="362" width="20" height="9" fill="#ece6d6" transform="rotate(-6 406 366)"/>'
+    b += fig(PJ.guardia(1), 70, 488, 1.27, who='El guardia')
+    b += fig(PJ.ibarra(1), 190, 482, 1.3, who='Comisario Ibarra')
+    # Candela: mira al cadáver; cuando habla con la policía se gira hacia ellos
+    b += f'<g class="cMira" data-m="der">{fig(CAND_PS, 340, 490, 1.3/1.6, who="Candela")}</g>'
+    b += f'<g class="cMira" data-m="izq" style="display:none">{fig(CAND_PS, 340, 490, 1.3/1.6, True, who="Candela")}</g>'
+    b += aitor_quieto(625, 494, .65)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .5, [(330,330,250,160,1),(300,150,120,110,.8),(70,300,100,170,.8),(640,380,150,150,.9),(720,300,90,160,.55),(547,350,60,70,.5)], [(70,300,120,'cold',.3,0),(690,340,130,'warm',.45,0)], tono=.15)
+    return wrap(b)
+SVG['faro12'] = faro12()
+
+def diario12():
+    b = '<rect width="800" height="500" fill="#1a120a"/>' + ''.join(f'<path d="M0 {y}q400 6 800 0" stroke="#120c06" stroke-width="2" fill="none"/>' for y in range(0, 500, 24))
+    b += '<path d="M110 70 Q260 50 400 80 Q540 50 690 70 L700 440 Q540 420 400 450 Q260 420 100 440Z" fill="#000" opacity=".45" transform="translate(8 8)"/>'
+    b += '<path d="M110 70 Q260 50 400 80 V450 Q260 420 100 440Z" fill="#e6dcc0"/>'
+    b += '<path d="M400 80 Q540 50 690 70 L700 440 Q540 420 400 450Z" fill="#cfc2a2"/>'  # la hoja de debajo, en blanco
+    b += '<path d="M400 80 L414 78 L408 120 L418 160 L406 200 L416 240 L404 290 L414 330 L406 380 L414 420 L400 450Z" fill="#e2d6b8"/>'  # el borde rasgado
+    b += '<path d="M400 80 V450" stroke="#a89a78" stroke-width="3"/>'
+    L = ['28-XI. Noroeste flojo.', 'Encendido 17:12. Apagado 7:38.', 'Sin novedad.', '', '29-XI. Viento sur.', 'Encendido 17:10. Apagado 7:40.', 'Sin novedad. Pasa el', 'pesquero de Bermeo a las 4.']
+    b += ''.join(f'<text x="140" y="{120+k*34}" font-family="Georgia" font-style="italic" font-size="19" fill="#2a2a4a" transform="rotate(-1 250 250)">{t}</text>' for k, t in enumerate(L))
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .4, [(400,250,340,260,1)], [(330,-20,420,'warm',.35,0)], tono=.05))
+SVG['diario12'] = diario12()
+
+LENA = [(250,250,34),(318,246,32),(384,250,34),(452,246,33),(520,250,34),(282,306,33),(350,306,34),(418,304,33),(486,306,34),(554,304,32),(250,362,34),(318,362,33),(386,364,34),(454,362,33),(522,364,34),(590,360,32)]
+def lenera12():
+    b = '<rect width="800" height="500" fill="#2a2016"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#1a130c" stroke-width="3"/>' for x in range(0, 800, 46))
+    b += '<rect x="190" y="196" width="460" height="214" fill="#140e08"/><rect y="404" width="800" height="96" fill="#3a2a1a"/>'
+    # la lata de tabaco escondida detrás de la leña
+    b += '<g><rect x="372" y="290" width="70" height="48" rx="5" fill="#7a2a20"/><rect x="372" y="290" width="70" height="12" rx="4" fill="#5a1c14"/><text x="407" y="326" text-anchor="middle" font-family="Georgia" font-size="11" fill="#e8c060">TABACOS</text></g>'
+    for i, (x, y, r) in enumerate(LENA):
+        b += f'<g class="tronco" data-i="{i}" style="transition:opacity .35s,transform .35s"><circle cx="{x}" cy="{y}" r="{r}" fill="#6a4a28"/><circle cx="{x}" cy="{y}" r="{r-5}" fill="#a07a4a"/><circle cx="{x}" cy="{y}" r="{r*.55:.0f}" fill="none" stroke="#7a5630" stroke-width="2"/><circle cx="{x}" cy="{y}" r="{r*.25:.0f}" fill="none" stroke="#7a5630" stroke-width="2"/><path d="M{x} {y} l{r*.6:.0f} {-r*.3:.0f}" stroke="#5a3a1a" stroke-width="2"/></g>'
+    b += ''.join(f'<circle class="a-mota" style="animation-delay:-{d}s;animation-duration:{t}s" cx="{x}" cy="{y}" r="1.1" fill="#f0e6c8"/>' for x, y, d, t in ((300,120,1,10),(520,150,4,11),(640,300,7,9.5),(160,260,2.5,12)))
+    b += '<path d="M520 0 L600 0 L660 400 L480 400Z" fill="#e8e0c8" opacity=".05"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(420,300,380,260,1)], [(560,0,320,'cold',.3,0),(420,300,260,'warm',.18,0)], tono=.1))
+SVG['lenera12'] = lenera12()
+
+def rocas12():
+    b = '<rect width="800" height="500" fill="#5a646e"/><path d="M0 0 H800 V200 H0Z" fill="#7a848c"/><g class="a-nube"><path d="M-60 70 q50 -26 100 0 q40 -20 80 4 H-60Z" fill="#8a949c" opacity=".7"/><path d="M420 50 q50 -24 100 0 q40 -20 80 4 H420Z" fill="#8a949c" opacity=".6"/></g>'
+    b += '<path d="M560 0 L590 0 L600 260 L550 260Z" fill="#cfcac0"/><path d="M552 120 h44M550 180 h48" stroke="#7a2a20" stroke-width="10"/>'
+    b += '<path d="M0 240 Q200 226 400 236 T800 230 V300 H0Z" fill="#3e4c58"/><g class="a-ola"><path d="M-20 250' + ' q20 -6 40 0 q20 6 40 0'*11 + '" stroke="#9aa4ae" stroke-width="2" fill="none"/></g>'
+    b += '<path d="M0 300 L80 262 L190 280 L270 250 L380 276 L470 246 L600 268 L700 250 L800 270 V500 H0Z" fill="#2a2a2c"/>'
+    # gaviotas
+    b += '<g class="a-nube" style="animation-duration:26s"><path d="M200 120 q8 -8 16 0 q8 -8 16 0" stroke="#e8e8e4" stroke-width="2.4" fill="none"/><path d="M300 90 q6 -6 12 0 q6 -6 12 0" stroke="#e8e8e4" stroke-width="2" fill="none"/></g>'
+    # al fondo, junto al agua: un saliente de roca con el cabo dado vuelta y el extremo cortado
+    b += '<path d="M600 292 Q596 262 616 252 Q634 244 650 256 Q664 270 660 294 Z" fill="#323234"/><path d="M606 262 Q626 250 648 258" stroke="#4a4a4d" stroke-width="3" fill="none"/>'
+    b += '<path d="M603 276 Q630 284 659 274" stroke="#8a7650" stroke-width="3.2" fill="none"/><path d="M603 272 Q630 262 659 270" stroke="#a08a5c" stroke-width="3.2" fill="none" opacity=".7"/>'
+    b += '<path d="M640 280 q2 6 -2 10" stroke="#8a7650" stroke-width="3" fill="none"/><path d="M659 274 Q676 284 684 300" stroke="#8a7650" stroke-width="3.2" fill="none"/><path d="M684 300 l-3 4 M684 300 l1 5 M684 300 l4 3" stroke="#a08a5c" stroke-width="1.4"/>'
+    # la roca rozada, con la raya de pintura blanca y verde
+    b += '<path d="M290 404 Q280 350 310 318 Q340 290 390 296 Q430 286 458 312 Q486 340 478 392 Q470 414 420 416 Q340 420 290 404Z" fill="#3a3a3c"/><path d="M310 320 Q350 300 392 304 Q430 298 452 318" stroke="#555558" stroke-width="5" fill="none"/><path d="M300 380 Q340 372 362 392 M410 350 Q430 372 470 366" stroke="#232325" stroke-width="3" fill="none"/>'
+    b += '<path d="M296 402 Q380 414 476 396 Q474 410 420 416 Q340 420 296 402Z" fill="#2a3326" opacity=".8"/>'
+    b += '<path d="M326 344 Q380 336 446 342" stroke="#e6e2d6" stroke-width="5" opacity=".75" fill="none"/><path d="M330 351 Q384 344 444 349" stroke="#3a7a4a" stroke-width="4" opacity=".75" fill="none"/>'
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.4}" fill="#5a6a74" opacity=".6"/>' for x, y, r in ((120,470,30),(520,450,40),(700,430,26)))
+    b += aitor(110, 440, .55)
+    b += fig(CAND_P, 250, 478, 1.3/1.6, who='Candela')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .25, [(400,300,400,260,1)], [], tono=.12))
+SVG['rocas12'] = rocas12()

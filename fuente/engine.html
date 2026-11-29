@@ -226,6 +226,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes cabeza{0%,74%{transform:none}79%,91%{transform:scaleX(-1)}96%,100%{transform:none}}
 #st .a-ola{animation:ola 4s ease-in-out infinite alternate}@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-20px)}}
 #st .a-nube{animation:nube 40s linear infinite}@keyframes nube{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
+#st .a-balanceo{transform-origin:742px 30px;animation:balanceo 7s ease-in-out infinite alternate}@keyframes balanceo{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
 #st .a-mota{animation:mota 9s ease-in-out infinite}
 @keyframes mota{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}50%{transform:translate(14px,-18px);opacity:.5}85%{opacity:.7}100%{transform:translate(-6px,-34px);opacity:0}}
 #st .a-gota{animation:gota 3s ease-in infinite}
@@ -457,7 +458,7 @@ const AU=(()=>{
 // qué música suena en cada pantalla (las de puzle o de detalle siguen con la de antes, más baja)
 // Música de cada escena (grabaciones de dominio público / CC, en prueba/musica). Las escenas que no están aquí
 // (puzles, primeros planos, el despacho) siguen con la música anterior, más baja.
-const MUSICA={topo:'estacion',cocina:'casa',portal:'faro',faro:'faro',faroL:'faro',trato:'faro',noche:'noche',muelle:'muelle',taberna:'taberna',salon:'velatorio',salonC:'velatorio',salonCa:'velatorio',cocinaP:'velatorio',dispensario:'muelle',dispensarioV:'muelle',cocinaN:'noche',despachoN:'noche',calle:'noche',cocinaMesa:'casa',conservera:'muelle',calleFarol:'estacion',camerino:'faro',casino:'taberna',espejo:'taberna',caballerizas:'muelle',caballerizasI:'muelle',faroSala:'faro',faroSalaC:'faro',linterna11:'faro',diario11:'faro',ventana11:'noche'};
+const MUSICA={topo:'estacion',cocina:'casa',portal:'faro',faro:'faro',faroL:'faro',trato:'faro',noche:'noche',muelle:'muelle',taberna:'taberna',salon:'velatorio',salonC:'velatorio',salonCa:'velatorio',cocinaP:'velatorio',dispensario:'muelle',dispensarioV:'muelle',cocinaN:'noche',despachoN:'noche',calle:'noche',cocinaMesa:'casa',conservera:'muelle',calleFarol:'estacion',camerino:'faro',casino:'taberna',espejo:'taberna',caballerizas:'muelle',caballerizasI:'muelle',faroSala:'faro',faroSalaC:'faro',linterna11:'faro',diario11:'faro',ventana11:'noche',faro12:'faro',lenera12:'faro',diario12:'faro',rocas12:'faro'};
 Object.keys(SVG).filter(k=>k.startsWith('periodico')).forEach(k=>MUSICA[k]='periodico');
 const svgKey=svg=>Object.keys(SVG).find(k=>SVG[k]===svg);
 function musicaEscena(sc){const k=svgKey(sc.svg);if(k&&k.startsWith('periodico'))AU.sfx('papel');if(k&&MUSICA[k]){AU.duck(false);AU.music(MUSICA[k]);return}
@@ -750,7 +751,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 165';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 166';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
