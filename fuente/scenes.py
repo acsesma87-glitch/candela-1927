@@ -1657,3 +1657,151 @@ if __name__ == '__main__':
     for k, v in SVG.items():
         open(__import__('os').path.join('/tmp', f'{k}.svg'), 'w').write(v)
     print({k: len(v) for k, v in SVG.items()})
+
+
+# ======================= DÍA 11: EL FARO POR DENTRO =======================
+# Aitor de perfil (mirando a la derecha), en las mismas coordenadas que aitor.svg (pies en y=462, cabeza en 205,168)
+AITOR_PERFIL = '''<g>
+ <ellipse cx="208" cy="462" rx="60" ry="8" fill="#000" opacity=".55"/>
+ <rect x="194" y="380" width="20" height="78" fill="#15171a"/><rect x="204" y="380" width="22" height="78" fill="#191b1f"/>
+ <path d="M190 456h28l6 8h-34zM202 456h32q10 2 10 8h-42z" fill="#0b0b0b"/>
+ <path d="M186 208q22-10 40 2q8 70 14 190h-74q-2-110 20-192z" fill="url(#coat)"/>
+ <path d="M226 212q8 70 13 188" stroke="#0d0f12" stroke-width="2" fill="none"/>
+ <g fill="#c9a24a"><circle cx="229" cy="238" r="3"/><circle cx="232" cy="268" r="3"/><circle cx="234" cy="298" r="3"/><circle cx="236" cy="328" r="3"/></g>
+ <path d="M214 214l12 26" stroke="#14161a" stroke-width="5" fill="none"/>
+ <rect x="166" y="318" width="76" height="9" fill="#1b130d"/>
+ <circle cx="182" cy="336" r="9" fill="none" stroke="#c9a24a" stroke-width="2.5"/>
+ <path d="M178 343l-3 14M184 344l2 15M189 340l6 12" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M200 222q20 30 58 50" stroke="#22252b" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <circle cx="262" cy="276" r="9" fill="url(#skin)"/>
+ <path d="M210 220q22 34 56 64" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <circle cx="270" cy="288" r="9" fill="url(#skin)"/>
+ <rect x="198" y="188" width="18" height="24" fill="#b98f73"/>
+ <ellipse cx="209" cy="170" rx="23" ry="30" fill="url(#skin)"/>
+ <path d="M230 164 l7 8 -7 2" fill="#cfa588"/>
+ <!-- pelo a tazón: redondeado alrededor de la cabeza, con flequillo y canas -->
+ <path d="M184 144q-12 4-12 24q0 18 8 26q8 6 18 2q-4-14 0-24q4-6 10-6q6 0 10-8q8 4 16 0l-4-12z" fill="url(#hair)"/><path d="M176 170q4 14 10 20M180 156q-2 8 0 14" stroke="#8f8a84" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <path d="M230 147q-2 6-6 8q-4-2-8-1" fill="#33281f"/>
+ <path d="M190 158q2 10 2 20M198 160q-2 8 0 14M210 152q-2 4 -4 6" stroke="#8f8a84" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <path d="M201 168q-6 0-6 8q0 8 6 8q3-8 0-16z" fill="#b98f73" stroke="#9c7660" stroke-width="1.2"/>
+ <path d="M214 157q6-4 12-1" stroke="#2a2018" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="222" cy="165" rx="2.6" ry="2.6" fill="#3a2a1c"/>
+ <!-- barba corta canosa -->
+ <path d="M190 178q0 16 8 23q14 10 26 2q8-6 10-20q-4 4-10 3q-4-3-10-2q-8 0-12-4q-6 2-12-2z" fill="#6a625a"/>
+ <path d="M200 198q12 7 24 2q-4 6-12 7q-8-1-12-9z" fill="#a49d93"/>
+ <path d="M218 181q8-3 15 0" stroke="#4a423b" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M224 189q4 1 8-1" stroke="#7a4f3f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <path d="M194 186l2 5M206 200l1 3M216 202v3M226 196l1 3" stroke="#d6d0c6" stroke-width="1.1" stroke-linecap="round"/>
+ <!-- gorra de sereno de perfil con la chapa -->
+ <path d="M182 146q24-8 48-2v-18q-24-12-48 0z" fill="#1d2026"/>
+ <path d="M181 144q24-6 50 0l-1 5q-24-5-48 1z" fill="#0e0f12"/><path d="M228 144q14 0 24 5l-3 4q-10-4-22-4z" fill="#0e0f12"/>
+ <rect x="218" y="130" width="10" height="8" rx="1" fill="#c9a24a"/>
+</g>'''
+
+AITOR_PT = f'<g filter="url(#desA)">{AITOR_PERFIL.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
+def aitor_perfil(x, y, s=1):  # x,y = pies (centro)
+    return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_PT, "Aitor", x)}</g>'
+ANSELMO = PJ.NF(PJ.anselmo); CANDELA_SENT = PJ.NF(PJ.candela_sentada)
+
+ink = '#1f1a14'
+G_ESPOSAS = f'<g fill="none" stroke="{ink}" stroke-width="6"><circle cx="90" cy="60" r="26"/><circle cx="170" cy="60" r="26"/><path d="M116 60 h28" stroke-dasharray="6 4"/></g>'
+G_FARO = f'<g fill="none" stroke="{ink}" stroke-width="5" stroke-linejoin="round" transform="translate(0 -12)"><path d="M112 100 L121 36 H139 L148 100Z"/><path d="M117 34 h26 v-12 h-26z"/><path d="M130 22 v-8"/><path d="M60 28 L114 28 M146 28 L200 28" stroke-dasharray="4 6"/><path d="M50 100 H210"/></g>'
+SVG['periodico11'] = diario('Domingo, 11 de diciembre de 1927', 'DETENIDO EL HIJO DE DON JULIÁN ARRIETA',
+  'Ibarra da el caso por cerrado', G_ESPOSAS,
+  ['Íñigo Arrieta pasó la noche en el calabozo.','Una camisa ensangrentada, hallada en las','caballerizas, lo señala. «Ha sido por la','herencia», asegura el comisario Ibarra.','La familia guarda silencio.'],
+  'El faro, dos noches a oscuras', G_FARO,
+  ['La Comandancia de Marina advierte a los','patrones: el faro de Altamar lleva dos','noches apagado por una avería en la lente.','Su farero, el viejo Anselmo, no ha querido','dar explicaciones. Si no hay luz, lo relevan.'],
+  [('COMANDANCIA DE MARINA', ['Aviso a navegantes: faro de Altamar apagado.','Precaución al entrar en la bahía.']),
+   ('TABACOS EL MUELLE', ['Picadura de pipa, la de siempre.'])],
+  'ECOS DEL BARRIO',
+  ['Doña Puri asegura que el farero ya no baja','ni a por tabaco. «Ese hombre ha visto algo»,','dice. Con Doña Puri, ya se sabe: lo mismo','acierta que se lo inventa.'],
+  'Mar de fondo. Nubes y claros. Pleamar a las 8:40.')
+
+def _faro_fondo():
+    import random as r; r.seed(3)
+    b = '<rect width="800" height="500" fill="#1c1e22"/>'
+    for y in range(0, 410, 30):
+        o = (y//30) % 2*35
+        for x in range(-35+o, 800, 70):
+            b += f'<rect x="{x+2}" y="{y+2}" width="66" height="26" rx="3" fill="{r.choice(["#2a2c30","#26282c","#2e3034","#232528"])}"/>'
+    b += '<rect y="405" width="800" height="95" fill="#2a1d12"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#1a120a" stroke-width="2"/>' for y in (428,456,486))
+    # puerta entreabierta con la luz gris de fuera
+    b += '<rect x="14" y="120" width="120" height="288" fill="#0c0c0e"/><path d="M24 130 h60 v278 h-60z" fill="#8a929a" opacity=".55"/><path d="M84 130 L128 120 V414 L84 408Z" fill="#3a2a1c"/>'
+    # ojo de buey con el mar moviéndose
+    b += '<defs><clipPath id="ojoB"><circle cx="300" cy="150" r="41"/></clipPath></defs><circle cx="300" cy="150" r="52" fill="#3a3024"/><circle cx="300" cy="150" r="41" fill="#7d8892"/><g clip-path="url(#ojoB)"><path d="M240 162 Q300 152 360 162 V200 H240Z" fill="#3e4c58"/><g class="a-ola"><path d="M200 172 q10 -4 20 0 q10 4 20 0 q10 -4 20 0 q10 4 20 0 q10 -4 20 0 q10 4 20 0 q10 -4 20 0 q10 4 20 0 q10 -4 20 0 q10 4 20 0" stroke="#9aa4ae" stroke-width="1.5" fill="none"/></g></g>'
+    # tarjeta de morse clavada en la pared
+    b += f'<g transform="translate(160 70) rotate(-2)"><rect width="70" height="92" fill="#d8cfb4"/><text x="35" y="14" font-size="8" text-anchor="middle" font-family="Georgia" fill="#2a1e12">MORSE</text>'
+    for i in range(8): b += f'<path d="M8 {26+i*8} h5 M17 {26+i*8} h{6+(i*7)%14}" stroke="#2a1e12" stroke-width="2"/><path d="M42 {26+i*8} h{4+(i*5)%16}" stroke="#2a1e12" stroke-width="2"/>'
+    b += '</g><circle cx="196" cy="68" r="2" fill="#888"/><circle cx="430" cy="110" r="16" fill="#8a6a3a"/><circle cx="430" cy="110" r="12" fill="#e8dcc0"/><path d="M430 110 l6 -7" stroke="#222" stroke-width="1.5"/>'
+    # escalera de caracol que sube a la linterna
+    b += '<path d="M745 0 V405" stroke="#0e0e10" stroke-width="12"/>'
+    for i, y in enumerate(range(390, -40, -38)):
+        x2 = 800 if i % 2 == 0 else 690
+        b += f'<path d="M745 {y} L{x2} {y-16} L{x2} {y-9} L745 {y+7}Z" fill="#141416"/>'
+    # estufa de hierro con el fuego vivo
+    b += '<path d="M690 0 V300" stroke="#121214" stroke-width="14"/><rect x="654" y="300" width="72" height="112" rx="7" fill="#141416"/><rect class="a-parpadeo" x="668" y="346" width="44" height="26" rx="3" fill="#ff8a30" opacity=".8"/><path d="M660 296 h60" stroke="#0a0a0c" stroke-width="7"/><path d="M668 294 q0 -22 22 -22 q22 0 22 22z" fill="#3a3a3e"/>'
+    # mesa: candil, diario abierto y taza
+    b += '<rect x="290" y="370" width="150" height="9" fill="#3a2614"/><path d="M302 379 V458 M428 379 V458" stroke="#2a1a0c" stroke-width="7"/>'
+    b += '<g transform="translate(368 362)"><path d="M-24 6 L0 -2 L24 6 L24 9 L0 3 L-24 9Z" fill="#e2d8bc"/></g><path d="M410 370 v-11 h11 v11z" fill="#c8c0b0"/>'
+    b += '<g transform="translate(322 370)"><path d="M-9 0 h18 l-3 -11 h-12z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
+    return b
+def faro_sala(charla=False):
+    b = _faro_fondo()
+    b += fig(ANSELMO, 480, 465, .7, True, who='Anselmo')
+    if not charla:
+        # recién llegados, en la puerta (data-dx: cuánto andan hasta su sitio)
+        b += f'<g class="vmov" data-dx="480">{aitor(110, 492, .65)}</g>'
+        b += f'<g class="vmov" data-dx="50">{candela(200, 486, 1/1.6*1.3)}</g>'
+    else:
+        b += '<path d="M640 412 L612 170" stroke="#3b2a1c" stroke-width="5"/><path d="M609 172 l2 -22 6 21z" fill="#8d8a80"/><g transform="translate(628 458)"><rect x="-10" y="0" width="20" height="26" rx="3" fill="#ffe3a0"/><path d="M-10 0h20M-10 26h20M0 0v26" stroke="#111" stroke-width="3"/><path d="M0 0v-8" stroke="#111" stroke-width="2"/></g>'
+        b += fig(CANDELA_SENT, 250, 465, .7, who='Candela')
+        b += aitor_perfil(590, 492, .65)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .5, [(340,330,230,150,1),(300,150,120,110,.8),(70,300,100,170,.7),(640,360,170,170,1)], [(322,345,90,'warm',.5,0),(680,360,120,'warm',.45,0)], tono=.1)
+    return wrap(b)
+SVG['faroSala'] = faro_sala(); SVG['faroSalaC'] = faro_sala(True)
+
+def linterna11():
+    b = '<rect width="800" height="500" fill="#2a3038"/>'
+    b += '<rect x="0" y="40" width="800" height="300" fill="#56606a"/><g class="a-nube"><path d="M-100 110 q60 -30 120 0 q50 -24 100 4 q40 -10 60 10 H-100Z" fill="#6e7882" opacity=".7"/><path d="M380 80 q50 -24 100 0 q40 -20 80 4 H380Z" fill="#6e7882" opacity=".6"/></g>'
+    b += '<path d="M0 300 Q200 280 400 300 T800 296 V340 H0Z" fill="#2e3a44"/>' + ''.join(f'<path d="M{x} 40 V340" stroke="#121416" stroke-width="7"/>' for x in range(0, 801, 130)) + '<path d="M0 40H800M0 190H800M0 340H800" stroke="#121416" stroke-width="7"/>'
+    b += '<rect y="340" width="800" height="160" fill="#1a1612"/><path d="M0 340 H800" stroke="#8a6a3a" stroke-width="4"/>'
+    b += '<text x="40" y="380" font-family="Georgia" font-size="16" fill="#c8a050" letter-spacing="2">← TIERRA</text><text x="760" y="380" text-anchor="end" font-family="Georgia" font-size="16" fill="#c8a050" letter-spacing="2">MAR →</text>'
+    # el haz, apagado hasta que se arregla la lente
+    b += '<g class="haz11" style="opacity:0;transition:opacity 1.5s"><path d="M400 250 L800 200 L800 300Z" fill="#fff4c8" opacity=".35"/><circle cx="400" cy="250" r="190" fill="url(#hole)" opacity=".5"/></g>'
+    b += '<g transform="translate(400 250)"><rect x="-150" y="80" width="300" height="80" fill="#3a2a18"/><rect x="-170" y="150" width="340" height="16" fill="#5a4024"/>'
+    for i, r in enumerate((150, 118, 86, 54)):
+        b += f'<circle r="{r}" fill="#a8c0c4" opacity=".2" stroke="#c8a050" stroke-width="5"/>'
+        b += f'<g class="anillo" data-i="{i}" style="transition:transform .45s ease-out">' + ''.join(f'<path d="M0 {-r+5} V{-r+14}" stroke="#d8e8ea" stroke-width="2" opacity=".6" transform="rotate({k*30})"/>' for k in range(12)) + f'<path d="M0 {-r-2} l-10 18 h20z" fill="#e8c060" stroke="#5a4024" stroke-width="1.5"/></g>'
+    b += '<circle r="26" fill="#d8d0b0" opacity=".5"/><circle class="lamp11" r="14" fill="#8a7a50" style="transition:fill 1.2s"/></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .3, [(400,250,260,220,1)], [(400,250,160,'warm',.35,0)], tono=.08))
+SVG['linterna11'] = linterna11()
+
+def diario11():
+    b = '<rect width="800" height="500" fill="#1a120a"/>' + ''.join(f'<path d="M0 {y}q400 6 800 0" stroke="#120c06" stroke-width="2" fill="none"/>' for y in range(0, 500, 24))
+    b += '<path d="M110 70 Q260 50 400 80 Q540 50 690 70 L700 440 Q540 420 400 450 Q260 420 100 440Z" fill="#000" opacity=".45" transform="translate(8 8)"/>'
+    b += '<path d="M110 70 Q260 50 400 80 V450 Q260 420 100 440Z" fill="#e6dcc0"/><path d="M400 80 Q540 50 690 70 L700 440 Q540 420 400 450Z" fill="#e2d6b8"/><path d="M400 80 V450" stroke="#a89a78" stroke-width="3"/>'
+    L = ['28-XI. Noroeste flojo.', 'Encendido 17:12. Apagado 7:38.', 'Sin novedad.', '', '29-XI. Viento sur.', 'Encendido 17:10. Apagado 7:40.', 'Sin novedad. Pasa el', 'pesquero de Bermeo a las 4.']
+    b += ''.join(f'<text x="140" y="{120+k*34}" font-family="Georgia" font-style="italic" font-size="19" fill="#2a2a4a" transform="rotate(-1 250 250)">{t}</text>' for k, t in enumerate(L))
+    b += '<text x="430" y="118" font-family="Georgia" font-style="italic" font-size="19" fill="#2a2a4a">30-XI. Sur duro.</text><text x="430" y="152" font-family="Georgia" font-style="italic" font-size="19" fill="#2a2a4a">Encendido 17:09.</text>'
+    # escrito con limón: no se ve hasta que se calienta
+    li = ['1:50. Pleamar.', 'Farol verde junto a', 'las rocas. Una barca', 'a remo. No era', 'de pescadores.']
+    b += '<g class="limon" style="opacity:0;transition:opacity 2.5s">' + ''.join(f'<text x="440" y="{230+k*36}" font-family="Georgia" font-style="italic" font-size="20" fill="#8a5a1e">{t}</text>' for k, t in enumerate(li)) + '</g>'
+    b += '<path d="M430 200 q120 -6 230 4 M436 380 q100 6 210 -2" stroke="#d6c8a4" stroke-width="2" fill="none" opacity=".7"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .4, [(400,250,340,260,1)], [(330,-20,420,'warm',.35,0)], tono=.05))
+SVG['diario11'] = diario11()
+
+def ventana11():
+    b = '<rect width="800" height="500" fill="#0c0a08"/>'
+    b += '<rect x="160" y="40" width="480" height="330" fill="#1c2a38"/><circle cx="260" cy="100" r="60" fill="url(#hole)" opacity=".35"/><circle cx="260" cy="100" r="14" fill="#d8dce0" opacity=".8"/><path d="M160 300 Q400 280 640 296 V370 H160Z" fill="#22303c"/><g class="a-ola"><path d="M100 320 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0" stroke="#2a3a48" stroke-width="2" fill="none"/></g>'
+    b += '<path d="M500 300 L556 240 L604 236 L640 256 V300Z" fill="#0a0d10"/><path d="M572 240 L576 196 H588 L592 240Z" fill="#3a3e44"/><path d="M576 214 h12M575 228 h14" stroke="#7a2a20" stroke-width="5"/><rect x="574" y="186" width="16" height="10" fill="#4a4e54"/>'
+    b += '<g class="destello" style="opacity:.08"><circle cx="582" cy="190" r="70" fill="url(#hole)"/><circle cx="582" cy="190" r="6" fill="#fff6d0"/></g>'
+    b += ''.join(f'<circle cx="{x}" cy="{y}" r="1" fill="#cfd8e0" opacity=".5"/>' for x, y in ((220,80),(300,60),(410,100),(480,70),(610,90),(250,140)))
+    # el marco de la ventana y la pared de casa
+    b += '<path d="M0 0 H800 V500 H0Z M160 40 V370 H640 V40Z" fill="#2a1d14" fill-rule="evenodd"/><path d="M400 40 V370 M160 205 H640" stroke="#1a120c" stroke-width="10"/><rect x="150" y="30" width="500" height="350" fill="none" stroke="#1a120c" stroke-width="16"/><rect x="140" y="370" width="520" height="16" fill="#3a2818"/>'
+    b += '<rect y="420" width="800" height="80" fill="#1a120c"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .3, [(400,220,320,240,.9)], [], tono=.12))
+SVG['ventana11'] = ventana11()

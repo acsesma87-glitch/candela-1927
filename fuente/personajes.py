@@ -272,3 +272,36 @@ def tomas(L):  # mozo de cuadras, de perfil, con la horca
     s+=f'<rect x="-2" y="-118" width="10" height="10" fill="#b38d77"/><circle cx="4" cy="-128" r="13" fill="{SK}"/><path d="M4 -141 A13 13 0 0 0 4 -115Z" fill="#000" opacity=".4"/><path d="M16 -130 l4 4 -4 1" fill="{SK}"/><circle cx="10" cy="-131" r="1.4" fill="#111"/>'
     s+='<path d="M-11 -132 Q-10 -146 4 -146 Q18 -146 19 -134 L26 -132 L-11 -130Z" fill="#2a2620"/>'
     return s
+
+# ---- Día 11: el faro por dentro ----
+def anselmo(L):  # farero viejo, sentado de perfil, pipa
+    s=sentado('#2c3448',hat=False)(L)
+    s+='<path d="M-6 -122 Q-4 -104 8 -102 Q18 -104 19 -116 Q12 -112 6 -114 Q0 -114 -6 -122Z" fill="#d8d4cc"/><path d="M8 -118 q6 -3 11 1" stroke="#cfcac0" stroke-width="3" fill="none"/>'
+    s+='<path d="M-10 -128 Q-10 -141 4 -141 Q16 -141 17 -131 Z" fill="#1a2030"/><path d="M12 -131 L27 -128 L14 -127Z" fill="#0c0e14"/><path d="M-8 -132 h22" stroke="#b09048" stroke-width="1.6"/>'
+    s+='<path d="M16 -115 q8 2 10 8 h6 v-6" stroke="#3a2414" stroke-width="3" fill="none"/><path class="a-humoP" d="M32 -122 q-4 -9 2 -15 q6 -6 0 -15 q-5 -7 2 -15" stroke="#e8e0d0" stroke-width="3.2" fill="none" opacity=".4" filter="url(#humoB)"/>'
+    return s
+def candela_sentada(L):  # sentada de perfil mirando a la derecha; mismo abrigo, pelo y sombrero que de pie
+    c='#6e6248'; c2='#5e5440'; ln='#4e4434'
+    s='<ellipse cx="6" rx="32" ry="5" fill="#000" opacity=".55"/>'
+    # silla
+    s+='<path d="M-18 0V-46M12 0V-46" stroke="#1a0e06" stroke-width="3.4"/><rect x="-22" y="-51" width="38" height="5" rx="2" fill="#2a160c"/><path d="M-19 -51 Q-26 -84 -18 -108" stroke="#2a160c" stroke-width="4.5" fill="none"/>'
+    # maletín en el suelo, junto a la silla
+    s+='<rect x="-50" y="-19" width="24" height="19" rx="2" fill="#4a2e1a"/><path d="M-44 -19v-4h12v4" stroke="#2a1a0e" stroke-width="2" fill="none"/>'
+    # piernas (medias oscuras) y zapatos
+    s+='<path d="M20 -40 V-4" stroke="#201a16" stroke-width="6" stroke-linecap="round"/><path d="M17 -3h11" stroke="#0c0806" stroke-width="4.5" stroke-linecap="round"/><path d="M26 -40 V-4" stroke="#2a2420" stroke-width="6" stroke-linecap="round"/><path d="M23 -3h12" stroke="#140c08" stroke-width="4.5" stroke-linecap="round"/>'
+    # abrigo: falda del abrigo sobre los muslos y cuerpo
+    s+=P('M-14 -58 Q8 -62 28 -56 Q33 -50 30 -36 L22 -34 Q18 -44 -12 -42Z',c2,L)
+    s+=P('M-14 -52 L-10 -110 Q0 -120 12 -110 L14 -52Z',c,L)
+    s+=f'<path d="M-12 -80 h26" stroke="{ln}" stroke-width="3.5"/><path d="M10 -112 L14 -98 L6 -96Z" fill="{ln}"/><path d="M12 -110 V-52" stroke="{ln}" stroke-width="1.5"/>'
+    # brazo hacia la mesa
+    s+=S('M4 -104 Q16 -84 36 -74',c2,8,L)+f'<circle cx="38" cy="-73" r="4.5" fill="{SK}"/>'
+    # pelo largo por detrás
+    # cabeza de perfil con media cara en sombra
+    s+=f'<rect x="0" y="-122" width="9" height="12" fill="#b38d77"/><circle cx="5" cy="-132" r="12" fill="{SK}"/><path d="M5 -144 A12 12 0 0 0 5 -120Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M16 -134 l3.5 4 -3.5 1" fill="{SK}"/><circle cx="11" cy="-135" r="1.3" fill="#111"/><path d="M10 -125 Q13 -123 16 -126" stroke="#8a4a3a" stroke-width="1.4" fill="none"/>'
+    # pelo largo por fuera: tapa la parte de atrás de la cabeza y cae por delante del abrigo hasta los hombros
+    s+='<path d="M8 -144 Q-4 -147 -10 -136 Q-15 -114 -12 -92 Q-6 -86 1 -92 Q-2 -104 -1 -116 Q0 -126 3 -132 Q5 -138 9 -141Z" fill="#2e1e14"/><path d="M-4 -132 Q-8 -112 -6 -96" stroke="#3e2a1c" stroke-width="1.4" fill="none"/>'
+    s+='<path d="M-7 -138 Q-5 -146 5 -146 Q15 -146 17 -139 Q8 -142 -7 -138Z" fill="#2e1e14"/>'
+    # sombrero con la cinta roja
+    s+='<ellipse cx="5" cy="-143" rx="19" ry="4.5" fill="#2a2420"/><path d="M-6 -144 Q-6 -158 5 -158 Q16 -158 16 -144Z" fill="#3a322b"/><path d="M-6 -148h22" stroke="#7a2018" stroke-width="3"/>'
+    return s
