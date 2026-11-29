@@ -32,7 +32,7 @@ async function charla11(){const f=d11();
   await talk('Anselmo','(Baja la voz.) A la pleamar, a eso de las dos menos diez, subí a limpiar los cristales. Abajo, junto a las rocas, había una luz verde en el agua. Un farol verde.');
   await talk('Anselmo','Una barca. Sin motor: iba a remo, despacito, sin hacer ruido. Los pescadores no salen así, señorita. Nadie sale así a esas horas.');
   await talk('Candela','¿De quién era la barca?');
-  await talk('Anselmo','(Se queda un rato callado.) Creo que lo sé. Pero creer no es saber, señorita. Mañana, con la bajamar, bajo a las rocas: si es lo que me temo, allí abajo estará la prueba. Y entonces le digo el nombre.');
+  await talk('Anselmo','(Se queda un rato callado.) Creo que lo sé. Pero creer no es saber, señorita. Esa barca se arrimó a las rocas con la marea alta, de noche y a remo: tuvo que rozar. Mañana, con la bajamar, esa roca queda al aire y bajo a mirarla. Si es lo que me temo, allí estará la marca. Y entonces le digo el nombre.');
   await talk('Aitor','(Desde la estufa, sin volverse.) ¿Y por qué no se lo cuenta a Ibarra?');
   await talk('Anselmo','¿A Ibarra? (Se ríe sin ganas.) Ibarra ya tiene a su culpable. ¿Y quién va a creer a un farero viejo y sordo contra quien yo me sé? Sin la prueba, no digo un nombre. Venga mañana y se lo enseño.');
   await talk('Anselmo','(Señala el diario con la pipa.) Lo apunté ahí, a mi manera. Mírelo si quiere.');endTalk();
