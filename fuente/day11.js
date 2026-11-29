@@ -32,12 +32,13 @@ async function charla11(){const f=d11();
   await talk('Anselmo','(Baja la voz.) A la pleamar, a eso de las dos menos diez, subí a limpiar los cristales. Abajo, junto a las rocas, había una luz verde en el agua. Un farol verde.');
   await talk('Anselmo','Una barca. Sin motor: iba a remo, despacito, sin hacer ruido. Los pescadores no salen así, señorita. Nadie sale así a esas horas.');
   await talk('Candela','¿De quién era la barca?');
-  await talk('Anselmo','(Mira hacia la puerta. Luego, hacia la escalera.) Mañana. Mañana se lo cuento todo, se lo juro. Hoy no, que aquí las paredes oyen.');
-  await talk('Aitor','(Desde la estufa, sin volverse.) Son las paredes de un faro, Anselmo. Aquí no hay nadie más.');
-  await talk('Anselmo','Eso creía yo. (Señala el diario con la pipa.) Lo apunté ahí, a mi manera. Mírelo si quiere.');endTalk();
+  await talk('Anselmo','(Se queda un rato callado.) Creo que lo sé. Pero creer no es saber, señorita. Mañana, con la bajamar, bajo a las rocas: si es lo que me temo, allí abajo estará la prueba. Y entonces le digo el nombre.');
+  await talk('Aitor','(Desde la estufa, sin volverse.) ¿Y por qué no se lo cuenta a Ibarra?');
+  await talk('Anselmo','¿A Ibarra? (Se ríe sin ganas.) Ibarra ya tiene a su culpable. ¿Y quién va a creer a un farero viejo y sordo contra quien yo me sé? Sin la prueba, no digo un nombre. Venga mañana y se lo enseño.');
+  await talk('Anselmo','(Señala el diario con la pipa.) Lo apunté ahí, a mi manera. Mírelo si quiere.');endTalk();
   f.charla=1;save();
-  persona('Anselmo','La noche del 30, a la pleamar (hacia la 1:50), vio una luz verde en el agua junto a las rocas: una barca a remo, sin motor. Tiene miedo. Promete contarlo todo mañana.');
-  await pista('anselmo11','Lo que vio el farero','La noche del 30, a la pleamar (hacia la 1:50), Anselmo vio desde el faro un farol verde en el agua, junto a las rocas: una barca a remo, sin motor. No vio llegar a Don Julián por el camino del faro. Promete contarlo todo mañana: «aquí las paredes oyen».');
+  persona('Anselmo','La noche del 30, a la pleamar (hacia la 1:50), vio una luz verde en el agua junto a las rocas: una barca a remo, sin motor. Cree saber de quién era, pero quiere bajar a las rocas con la bajamar a buscar la prueba. Promete decirme el nombre mañana.');
+  await pista('anselmo11','Lo que vio el farero','La noche del 30, a la pleamar (hacia la 1:50), Anselmo vio desde el faro un farol verde en el agua, junto a las rocas: una barca a remo, sin motor. No vio llegar a Don Julián por el camino del faro. Cree saber de quién era la barca, pero antes de decir un nombre quiere bajar a las rocas con la bajamar a buscar la prueba. Me lo enseñará mañana.');
   salaFin11()}
 function salaFin11(){nar('Anselmo vuelve a encender la pipa. Le tiemblan las manos. Aitor no se separa de la estufa, pero no le quita ojo a la escalera.');
   const a=$('#acts');a.innerHTML='';const b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
@@ -80,7 +81,7 @@ DAYS[11]=[
  laika:()=>({x:740,act:async()=>{await bubble('Laika se planta al pie de la escalera de caracol, olfatea el primer peldaño y gruñe bajito. Por ahí ha subido alguien que no huele a farero.',5000);d11().olfato=1;save()}}),
  spots:[
   {id:'anselmo11',tool:'mano',x:480,y:370,r:60,once:false,act:async()=>{const f=d11();
-    if(f.charla){await talk('Anselmo','Mañana, señorita. Mañana se lo cuento todo.');endTalk();return}
+    if(f.charla){await talk('Anselmo','Mañana, señorita, con la bajamar. Sin la prueba no digo un nombre.');endTalk();return}
     if(f.lente)return;
     await talk('Anselmo','(Haciéndose bocina con la mano.) ¿Eh? ¡Hable más alto, que no la oigo!');
     await talk('Candela','¡Que si podemos hablar con usted!');
