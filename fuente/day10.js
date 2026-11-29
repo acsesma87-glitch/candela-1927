@@ -68,7 +68,7 @@ DAYS[10]=[
     await talk('Candela','Su libreta, Tomás. Trece kilómetros esa noche, quitando la misa de la señora. El coche salió.');
     await talk('Tomás','(Se sienta en una bala de paja. Se quita la boina.) …Sí. Salió.');
     await talk('Tomás','El señorito Íñigo me mandó recado. Le recogí en el Casino a la una. Venía con la ceja abierta y la camisa llena de sangre. Me hizo parar en la cuesta, me mandó para la cuadra a pie y cogió él las riendas.');
-    await talk('Tomás','Volvió con el coche pasadas las cuatro. Me dio un duro para que no dijera nada… y la camisa, para que la quemara. No la quemé. Me dio miedo.');
+    await talk('Tomás','Volvió con el coche pasadas las cuatro. Me dio un duro para que no dijera nada… y la camisa, para que la quemara. No la quemé. Pensé que, si un día venían a por mí, esa camisa diría quién iba lleno de sangre esa noche. Y no era yo.');
     await talk('Candela','¿Adónde fue con el coche, Tomás?');
     await talk('Tomás','Por Dios que no lo sé, señorita. Por Dios.');endTalk();
     f.confiesa=1;save();persona('Tomás','Confiesa: recogió a Íñigo en el Casino a la una, herido y con la camisa ensangrentada. Íñigo cogió el coche solo y volvió pasadas las cuatro. Le pagó un duro por callar.');
@@ -93,7 +93,7 @@ DAYS[10]=[
 // ===== La paja =====
 {svg:SVG.paja,lupaIni:[110,440],pre:()=>pajaPinta(),dark:0,tools:['mano','linterna','lupa'],
  spots:[
-  {id:'camisaLupa',tool:'lupa',x:400,y:255,w:300,h:200,when:()=>d10().camisaVista,act:async()=>{
+  {id:'camisaLupa',tool:'lupa',x:487,y:210,w:40,h:30,when:()=>d10().camisaVista,act:async()=>{
     await bubble('Sangre seca en el pecho y en el puño. Unas iniciales bordadas: «I. A.». Y un gemelo de plata todavía puesto.',5200);
     await pista('camisa10','La camisa de Íñigo','Escondida bajo la paja de las caballerizas: una camisa de caballero con sangre seca, las iniciales «I. A.» bordadas y un gemelo de plata.');
     await bubble('La sangre de la pelea en El Ancla… o eso me dijo Paco.',3600)}},

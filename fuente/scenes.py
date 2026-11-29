@@ -1611,7 +1611,7 @@ def paja():
     b += '<g id="camisa"><path d="M250 180 Q300 140 380 150 Q470 140 540 190 Q580 250 540 320 Q470 370 390 360 Q300 372 250 320 Q220 250 250 180Z" fill="#e8e2d4"/>'
     b += '<path d="M260 200 Q320 230 300 300 M380 160 Q400 260 370 350 M470 170 Q450 250 520 320" stroke="#c8c0b0" stroke-width="4" fill="none"/>'
     b += '<path d="M320 200 q30 -10 50 12 q10 30 -16 44 q-34 6 -44 -20z" fill="#6a1a14" opacity=".85"/><path d="M430 270 q20 -6 30 8 q4 18 -14 22 q-20 2 -22 -14z" fill="#7a2018" opacity=".8"/><circle cx="380" cy="300" r="6" fill="#6a1a14" opacity=".8"/>'
-    b += '<text x="476" y="214" font-size="14" fill="#3a4a8a" font-family="Georgia" font-style="italic">I. A.</text>'
+    b += '<text x="478" y="213" font-size="9" fill="#3a4a8a" font-family="Georgia" font-style="italic">I. A.</text>'
     b += '<g transform="translate(520 290)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#c8c8c0"/><circle r="3" fill="#8a8a82"/></g></g>'
     # la paja por encima, a puñados (se aparta con el dedo)
     for i in range(34):
