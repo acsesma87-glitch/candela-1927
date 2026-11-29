@@ -45,7 +45,7 @@ DAYS[10]=[
    narBtn('Ir a las caballerizas',async()=>{narPaso('Las Caballerizas Iriondo están en la cuesta, detrás del palacete. Huele a heno, a cuero y a estiércol. Laika tira de la correa como si conociera el sitio de toda la vida.');await sleep(5000);goScene(1)})}},
 
 // ===== Las caballerizas =====
-{svg:SVG.caballerizas,ekiHome:300,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
+{svg:SVG.caballerizas,perra:.66,ekiHome:310,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
  laika:()=>({x:480,act:async()=>{const f=d10();await bubble(f.camisa?'Laika vuelve a la paja y se tumba encima, muy satisfecha de sí misma.':'Laika se va derecha a las balas de paja. Escarba, gruñe bajito y no hay manera de sacarla de ahí.',4600);f.olfato=1;save()}}),
  spots:[
   {id:'tomas10',tool:'mano',x:520,y:350,r:55,once:false,act:async()=>{const f=d10();
@@ -76,7 +76,7 @@ DAYS[10]=[
     persona('Íñigo Arrieta','Se llevó el coche solo de 1 a 4 de la madrugada. Nadie sabe adónde fue.');
     await pista('tomas10','Tomás confiesa','Tomás recogió a Íñigo en el Casino a la una: herido y con la camisa ensangrentada. Íñigo cogió el coche él solo y volvió pasadas las cuatro. Le pagó un duro por callar y le dio la camisa para que la quemara.');
     await llegaIbarra10()}},
-  {id:'paja10',tool:'mano',x:500,y:410,r:65,once:false,act:async()=>{if(d10().camisaVista){await bubble('La paja revuelta. Ahí estaba la camisa.',2800);return}goScene(2)}},
+  {id:'paja10',tool:'mano',x:500,y:410,r:65,once:false,act:async()=>{goScene(2)}},
   {id:'libreta10',tool:'mano',x:580,y:228,r:30,once:false,act:async()=>{
     await docShow('<div style="text-align:left;font-family:\'Special Elite\',monospace;font-size:15px;line-height:1.9;color:#2a2a4a"><b>Coche Arrieta</b><br>30-XI · 8 noche · al guardar: 12.408,5<br>1-XII · 6 mañana · la señora a misa, ida y vuelta: 2 km<br>1-XII · 8 mañana · 12.423,5</div>');
     if(!hasP('libreta10'))await pista('libreta10','La libreta de Tomás','Tomás apunta los kilómetros del coche de los Arrieta: 12.408,5 la noche del 30 al guardarlo; 12.423,5 el 1 a las 8 de la mañana. En medio, la misa de la señora: 2 km.')}},
