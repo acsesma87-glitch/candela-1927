@@ -45,7 +45,7 @@ DAYS[10]=[
    narBtn('Ir a las caballerizas',async()=>{narPaso('Las Caballerizas Iriondo están en la cuesta, detrás del palacete. Huele a heno, a cuero y a estiércol. Laika tira de la correa como si conociera el sitio de toda la vida.');await sleep(5000);goScene(1)})}},
 
 // ===== Las caballerizas =====
-{svg:SVG.caballerizas,dark:.06,tools:['mano','linterna','lupa','laika'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
+{svg:SVG.caballerizas,ekiHome:300,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
  laika:()=>({x:480,act:async()=>{const f=d10();await bubble(f.camisa?'Laika vuelve a la paja y se tumba encima, muy satisfecha de sí misma.':'Laika se va derecha a las balas de paja. Escarba, gruñe bajito y no hay manera de sacarla de ahí.',4600);f.olfato=1;save()}}),
  spots:[
   {id:'tomas10',tool:'mano',x:520,y:350,r:55,once:false,act:async()=>{const f=d10();
