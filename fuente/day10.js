@@ -19,19 +19,18 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.mapa||busy)retu
   base.querySelectorAll('.tramo').forEach(t=>{const m=t.getAttribute('d').match(/M(\S+) (\S+) L(\S+) (\S+)/).slice(1).map(Number),[x1,y1,x2,y2]=m,dx=x2-x1,dy=y2-y1,u=Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy))),d=Math.hypot(x-(x1+u*dx),y-(y1+u*dy));if(d<bd){bd=d;best=t.dataset.e}});
   if(!best)return;f.ruta=f.ruta||[];const k=f.ruta.indexOf(best);if(k<0)f.ruta.push(best);else f.ruta.splice(k,1);AU.sfx('clic');save();rutaPinta()},true);
 async function rutaComprueba(){const f=d10(),sel=(f.ruta||[]).slice().sort().join(),km=(f.ruta||[]).reduce((a,e)=>a+RUTA_KM[e],0);
-  if(!f.ruta||!f.ruta.length){await bubble('Primero tengo que marcar el camino en el mapa.',3000);return}
+  if(!f.ruta||!f.ruta.length){bubble('Primero tengo que marcar el camino en el mapa.',3000);return}
   if(sel===RUTA_A||sel===RUTA_B){
     const cual=sel===RUTA_A?'monte':'faro';f.rutas=f.rutas||[];if(!f.rutas.includes(cual))f.rutas.push(cual);f.ruta=[];save();rutaPinta();
-    if(f.rutas.length===1){await bubble(cual==='monte'?'Del Casino a El Monte, de ahí al palacete y a la cuadra. Trece kilómetros justos.':'Del Casino al puerto, al faro, al palacete y a la cuadra. Trece kilómetros justos.',4600);
-      await bubble('Un momento… ¿y si hay otro camino que también dé trece?',3600);return}
+    if(f.rutas.length===1){bubble((cual==='monte'?'Del Casino a El Monte, de ahí al palacete y a la cuadra. Trece kilómetros justos.':'Del Casino al puerto, al faro, al palacete y a la cuadra. Trece kilómetros justos.')+'<br>Un momento… ¿y si hay otro camino que también dé trece?');return}
     f.rutaOk=1;save();
     await bubble('Por El Monte, trece. Por el faro… también trece. Las dos cuadran.',4200);
     await pista('ruta10','Los kilómetros del coche','Según la libreta de Tomás, la noche del 30 el coche de los Arrieta hizo 13 km (15 menos los 2 de la misa de la señora). Desde el Casino caben dos caminos: por El Monte… o por el faro.');
     nar('El coche salió esa noche. Pudo ir a la casa de empeños… o al faro. Tomás sabe cuál.');narBtn('Volver a la cuadra',()=>goScene(1));return}
-  if(Math.abs(km-15)<.01){await bubble('Quince… No: a las seis de la mañana llevó a la señora a misa. Esos dos kilómetros no son de esa noche.',5000);return}
+  if(Math.abs(km-15)<.01){bubble('Quince… No: a las seis de la mañana llevó a la señora a misa. Esos dos kilómetros no son de esa noche.',5000);return}
   const toca=n=>(f.ruta||[]).filter(e=>e.split('-').includes(n)).length;
-  if(!(f.ruta||[]).includes('Cab-Cas')||!(f.ruta||[]).includes('Cab-Pal')){await bubble('Hmm… El coche recogió a Íñigo en el Casino a la una, y por la mañana Íñigo estaba en casa y el coche en la cuadra.',5200);return}
-  await bubble('No me salen las cuentas.',2600)}
+  if(!(f.ruta||[]).includes('Cab-Cas')||!(f.ruta||[]).includes('Cab-Pal')){bubble('Hmm… El coche recogió a Íñigo en el Casino a la una, y por la mañana Íñigo estaba en casa y el coche en la cuadra.',5200);return}
+  bubble('No me salen las cuentas.',2600)}
 
 DAYS[10]=[
 // ===== Periódico =====
@@ -106,7 +105,7 @@ DAYS[10]=[
 {svg:SVG.mapa,pre:()=>rutaPinta(),dark:0,tools:['mano','linterna','lupa'],
  enter:async()=>{const f=d10();rutaPinta();if(f.rutaOk){nar('Trece kilómetros. Por El Monte… o por el faro.');narBtn('Volver a la cuadra',()=>goScene(1));return}
    nar('El mapa de caminos de la cuadra y la libreta de Tomás.<br><br><i>Toca los tramos del mapa para marcar el camino que hizo el coche esa noche.</i>');
-   narBtn('Este es el camino',()=>run(rutaComprueba));
+   $('#acts').innerHTML='';const c=document.createElement('button');c.className='go';c.textContent='Este es el camino';c.onclick=()=>run(rutaComprueba);$('#acts').appendChild(c);
    const b=document.createElement('button');b.className='go';b.textContent='Borrar el camino';b.onclick=()=>{d10().ruta=[];save();rutaPinta()};$('#acts').appendChild(b);
    const v=document.createElement('button');v.className='go';v.textContent='Volver a la cuadra';v.onclick=()=>goScene(1);$('#acts').appendChild(v)}},
 
