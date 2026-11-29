@@ -2143,15 +2143,15 @@ FACES['Tomás']=FACE_TOMAS;
 
 // ---------- Día 11: el faro por dentro ----------
 const d11=()=>D(11).flags;
-// --- la lente: cuatro anillos de prismas; al girar uno, el de dentro gira con él ---
-const LENTE_INI=[1,2,3,1]; // 0 arriba, 1 al mar (derecha), 2 abajo, 3 tierra
+// --- la lente: cuatro anillos de prismas; al girar uno, el de dentro gira hacia el mismo lado y el de fuera, al revés ---
+const LENTE_INI=[2,3,2,3]; // 0 arriba, 1 al mar (derecha), 2 abajo, 3 tierra
 function lentePinta(){const g=d11().giros||[0,0,0,0];for(let i=0;i<4;i++)allSel(`.anillo[data-i="${i}"]`,e=>e.style.transform=`rotate(${(LENTE_INI[i]+g[i])*90}deg)`);
   if(d11().lente){allSel('.haz11',e=>e.style.opacity=1);allSel('.lamp11',e=>e.style.fill='#fff2b0')}}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.linterna11||busy)return;const f=d11();if(f.lente)return;const[x,y]=rel(e),d=Math.hypot(x-400,y-250);
   let best=-1,bd=17;[150,118,86,54].forEach((r,i)=>{if(Math.abs(d-r)<bd){bd=Math.abs(d-r);best=i}});if(best<0)return;
-  f.giros=f.giros||[0,0,0,0];f.giros[best]++;if(best<3)f.giros[best+1]++;AU.sfx('clic');save();lentePinta();
-  if(best<3&&!f.acople){f.acople=1;save();bubble('Vaya… al girar este anillo, el de dentro gira con él.')}
-  if(f.giros.every((g,i)=>(LENTE_INI[i]+g)%4===1))run(lenteLista)},true);
+  f.giros=f.giros||[0,0,0,0];f.giros[best]++;if(best<3)f.giros[best+1]++;if(best>0)f.giros[best-1]--;AU.sfx('clic');save();lentePinta();
+  if(!f.acople){f.acople=1;save();bubble('Vaya… al girar un anillo, los de al lado también se mueven. Y no todos hacia el mismo lado.')}
+  if(f.giros.every((g,i)=>((LENTE_INI[i]+g)%4+4)%4===1))run(lenteLista)},true);
 async function lenteLista(){const f=d11();f.lente=1;save();await sleep(500);AU.sfx('golpe');lentePinta();await sleep(1600);
   await talk('Anselmo','(Desde abajo, a voces.) ¡Luz! ¡Hay luz, por todos los santos!');endTalk();
   nar('La lámpara prende y el haz sale a barrer la bahía, como cada noche desde hace cuarenta años.');narBtn('Bajar con Anselmo',()=>goScene(1))}
@@ -2376,7 +2376,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 162';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 163';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
