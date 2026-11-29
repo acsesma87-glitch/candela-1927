@@ -55,6 +55,7 @@ DAYS[10]=[
       await talk('Tomás','(Clava la horca en el suelo.) No, señorita. El coche no se movió en toda la noche. Yo duermo aquí al lado, en el altillo. Lo habría oído.');
       await talk('Aitor','(Me susurra.) Ha contestado muy deprisa.');endTalk();
       persona('Tomás','El mozo de cuadras de las Caballerizas Iriondo. Jura que el coche de los Arrieta no salió la noche del 30.');return}
+    if(f.confiesa&&!f.ibarra){await llegaIbarra10();return}
     if(f.confiesa){await talk('Tomás','Ya se lo he dicho todo, señorita. Todo.');endTalk();return}
     if(!(hasP('ruta10')||hasP('camisa10'))){await talk('Tomás','Ya le he dicho que el coche no salió. Tengo caballos que atender.');endTalk();return}
     await talk('Tomás','¿Otra vez usted? Ya le he dicho que el coche no salió.');
@@ -87,7 +88,7 @@ DAYS[10]=[
     await bubble('Beltza, la yegua de la subasta, mira hacia la puerta. Ni caso me hace.',3600)}},
   {id:'aitor10',tool:'mano',x:120,y:400,r:45,once:false,act:async()=>{await talk('Aitor','(Con la nariz arrugada.) Yo de aquí no me muevo. Aquí huele a… caballo.');endTalk()}},
  ],
- enter:async()=>{const f=d10();if(f.ibarra){nar('Ibarra se ha llevado la camisa. Y a Íñigo.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)});return}
+ enter:async()=>{const f=d10();if(f.confiesa&&!f.ibarra){await llegaIbarra10();return}if(f.ibarra){swapSvg(SVG.caballerizasI);nar('Ibarra se ha llevado la camisa. Y a Íñigo.');narBtn('Volver a casa',()=>{narSigue=true;goScene(4)});return}
    nar(f.tomas1?'Tomás echa paja sin mirarnos. Los caballos resoplan en la penumbra.':'Las caballerizas: dos caballos asomados por las medias puertas, balas de paja, el olor a cuero… y al fondo, el coche negro de los Arrieta. Un mozo echa paja con la horca.')}},
 
 // ===== La paja =====
