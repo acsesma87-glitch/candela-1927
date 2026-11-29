@@ -229,7 +229,7 @@ def sentado(col,hat=True,cigarro=False,naipes=False):
         else: s+='<path d="M-9 -128 Q-8 -140 4 -138 Q14 -138 16 -130 Q6 -134 -2 -130Z" fill="#1a120c"/>'
         return s
     return f
-def depie(col,hat=False):
+def depie(col,hat=False,puro=False):
     def f(L):  # de pie y de perfil, mirando a la derecha
         s='<ellipse cx="2" rx="26" ry="5" fill="#000" opacity=".55"/>'
         s+='<path d="M-4 -60 L-8 -2 M6 -60 L10 -2" stroke="#101012" stroke-width="9" stroke-linecap="round"/><path d="M-10 -2h12M8 -2h12" stroke="#060606" stroke-width="5" stroke-linecap="round"/>'
@@ -238,6 +238,7 @@ def depie(col,hat=False):
         s+=S('M6 -102 Q22 -88 34 -74',col,9,L)+f'<circle cx="36" cy="-73" r="5" fill="{SK}"/>'
         s+=f'<rect x="-2" y="-120" width="10" height="10" fill="#b38d77"/><circle cx="4" cy="-130" r="13" fill="{SK}"/><path d="M4 -143 A13 13 0 0 0 4 -117Z" fill="#000" opacity=".4"/><path d="M16 -132 l4 4 -4 1" fill="{SK}"/><circle cx="10" cy="-133" r="1.4" fill="#111"/>'
         s+='<path d="M6 -124 q5 -2 10 0" stroke="#1a1410" stroke-width="2.4" fill="none"/>'
+        if puro: s+='<path d="M16 -125 l11 2" stroke="#5a3a1a" stroke-width="3"/><circle cx="28" cy="-123" r="1.8" fill="#ff8a30"/><path class="a-humoP" d="M29 -126 q-4 -9 2 -15 q6 -6 0 -15 q-5 -7 2 -15 q8 -9 1 -19" stroke="#e8e0d0" stroke-width="3.2" fill="none" opacity=".35" filter="url(#humoB)"/>'
         if hat: s+='<ellipse cx="4" cy="-139" rx="20" ry="3.6" fill="#0c0c0c"/><path d="M-7 -140 Q-7 -155 4 -155 Q15 -155 15 -140Z" fill="#141414"/>'
         else: s+='<path d="M-9 -134 Q-8 -146 4 -144 Q14 -144 16 -136 Q6 -140 -2 -136Z" fill="#0a0a0a"/>'
         return s

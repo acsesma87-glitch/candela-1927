@@ -1511,9 +1511,9 @@ def casino():
     b += '<path d="M510 470 V432 M690 470 V432" stroke="#1e1008" stroke-width="8"/><ellipse cx="600" cy="472" rx="110" ry="8" fill="#000" opacity=".55"/>'
     b += '<path d="M500 410 L700 410 L690 432 L510 432Z" fill="#3a2010"/><path d="M506 396 L694 396 L700 410 L500 410Z" fill="url(#felt)"/><path d="M506 396 L694 396" stroke="#6a4a22" stroke-width="5"/>'
     b += ''.join(f'<rect x="{x}" y="399" width="10" height="7" fill="none" stroke="#c8c0a0" stroke-width=".6" opacity=".55"/>' for x in range(540,640,12))
-    b += '<g transform="translate(660 400)"><ellipse rx="26" ry="8" fill="#3a2010"/><ellipse rx="20" ry="6" fill="#111"/>' + ''.join(f'<path d="M0 0 L{20*_mt.cos(_mt.radians(a)):.1f} {6*_mt.sin(_mt.radians(a)):.1f}" stroke="{"#8a1d14" if i%2 else "#000"}" stroke-width="3"/>' for i, a in enumerate(range(0,360,24))) + '<ellipse rx="5" ry="1.8" fill="#b8963e"/><circle cx="14" cy="-2" r="1.4" fill="#f0f0f0"/></g>'
+    b += '<g transform="translate(660 400)"><ellipse rx="26" ry="8" fill="#3a2010"/><g transform="scale(1 .3)"><g class="a-ruleta"><circle r="20" fill="#111"/>' + ''.join(f'<path d="M0 0 L{20*_mt.cos(_mt.radians(a)):.1f} {20*_mt.sin(_mt.radians(a)):.1f}" stroke="{"#8a1d14" if i%2 else "#000"}" stroke-width="3"/>' for i, a in enumerate(range(0,360,24))) + '</g><g class="a-bola"><circle cx="15" r="2.4" fill="#f0f0f0"/></g></g><ellipse rx="5" ry="1.8" fill="#b8963e"/></g>'
     b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="2" fill="{c}"/><ellipse cx="{x}" cy="{y-2}" rx="5" ry="2" fill="{c}"/>' for x, y, c in [(560,402,'#a3271c'),(586,404,'#2a4a8a'),(612,401,'#e8e4dc')])
-    b += fig(PJ.depie('#2a2226',True)(-1), 740, 474, .95, True, who='Un jugador')
+    b += fig(PJ.depie('#2a2226',True,True)(-1), 740, 474, .95, True, who='Un jugador')
     # Candela y Aitor, recién llegados, entre las dos mesas
     b += candela(330, 494, 1/1.6)
     b += aitor(405, 500, .5)
@@ -1535,6 +1535,7 @@ def espejo():
     b += ''.join(f'<text x="-172" y="{-108+k*44}" font-size="{15 if k==0 else 16}" fill="#2a1a0c" font-family="Georgia" font-style="{"normal" if k==0 else "italic"}" opacity=".85">{t}</text>' for k, t in enumerate(lines))
     b += '</g></g>'
     b += '<path d="M190 60 L300 440 M240 60 L330 330 M560 60 L620 260" stroke="#fff" stroke-width="16" opacity=".05"/>'
+    b += '<circle class="a-mota" style="animation-delay:-1s;animation-duration:10s" cx="250" cy="120" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-4s;animation-duration:11s" cx="330" cy="260" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-7s;animation-duration:9.5s" cx="470" cy="180" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-2.5s;animation-duration:12s" cx="560" cy="330" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-5.5s;animation-duration:10.5s" cx="380" cy="400" r="1.1" fill="#f0e6c8"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     b = conluz(b, .45, [(400,250,330,280,1)], [(400,-30,460,'warm',.3,0)], tono=.05)
     return wrap(b)
@@ -1574,7 +1575,7 @@ def caballerizas(ibarra=False):
     b += ''.join(f'<path d="M{x} {y} l{dx} -3" stroke="#b89a52" stroke-width="1.4" opacity=".55"/>' for x, y, dx in [(100,470,14),(140,480,-10),(300,460,12),(330,488,16),(520,474,-12),(560,490,14),(700,468,10),(60,440,10),(250,440,-8)])
     for x, col, crin, m, n in ((150,'#4a2e1a','#1a100a',True,'Txiki'),(330,'#2a2420','#0e0c0a',False,'Beltza')):
         b += f'<rect x="{x-80}" y="160" width="160" height="200" fill="#120a04"/><path d="M{x-80} 160 h160" stroke="#3a2614" stroke-width="8"/>'
-        b += f'<g class="a-resp" transform="translate({x-6} 270) scale(.85)">{PJ.caballo(col,crin,m)}</g>'
+        b += f'<g class="a-resp" transform="translate({x-6} 270) scale(.85)"><g class="a-cabeza" style="animation-delay:-{0 if m else 8}s">{PJ.caballo(col,crin,m)}</g></g>'
         b += f'<rect x="{x-80}" y="268" width="160" height="92" fill="#3a2614"/><path d="M{x-80} 268 l160 92 M{x+80} 268 l-160 92" stroke="#24160a" stroke-width="6"/><rect x="{x-80}" y="268" width="160" height="92" fill="none" stroke="#24160a" stroke-width="6"/>'
         b += f'<text x="{x}" y="150" text-anchor="middle" font-size="11" fill="#b8963e" font-family="Georgia" font-style="italic">{n}</text>'
     # el mapa de caminos clavado en la pared y la libreta de Tomás colgada de un clavo
@@ -1599,6 +1600,7 @@ def caballerizas(ibarra=False):
         b += mv(-430, aitor(550, 492, .5))
     b += '<path d="M400 0V120" stroke="#000" stroke-width="2"/><path d="M390 120h20l4 30h-28z" fill="#1a140c"/><rect x="393" y="126" width="14" height="18" fill="#ffd88a"/>'
     b += '<path d="M560 0 L640 0 L760 330 L600 330Z" fill="#e8e0c8" opacity=".05"/>'
+    b += '<circle class="a-mota" style="animation-delay:-1.2s;animation-duration:9.4s" cx="620" cy="90" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-4.5s;animation-duration:10.8s" cx="650" cy="160" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-7.1s;animation-duration:9.9s" cx="690" cy="230" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-2.8s;animation-duration:11.6s" cx="640" cy="280" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-6.0s;animation-duration:10.2s" cx="700" cy="120" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-8.4s;animation-duration:9.1s" cx="670" cy="300" r="1.1" fill="#f0e6c8"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     b = conluz(b, .62, [(400,300,360,260,1),(80,400,110,160,.8),(680,380,140,120,.7),(500,210,90,70,.6)], [(400,136,300,'warm',.5,20)], tono=.08)
     return wrap(b)
@@ -1619,6 +1621,7 @@ def paja():
         g = f'<g class="brizna" data-i="{i}"><ellipse cx="{x}" cy="{y}" rx="52" ry="30" fill="#8a7038"/>'
         g += ''.join(f'<path d="M{x-40+_r.randint(0,80)} {y-20+_r.randint(0,40)} l{_r.randint(-24,24)} {_r.randint(-8,8)}" stroke="{_r.choice(["#c8a858","#a8883c","#d8b868"])}" stroke-width="2" />' for _ in range(14))
         b += g + '</g>'
+    b += '<circle class="a-mota" style="animation-delay:-1s;animation-duration:10s" cx="150" cy="100" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-4s;animation-duration:11s" cx="640" cy="140" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-7s;animation-duration:9.5s" cx="700" cy="380" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-2.5s;animation-duration:12s" cx="110" cy="330" r="1.1" fill="#f0e6c8"/><circle class="a-mota" style="animation-delay:-5.5s;animation-duration:10.5s" cx="400" cy="60" r="1.1" fill="#f0e6c8"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     b = conluz(b, .45, [(400,260,330,250,1)], [(400,-30,460,'warm',.3,0)], tono=.06)
     return wrap(b)
