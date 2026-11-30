@@ -11,8 +11,8 @@ async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
 
 // --- Candela se acerca a Olaso y él se gira hacia ella; al acabar, vuelve a las barcas ---
 function vista13(sel,m){allSel(sel,g=>g.style.display=g.dataset.m===m?'':'none')}
-async function conOlaso13(fn){vista13('.cm13','izq');allSel('.cand13',g=>g.style.transform='translateX(-320px)');await sleep(1900);vista13('.om13','der');
-  try{await fn()}finally{endTalk();vista13('.om13','izq');vista13('.cm13','der');allSel('.cand13',g=>g.style.transform='none');await sleep(1900)}}
+async function conOlaso13(fn){vista13('.cm13','izq');allSel('.cand13',g=>g.style.transform='translate(-345px,-104px) scale(.9)');await sleep(2300);vista13('.om13','der');
+  try{await fn()}finally{endTalk();vista13('.om13','izq');vista13('.cm13','der');allSel('.cand13',g=>g.style.transform='none');await sleep(2300)}}
 // --- el juego de las cartas: recordar qué carta esconde cada uno ---
 const NAIPES13=['As de oros','Tres de copas','Sota de espadas','Caballo de bastos','Rey de copas','Siete de oros','Cuatro de espadas','Rey de bastos'];
 const PALO13={oros:'#c9a24a',copas:'#a02a20',espadas:'#2a4a8a',bastos:'#3a6a2a'};

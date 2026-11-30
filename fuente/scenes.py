@@ -1941,7 +1941,7 @@ def muelle_chico():
     b += f'<g class="om13" data-m="der" style="display:none">{fig(PJ.olaso_pie(1), 62, 372, 1.3, who="Olaso")}</g>'
     b += aitor_quieto(190, 470, .6)
     # Candela: mira las barcas; cuando va a hablar con Olaso se acerca a él
-    b += f'<g class="cand13" style="transition:transform 1.8s ease-in-out"><g class="cm13" data-m="der">{fig(CAND_PS, 470, 480, 1.3/1.6, who="Candela")}</g><g class="cm13" data-m="izq" style="display:none">{fig(CAND_PS, 470, 480, 1.3/1.6, True, who="Candela")}</g></g>'
+    b += f'<g class="cand13" style="transition:transform 2.2s ease-in-out;transform-origin:470px 480px"><g class="cm13" data-m="der">{fig(CAND_PS, 470, 480, 1.3/1.6, who="Candela")}</g><g class="cm13" data-m="izq" style="display:none">{fig(CAND_PS, 470, 480, 1.3/1.6, True, who="Candela")}</g></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(400,300,420,260,1)], [], tono=.12))
 SVG['muelleChico'] = muelle_chico()
