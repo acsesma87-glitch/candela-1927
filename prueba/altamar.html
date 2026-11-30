@@ -2532,6 +2532,7 @@ DAYS[14]=[
       await talk('Zubeldia','(Sin levantar la vista del libro.) Buenos días. Si vienen a empeñar, pongan la prenda en el mostrador. Si vienen a preguntar, la puerta está donde la dejaron.');
       await talk('Candela','Queremos saber si un cliente vino la noche del 30 de noviembre.');
       await talk('Zubeldia','Aquí no se pregunta quién empeña qué, señorita. Esa es toda la gracia de la casa.');
+      await talk('Aitor','(Desde las estanterías.) ¡Mira, Candela! ¡Un reloj automático de doble precarga de cuerda! Es un básico. Además, es suizo.');
       await talk('Candela','¿Y si lo miro yo misma en el libro?');
       await talk('Zubeldia','(Se ríe y le da la vuelta al libro.) Mire, mire lo que quiera. Total, no lo va a entender.');endTalk();return}
     if(hasP('resguardo14')&&!f.confirma){f.confirma=1;save();
@@ -2546,13 +2547,6 @@ DAYS[14]=[
     await talk('Zubeldia','¿Algo más? Que el negocio no se atiende solo.');endTalk()}},
   {id:'espejito14',tool:'mano',x:90,y:368,r:26,act:async()=>{objeto({id:'espejito',i:'🪞',t:'Espejito de mano',d:'De la casa de empeños de Zubeldia. «Llévelo, señorita, que está empeñado desde la guerra de Cuba.»'});espejoPinta14();
     await bubble('Un espejito de mano, con el marco de latón. Me lo guardo en la gabardina; Zubeldia ni levanta la vista.',4200)}},
-  {id:'reloj14',tool:'mano',x:150,y:368,r:22,once:false,act:async()=>{const f=d14();
-    if(!f.reloj){f.reloj=1;save();
-      await talk('Aitor','(Lo coge con dos dedos, como si fuera a romperse.) Madre mía. Un Longines de bolsillo, de los de antes de la guerra. Esfera de esmalte, segundero a las seis… y mira la tapa: cronógrafo, con su pulsador en la corona.');
-      await talk('Aitor','(Lo abre por detrás.) Máquina de áncora, quince rubíes, todo ajustado a mano. Y aquí está, en un cajón de empeños, parado a las tres y cuarto. Esto es un crimen, Candela. Otro.');
-      await talk('Candela','Aitor…');
-      await talk('Aitor','Vale, vale. Ya lo dejo. (No lo deja.)');endTalk();return}
-    await talk('Aitor','(Le da cuerda con cariño.) Si Zubeldia me lo deja a buen precio, este vuelve a andar. Palabra de sereno.');endTalk()}},
   {id:'sobre14',tool:'lupa',x:712,y:251,w:50,h:36,act:async()=>{await bubble('En la caja fuerte, un sobre lacrado. El sello del lacre… es el de los Arrieta, el mismo del testamento de la caja de Don Julián.',5200);
     await pista('sobre14','El sobre de la caja fuerte','En la caja fuerte de Zubeldia hay un sobre lacrado con el sello de los Arrieta. Según el libro, Don Julián lo dejó en depósito la víspera de su muerte: «no entregar sino a quien él diga».')}},
   {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}goScene(2)}},
@@ -2560,7 +2554,7 @@ DAYS[14]=[
  enter:async()=>{espejoPinta14();nar('Casa Zubeldia: una tienda estrecha que huele a polvo y a aceite de reloj, llena de cosas que alguien quiso mucho y luego necesitó vender. Detrás del mostrador, un viejo con visera verde escribe en un libro gordo. Al fondo, una caja fuerte entreabierta.<br><br>Las perras se quedan atadas en la puerta.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
    b.onclick=()=>run(async()=>{if(!(hasP('inigo14')&&hasP('sobre14'))){await bubble(hasP('resguardo14')?'(Antes, que Zubeldia me lo confirme de palabra… y quiero mirar bien esa caja fuerte.)':'(No me voy sin saber si Íñigo estuvo aquí aquella noche.)',4200);return}
-     narPaso('Bajamos de El Monte con el temporal de cara. Aitor va callado, con un reloj de bolsillo que no estaba en su bolsillo esta mañana.');await sleep(5000);goScene(3)});a.appendChild(b)}},
+     narPaso('Bajamos de El Monte con el temporal de cara. Aitor va callado.');await sleep(5000);goScene(3)});a.appendChild(b)}},
 
 // ===== El libro de Zubeldia =====
 {svg:SVG.libro14,lupaIni:[720,450],pre:()=>espejoPinta14(),dark:0,tools:['mano','linterna','lupa'],
@@ -2583,7 +2577,7 @@ DAYS[14]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor ha salido de ronda. Sobre la mesa ha dejado el Longines, abierto, con las tripas al aire. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===14).length}.<br>Íñigo, fuera: a las dos y diez estaba en El Monte, empeñando las perlas de su abuela.`);
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===14).length}.<br>Íñigo, fuera: a las dos y diez estaba en El Monte, empeñando las perlas de su abuela.`);
    await sleep(5000);narAdd('Quedan una barca blanca sin farol, un capitán del puerto que empeña y va armado, un estibador que sabe hacer nudos… y un sobre con el sello de Don Julián que alguien dejó a buen recaudo la víspera de morir.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 14 resuelto. Íñigo, descartado.')})}},
 ];
@@ -2701,7 +2695,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 183';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 184';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
