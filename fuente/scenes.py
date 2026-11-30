@@ -1896,7 +1896,7 @@ def rocas12():
     b += '<path d="M326 344 Q380 336 446 342" stroke="#e6e2d6" stroke-width="5" opacity=".75" fill="none"/><path d="M330 351 Q384 344 444 349" stroke="#3a7a4a" stroke-width="4" opacity=".75" fill="none"/>'
     b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.4}" fill="#5a6a74" opacity=".6"/>' for x, y, r in ((120,470,30),(520,450,40),(700,430,26)))
     b += aitor(110, 440, .55)
-    b += fig(CAND_P, 250, 478, 1.3/1.6, who='Candela')
+    b += fig(CAND_PS, 250, 478, 1.3/1.6, who='Candela')
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .25, [(400,300,400,260,1)], [], tono=.12))
 SVG['rocas12'] = rocas12()
@@ -1938,7 +1938,7 @@ def muelle_chico():
     b += ''.join(f'<rect x="{232 + i*100 - 54}" y="376" width="12" height="14" rx="3" fill="#1a1a1c"/>' for i in range(6))
     b += f'<g>{fig(PJ.olaso_pie(-1), 62, 372, 1.3, True, who="Olaso")}</g>'
     b += aitor_quieto(190, 470, .6)
-    b += fig(CAND_P, 470, 480, 1.3/1.6, who='Candela')
+    b += fig(CAND_PS, 470, 480, 1.3/1.6, who='Candela')
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(400,300,420,260,1)], [], tono=.12))
 SVG['muelleChico'] = muelle_chico()
