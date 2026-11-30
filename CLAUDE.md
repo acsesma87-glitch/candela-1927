@@ -14,7 +14,10 @@ Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
 - Para ver todos los días abiertos: https://acsesma87-glitch.github.io/candela-1927/prueba/altamar.html?prueba#todo
 
 ## Pasar cambios a Candela
-Solo cuando el usuario lo pida: copiar los archivos de `prueba/` a la raíz y subirlos.
+- Desde el 30 de noviembre, el usuario autoriza subir al enlace de Candela lo que vayamos dando por terminado: copiar `prueba/altamar.html` (y `prueba/musica/` si cambia) a la raíz y subir el nombre de caché de `sw.js` de la raíz (`candela-1927-vN`).
+- Es seguro porque cada día solo se abre en su fecha (a las 00:00 del día N de diciembre, hora del móvil).
+- Las pruebas se siguen haciendo siempre en `prueba/` (enlace nuestro); a Candela solo va lo terminado y probado.
+- `index.html`, `viaje.html` y demás de la raíz: no se tocan salvo que el usuario lo pida.
 
 ## Cómo se genera Altamar (importante)
 - `altamar.html` NO se edita a mano: se genera desde `fuente/` con `python3 fuente/build.py`, que escribe `prueba/altamar.html`.
