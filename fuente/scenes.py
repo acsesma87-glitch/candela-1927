@@ -1813,6 +1813,11 @@ _BRAZOS_ESTUFA = ''' <path d="M200 222q20 30 58 50" stroke="#22252b" stroke-widt
 assert _BRAZOS_ESTUFA in AITOR_PERFIL
 AITOR_QUIETO = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q8 50 6 96" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="210" cy="322" r="9" fill="url(#skin)"/>')
 AITOR_QT = f'<g filter="url(#desA)">{AITOR_QUIETO.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
+AITOR_RELOJ = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q14 64 34 34" stroke="#2f333a" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="240" cy="254" r="9" fill="url(#skin)"/>'
+  ' <path d="M236 262 Q214 300 196 318" stroke="#c9a24a" stroke-width="1.6" fill="none"/><circle cx="252" cy="246" r="11" fill="#c9a24a"/><circle cx="252" cy="246" r="8.5" fill="#efe6d0"/><path d="M252 246 v-5 M252 246 l4 2" stroke="#222" stroke-width="1.2"/><path d="M252 235 v-4" stroke="#c9a24a" stroke-width="2.5"/>')
+AITOR_RT = f'<g filter="url(#desA)">{AITOR_RELOJ.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
+def aitor_reloj(x, y, s=1):
+    return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_RT, "Aitor", x)}</g>'
 def aitor_quieto(x, y, s=1):
     return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_QT, "Aitor", x)}</g>'
 CAND_P = PJ.NF(PJ.candela_perfil); CAND_PS = PJ.NF(lambda L: PJ.candela_perfil(L, False))
@@ -1995,7 +2000,7 @@ def tienda14():
     b += '<g transform="translate(270 212)"><ellipse cx="0" cy="-20" rx="10" ry="16" fill="#3a8a4a"/><circle cx="4" cy="-38" r="7" fill="#c84a2a"/><path d="M10 -38 l6 3 -6 2z" fill="#e8c060"/><path d="M-4 -6 l-6 10 M4 -6 l4 10" stroke="#3a3a3a" stroke-width="2"/></g>'
     b += ''.join(f'<rect x="{x}" y="{296-h}" width="22" height="{h}" rx="3" fill="{c}" opacity=".8"/>' for x, h, c in ((40,40,'#5a7a6a'),(70,30,'#8a6a4a'),(100,46,'#4a5a7a'),(240,36,'#7a4a3a'),(280,28,'#6a6a4a')))
     # el reloj de bolsillo (para Aitor) y el espejito de mano
-    b += '<g transform="translate(150 368)"><circle r="12" fill="#c9a24a"/><circle r="9" fill="#efe6d0"/><path d="M0 -12 v-6" stroke="#c9a24a" stroke-width="2"/><circle cy="-19" r="2.5" fill="none" stroke="#c9a24a" stroke-width="1.5"/></g><rect x="200" y="350" width="60" height="30" fill="#5a3a20"/>'
+    b += '<rect x="200" y="350" width="60" height="30" fill="#5a3a20"/>'
     b += '<g class="espejoEst"><g transform="translate(90 362)"><ellipse rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/><rect x="-3" y="20" width="6" height="12" fill="#8a6a3a"/></g></g>'
     # la caja fuerte, entreabierta, con el sobre lacrado
     b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/>'
@@ -2006,7 +2011,7 @@ def tienda14():
     b += '<g transform="translate(574 358)"><path d="M-26 6 L0 -2 L26 6 L26 9 L0 3 L-26 9Z" fill="#e2d8bc"/></g><path d="M610 364 v-16 h4 v16" fill="#2a2a2a"/>'
     b += '<g transform="translate(760 364)"><path d="M-8 0 h16 l-3 -11 h-10z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
     b += fig(CAND_PS, 450, 488, 1.3/1.6, who='Candela')
-    b += f'<g transform="translate({2*230} 0) scale(-1 1)">{aitor_quieto(230, 494, .62)}</g>'
+    b += f'<g transform="translate({2*230} 0) scale(-1 1)">{aitor_reloj(230, 494, .62)}</g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .45, [(520,300,300,200,1),(160,240,200,220,.8),(720,240,100,100,.6)], [(560,200,260,'warm',.35,0),(760,340,80,'warm',.3,0)], tono=.12))
 SVG['tienda14'] = tienda14()
