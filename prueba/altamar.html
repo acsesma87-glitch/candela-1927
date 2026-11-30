@@ -2387,10 +2387,11 @@ DAYS[12]=[
 
 // ---------- Día 13: el muelle chico y el reservado ----------
 const d13=()=>D(13).flags;
-const BARCAS13=[['Itsaso','blanca y verde','rojo',1],['Mari Carmen','blanca y azul','azul',0],['Esperanza','blanca y verde','rojo',1],['San Telmo','blanca y verde','azul',0],['Gaviota','blanca y verde','rojo',1],['Arantza','roja y negra','rojo',0]];
+const BARCAS13=[['Itsaso','blanco y verde','rojo',1],['Mari Carmen','blanco y azul','azul',0],['Esperanza','blanco y verde','rojo',1],['San Telmo','blanco y verde','azul',0],['Gaviota','blanco y verde','rojo',1],['Arantza','rojo y negro','rojo',0]];
 async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
-  await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`,4400);
   const f=d13();f.vistas=f.vistas||[];if(!f.vistas.includes(i)){f.vistas.push(i);save()}
+  if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`);return}
+  await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`,4400);
   if(f.vistas.length===6&&!hasP('barcas13')){await sleep(400);
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo tres. La «Itsaso», la «Esperanza» y la «Gaviota». Y las tres con el cabo recién cambiado.',6000);
     await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo tres son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso», la «Esperanza» y la «Gaviota». Las tres tienen el cabo nuevo: el club náutico los cambió el sábado.')}}
@@ -2599,7 +2600,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 170';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 171';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
