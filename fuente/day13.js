@@ -5,7 +5,8 @@ async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
   const f=d13();f.vistas=f.vistas||[];if(!f.vistas.includes(i)){f.vistas.push(i);save()}
   if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`);return}
   await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`,4400);
-  if(f.vistas.length===6&&!hasP('barcas13')){await sleep(400);
+  await barcasFin13()}
+async function barcasFin13(){if(hasP('barcas13'))return;{await sleep(400);
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo dos. La «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo… pero es blanca entera. Y no tiene farol.',6400);
     await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo dos son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo, pero es blanca entera, y no tiene farol: solo el gancho. El club náutico cambió los cabos de los socios el sábado.')}}
 
@@ -59,7 +60,11 @@ DAYS[13]=[
  ],
  enter:async()=>{nar('Seis barcas amarradas en fila, cada una con su farol y su cabo hasta el noray. En la caseta de la capitanía hay luz.<br><br><i>Con la lupa se ven el casco, el nombre y el cabo de cada barca.</i>');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Esperar a la noche';
-   b.onclick=()=>run(async()=>{if(!(hasP('barcas13')&&hasP('olaso13'))){await bubble('(Todavía no. Quiero mirar bien las barcas… y hablar con el de la caseta.)');return}
+   b.onclick=()=>run(async()=>{const f=d13(),v=f.vistas||[];
+     if(!hasP('barcas13')&&v.length>=6){await barcasFin13()}
+     if(!hasP('barcas13')){const faltan=BARCAS13.filter((x,i)=>!v.includes(i)).map(x=>'la «'+x[0]+'»');
+       await bubble('(Todavía no. Me faltan por mirar con la lupa: '+faltan.join(', ').replace(/, ([^,]*)$/,' y $1')+'.)',4600);return}
+     if(!hasP('olaso13')){await bubble('(Antes quiero hablar con el de la caseta.)');return}
      narPaso('Por la noche, el casino. El crupier de la otra vez nos reconoce y, por una propina de Aitor, nos abre la puerta del reservado.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El reservado del casino =====
