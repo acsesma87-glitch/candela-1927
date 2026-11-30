@@ -1968,3 +1968,70 @@ def reservado13():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .55, [(400,330,280,170,1),(90,360,140,160,.7),(670,370,90,150,.8)], [(400,200,260,'warm',.4,0)], tono=.15))
 SVG['reservado13'] = reservado13()
+
+# ======================= DÍA 14: LA CASA DE EMPEÑOS =======================
+G_OLAS = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M20 80 q30 -40 60 0 t60 0 t60 0 t60 0"/><path d="M20 50 q30 -30 60 0 t60 0 t60 0 t60 0" stroke-width="3"/></g>'
+G_RELOJ = f'<g fill="none" stroke="{ink}" stroke-width="5"><circle cx="143" cy="56" r="34"/><path d="M143 56 v-20 M143 56 l14 8"/><path d="M143 22 v-10 M136 12 h14"/></g>'
+SVG['periodico14'] = diario('Miércoles, 14 de diciembre de 1927', 'TEMPORAL EN LA COSTA CANTÁBRICA',
+  'Olas de seis metros en Altamar', G_OLAS,
+  ['El temporal del noroeste azotó anoche','el puerto. Dos barcas se soltaron de sus','amarres y el agua llegó hasta el paseo.','No hubo que lamentar desgracias','personales.'],
+  'El club suspende las salidas', G_RELOJ,
+  ['El Club Náutico de Altamar suspende','todas las salidas de recreo hasta que','amaine. Los socios han sido avisados por','el capitán del puerto, Don Ernesto','Olaso.'],
+  [('CASA ZUBELDIA', ['Préstamos con discreción.','El Monte, junto a la iglesia.']),
+   ('RELOJERÍA ALBISU', ['Se reparan relojes de bolsillo.'])],
+  'ECOS DEL BARRIO',
+  ['El joven Arrieta, recién salido del','calabozo, fue visto ayer en el casino. Hay','quien dice que la libertad le ha sentado','bien al bolsillo… o mal.'],
+  'Temporal. Lluvia. Pleamar a las 11:05.')
+
+def tienda14():
+    b = '<rect width="800" height="500" fill="#2a2016"/>' + ''.join(f'<path d="M{x} 0 V420" stroke="#221a12" stroke-width="2"/>' for x in range(0, 800, 40))
+    b += '<rect y="420" width="800" height="80" fill="#3a2a1a"/>' + ''.join(f'<path d="M0 {y} H800" stroke="#2a1e12" stroke-width="2"/>' for y in (440, 466, 492))
+    # estanterías: relojes, un violín, un loro disecado, tarros…
+    b += '<rect x="20" y="60" width="300" height="360" fill="#1e150c"/>' + ''.join(f'<rect x="20" y="{y}" width="300" height="8" fill="#4a3420"/>' for y in (140, 220, 300, 380))
+    b += ''.join(f'<circle cx="{x}" cy="122" r="13" fill="#d8ccb0" stroke="#8a6a3a" stroke-width="3"/><path d="M{x} 122 v-8 M{x} 122 l6 3" stroke="#222" stroke-width="1.5"/>' for x in (60, 100))
+    # un reloj de péndulo pequeño, en marcha
+    b += '<rect x="126" y="64" width="34" height="72" rx="3" fill="#5a3a1e"/><circle cx="143" cy="82" r="11" fill="#e8dcc0"/><path d="M143 82 v-7 M143 82 l5 2" stroke="#222" stroke-width="1.4"/><g class="a-pendulo" style="transform-origin:143px 96px"><path d="M143 96 v28" stroke="#c9a24a" stroke-width="1.5"/><circle cx="143" cy="126" r="4" fill="#c9a24a"/></g>'
+    b += '<path d="M200 200 q-12 -30 6 -56 q18 26 6 56z" fill="#8a4a1e"/><path d="M206 144 v-30" stroke="#3a2010" stroke-width="3"/>'
+    b += '<g transform="translate(270 212)"><ellipse cx="0" cy="-20" rx="10" ry="16" fill="#3a8a4a"/><circle cx="4" cy="-38" r="7" fill="#c84a2a"/><path d="M10 -38 l6 3 -6 2z" fill="#e8c060"/><path d="M-4 -6 l-6 10 M4 -6 l4 10" stroke="#3a3a3a" stroke-width="2"/></g>'
+    b += ''.join(f'<rect x="{x}" y="{296-h}" width="22" height="{h}" rx="3" fill="{c}" opacity=".8"/>' for x, h, c in ((40,40,'#5a7a6a'),(70,30,'#8a6a4a'),(100,46,'#4a5a7a'),(240,36,'#7a4a3a'),(280,28,'#6a6a4a')))
+    # el reloj de bolsillo (para Aitor) y el espejito de mano
+    b += '<g transform="translate(150 368)"><circle r="12" fill="#c9a24a"/><circle r="9" fill="#efe6d0"/><path d="M0 -12 v-6" stroke="#c9a24a" stroke-width="2"/><circle cy="-19" r="2.5" fill="none" stroke="#c9a24a" stroke-width="1.5"/></g><rect x="200" y="350" width="60" height="30" fill="#5a3a20"/>'
+    b += '<g class="espejoEst"><g transform="translate(90 362)"><ellipse rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/><rect x="-3" y="20" width="6" height="12" fill="#8a6a3a"/></g></g>'
+    # la caja fuerte, entreabierta, con el sobre lacrado
+    b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/>'
+    b += '<path d="M660 152 L620 140 V312 L660 300Z" fill="#3a3e40"/><circle cx="634" cy="226" r="8" fill="#8a8a8a"/>'
+    # Zubeldia, sentado detrás del mostrador
+    b += fig(PJ.zubeldia(1), 650, 450, 1.25, True, who='Zubeldia')
+    b += '<rect x="400" y="372" width="400" height="60" fill="#4a3018"/><rect x="396" y="364" width="404" height="12" fill="#6a4426"/><path d="M420 384 h360 M420 420 h360" stroke="#3a2412" stroke-width="3"/>'
+    b += '<g transform="translate(574 358)"><path d="M-26 6 L0 -2 L26 6 L26 9 L0 3 L-26 9Z" fill="#e2d8bc"/></g><path d="M610 364 v-16 h4 v16" fill="#2a2a2a"/>'
+    b += '<g transform="translate(760 364)"><path d="M-8 0 h16 l-3 -11 h-10z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
+    b += fig(CAND_PS, 450, 488, 1.3/1.6, who='Candela')
+    b += f'<g transform="translate({2*230} 0) scale(-1 1)">{aitor_quieto(230, 494, .62)}</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .45, [(520,300,300,200,1),(160,240,200,220,.8),(720,240,100,100,.6)], [(560,200,260,'warm',.35,0),(760,340,80,'warm',.3,0)], tono=.12))
+SVG['tienda14'] = tienda14()
+
+LIBRO14 = [('27-XI', '11:30', 'M. Echeverría', 'máquina de coser', '60 pts'),
+           ('28-XI', '18:15', 'E. Olaso', 'gemelos de oro', '150 pts'),
+           ('29-XI', '9:40', 'Vda. de Lasa', 'alianza', '40 pts'),
+           ('29-XI', '21:00', 'DEPÓSITO · D. J. Arrieta', 'sobre lacrado · no entregar sino a quien él diga', '—'),
+           ('30-XI', '2:10', 'I. Arrieta', 'collar de perlas y pendientes · resg. nº 417', '4.000 pts'),
+           ('2-XII', '17:20', 'B. Goñi', 'mantón de Manila', '25 pts')]
+def libro14():
+    b = '<rect width="800" height="500" fill="#1a120a"/>' + ''.join(f'<path d="M0 {y}q400 6 800 0" stroke="#120c06" stroke-width="2" fill="none"/>' for y in range(0, 500, 24))
+    b += '<path d="M90 60 Q250 44 400 70 Q550 44 710 60 L716 450 Q550 432 400 456 Q250 432 84 450Z" fill="#000" opacity=".45" transform="translate(8 8)"/>'
+    b += '<path d="M90 60 Q250 44 400 70 V456 Q250 432 84 450Z" fill="#e6dcc0"/><path d="M400 70 Q550 44 710 60 L716 450 Q550 432 400 456Z" fill="#e2d6b8"/><path d="M400 70 V456" stroke="#a89a78" stroke-width="3"/>'
+    b += ''.join(f'<path d="M110 {y} H690" stroke="#c8b890" stroke-width="1"/>' for y in range(120, 440, 52))
+    def filas(cls, espejo):
+        g = f'<g class="{cls}"' + (' transform="translate(800 0) scale(-1 1)"' if espejo else '') + '>'
+        for k, (fe, h, n, o, p) in enumerate(LIBRO14):
+            y = 110 + k*52
+            g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="15" fill="#2a2a4a">{fe} · {h} · {n}</text>'
+            g += f'<text x="140" y="{y+20}" font-family="Georgia" font-style="italic" font-size="13" fill="#3a3a5a">{o} · {p}</text>'
+        return g + '</g>'
+    b += filas('alReves', True)  # lo que se ve: escrito en espejo
+    # el espejito puesto delante: refleja el libro y se puede leer
+    b += '<g class="reflejo" style="opacity:0;transition:opacity .8s"><rect x="96" y="70" width="608" height="380" rx="10" fill="#dfe6e8" stroke="#8a6a3a" stroke-width="8"/>' + filas('derecho', False) + '<path d="M120 90 L200 80 M600 420 L680 410" stroke="#fff" stroke-width="3" opacity=".6"/></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .35, [(400,250,360,260,1)], [(400,-40,420,'warm',.3,0)], tono=.05))
+SVG['libro14'] = libro14()

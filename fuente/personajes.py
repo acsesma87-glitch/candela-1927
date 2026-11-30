@@ -342,3 +342,13 @@ def olaso_pie(L):  # de pie, en la puerta de la caseta
     s=depie('#1c2436')(L)
     s+=''.join(f'<circle cx="11" cy="{y}" r="1.8" fill="#c9a24a"/>' for y in (-100,-88,-76,-64))
     return s+_olaso_cabeza(-6)
+
+# ---- Día 14: Zubeldia, el prestamista ----
+def zubeldia(L):  # sentado de perfil tras el mostrador: visera verde, quevedos y manguitos
+    s=sentado('#3a3226',False)(L)
+    s+='<path d="M14 -94 L36 -74" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
+    s+='<path d="M-6 -134 Q4 -142 18 -136 L30 -132 L16 -128 Q4 -132 -6 -128Z" fill="#2e6a3e" opacity=".9"/>'
+    s+='<circle cx="12" cy="-126" r="4" fill="none" stroke="#c9a24a" stroke-width="1.4"/>'
+    s+='<path d="M-9 -122 q-2 8 2 12 M-8 -112 q6 4 12 2" stroke="#cfcac0" stroke-width="3" fill="none"/>'
+    s+='<path class="a-pluma" d="M40 -71 l10 -14" stroke="#1a1a1a" stroke-width="1.6"/>'
+    return s
