@@ -52,7 +52,7 @@ let morseTok=0;
 function morse11(){const U=380,seq=[],pal=['ME','VIGILAN'];
   pal.forEach((p,wi)=>[...p].forEach((ch,ci)=>[...MORSE[ch]].forEach((s,si)=>{seq.push([1,s==='.'?U:U*3]);
     const ultS=si===MORSE[ch].length-1,ultL=ci===p.length-1;seq.push([0,!ultS?U:!ultL?U*3:wi<pal.length-1?U*7:U*14])})));
-  const tok=++morseTok;let k=0;const paso=()=>{if(tok!==morseTok||!SC||SC.svg!==SVG.ventana11)return;const[on,ms]=seq[k%seq.length];allSel('.destello',e=>e.style.opacity=on?1:.08);k++;setTimeout(paso,ms)};paso()}
+  const tok=++morseTok;let k=0;const paso=()=>{if(tok!==morseTok||!SC||SC.svg!==SVG.noche11)return;const[on,ms]=seq[k%seq.length];allSel('.destello',e=>e.style.opacity=on?1:.08);k++;setTimeout(paso,ms)};paso()}
 function ventanaUI11(){const a=$('#acts');a.innerHTML='';
   const i=document.createElement('input');i.id='morseIn';i.placeholder='Lo que dice el faro';i.autocomplete='off';i.style.cssText='width:100%;box-sizing:border-box;padding:10px;font-size:17px;font-family:Georgia;margin-bottom:8px;border:1px solid #c9a24a;background:#f3ead4;color:#2a1a0c;text-transform:uppercase';a.appendChild(i);
   const b=document.createElement('button');b.className='go';b.textContent='Eso es lo que dice';b.onclick=()=>run(morseComprueba);a.appendChild(b);
@@ -118,9 +118,9 @@ DAYS[11]=[
    narBtn('Dejar el diario',()=>goScene(1))}},
 
 // ===== Esa noche, desde la ventana =====
-{svg:SVG.ventana11,dark:.1,tools:['mano'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
+{svg:SVG.noche11,dark:.35,tools:['mano'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
  enter:async()=>{const f=d11();if(f.morse){nocheFin11();return}
-   nar('Aitor ha salido de ronda. Laika y Eki duermen junto al fogón. Desde la ventana se ve el faro, encendido otra vez.<br><br>Pero esta noche no gira. Se apaga y se enciende: destellos cortos y largos, una y otra vez, siempre los mismos.');
+   nar('Aitor ha salido de ronda. Laika y Eki duermen junto al fogón. Por la ventana entra la luz del faro, encendido otra vez.<br><br>Pero esta noche no gira. Se apaga y se enciende: destellos cortos y largos, una y otra vez, siempre los mismos.');
    morse11();ventanaUI11()}},
 ];
 FACES['Anselmo']=FACE_ANSELMO;

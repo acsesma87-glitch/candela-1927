@@ -1793,18 +1793,17 @@ def diario11():
     return wrap(conluz(b, .4, [(400,250,340,260,1)], [(330,-20,420,'warm',.35,0)], tono=.05))
 SVG['diario11'] = diario11()
 
-def ventana11():
-    b = '<rect width="800" height="500" fill="#0c0a08"/>'
-    b += '<rect x="160" y="40" width="480" height="330" fill="#1c2a38"/><circle cx="260" cy="100" r="60" fill="url(#hole)" opacity=".35"/><circle cx="260" cy="100" r="14" fill="#d8dce0" opacity=".8"/><path d="M160 300 Q400 280 640 296 V370 H160Z" fill="#22303c"/><g class="a-ola"><path d="M100 320 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0 q20 -6 40 0 q20 6 40 0" stroke="#2a3a48" stroke-width="2" fill="none"/></g>'
-    b += '<path d="M500 300 L556 240 L604 236 L640 256 V300Z" fill="#0a0d10"/><path d="M572 240 L576 196 H588 L592 240Z" fill="#3a3e44"/><path d="M576 214 h12M575 228 h14" stroke="#7a2a20" stroke-width="5"/><rect x="574" y="186" width="16" height="10" fill="#4a4e54"/>'
-    b += '<g class="destello" style="opacity:.08"><circle cx="582" cy="190" r="70" fill="url(#hole)"/><circle cx="582" cy="190" r="6" fill="#fff6d0"/></g>'
-    b += ''.join(f'<circle cx="{x}" cy="{y}" r="1" fill="#cfd8e0" opacity=".5"/>' for x, y in ((220,80),(300,60),(410,100),(480,70),(610,90),(250,140)))
-    # el marco de la ventana y la pared de casa
-    b += '<path d="M0 0 H800 V500 H0Z M160 40 V370 H640 V40Z" fill="#2a1d14" fill-rule="evenodd"/><path d="M400 40 V370 M160 205 H640" stroke="#1a120c" stroke-width="10"/><rect x="150" y="30" width="500" height="350" fill="none" stroke="#1a120c" stroke-width="16"/><rect x="140" y="370" width="520" height="16" fill="#3a2818"/>'
-    b += '<rect y="420" width="800" height="80" fill="#1a120c"/>'
-    b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .3, [(400,220,320,240,.9)], [], tono=.12))
-SVG['ventana11'] = ventana11()
+def noche11():
+    # la casa de siempre, de noche; por la ventana entra la luz del faro (el faro no se ve)
+    c = noche()
+    luz = ('<defs><radialGradient id="faroL"><stop offset="0" stop-color="#fff6d0" stop-opacity="1"/><stop offset=".45" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
+           '<linearGradient id="faroH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".16"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></linearGradient></defs>'
+           '<g class="destello" style="opacity:.08"><rect x="556" y="68" width="154" height="154" fill="#ffe9a8" opacity=".22"/>'
+           '<clipPath id="ventC"><rect x="556" y="68" width="154" height="154"/></clipPath><ellipse cx="690" cy="110" rx="90" ry="70" fill="url(#faroL)" clip-path="url(#ventC)"/>'
+           '<path d="M556 238 L710 238 L760 500 L480 500Z" fill="url(#faroH)" opacity=".7"/>'
+           '<path d="M633 68V222M556 145H710" stroke="#0e0907" stroke-width="6"/></g>')
+    return c.replace('<rect width="800" height="500" fill="url(#vig)"/></svg>', luz + '<rect width="800" height="500" fill="url(#vig)"/></svg>')
+SVG['noche11'] = noche11()
 
 # ======================= DÍA 12: CASO CERRADO =======================
 _BRAZOS_ESTUFA = ''' <path d="M200 222q20 30 58 50" stroke="#22252b" stroke-width="22" fill="none" stroke-linecap="round"/>
