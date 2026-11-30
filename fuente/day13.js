@@ -15,20 +15,26 @@ function vista13(sel,m){allSel(sel,g=>g.style.display=g.dataset.m===m?'':'none')
 async function conOlaso13(fn){vista13('.cm13','izq');allSel('.cand13',g=>g.style.transform='translate(-300px,-100px) scale(.9)');await sleep(2300);vista13('.om13','der');
   try{await fn()}finally{endTalk();vista13('.om13','izq');vista13('.cm13','der');allSel('.cand13',g=>g.style.transform='none');await sleep(2300)}}
 // --- el juego de las cartas: recordar qué carta esconde cada uno ---
-const NAIPES13=['As de oros','Tres de copas','Sota de espadas','Caballo de bastos','Rey de copas','Siete de oros','Cuatro de espadas','Rey de bastos'];
+const NAIPES13=['Rey de copas','Rey de oros','Rey de espadas','Caballo de copas','Caballo de oros','Sota de copas','Sota de oros','Sota de bastos'];
 const PALO13={oros:'#c9a24a',copas:'#a02a20',espadas:'#2a4a8a',bastos:'#3a6a2a'};
-function cartaHTML(n,quien,boca){const p=n.split(' de ')[1],c=PALO13[p];
-  return `<div style="display:inline-block;margin:0 10px;text-align:center;font-family:Georgia"><div style="width:96px;height:140px;border-radius:8px;border:2px solid #5a4024;background:${boca?`#f2ead6`:`repeating-linear-gradient(45deg,#6a1a14 0 6px,#4a120e 6px 12px)`};display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px #0008">${boca?`<div style="width:40px;height:40px;border-radius:${p==='oros'?'50%':p==='copas'?'0 0 50% 50%':'4px'};background:${c};margin-bottom:10px"></div><div style="font-size:14px;color:#2a1a0c;padding:0 6px">${n}</div>`:''}</div><div style="color:#e8dcc0;margin-top:6px;font-size:15px">${quien}</div></div>`}
-async function cartas13(){const quien=['Olaso','El jugador','Íñigo'];
-  for(let ronda=0;;ronda++){const m=[...NAIPES13].sort(()=>Math.random()-.5).slice(0,3);
-    const ov=document.createElement('div');ov.id='cartas13';ov.style.cssText='position:fixed;inset:0;background:#000c;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center';
-    ov.innerHTML=`<div style="color:#e8dcc0;font-family:Georgia;font-style:italic;font-size:18px;margin-bottom:18px">El crupier enseña las cartas un momento…</div><div>${m.map((n,i)=>cartaHTML(n,quien[i],1)).join('')}</div>`;document.body.appendChild(ov);
-    await sleep(ronda?3200:2600);ov.innerHTML=`<div style="color:#e8dcc0;font-family:Georgia;font-style:italic;font-size:18px;margin-bottom:18px">…y cada uno se guarda la suya.</div><div>${m.map((n,i)=>cartaHTML(n,quien[i],0)).join('')}</div>`;
-    await sleep(1600);ov.remove();
-    let bien=true;
-    for(let i=0;i<3&&bien;i++){const ops=[m[i],...NAIPES13.filter(n=>n!==m[i]).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-      const c=await choose('Olaso',`¿Y qué carta tiene ${i===0?'un servidor':i===1?'el caballero':'el joven Arrieta'}?`,ops);if(ops[c]!==m[i])bien=false}
-    if(bien)return;
+function cartaHTML(n,boca){const p=n.split(' de ')[1],c=PALO13[p];
+  return `<div style="width:96px;height:140px;border-radius:8px;border:2px solid #5a4024;background:${boca?`#f2ead6`:`repeating-linear-gradient(45deg,#6a1a14 0 6px,#4a120e 6px 12px)`};display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px #0008">${boca?`<div style="width:40px;height:40px;border-radius:${p==='oros'?'50%':p==='copas'?'0 0 50% 50%':'4px'};background:${c};margin-bottom:10px"></div><div style="font-size:14px;color:#2a1a0c;padding:0 6px;font-family:Georgia">${n}</div>`:''}</div>`}
+// cuatro cartas que se parecen; Olaso, además, cambia la suya con la del caballero por debajo de la mesa
+async function cartas13(){const quien=['Olaso','El caballero','Íñigo','El crupier'],W=116;
+  for(let ronda=0;;ronda++){const m=[...NAIPES13].sort(()=>Math.random()-.5).slice(0,4);
+    const ov=document.createElement('div');ov.id='cartas13';ov.style.cssText='position:fixed;inset:0;background:#000c;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia';
+    const msg=t=>`<div style="color:#e8dcc0;font-style:italic;font-size:18px;margin-bottom:18px;height:24px">${t}</div>`;
+    const mesa=boca=>`<div style="position:relative;width:${W*4}px;height:170px">${m.map((n,i)=>`<div class="c13" data-i="${i}" style="position:absolute;left:${i*W+10}px;top:0;transition:left .7s ease-in-out,top .7s ease-in-out">${cartaHTML(n,boca)}</div>`).join('')}${quien.map((q,i)=>`<div style="position:absolute;left:${i*W}px;top:146px;width:${W}px;text-align:center;color:#e8dcc0;font-size:15px">${q}</div>`).join('')}</div>`;
+    ov.innerHTML=msg('El crupier enseña las cartas un momento…')+mesa(1);document.body.appendChild(ov);
+    await sleep(ronda?3200:2600);ov.innerHTML=msg('…y cada uno se guarda la suya.')+mesa(0);await sleep(1300);
+    // la trampa: las cartas de Olaso y del caballero se cruzan por debajo de la mesa
+    const a=ov.querySelector('.c13[data-i="0"]'),b=ov.querySelector('.c13[data-i="1"]');
+    a.style.top='16px';b.style.top='16px';a.style.left=(W+10)+'px';b.style.left='10px';await sleep(800);a.style.top='0';b.style.top='0';await sleep(1100);ov.remove();
+    const tiene=[m[1],m[0],m[2],m[3]];let bien=true;
+    for(let i=0;i<4&&bien;i++){const ops=[tiene[i],...NAIPES13.filter(n=>n!==tiene[i]).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+      const c=await choose('Olaso',`¿Y qué carta tiene ${['un servidor','el caballero','el joven Arrieta','el crupier'][i]}?`,ops);if(ops[c]!==tiene[i])bien=false}
+    if(bien){await talk('Candela','Y que conste, Don Ernesto: usted le ha cambiado la carta al caballero por debajo de la mesa.');
+      await talk('Olaso','(Se le borra la sonrisa. El caballero le mira con muy mala cara.) Tiene usted buen ojo, señorita. Demasiado bueno.');return}
     await talk('Olaso','(Se ríe y recoge las cartas.) ¡Fallo! Otra vez, señorita, que la noche es larga.')}}
 
 DAYS[13]=[
@@ -86,7 +92,7 @@ DAYS[13]=[
     if(f.cartas){await talk('Olaso','Ya le he dicho lo que le iba a decir. Ni una palabra más.');endTalk();return}
     await talk('Olaso','(Sin levantar la vista de las cartas.) La señorita del muelle. Esta noche voy perdiendo, así que no me dé la lata.');
     await talk('Candela','Le propongo un juego. Si acierto, me contesta una pregunta.');
-    await talk('Olaso','(Le brillan los ojos.) ¿Una apuesta? Eso es otra cosa. El crupier nos enseña tres cartas, una para cada uno, y nos las guardamos. Usted me dice cuál tiene cada uno. Si falla, me paga una ronda. Si acierta… pregunte.');endTalk();
+    await talk('Olaso','(Le brillan los ojos.) ¿Una apuesta? Eso es otra cosa. El crupier nos enseña cuatro cartas, una para cada uno, y nos las guardamos. Usted me dice cuál tiene cada uno. Si falla, me paga una ronda. Si acierta… pregunte.');endTalk();
     await cartas13();
     await talk('Olaso','(Tira las cartas sobre el tapete.) Tiene usted memoria de usurero. Pregunte, venga.');
     await talk('Candela','¿De quién son la «Itsaso», la «Esperanza» y la «Gaviota»?');
