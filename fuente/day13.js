@@ -1,10 +1,10 @@
 // ---------- Día 13: el muelle chico y el reservado ----------
 const d13=()=>D(13).flags;
-const BARCAS13=[['Itsaso','blanco y verde','rojo',1],['Mari Carmen','blanco y azul','azul',0],['Esperanza','blanco y verde','rojo',1],['San Telmo','blanco y verde','azul',0],['Gaviota','blanco y verde','rojo',1],['Arantza','rojo y negro','rojo',0]];
+const BARCAS13=[['Itsaso','blanco y verde','rojo',1],['Mari Carmen','blanco y verde','azul',0],['Esperanza','blanco y verde','rojo',1],['San Telmo','gris y azul','azul',0],['Gaviota','blanco y verde','rojo',1],['Arantzazu','marrón','rojo',0]];
 async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
   const f=d13();f.vistas=f.vistas||[];if(!f.vistas.includes(i)){f.vistas.push(i);save()}
-  if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`);return}
-  await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`,4400);
+  if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`);return}
+  await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`,4400);
   if(f.vistas.length===6&&!hasP('barcas13')){await sleep(400);
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo tres. La «Itsaso», la «Esperanza» y la «Gaviota». Y las tres con el cabo recién cambiado.',6000);
     await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo tres son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso», la «Esperanza» y la «Gaviota». Las tres tienen el cabo nuevo: el club náutico los cambió el sábado.')}}

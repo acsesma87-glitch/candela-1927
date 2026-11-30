@@ -1915,10 +1915,10 @@ SVG['periodico13'] = diario('Martes, 13 de diciembre de 1927', 'ALTAMAR ENTIERRA
   ['Dicen que el capitán del puerto juega fuerte','y pierde más fuerte todavía. Dicen. En','Altamar se dicen muchas cosas, y casi','todas en voz baja.'],
   'Viento del norte. Frío. Pleamar a las 10:20.')
 
-BARCAS13 = [  # nombre, casco (arriba, abajo), hilo del cabo, cabo nuevo
-  ('Itsaso', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Mari Carmen', '#e6e2d6', '#2a4a8a', 'azul', False),
-  ('Esperanza', '#e6e2d6', '#3a7a4a', 'rojo', True), ('San Telmo', '#e6e2d6', '#3a7a4a', 'azul', False),
-  ('Gaviota', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Arantza', '#8a2a20', '#1a1a1a', 'rojo', False)]
+BARCAS13 = [  # nombre, casco (arriba, abajo), hilo del cabo, cabo nuevo  (como en el día 2: la Gaviota no tiene farol, solo el gancho)
+  ('Itsaso', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Mari Carmen', '#e6e2d6', '#3a7a4a', 'azul', False),
+  ('Esperanza', '#e6e2d6', '#3a7a4a', 'rojo', True), ('San Telmo', '#9ab0bc', '#3a5a6a', 'azul', False),
+  ('Gaviota', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Arantzazu', '#8a5a40', '#6a3a2a', 'rojo', False)]
 def muelle_chico():
     b = '<rect width="800" height="500" fill="#7a848c"/><g class="a-nube"><path d="M-80 70 q60 -30 120 0 q50 -24 100 4 H-80Z" fill="#8e98a0" opacity=".7"/><path d="M380 40 q50 -24 100 0 q40 -20 80 4 H380Z" fill="#8e98a0" opacity=".6"/></g>'
     b += '<path d="M0 150 L120 140 L200 150 L320 138 L800 150 V170 H0Z" fill="#4a545c"/>'  # la otra orilla
@@ -1930,7 +1930,9 @@ def muelle_chico():
     for i, (n, c1, c2, hilo, nuevo) in enumerate(BARCAS13):
         x = 232 + i*100; y = 318 + (i % 2)*14
         b += f'<g class="a-bote" style="animation-delay:-{i*1.3:.1f}s"><path d="M{x-66} {y-20} Q{x-62} {y+22} {x-10} {y+26} Q{x+50} {y+24} {x+70} {y-26} Z" fill="{c2}"/><path d="M{x-66} {y-20} L{x+70} {y-26} L{x+68} {y-12} Q{x} {y-4} {x-65} {y-8}Z" fill="{c1}"/>'
-        b += f'<path d="M{x-60} {y-22} L{x+66} {y-28}" stroke="#5a4024" stroke-width="3"/><path d="M{x+30} {y-26} v-44" stroke="#2a1d14" stroke-width="3"/><rect x="{x+24}" y="{y-80}" width="13" height="15" rx="2" fill="#3a7a4a" opacity=".85"/><path d="M{x+30} {y-80} v-5" stroke="#111" stroke-width="2"/>'
+        b += f'<path d="M{x-60} {y-22} L{x+66} {y-28}" stroke="#5a4024" stroke-width="3"/><path d="M{x+30} {y-26} v-44" stroke="#2a1d14" stroke-width="3"/>'
+        b += (f'<rect x="{x+24}" y="{y-80}" width="13" height="15" rx="2" fill="#e8e2d0" stroke="#2a2622" stroke-width="1.5"/><path d="M{x+30} {y-80} v-5" stroke="#111" stroke-width="2"/>' if n != 'Gaviota'
+              else f'<path d="M{x+30} {y-72} h9 v6" stroke="#2a2622" stroke-width="2" fill="none"/>')
         b += f'<text x="{x}" y="{y+8}" text-anchor="middle" font-family="Georgia" font-size="10" fill="#e8e4d8" opacity=".9">{n.upper()}</text></g>'
         b += f'<path d="M{x-62} {y-18} Q{x-60} {y+30} {x-48} 384" stroke="#8a7650" stroke-width="2.6" fill="none"/>'
     # el muelle de piedra, con sus norays
