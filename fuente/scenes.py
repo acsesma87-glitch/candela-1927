@@ -1836,7 +1836,7 @@ def faro12():
     b += '<rect x="512" y="300" width="70" height="106" fill="#2a1a0c"/><rect x="518" y="306" width="58" height="96" fill="#3e2a16"/><path d="M518 330 h58 M518 372 h58" stroke="#2a1a0c" stroke-width="3"/><circle cx="568" cy="356" r="3" fill="#8a6a3a"/><text x="547" y="296" text-anchor="middle" font-family="Georgia" font-size="11" fill="#b09a70">LEÑA</text>'
     # Anselmo colgado de la escalera, en sombra; solo el resplandor de la estufa lo dibuja
     b += '<g class="a-balanceo"><path d="M742 30 V118" stroke="#9a8460" stroke-width="3"/>'
-    b += '<g fill="#08080a" stroke="#ff8a30" stroke-opacity=".35" stroke-width="2"><circle cx="742" cy="130" r="12"/><path d="M728 146 Q742 138 756 146 L760 232 H724Z"/><path d="M732 232 L730 300 M752 232 L756 298" stroke="#08080a" stroke-width="9" stroke-opacity="1"/><path d="M726 152 L720 222 M758 152 L764 220" stroke="#08080a" stroke-width="8" stroke-opacity="1"/></g>'
+    b += '<g fill="#141418" stroke="#ff9a40" stroke-opacity=".6" stroke-width="2.4"><circle cx="742" cy="130" r="12"/><path d="M728 146 Q742 138 756 146 L760 232 H724Z"/><path d="M732 232 L730 300 M752 232 L756 298" stroke="#08080a" stroke-width="9" stroke-opacity="1"/><path d="M726 152 L720 222 M758 152 L764 220" stroke="#08080a" stroke-width="8" stroke-opacity="1"/></g>'
     b += '<path d="M726 302 h10 M750 300 h10" stroke="#08080a" stroke-width="6"/></g>'
     b += '<path d="M700 404 l22 -6 l4 10 l-22 6z" fill="#2a1a0c"/>'
     # la nota a máquina, encima de la mesa
@@ -1848,7 +1848,7 @@ def faro12():
     b += f'<g class="cMira" data-m="izq" style="display:none">{fig(CAND_PS, 340, 490, 1.3/1.6, True, who="Candela")}</g>'
     b += aitor_quieto(625, 494, .65)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    b = conluz(b, .5, [(330,330,250,160,1),(300,150,120,110,.8),(70,300,100,170,.8),(640,380,150,150,.9),(720,300,90,160,.55),(547,350,60,70,.5)], [(70,300,120,'cold',.3,0),(690,340,130,'warm',.45,0)], tono=.15)
+    b = conluz(b, .5, [(330,330,250,160,1),(300,150,120,110,.8),(70,300,100,170,.8),(640,380,150,150,.9),(742,190,80,150,.85),(547,350,60,70,.5)], [(70,300,120,'cold',.3,0),(690,340,130,'warm',.45,0),(742,230,90,'warm',.22,0)], tono=.15)
     return wrap(b)
 SVG['faro12'] = faro12()
 
