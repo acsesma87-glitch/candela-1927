@@ -1901,3 +1901,66 @@ def rocas12():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .25, [(400,300,400,260,1)], [], tono=.12))
 SVG['rocas12'] = rocas12()
+
+# ======================= DÍA 13: EL MUELLE CHICO Y EL RESERVADO =======================
+G_TOLDO = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M40 90 Q130 120 220 90"/><path d="M60 92 L70 60 H190 L200 92"/><path d="M130 60 V30 M130 30 l20 10 -20 10"/></g>'
+G_CRUZ = f'<g fill="none" stroke="{ink}" stroke-width="6"><path d="M130 20 V110 M100 48 H160"/></g>'
+SVG['periodico13'] = diario('Martes, 13 de diciembre de 1927', 'ALTAMAR ENTIERRA A SU FARERO',
+  'Pocos y en silencio', G_CRUZ,
+  ['Anselmo Garmendia, farero de Altamar','durante cuarenta años, fue enterrado ayer','en San Pedro. Apenas una docena de','vecinos. Nadie de la Comandancia.','Del comisario Ibarra, ni rastro.'],
+  'El club náutico renueva amarres', G_TOLDO,
+  ['El Club Náutico de Altamar renovó el','sábado los cabos de amarre de las barcas','de sus socios en el muelle chico. «Una','cuestión de seguridad», explica el capitán','del puerto, Don Ernesto Olaso.'],
+  [('CASINO DE ALTAMAR', ['Reservado para socios.','Discreción garantizada.']),
+   ('CORDELERÍA BERASATEGUI', ['Cabos alquitranados, con su marca.'])],
+  'ECOS DEL BARRIO',
+  ['Dicen que el capitán del puerto juega fuerte','y pierde más fuerte todavía. Dicen. En','Altamar se dicen muchas cosas, y casi','todas en voz baja.'],
+  'Viento del norte. Frío. Pleamar a las 10:20.')
+
+BARCAS13 = [  # nombre, casco (arriba, abajo), hilo del cabo, cabo nuevo
+  ('Itsaso', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Mari Carmen', '#e6e2d6', '#2a4a8a', 'azul', False),
+  ('Esperanza', '#e6e2d6', '#3a7a4a', 'rojo', True), ('San Telmo', '#e6e2d6', '#3a7a4a', 'azul', False),
+  ('Gaviota', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Arantza', '#8a2a20', '#1a1a1a', 'rojo', False)]
+def muelle_chico():
+    b = '<rect width="800" height="500" fill="#7a848c"/><g class="a-nube"><path d="M-80 70 q60 -30 120 0 q50 -24 100 4 H-80Z" fill="#8e98a0" opacity=".7"/><path d="M380 40 q50 -24 100 0 q40 -20 80 4 H380Z" fill="#8e98a0" opacity=".6"/></g>'
+    b += '<path d="M0 150 L120 140 L200 150 L320 138 L800 150 V170 H0Z" fill="#4a545c"/>'  # la otra orilla
+    b += '<rect y="170" width="800" height="200" fill="#3e4c58"/>'
+    b += '<g class="a-ola"><path d="M-20 196' + ' q20 -5 40 0 q20 5 40 0'*11 + '" stroke="#7a8a96" stroke-width="1.6" fill="none"/><path d="M-20 250' + ' q20 -5 40 0 q20 5 40 0'*11 + '" stroke="#7a8a96" stroke-width="1.6" fill="none"/></g>'
+    # caseta del capitán del puerto, a la izquierda
+    b += '<rect x="20" y="210" width="150" height="160" fill="#4a3a2a"/><path d="M10 214 L95 176 L180 214Z" fill="#2a1d14"/><rect x="40" y="250" width="44" height="120" fill="#1a120c"/><rect x="104" y="250" width="46" height="40" fill="#c8c0a8" opacity=".6"/><text x="95" y="236" text-anchor="middle" font-family="Georgia" font-size="12" fill="#e8dcc0">CAPITANÍA</text>'
+    # las barcas amarradas, cada una con su farol y su cabo hasta el noray
+    for i, (n, c1, c2, hilo, nuevo) in enumerate(BARCAS13):
+        x = 232 + i*100; y = 318 + (i % 2)*14
+        b += f'<g class="a-bote" style="animation-delay:-{i*1.3:.1f}s"><path d="M{x-66} {y-20} Q{x-62} {y+22} {x-10} {y+26} Q{x+50} {y+24} {x+70} {y-26} Z" fill="{c2}"/><path d="M{x-66} {y-20} L{x+70} {y-26} L{x+68} {y-12} Q{x} {y-4} {x-65} {y-8}Z" fill="{c1}"/>'
+        b += f'<path d="M{x-60} {y-22} L{x+66} {y-28}" stroke="#5a4024" stroke-width="3"/><path d="M{x+30} {y-26} v-44" stroke="#2a1d14" stroke-width="3"/><rect x="{x+24}" y="{y-80}" width="13" height="15" rx="2" fill="#3a7a4a" opacity=".85"/><path d="M{x+30} {y-80} v-5" stroke="#111" stroke-width="2"/>'
+        b += f'<text x="{x}" y="{y+8}" text-anchor="middle" font-family="Georgia" font-size="10" fill="#e8e4d8" opacity=".9">{n.upper()}</text></g>'
+        b += f'<path d="M{x-62} {y-18} Q{x-60} {y+30} {x-48} 384" stroke="#8a7650" stroke-width="2.6" fill="none"/>'
+    # el muelle de piedra, con sus norays
+    b += '<rect y="380" width="800" height="120" fill="#4a4a4c"/><path d="M0 380 H800" stroke="#5e5e60" stroke-width="6"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#3a3a3c" stroke-width="2" transform="translate(0 0)" opacity="0"/>' for x in range(0))
+    b += ''.join(f'<rect x="{232 + i*100 - 54}" y="376" width="12" height="14" rx="3" fill="#1a1a1c"/>' for i in range(6))
+    b += f'<g>{fig(PJ.olaso_pie(-1), 62, 372, 1.3, True, who="Olaso")}</g>'
+    b += aitor_quieto(190, 470, .6)
+    b += fig(CAND_P, 470, 480, 1.3/1.6, who='Candela')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(400,300,420,260,1)], [], tono=.12))
+SVG['muelleChico'] = muelle_chico()
+
+def reservado13():
+    b = '<rect width="800" height="500" fill="#1e2a22"/>' + ''.join(f'<rect x="{x}" y="230" width="90" height="170" fill="#2a1d12" stroke="#1a120a" stroke-width="4"/>' for x in range(10, 800, 100))
+    b += '<rect y="226" width="800" height="8" fill="#3a2614"/><rect y="400" width="800" height="100" fill="#1a120a"/>'
+    b += '<rect x="560" y="80" width="90" height="120" fill="#2a1d12"/><rect x="568" y="88" width="74" height="104" fill="#46523e"/><text x="605" y="146" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c8b890" opacity=".7">1898</text>'  # un cuadro
+    # aparador con botellas a la derecha
+    b += '<rect x="690" y="300" width="110" height="100" fill="#2a1a0c"/><path d="M700 300 v-30 h8 v30 M720 300 v-38 h8 v38 M740 300 v-26 h10 v26" fill="#3a5a3a" stroke="#1a2a1a" stroke-width="1"/>'
+    # la mesa de tapete verde bajo la lámpara
+    b += '<g class="a-lampara" style="transform-origin:400px 0"><path d="M400 0 V120" stroke="#111" stroke-width="2"/><path d="M360 150 L380 120 H420 L440 150Z" fill="#2a4a2a"/></g>'
+    b += '<path d="M400 150 L250 420 H550Z" fill="#fff2c0" opacity=".06"/>'
+    b += fig(PJ.crupier(1), 400, 420, 1.15, who='El crupier')
+    b += '<ellipse cx="400" cy="372" rx="170" ry="34" fill="#2a1a0c"/><ellipse cx="400" cy="368" rx="160" ry="30" fill="#1e5a32"/><path d="M370 470 V398 M430 470 V398" stroke="#2a1a0c" stroke-width="10"/>'
+    b += '<g fill="#efe6d0"><rect x="380" y="360" width="10" height="14" transform="rotate(-10 385 367)"/><rect x="398" y="362" width="10" height="14"/><rect x="414" y="360" width="10" height="14" transform="rotate(8 419 367)"/></g><ellipse cx="452" cy="366" rx="10" ry="3" fill="#b8963e"/><ellipse cx="452" cy="363" rx="10" ry="3" fill="#c8a64e"/>'
+    b += fig(PJ.olaso(1), 236, 470, 1.15, who='Olaso')
+    b += fig(PJ.sentado('#2e2018', True, True, True)(-1), 560, 470, 1.15, True, who='Un jugador')
+    b += fig(PJ.inigo(1), 56, 488, 1.25, who='Íñigo Arrieta')
+    b += aitor_quieto(150, 494, .62)
+    b += fig(CAND_PS, 670, 490, 1.3/1.6, True, who='Candela')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .55, [(400,330,280,170,1),(90,360,140,160,.7),(670,370,90,150,.8)], [(400,200,260,'warm',.4,0)], tono=.15))
+SVG['reservado13'] = reservado13()

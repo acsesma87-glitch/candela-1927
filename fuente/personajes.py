@@ -328,3 +328,17 @@ def candela_perfil(L, lupa=True):  # de pie, de perfil mirando a la derecha; mis
     s+='<ellipse cx="5" cy="-143" rx="19" ry="4.5" fill="#2a2420"/><path d="M-6 -144 Q-6 -158 5 -158 Q16 -158 16 -144Z" fill="#3a322b"/><path d="M-6 -148h22" stroke="#7a2018" stroke-width="3"/>'
     s+='</g>'
     return s
+
+# ---- Día 13: Olaso, el capitán del puerto ----
+def _olaso_cabeza(dy):
+    return (f'<g transform="translate(0 {dy})"><path d="M10 -119 q4 -3 9 0" stroke="#8a8278" stroke-width="3.2" fill="none"/>'
+            '<path d="M-9 -131 Q-9 -146 5 -146 Q19 -146 19 -133Z" fill="#14182a"/><path d="M-9 -134 h28" stroke="#c9a24a" stroke-width="2.4"/>'
+            '<path d="M14 -132 l13 3 -13 1z" fill="#0a0a0e"/><circle cx="12" cy="-140" r="2.2" fill="#c9a24a"/></g>')
+def olaso(L):  # sentado a la mesa de juego, con naipes
+    s=sentado('#1c2436',False,False,True)(L)
+    s+=''.join(f'<circle cx="11" cy="{y}" r="1.8" fill="#c9a24a"/>' for y in (-94,-82,-70,-58))
+    return s+_olaso_cabeza(0)
+def olaso_pie(L):  # de pie, en la puerta de la caseta
+    s=depie('#1c2436')(L)
+    s+=''.join(f'<circle cx="11" cy="{y}" r="1.8" fill="#c9a24a"/>' for y in (-100,-88,-76,-64))
+    return s+_olaso_cabeza(-6)

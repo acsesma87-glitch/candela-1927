@@ -1,0 +1,102 @@
+// ---------- Día 13: el muelle chico y el reservado ----------
+const d13=()=>D(13).flags;
+const BARCAS13=[['Itsaso','blanca y verde','rojo',1],['Mari Carmen','blanca y azul','azul',0],['Esperanza','blanca y verde','rojo',1],['San Telmo','blanca y verde','azul',0],['Gaviota','blanca y verde','rojo',1],['Arantza','roja y negra','rojo',0]];
+async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
+  await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}.`,4400);
+  const f=d13();f.vistas=f.vistas||[];if(!f.vistas.includes(i)){f.vistas.push(i);save()}
+  if(f.vistas.length===6&&!hasP('barcas13')){await sleep(400);
+    await bubble('Blancas y verdes, con hilo rojo en el cabo: solo tres. La «Itsaso», la «Esperanza» y la «Gaviota». Y las tres con el cabo recién cambiado.',6000);
+    await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo tres son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso», la «Esperanza» y la «Gaviota». Las tres tienen el cabo nuevo: el club náutico los cambió el sábado.')}}
+
+// --- el juego de las cartas: recordar qué carta esconde cada uno ---
+const NAIPES13=['As de oros','Tres de copas','Sota de espadas','Caballo de bastos','Rey de copas','Siete de oros','Cuatro de espadas','Rey de bastos'];
+const PALO13={oros:'#c9a24a',copas:'#a02a20',espadas:'#2a4a8a',bastos:'#3a6a2a'};
+function cartaHTML(n,quien,boca){const p=n.split(' de ')[1],c=PALO13[p];
+  return `<div style="display:inline-block;margin:0 10px;text-align:center;font-family:Georgia"><div style="width:96px;height:140px;border-radius:8px;border:2px solid #5a4024;background:${boca?`#f2ead6`:`repeating-linear-gradient(45deg,#6a1a14 0 6px,#4a120e 6px 12px)`};display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px #0008">${boca?`<div style="width:40px;height:40px;border-radius:${p==='oros'?'50%':p==='copas'?'0 0 50% 50%':'4px'};background:${c};margin-bottom:10px"></div><div style="font-size:14px;color:#2a1a0c;padding:0 6px">${n}</div>`:''}</div><div style="color:#e8dcc0;margin-top:6px;font-size:15px">${quien}</div></div>`}
+async function cartas13(){const quien=['Olaso','El jugador','Íñigo'];
+  for(let ronda=0;;ronda++){const m=[...NAIPES13].sort(()=>Math.random()-.5).slice(0,3);
+    const ov=document.createElement('div');ov.id='cartas13';ov.style.cssText='position:fixed;inset:0;background:#000c;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center';
+    ov.innerHTML=`<div style="color:#e8dcc0;font-family:Georgia;font-style:italic;font-size:18px;margin-bottom:18px">El crupier enseña las cartas un momento…</div><div>${m.map((n,i)=>cartaHTML(n,quien[i],1)).join('')}</div>`;document.body.appendChild(ov);
+    await sleep(ronda?3200:2600);ov.innerHTML=`<div style="color:#e8dcc0;font-family:Georgia;font-style:italic;font-size:18px;margin-bottom:18px">…y cada uno se guarda la suya.</div><div>${m.map((n,i)=>cartaHTML(n,quien[i],0)).join('')}</div>`;
+    await sleep(1600);ov.remove();
+    let bien=true;
+    for(let i=0;i<3&&bien;i++){const ops=[m[i],...NAIPES13.filter(n=>n!==m[i]).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+      const c=await choose('Olaso',`¿Y qué carta tiene ${i===0?'un servidor':i===1?'el caballero':'el joven Arrieta'}?`,ops);if(ops[c]!==m[i])bien=false}
+    if(bien)return;
+    await talk('Olaso','(Se ríe y recoge las cartas.) ¡Fallo! Otra vez, señorita, que la noche es larga.')}}
+
+DAYS[13]=[
+// ===== Periódico =====
+{svg:SVG.periodico13,dark:0,tools:['mano','linterna','lupa'],cartel:'MARTES<br>13 DE DICIEMBRE DE 1927',
+ spots:[
+  {id:'p13club',tool:'lupa',x:539,y:250,w:280,h:110,act:async()=>{await bubble('El sábado. Cambiaron los cabos de los socios el sábado… una semana después de la noche del 30.',4600)}},
+  {id:'p13breve',tool:'lupa',x:539,y:432,w:280,h:44,act:async()=>{await bubble('El capitán del puerto juega fuerte y pierde más fuerte. Y es quien lleva el libro de salidas.',4400)}},
+ ],
+ enter:async()=>{nar('Martes. Ayer enterraron a Anselmo; fuimos casi los únicos. Hoy el periódico ya habla de otra cosa.<br><br><i>Blanca y verde. El muelle chico. Hilo rojo.</i>');
+   narBtn('Ir al muelle chico',async()=>{narPaso('El muelle chico está al otro lado del puerto, donde amarran las barcas de recreo de los señores. Huele a alquitrán nuevo.');await sleep(5000);goScene(1)})}},
+
+// ===== El muelle chico =====
+{svg:SVG.muelleChico,dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
+ laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
+ spots:[
+  ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
+  {id:'olaso13',tool:'mano',x:62,y:300,r:50,once:false,act:async()=>{const f=d13();
+    if(!f.olaso){f.olaso=1;save();
+      await talk('Olaso','(Sale de la caseta abrochándose el chaquetón.) ¿Se le ha perdido algo, señorita? Esto es el muelle de los socios.');
+      await talk('Candela','¿De quién son estas barcas?');
+      await talk('Olaso','De quien paga el amarre. Y quién paga y quién sale lo apunta un servidor en el libro de la Comandancia, que no es para enseñárselo a las señoritas.');
+      if(hasP('barcas13')){await talk('Candela','¿Y por qué tienen el cabo nuevo?');await talk('Olaso','El club cambió los cabos de los socios el sábado. Seguridad. ¿Algún problema?')}
+      await talk('Un chaval','(Llega corriendo.) ¡Don Ernesto! Que dice el del casino que esta noche le guarda la silla en el reservado… ¡y que traiga lo que debe!');
+      await talk('Olaso','(Se pone rojo hasta las orejas.) ¡Largo de aquí, mocoso! (A nosotros.) Y ustedes también. Buenos días.');endTalk();
+      persona('Olaso','Don Ernesto Olaso, capitán del puerto. Lleva el libro de salidas de la Comandancia y no lo enseña. Juega en el reservado del casino y debe dinero.');
+      await pista('olaso13','El capitán del puerto','Don Ernesto Olaso, capitán del puerto, apunta en el libro de la Comandancia quién sale y quién entra. No lo enseña. Esta noche juega en el reservado del casino, y debe dinero.');return}
+    await talk('Olaso','Buenos días, he dicho.');endTalk()}},
+ ],
+ enter:async()=>{nar('Seis barcas amarradas en fila, cada una con su farol y su cabo hasta el noray. En la caseta de la capitanía hay luz.<br><br><i>Con la lupa se ven el casco, el nombre y el cabo de cada barca.</i>');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Esperar a la noche';
+   b.onclick=()=>run(async()=>{if(!(hasP('barcas13')&&hasP('olaso13'))){await bubble('(Todavía no. Quiero mirar bien las barcas… y hablar con el de la caseta.)');return}
+     narPaso('Por la noche, el casino. El crupier de la otra vez nos reconoce y, por una propina de Aitor, nos abre la puerta del reservado.');await sleep(5000);goScene(2)});a.appendChild(b)}},
+
+// ===== El reservado del casino =====
+{svg:SVG.reservado13,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL RESERVADO DEL CASINO',
+ spots:[
+  {id:'inigo13',tool:'mano',x:56,y:360,r:60,once:false,act:async()=>{const f=d13();
+    if(f.inigo){await talk('Íñigo Arrieta','Ya se lo he dicho. Vaya a El Monte y pregunte.');endTalk();return}
+    await talk('Íñigo Arrieta','(Apoyado en la pared, con un pitillo.) Vaya. La argentina. ¿Viene a meterme otra vez en el calabozo? Ibarra ya tiene a su farero.');
+    await talk('Candela','Usted se llevó el coche de su padre la noche del 30, solo, de una a cuatro.');
+    await talk('Íñigo Arrieta','¿Y qué? ¿Tiene algo que lo demuestre?');
+    for(;;){const c=await choose('Candela','(¿Qué le enseño?)',['La camisa ensangrentada','La libreta de Tomás y el mapa','La nota de Anselmo']);
+      if(c===1){await talk('Íñigo Arrieta','(Mira los kilómetros. Se le cae la ceniza del pitillo.) Trece… (Baja la voz.) Está bien. Fui a El Monte. A la casa de empeños de Zubeldia.');
+        await talk('Íñigo Arrieta','Empeñé las joyas de mi madre. Las de la abuela. Para pagarle a ese (señala a Olaso con la barbilla). Serían las dos y pico. Pregúntele al prestamista. Y ni una palabra a mi madre.');break}
+      await talk('Íñigo Arrieta',c===0?'La camisa es de la pelea de El Ancla, eso ya lo sabe hasta Ibarra.':'¿Y qué tengo yo que ver con el farero?');await talk('Candela','(Piensa. Lo que le delata es el coche.)')}
+    endTalk();f.inigo=1;save();
+    persona('Íñigo Arrieta','Confiesa que la noche del 30 fue con el coche a El Monte: empeñó las joyas de su madre en la casa de empeños de Zubeldia, hacia las dos, para pagar a Olaso.');
+    await pista('inigo13','Lo que confiesa Íñigo','Íñigo confiesa que la noche del 30 fue con el coche a El Monte, a la casa de empeños de Zubeldia, y empeñó las joyas de su madre hacia las dos, para pagar una deuda a Olaso. Hay que comprobarlo con el prestamista.')}},
+  {id:'olasoJ13',tool:'mano',x:236,y:380,r:60,once:false,act:async()=>{const f=d13();
+    if(f.cartas){await talk('Olaso','Ya le he dicho lo que le iba a decir. Ni una palabra más.');endTalk();return}
+    await talk('Olaso','(Sin levantar la vista de las cartas.) La señorita del muelle. Esta noche voy perdiendo, así que no me dé la lata.');
+    await talk('Candela','Le propongo un juego. Si acierto, me contesta una pregunta.');
+    await talk('Olaso','(Le brillan los ojos.) ¿Una apuesta? Eso es otra cosa. El crupier nos enseña tres cartas, una para cada uno, y nos las guardamos. Usted me dice cuál tiene cada uno. Si falla, me paga una ronda. Si acierta… pregunte.');endTalk();
+    await cartas13();
+    await talk('Olaso','(Tira las cartas sobre el tapete.) Tiene usted memoria de usurero. Pregunte, venga.');
+    await talk('Candela','¿De quién son la «Itsaso», la «Esperanza» y la «Gaviota»?');
+    await talk('Olaso','(Se echa hacia atrás. El chaquetón se le abre un poco.) La «Itsaso» es mía. La «Esperanza» era de Don Julián, que en paz descanse. ¿Y la «Gaviota»?… Eso ya son dos preguntas, señorita. Un capitán del puerto no canta.');
+    endTalk();f.cartas=1;save();
+    persona('Olaso','La «Itsaso» es suya. La «Esperanza» era de Don Julián. No quiere decir de quién es la «Gaviota».');
+    await pista('duenos13','Los dueños de las barcas','Según Olaso: la «Itsaso» es suya y la «Esperanza» era de Don Julián. De quién es la «Gaviota», no lo quiere decir.')}},
+  {id:'pistola13',tool:'lupa',x:244,y:390,w:50,h:40,when:()=>!!d13().cartas,act:async()=>{
+    await bubble('Bajo el chaquetón abierto de Olaso asoma la culata de una pistola. Un capitán del puerto armado… en una partida de cartas.',5200);
+    await pista('pistola13','La pistola de Olaso','Olaso lleva una pistola bajo el chaquetón, incluso jugando a las cartas.')}},
+ ],
+ enter:async()=>{nar('El reservado: humo, tapete verde y una lámpara baja. Olaso juega contra un caballero con puro; el crupier reparte. Apoyado junto a la puerta, fumando y mirando a nadie, Íñigo Arrieta.<br><br>Aitor se queda cerca de él, sin quitarle ojo.');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
+   b.onclick=()=>run(async()=>{if(!(hasP('inigo13')&&hasP('duenos13'))){await bubble('(No me voy de aquí sin hablar con Íñigo… ni sin sacarle algo a Olaso.)');return}
+     narPaso('Salimos al aire frío. Desde el puerto llega el chapoteo de las barcas contra el muelle.');await sleep(4500);goScene(3)});a.appendChild(b)}},
+
+// ===== Esa noche =====
+{svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===13).length}.<br>Tres barcas blancas y verdes con hilo rojo. Una es de Olaso, otra de Don Julián… y la «Gaviota», de alguien a quien Olaso no quiere nombrar.`);
+   await sleep(5000);narAdd('Y Olaso juega, debe y lleva pistola.<br><br>Íñigo dice que a las dos estaba empeñando las joyas de su madre en El Monte. Mañana, a la casa de empeños.');
+   narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 13 resuelto. Tres barcas, y una sin dueño.')})}},
+];
+FACES['Olaso']=FACE_OLASO;
