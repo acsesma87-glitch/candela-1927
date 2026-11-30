@@ -1840,7 +1840,7 @@ def faro12():
     b += '<path d="M726 302 h10 M750 300 h10" stroke="#08080a" stroke-width="6"/></g>'
     b += '<path d="M700 404 l22 -6 l4 10 l-22 6z" fill="#2a1a0c"/>'
     # la nota a máquina, encima de la mesa
-    b += '<rect x="396" y="362" width="20" height="9" fill="#ece6d6" transform="rotate(-6 406 366)"/>'
+    b += '<rect x="424" y="361" width="20" height="9" fill="#ece6d6" transform="rotate(-6 434 365)"/>'
     b += fig(PJ.guardia(1), 70, 488, 1.27, who='El guardia')
     b += fig(PJ.ibarra(1), 190, 482, 1.3, who='Comisario Ibarra')
     # Candela: mira al cadáver; cuando habla con la policía se gira hacia ellos
