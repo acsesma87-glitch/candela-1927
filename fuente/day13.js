@@ -47,7 +47,7 @@ DAYS[13]=[
  spots:[
   ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
   {id:'olaso13',tool:'mano',x:62,y:300,r:50,once:false,act:()=>conOlaso13(async()=>{const f=d13();
-    if(!f.olaso){f.olaso=1;save();
+    if(!f.olaso||!hasP('olaso13')){f.olaso=1;save();
       await talk('Olaso','(Sale de la caseta abrochándose el chaquetón.) ¿Se le ha perdido algo, señorita? Esto es el muelle de los socios.');
       await talk('Candela','¿De quién son estas barcas?');
       await talk('Olaso','De quien paga el amarre. Y quién paga y quién sale lo apunta un servidor en el libro de la Comandancia, que no es para enseñárselo a las señoritas.');

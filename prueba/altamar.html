@@ -2434,7 +2434,7 @@ DAYS[13]=[
  spots:[
   ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
   {id:'olaso13',tool:'mano',x:62,y:300,r:50,once:false,act:()=>conOlaso13(async()=>{const f=d13();
-    if(!f.olaso){f.olaso=1;save();
+    if(!f.olaso||!hasP('olaso13')){f.olaso=1;save();
       await talk('Olaso','(Sale de la caseta abrochándose el chaquetón.) ¿Se le ha perdido algo, señorita? Esto es el muelle de los socios.');
       await talk('Candela','¿De quién son estas barcas?');
       await talk('Olaso','De quien paga el amarre. Y quién paga y quién sale lo apunta un servidor en el libro de la Comandancia, que no es para enseñárselo a las señoritas.');
@@ -2609,7 +2609,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 180';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 181';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
