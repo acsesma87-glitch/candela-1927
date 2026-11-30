@@ -1814,7 +1814,7 @@ assert _BRAZOS_ESTUFA in AITOR_PERFIL
 AITOR_QUIETO = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q8 50 6 96" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="210" cy="322" r="9" fill="url(#skin)"/>')
 AITOR_QT = f'<g filter="url(#desA)">{AITOR_QUIETO.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
 AITOR_RELOJ = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q14 64 34 34" stroke="#2f333a" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="240" cy="254" r="9" fill="url(#skin)"/>'
-  ' <path d="M236 262 Q214 300 196 318" stroke="#c9a24a" stroke-width="1.6" fill="none"/><circle cx="252" cy="246" r="11" fill="#c9a24a"/><circle cx="252" cy="246" r="8.5" fill="#efe6d0"/><path d="M252 246 v-5 M252 246 l4 2" stroke="#222" stroke-width="1.2"/><path d="M252 235 v-4" stroke="#c9a24a" stroke-width="2.5"/>')
+  ' <path class="a-cadena" d="M246 256 q-4 22 1 44" stroke="#c9a24a" stroke-width="1.6" fill="none"/><path d="M243 300 h8" stroke="#c9a24a" stroke-width="2.4"/><circle cx="252" cy="246" r="11" fill="#c9a24a"/><circle cx="252" cy="246" r="8.5" fill="#efe6d0"/><path d="M252 246 v-5 M252 246 l4 2" stroke="#222" stroke-width="1.2"/><path d="M252 235 v-4" stroke="#c9a24a" stroke-width="2.5"/>')
 AITOR_RT = f'<g filter="url(#desA)">{AITOR_RELOJ.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
 def aitor_reloj(x, y, s=1):
     return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_RT, "Aitor", x)}</g>'
