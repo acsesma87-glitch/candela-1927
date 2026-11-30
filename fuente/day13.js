@@ -9,6 +9,10 @@ async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo tres. La «Itsaso», la «Esperanza» y la «Gaviota». Y las tres con el cabo recién cambiado.',6000);
     await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo tres son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso», la «Esperanza» y la «Gaviota». Las tres tienen el cabo nuevo: el club náutico los cambió el sábado.')}}
 
+// --- Candela se acerca a Olaso y él se gira hacia ella; al acabar, vuelve a las barcas ---
+function vista13(sel,m){allSel(sel,g=>g.style.display=g.dataset.m===m?'':'none')}
+async function conOlaso13(fn){vista13('.cm13','izq');allSel('.cand13',g=>g.style.transform='translateX(-320px)');await sleep(1900);vista13('.om13','der');
+  try{await fn()}finally{endTalk();vista13('.om13','izq');vista13('.cm13','der');allSel('.cand13',g=>g.style.transform='none');await sleep(1900)}}
 // --- el juego de las cartas: recordar qué carta esconde cada uno ---
 const NAIPES13=['As de oros','Tres de copas','Sota de espadas','Caballo de bastos','Rey de copas','Siete de oros','Cuatro de espadas','Rey de bastos'];
 const PALO13={oros:'#c9a24a',copas:'#a02a20',espadas:'#2a4a8a',bastos:'#3a6a2a'};
@@ -41,17 +45,17 @@ DAYS[13]=[
  laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
  spots:[
   ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
-  {id:'olaso13',tool:'mano',x:62,y:300,r:50,once:false,act:async()=>{const f=d13();
+  {id:'olaso13',tool:'mano',x:62,y:300,r:50,once:false,act:()=>conOlaso13(async()=>{const f=d13();
     if(!f.olaso){f.olaso=1;save();
       await talk('Olaso','(Sale de la caseta abrochándose el chaquetón.) ¿Se le ha perdido algo, señorita? Esto es el muelle de los socios.');
       await talk('Candela','¿De quién son estas barcas?');
       await talk('Olaso','De quien paga el amarre. Y quién paga y quién sale lo apunta un servidor en el libro de la Comandancia, que no es para enseñárselo a las señoritas.');
       if(hasP('barcas13')){await talk('Candela','¿Y por qué tienen el cabo nuevo?');await talk('Olaso','El club cambió los cabos de los socios el sábado. Seguridad. ¿Algún problema?')}
       await talk('Un chaval','(Llega corriendo.) ¡Don Ernesto! Que dice el del casino que esta noche le guarda la silla en el reservado… ¡y que traiga lo que debe!');
-      await talk('Olaso','(Se pone rojo hasta las orejas.) ¡Largo de aquí, mocoso! (A nosotros.) Y ustedes también. Buenos días.');endTalk();
+      await talk('Olaso','(Se pone rojo hasta las orejas.) ¡Largo de aquí, mocoso! (A nosotros.) Y ustedes también. Buenos días.');
       persona('Olaso','Don Ernesto Olaso, capitán del puerto. Lleva el libro de salidas de la Comandancia y no lo enseña. Juega en el reservado del casino y debe dinero.');
       await pista('olaso13','El capitán del puerto','Don Ernesto Olaso, capitán del puerto, apunta en el libro de la Comandancia quién sale y quién entra. No lo enseña. Esta noche juega en el reservado del casino, y debe dinero.');return}
-    await talk('Olaso','Buenos días, he dicho.');endTalk()}},
+    await talk('Olaso','Buenos días, he dicho.')})},
  ],
  enter:async()=>{nar('Seis barcas amarradas en fila, cada una con su farol y su cabo hasta el noray. En la caseta de la capitanía hay luz.<br><br><i>Con la lupa se ven el casco, el nombre y el cabo de cada barca.</i>');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Esperar a la noche';

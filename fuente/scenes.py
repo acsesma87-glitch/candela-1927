@@ -1936,9 +1936,12 @@ def muelle_chico():
     # el muelle de piedra, con sus norays
     b += '<rect y="380" width="800" height="120" fill="#4a4a4c"/><path d="M0 380 H800" stroke="#5e5e60" stroke-width="6"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#3a3a3c" stroke-width="2" transform="translate(0 0)" opacity="0"/>' for x in range(0))
     b += ''.join(f'<rect x="{232 + i*100 - 54}" y="376" width="12" height="14" rx="3" fill="#1a1a1c"/>' for i in range(6))
-    b += f'<g>{fig(PJ.olaso_pie(-1), 62, 372, 1.3, True, who="Olaso")}</g>'
+    # Olaso mira hacia el mar; cuando hablamos se gira hacia Candela
+    b += f'<g class="om13" data-m="izq">{fig(PJ.olaso_pie(-1), 62, 372, 1.3, True, who="Olaso")}</g>'
+    b += f'<g class="om13" data-m="der" style="display:none">{fig(PJ.olaso_pie(1), 62, 372, 1.3, who="Olaso")}</g>'
     b += aitor_quieto(190, 470, .6)
-    b += fig(CAND_PS, 470, 480, 1.3/1.6, who='Candela')
+    # Candela: mira las barcas; cuando va a hablar con Olaso se acerca a él
+    b += f'<g class="cand13" style="transition:transform 1.8s ease-in-out"><g class="cm13" data-m="der">{fig(CAND_PS, 470, 480, 1.3/1.6, who="Candela")}</g><g class="cm13" data-m="izq" style="display:none">{fig(CAND_PS, 470, 480, 1.3/1.6, True, who="Candela")}</g></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(400,300,420,260,1)], [], tono=.12))
 SVG['muelleChico'] = muelle_chico()
