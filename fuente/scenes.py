@@ -1915,10 +1915,10 @@ SVG['periodico13'] = diario('Martes, 13 de diciembre de 1927', 'ALTAMAR ENTIERRA
   ['Dicen que el capitán del puerto juega fuerte','y pierde más fuerte todavía. Dicen. En','Altamar se dicen muchas cosas, y casi','todas en voz baja.'],
   'Viento del norte. Frío. Pleamar a las 10:20.')
 
-BARCAS13 = [  # nombre, casco (arriba, abajo), hilo del cabo, cabo nuevo  (como en el día 2: la Gaviota no tiene farol, solo el gancho)
+BARCAS13 = [  # nombre, casco (arriba, abajo), hilo del cabo, cabo nuevo  (como en el día 2: la Gaviota es blanca entera y no tiene farol, solo el gancho; el verde lo lleva bajo el agua y se verá el día 20)
   ('Itsaso', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Mari Carmen', '#e6e2d6', '#3a7a4a', 'azul', False),
   ('Esperanza', '#e6e2d6', '#3a7a4a', 'rojo', True), ('San Telmo', '#9ab0bc', '#3a5a6a', 'azul', False),
-  ('Gaviota', '#e6e2d6', '#3a7a4a', 'rojo', True), ('Arantzazu', '#8a5a40', '#6a3a2a', 'rojo', False)]
+  ('Gaviota', '#f0ece0', '#e6e2d6', 'rojo', True), ('Arantzazu', '#8a5a40', '#6a3a2a', 'rojo', False)]
 def muelle_chico():
     b = '<rect width="800" height="500" fill="#7a848c"/><g class="a-nube"><path d="M-80 70 q60 -30 120 0 q50 -24 100 4 H-80Z" fill="#8e98a0" opacity=".7"/><path d="M380 40 q50 -24 100 0 q40 -20 80 4 H380Z" fill="#8e98a0" opacity=".6"/></g>'
     b += '<path d="M0 150 L120 140 L200 150 L320 138 L800 150 V170 H0Z" fill="#4a545c"/>'  # la otra orilla

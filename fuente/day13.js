@@ -1,13 +1,13 @@
 // ---------- Día 13: el muelle chico y el reservado ----------
 const d13=()=>D(13).flags;
-const BARCAS13=[['Itsaso','blanco y verde','rojo',1],['Mari Carmen','blanco y verde','azul',0],['Esperanza','blanco y verde','rojo',1],['San Telmo','gris y azul','azul',0],['Gaviota','blanco y verde','rojo',1],['Arantzazu','marrón','rojo',0]];
+const BARCAS13=[['Itsaso','blanco y verde','rojo',1],['Mari Carmen','blanco y verde','azul',0],['Esperanza','blanco y verde','rojo',1],['San Telmo','gris y azul','azul',0],['Gaviota','blanco entero','rojo',1],['Arantzazu','marrón','rojo',0]];
 async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
   const f=d13();f.vistas=f.vistas||[];if(!f.vistas.includes(i)){f.vistas.push(i);save()}
   if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`);return}
   await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`,4400);
   if(f.vistas.length===6&&!hasP('barcas13')){await sleep(400);
-    await bubble('Blancas y verdes, con hilo rojo en el cabo: solo tres. La «Itsaso», la «Esperanza» y la «Gaviota». Y las tres con el cabo recién cambiado.',6000);
-    await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo tres son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso», la «Esperanza» y la «Gaviota». Las tres tienen el cabo nuevo: el club náutico los cambió el sábado.')}}
+    await bubble('Blancas y verdes, con hilo rojo en el cabo: solo dos. La «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo… pero es blanca entera. Y no tiene farol.',6400);
+    await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo dos son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo, pero es blanca entera, y no tiene farol: solo el gancho. El club náutico cambió los cabos de los socios el sábado.')}}
 
 // --- Candela se acerca a Olaso y él se gira hacia ella; al acabar, vuelve a las barcas ---
 function vista13(sel,m){allSel(sel,g=>g.style.display=g.dataset.m===m?'':'none')}
@@ -100,8 +100,8 @@ DAYS[13]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===13).length}.<br>Tres barcas blancas y verdes con hilo rojo. Una es de Olaso, otra de Don Julián… y la «Gaviota», de alguien a quien Olaso no quiere nombrar.`);
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===13).length}.<br>Dos barcas blancas y verdes con hilo rojo: una de Olaso y otra de Don Julián. Y la «Gaviota», blanca, sin farol, de alguien a quien Olaso no quiere nombrar.`);
    await sleep(5000);narAdd('Y Olaso juega, debe y lleva pistola.<br><br>Íñigo dice que a las dos estaba empeñando las joyas de su madre en El Monte. Mañana, a la casa de empeños.');
-   narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 13 resuelto. Tres barcas, y una sin dueño.')})}},
+   narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 13 resuelto. Dos barcas con dueño… y una sin farol.')})}},
 ];
 FACES['Olaso']=FACE_OLASO;
