@@ -603,7 +603,7 @@ def muelle():
         s = f'<path d="M{x} 270h{w}l-14 22h-{w-28}z" fill="{col}"/><path d="M{x+w/2} 270v-60" stroke="#2a2622" stroke-width="3"/>'
         if farol: s += f'<rect x="{x+w/2-4}" y="206" width="8" height="10" fill="#e8e2d0" stroke="#2a2622"/>'
         else: s += f'<path d="M{x+w/2} 210h6v4" stroke="#2a2622" stroke-width="1.5" fill="none"/>'
-        s += f'<text x="{x+w/2}" y="284" text-anchor="middle" font-size="5" fill="#e8e2d0" font-family="Georgia" letter-spacing="1">{nombre}</text>'
+        s += f'<text x="{x+w/2}" y="284" text-anchor="middle" font-size="5" fill="{"#8a8780" if nombre == "GAVIOTA" else "#e8e2d0"}" font-family="Georgia" letter-spacing="1">{nombre}</text>'
         return s
     for k, bc in enumerate([barca(150, '#3a5a6a', 'SAN TELMO'), barca(300, '#f0ece0', 'GAVIOTA', False, 100), barca(440, '#6a3a2a', 'ARANTZAZU')]):
         b += f'<g class="a-barca" style="animation-delay:-{k*1.3}s">{bc}</g>'
@@ -1933,7 +1933,7 @@ def muelle_chico():
         b += f'<path d="M{x-60} {y-22} L{x+66} {y-28}" stroke="#5a4024" stroke-width="3"/><path d="M{x+30} {y-26} v-44" stroke="#2a1d14" stroke-width="3"/>'
         b += (f'<rect x="{x+24}" y="{y-80}" width="13" height="15" rx="2" fill="#e8e2d0" stroke="#2a2622" stroke-width="1.5"/><path d="M{x+30} {y-80} v-5" stroke="#111" stroke-width="2"/>' if n != 'Gaviota'
               else f'<path d="M{x+30} {y-72} h9 v6" stroke="#2a2622" stroke-width="2" fill="none"/>')
-        b += f'<text x="{x}" y="{y+8}" text-anchor="middle" font-family="Georgia" font-size="10" fill="#e8e4d8" opacity=".9">{n.upper()}</text></g>'
+        b += f'<text x="{x}" y="{y+8}" text-anchor="middle" font-family="Georgia" font-size="10" fill="{"#8a8780" if n == "Gaviota" else "#e8e4d8"}" opacity=".9">{n.upper()}</text></g>'
         b += f'<path d="M{x-62} {y-18} Q{x-60} {y+30} {x-48} 384" stroke="#8a7650" stroke-width="2.6" fill="none"/>'
     # el muelle de piedra, con sus norays
     b += '<rect y="380" width="800" height="120" fill="#4a4a4c"/><path d="M0 380 H800" stroke="#5e5e60" stroke-width="6"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#3a3a3c" stroke-width="2" transform="translate(0 0)" opacity="0"/>' for x in range(0))
