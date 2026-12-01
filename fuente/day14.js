@@ -2,6 +2,7 @@
 const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
 function cajaPinta14(){const c=!!d14().cajaCerrada;allSel('.cajaAb',g=>g.style.display=c?'none':'');allSel('.cajaCe',g=>g.style.display=c?'':'none')}
+function devolver14(sumar){const a=$('#acts');const v=document.createElement('button');v.className='go';v.textContent='Devolver el libro';v.onclick=()=>goScene(1);a.appendChild(v)}
 let esp14={x:690,y:440},espDrag=null;const leido14={};
 function espMueve14(x,y){esp14.x=Math.max(70,Math.min(730,x));esp14.y=Math.max(60,Math.min(450,y));
   allSel('.espClip',e=>{e.setAttribute('cx',esp14.x);e.setAttribute('cy',esp14.y)});allSel('.espMarco',e=>{e.setAttribute('cx',esp14.x);e.setAttribute('cy',esp14.y)});
@@ -76,8 +77,8 @@ DAYS[14]=[
    const a=$('#acts');
    if(!f.reflejo){const e=document.createElement('button');e.className='go';e.textContent='Poner el espejito delante';
      e.onclick=()=>run(async()=>{if(!tieneEspejo14()){await bubble('(Si tuviera un espejo… Juraría que he visto uno en las estanterías.)',3800);return}
-       f.reflejo=1;save();espejoPinta14();e.remove();nar('El espejito, sobre el libro. <i>Muévelo con la mano para ir leyendo.</i>')});a.appendChild(e)}
-   const v=document.createElement('button');v.className='go';v.textContent='Devolver el libro';v.onclick=()=>goScene(1);a.appendChild(v)}},
+       f.reflejo=1;save();espejoPinta14();nar('El espejito, sobre el libro. <i>Muévelo con la mano para ir leyendo.</i>');devolver14()});a.appendChild(e)}
+   devolver14(true)}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
