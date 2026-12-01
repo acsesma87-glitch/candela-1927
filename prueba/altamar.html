@@ -2827,9 +2827,8 @@ DAYS[16]=[
 {svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
  laika:()=>({x:360,act:async()=>{await bubble('Laika olfatea la tumba pequeña y se tumba delante, con el hocico entre las patas. No se mueve.',4200)}}),
  spots:[
-  {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después.',5600);
+  {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después. A sus pies, cera de vela, gruesa: alguien estuvo aquí mucho rato. Y no hace tanto.',8000);
     await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
-  {id:'cera16',tool:'linterna',x:384,y:464,w:30,h:24,act:async()=>{await bubble('Cera de vela, gruesa, a los pies de la tumba. Alguien estuvo aquí mucho rato. Y no hace tanto.',4200)}},
   {id:'juanito16',tool:'mano',x:470,y:390,r:60,once:false,act:async()=>{const f=d16();
     if(f.juanito){await talk('Juanito','Ya le he dicho lo que vi. Y lo que no vi, porque me dormí, que uno ya tiene sus años.');endTalk();return}
     await talk('Juanito','(Levanta el farol.) ¿Quién anda ahí a estas horas? Ah, el sereno. Y compañía. Aquí los vivos vienen poco, hijo.');
@@ -2969,7 +2968,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 217';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 218';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
