@@ -3,29 +3,34 @@ const d18=()=>D(18).flags;
 function boton18(){const f=d18();if(!(f.paco&&f.nota)||$('#btnSigue18'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnSigue18';b.className='go';b.textContent='Seguir a Mateo';
   b.onclick=()=>run(async()=>{narPaso('Salimos a la calle. Al fondo de la Ribera, bajo una farola, un pelo rubio que se aleja.');await sleep(3500);goScene(3)});a.appendChild(b)}
 
-// --- seguir a Mateo: andar mientras no mira; cuando se para y se da la vuelta, quietos… y a oscuras ---
-const FAR18=[[250,560],[170,410,650],[330,610]];
-const S18={run:false,walk:false,mx:300,nx:60,st:'anda',t:0,next:3,last:0};
-function sigue18Pinta(){const bob=S18.st==='anda'?Math.abs(Math.sin(S18.mx/9))*2:0;
-  allSel('.mS',e=>e.style.transform=`translate(${S18.mx}px,${-bob}px)`);
-  allSel('.mSa',e=>e.style.display=S18.st==='mira'?'none':'inline');allSel('.mSm',e=>e.style.display=S18.st==='mira'?'inline':'none');
-  const nb=S18.walk?Math.abs(Math.sin(S18.nx/8))*2:0;allSel('.nS',e=>e.style.transform=`translate(${S18.nx}px,${-nb}px)`)}
-function tramo18(t){const f=d18();f.tramo=t;save();S18.mx=300;S18.nx=60;S18.st='anda';S18.t=0;S18.next=2.2+Math.random()*2;S18.walk=false;
-  allSel('.far18',e=>e.style.display='none');allSel('.far18t'+t,e=>e.style.display='inline');sigue18Pinta()}
-const luz18=x=>FAR18[d18().tramo||0].some(fx=>Math.abs(x-fx)<64);
-async function pillado18(txt){S18.run=false;S18.walk=false;await bubble(txt,3600);if(SC!==DAYS[18][3])return;tramo18(d18().tramo||0);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}
+// --- seguir a Mateo por la calle de la Ribera: la calle avanza con nosotros.
+// Mateo anda; a veces se para a encender un pitillo… y mira atrás. Si nos ve movernos, o quietos bajo una farola (fuera de un portal), nos pilla.
+// Si nos acercamos demasiado, nos oye; si nos quedamos atrás, lo perdemos.
+const M18={W:3300,far:[560,960,1340,1720,2120,2480,2860],por:[760,1380,1560,2160,2650,3000],puerta:3170,cp:[120,1150,2200]};
+const S18={run:false,walk:false,mx:420,nx:120,st:'anda',t:0,next:3,last:0,ps:0,pm:0,cam:0};
+const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)<34);
+function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
+  allSel('.mundo18',e=>e.style.transform=`translate(${-S18.cam}px,0px)`);allSel('.fondo18',e=>e.style.transform=`translate(${-S18.cam*.35}px,0px)`);
+  allSel('.mS18',e=>{e.style.transform=`translate(${S18.mx}px,446px)`;e.classList.toggle('mueve',S18.st==='anda')});
+  allSel('.mS18 .vuelta18',e=>e.style.transform=S18.st==='mira'?'scale(-1,1)':'');
+  allSel('.mS18 .cerilla18',e=>e.style.display=S18.st==='para'?'inline':'none');
+  allSel('.nS18',e=>{e.style.transform=`translate(${S18.nx}px,446px)`;e.classList.toggle('mueve',S18.walk)})}
+function salida18(cp){S18.nx=cp;S18.mx=cp+300;S18.st='anda';S18.t=0;S18.next=2.4+Math.random()*2;S18.walk=false;d18().cp=cp;save();sigue18Pinta()}
+async function pillado18(txt){S18.run=false;S18.walk=false;sigue18Pinta();await bubble(txt,3600);if(SC!==DAYS[18][3])return;
+  salida18(Math.max(...M18.cp.filter(c=>c<=S18.nx)));S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}
 function sigue18(now){if(!S18.run||SC!==DAYS[18][3])return;const dt=Math.min(.05,(now-S18.last)/1000);S18.last=now;S18.t+=dt;
-  if(S18.st==='anda'){S18.mx+=42*dt;if(S18.t>S18.next){S18.st='para';S18.t=0}}
-  else if(S18.st==='para'){if(S18.t>.75){S18.st='mira';S18.t=0;S18.next=1.4+Math.random()*.9}}
-  else if(S18.st==='mira'){if(S18.t>S18.next){S18.st='anda';S18.t=0;S18.next=2.2+Math.random()*2.2}}
-  if(S18.walk)S18.nx+=70*dt;
+  if(S18.st==='anda'){S18.mx+=44*dt;if((S18.pm+=dt)>.5){S18.pm=0;AU.sfx('paso',.35)}if(S18.t>S18.next&&S18.mx<M18.puerta-120){S18.st='para';S18.t=0;AU.sfx('arrastre')}}
+  else if(S18.st==='para'){if(S18.t>1.4){S18.st='mira';S18.t=0;S18.next=1.5+Math.random()*1.1}}
+  else if(S18.st==='mira'){if(S18.t>S18.next){S18.st='anda';S18.t=0;S18.next=2.2+Math.random()*2.6}}
+  if(S18.walk){S18.nx+=72*dt;if((S18.ps+=dt)>.5){S18.ps=0;AU.sfx('paso',.15)}}
+  if(S18.mx>=M18.puerta){S18.mx=M18.puerta}
   sigue18Pinta();
-  if(S18.mx-S18.nx<110){pillado18('<b>Mateo:</b> (Se gira de golpe.) ¿Quién anda ahí? … (Nos pegamos a un portal. Demasiado cerca: se ha escamado. Hay que dejarle sitio.)');return}
-  if(S18.st==='mira'&&(S18.walk||luz18(S18.nx))){pillado18(S18.walk?'<b>Mateo:</b> (Mirando hacia atrás.) ¿Eh? ¿Quién va? … (Nos ha visto moverse. Nos escondemos y esperamos a que vuelva a echar a andar.)':'<b>Mateo:</b> (Mirando hacia atrás.) … (Nos ha visto, plantados bajo la farola. Nos escondemos y esperamos a que vuelva a echar a andar.)');return}
-  if(S18.mx-S18.nx>430){pillado18('(Se nos ha ido demasiado lejos. Aitor: «¡Por aquí, que lo perdemos!». Corremos hasta verle otra vez.)');return}
-  if(S18.mx>=820){const t=(d18().tramo||0)+1;if(t<3){S18.run=false;AU.sfx('clic');tramo18(t);setTimeout(()=>{if(SC===DAYS[18][3]){S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},600);return}
-    S18.run=false;S18.walk=false;d18().sigue=1;save();
-    run(async()=>{narPaso('Mateo dobla la esquina, mira a los lados y llama tres veces a una puerta trasera, a ras de calle. Le abren. Al lado, un rótulo: «Imprenta Ugalde». Esperamos un poco… y bajamos detrás.');await sleep(5500);goScene(4)});return}
+  const gap=S18.mx-S18.nx;
+  if(gap<120){pillado18('<b>Mateo:</b> (Se gira de golpe.) ¿Quién anda ahí? … (Nos ha oído. Demasiado cerca.)');return}
+  if(S18.st==='mira'&&(S18.walk||luz18(S18.nx))){pillado18(S18.walk?'<b>Mateo:</b> (Mira hacia atrás.) ¿Eh? ¿Quién va? … (Nos ha visto moverse.)':'<b>Mateo:</b> (Mira hacia atrás.) … (Nos ha visto, plantados a la luz de la farola.)');return}
+  if(gap>560){pillado18('(Se nos ha ido demasiado lejos. Aitor: «¡Que lo perdemos!».)');return}
+  if(S18.mx>=M18.puerta){S18.run=false;S18.walk=false;sigue18Pinta();d18().sigue=1;save();AU.sfx('toc');
+    run(async()=>{narPaso('Mateo se para ante una puerta, mira a los lados y llama tres veces. Le abren y se cuela dentro. Encima, un rótulo: «Imprenta Ugalde». Esperamos un poco… y bajamos detrás.');await sleep(5500);goScene(4)});return}
   requestAnimationFrame(sigue18)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC!==DAYS[18][3]||!S18.run)return;if(!st.contains(e.target)&&e.target!==st)return;S18.walk=true},true);
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{S18.walk=false}));
@@ -97,8 +102,8 @@ DAYS[18]=[
 
 // ===== La calle de la Ribera: seguir a Mateo =====
 {svg:SVG.calle18,dark:0,tools:['mano'],cartel:'ALTAMAR<br>LA CALLE DE LA RIBERA',
- enter:async()=>{nar('La calle de la Ribera, de noche. Mateo va unas casas por delante, con las manos en los bolsillos. Si nos ve, adiós.<br><br><i>Mantén el dedo en la escena para andar. Suéltalo para pararte.</i>');
-   tramo18(d18().tramo||0);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
+ enter:async()=>{nar('La calle de la Ribera, de noche. Mateo va unas casas por delante, con las manos en los bolsillos. Aitor tapa su farol con la gabardina. Si nos ve, adiós.<br><br><i>Mantén el dedo en la escena para andar. Suéltalo para pararte.</i>');
+   salida18(d18().cp||120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
 {svg:SVG.imprenta18,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',

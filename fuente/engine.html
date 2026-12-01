@@ -225,6 +225,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes ruleta{to{transform:rotate(360deg)}}
 #st .a-cabeza{transform-box:fill-box;transform-origin:30% 100%;animation:cabeza 15s ease-in-out infinite}
 @keyframes cabeza{0%,74%{transform:none}79%,91%{transform:scaleX(-1)}96%,100%{transform:none}}
+#st .an18 .pA,#st .an18 .pB,#st .an18 .bA,#st .an18 .bB{transform-box:fill-box;transform-origin:50% 0}
+#st .an18.mueve .pA,#st .an18.mueve .bB{animation:paso18 .5s ease-in-out infinite alternate}#st .an18.mueve .pB,#st .an18.mueve .bA{animation:paso18 .5s ease-in-out infinite alternate-reverse}@keyframes paso18{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
 #st .a-ola{animation:ola 4s ease-in-out infinite alternate}@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-20px)}}
 #st .a-nube{animation:nube 40s linear infinite}@keyframes nube{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
 #st .a-balanceo{transform-origin:742px 30px;animation:balanceo 7s ease-in-out infinite alternate}@keyframes balanceo{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
@@ -445,6 +447,7 @@ const AU=(()=>{
     golpe(){const t=ctx.currentTime,g=ctx.createGain();g.connect(sfxB);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);const o=osc('sine',90,t,.4,g);o.frequency.exponentialRampToValueAtTime(42,t+.3)},
     cristales(){const t=ctx.currentTime;FX.golpe();const g=ctx.createGain(),f=filt('highpass',3000,.5,sfxB);g.connect(f);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);noise(t,.55,g);
       for(let k=0;k<9;k++){const tt=t+R(0,.35),gg=ctx.createGain();gg.connect(sfxB);gg.gain.setValueAtTime(.05,tt);gg.gain.exponentialRampToValueAtTime(.0005,tt+R(.2,.6));osc('sine',R(2600,6200),tt,.7,gg)}},
+    paso(v=.5){golpeMadera(sfxB,ctx.currentTime,v,R(170,240))},
     toc(){const t=ctx.currentTime;[0,.22,.44].forEach(d=>golpeMadera(sfxB,t+d,1,150))},
     clic(){const t=ctx.currentTime;golpeMadera(sfxB,t,.35,900)},
     arrastre(){const t=ctx.currentTime,g=ctx.createGain(),f=filt('bandpass',700,2,sfxB);g.connect(f);env(g,t,.05,.6,.25,.15);noise(t,.5,g);f.frequency.linearRampToValueAtTime(500,t+.45);golpeMadera(sfxB,t+.47,.6,160)},
@@ -776,7 +779,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 234';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 235';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});

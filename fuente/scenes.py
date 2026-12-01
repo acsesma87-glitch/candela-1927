@@ -2369,37 +2369,85 @@ def nota18():
     return wrap(b)
 SVG['nota18'] = nota18()
 
-# --- la calle: seguir a Mateo sin que nos vea (las farolas cambian en cada tramo) ---
-FAROLAS18 = [[250, 560], [170, 410, 650], [330, 610]]
-MATEO_ANDA = PJ.NF(PJ.mateo_anda); MATEO_MIRA = PJ.NF(PJ.mateo_mira)
+# --- la calle de la Ribera: seguir a Mateo sin que nos vea (la calle avanza con nosotros) ---
+MUNDO18 = 3300
+FAR18 = [560, 960, 1340, 1720, 2120, 2480, 2860]      # farolas (luz hasta ±75)
+POR18 = [760, 1380, 1560, 2160, 2650, 3000]           # portales (escondite: ±34)
+PUERTA18 = 3170
+SIL = '#07080b'; RIM = '#4a4e5a'
+def _pierna(cls, x, larga=80, col=SIL):
+    return f'<g class="{cls}"><path d="M{x} -{larga} V-5" stroke="{col}" stroke-width="10" stroke-linecap="round"/><path d="M{x-3} -4 h13" stroke="{col}" stroke-width="7" stroke-linecap="round"/></g>'
+def _brazo(cls, x, y, col=SIL, extra=''):
+    return f'<g class="{cls}"><path d="M{x} {y} V{y+52}" stroke="{col}" stroke-width="9" stroke-linecap="round"/>{extra}</g>'
+def sil_candela():
+    s = _pierna('pB', -2, 78, '#08090c') + _brazo('bB', -2, -128, '#08090c')
+    s += _pierna('pA', 3, 78)
+    s += f'<path d="M-15 -42 L-11 -132 Q2 -142 13 -132 L16 -42Z" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/>'
+    s += f'<path d="M-6 -136 Q-16 -126 -14 -96 Q-8 -92 -4 -100 Z" fill="#100c0a"/>'  # melena
+    s += f'<circle cx="4" cy="-150" r="12" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M15 -152 l4 4 -4 1" fill="{SIL}"/>'
+    s += f'<ellipse cx="4" cy="-160" rx="19" ry="4" fill="{SIL}" stroke="{RIM}" stroke-width="1.2"/><path d="M-6 -161 Q-6 -175 4 -175 Q15 -175 15 -161Z" fill="{SIL}"/><path d="M-6 -164h21" stroke="#3a1612" stroke-width="2.5"/>'
+    s += _brazo('bA', 6, -128)
+    return s
+def sil_aitor():
+    s = _pierna('pB', -3, 84, '#08090c') + _brazo('bB', -4, -136, '#08090c')
+    s += _pierna('pA', 4, 84)
+    s += f'<path d="M-19 -76 L-15 -142 Q2 -152 17 -142 L21 -76Z" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/>'
+    s += f'<circle cx="4" cy="-160" r="13" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M8 -150 q8 6 10 -2" fill="{SIL}" stroke="{RIM}" stroke-width="1"/>'  # barba
+    s += f'<path d="M-10 -168 h28 v-8 q-14 -6 -28 0z" fill="{SIL}" stroke="{RIM}" stroke-width="1.2"/><path d="M14 -168 l10 2" stroke="{SIL}" stroke-width="3"/>'  # gorra de sereno
+    s += _brazo('bA', 8, -136, SIL, '<rect x="2" y="-84" width="12" height="16" rx="2" fill="#16140f" stroke="#2a2418" stroke-width="1.2"/>')  # farol apagado
+    return s
+def sil_mateo():
+    s = _pierna('pB', -3, 84, '#08090c') + _brazo('bB', -4, -134, '#08090c')
+    s += _pierna('pA', 4, 84)
+    s += f'<path d="M-17 -78 L-14 -140 Q2 -150 16 -140 L18 -78Z" fill="#14161c" stroke="{RIM}" stroke-width="1.5"/>'
+    s += f'<circle cx="4" cy="-158" r="13" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M16 -160 l4 4 -4 1" fill="{SIL}"/>'
+    s += '<path d="M-10 -160 Q-10 -175 4 -174 Q18 -174 18 -163 Q10 -168 2 -165 Q-4 -162 -6 -152Z" fill="#5a4c2a"/>'  # el pelo rubio, apagado por la noche
+    s += _brazo('bA', 8, -134)
+    s += '<g class="cerilla18" style="display:none"><circle cx="20" cy="-148" r="16" fill="url(#warm)"/><circle cx="20" cy="-148" r="2.6" fill="#ffe7a0"/><path d="M8 -134 L18 -146" stroke="#14161c" stroke-width="8" stroke-linecap="round"/></g>'
+    return s
 def calle18():
-    b = '<rect width="800" height="500" fill="#07090e"/>'
-    b += '<path d="M0 60 L120 40 L240 70 L360 30 L470 64 L600 36 L720 58 L800 44 V420 H0Z" fill="#12141a"/>'
-    for x0 in range(0, 800, 120):
-        b += f'<path d="M{x0} 420 V{90+(x0//120)%3*14}" stroke="#0b0c10" stroke-width="3"/>'
-        for wy in (120, 200, 280):
-            lit = (x0//120 + wy//80) % 5 == 0
-            b += f'<rect x="{x0+30}" y="{wy}" width="26" height="40" fill="{"#5a4a2a" if lit else "#191c24"}"/>' + (f'<rect x="{x0+30}" y="{wy}" width="26" height="40" fill="url(#warm)" opacity=".5"/>' if lit else '')
-            b += f'<rect x="{x0+72}" y="{wy}" width="26" height="40" fill="#191c24"/>'
-    for x in (90, 330, 520, 740):  # portales
-        b += f'<rect x="{x-24}" y="330" width="48" height="90" fill="#050608"/><path d="M{x-24} 330 q24 -20 48 0" fill="#050608"/>'
-    b += '<rect y="420" width="800" height="80" fill="#101216"/>' + ''.join(f'<path d="M{x} 420 l-30 80" stroke="#0a0b0e" stroke-width="2"/>' for x in range(0, 860, 46))
-    b += '<path d="M0 420h800" stroke="#1c1e24" stroke-width="3"/>'
-    for t, xs in enumerate(FAROLAS18):
-        g = ''
-        for x in xs:
-            g += f'<ellipse cx="{x}" cy="452" rx="74" ry="16" fill="url(#warm)" opacity=".9"/><ellipse cx="{x}" cy="452" rx="58" ry="10" fill="#ffd28a" opacity=".28"/><rect x="{x-3}" y="190" width="6" height="250" fill="#0c0c0c"/><path d="M{x-12} 186h24l-4 22h-16z" fill="#1e1a14"/><rect x="{x-7}" y="190" width="14" height="14" fill="#ffd28a"/>'
-        b += f'<g class="far18 far18t{t}" style="display:{"inline" if t == 0 else "none"}">{g}</g>'
-    # Mateo (lo mueve el guion): andando o parado mirando atrás
-    b += f'<g class="mS" style="transform:translate(300px,0px)"><g class="mSa">{fig(MATEO_ANDA, 0, 456, .5, who="Mateo «el Rubio»")}</g><g class="mSm" style="display:none">{fig(MATEO_MIRA, 0, 456, .5, True, who="Mateo «el Rubio»")}</g></g>'
-    # nosotros
-    b += f'<g class="nS" style="transform:translate(60px,0px)">{aitor_perfil(-20, 460, .37)}{fig(CAND_PSM, 16, 458, .5, who="Candela")}</g>'
-    # la luz de las farolas, encima de la gente
-    for t, xs in enumerate(FAROLAS18):
-        g = ''.join(f'<circle cx="{x}" cy="230" r="150" fill="url(#warm)" opacity=".55"/>' for x in xs)
-        b += f'<g class="far18 far18t{t}" style="display:{"inline" if t == 0 else "none"}">{g}</g>'
-    b += '<rect width="800" height="500" fill="#05070c" opacity=".25"/><rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(b)
+    import random
+    R = random.Random(18)
+    b = '<rect width="800" height="500" fill="#0b1019"/><circle cx="640" cy="52" r="20" fill="#d8dccc" opacity=".85"/>'
+    b += ''.join(f'<circle cx="{R.randint(0,800)}" cy="{R.randint(5,150)}" r="{R.choice((.7,1,1.2))}" fill="#c8ccd8" opacity="{R.choice((.3,.5,.7))}"/>' for _ in range(40))
+    # tejados lejanos (se mueven más despacio)
+    f = 'M0 260'; x = 0
+    while x < 1800:
+        w = R.randint(60, 140); h = R.randint(95, 150); f += f' L{x} {h} L{x+w*.5:.0f} {h-R.randint(10,30)} L{x+w} {h}'
+        if R.random() < .5: f += f' L{x+w-18} {h} V{h-26} h8 V{h}'
+        x += w
+    b += f'<g class="fondo18"><path d="{f} L1800 260 V320 H0Z" fill="#1a1f29"/></g>'
+    # la calle (se mueve con nosotros)
+    m = ''
+    x = -40
+    while x < MUNDO18 + 60:
+        w = R.randint(220, 320); top = R.randint(130, 185); col = R.choice(('#2a2f3a', '#2e3340', '#262b35', '#30343f'))
+        m += f'<rect x="{x}" y="{top}" width="{w}" height="{430-top}" fill="{col}"/><path d="M{x} {top}h{w}" stroke="#1a1d24" stroke-width="6"/>'
+        for wy in range(top + 40, 360, 78):
+            for wx in range(x + 30, x + w - 40, 70):
+                lit = R.random() < .14
+                m += f'<rect x="{wx}" y="{wy}" width="26" height="42" fill="{"#6a5226" if lit else "#161a22"}"/>' + (f'<rect x="{wx}" y="{wy}" width="26" height="42" fill="url(#warm)" opacity=".45"/>' if lit else '') + f'<path d="M{wx-4} {wy+46}h34" stroke="#1e222a" stroke-width="3"/>'
+        m += f'<path d="M{x+w-6} {top+6} V430" stroke="#20242c" stroke-width="5"/>'
+        x += w
+    for px in POR18:
+        m += f'<path d="M{px-30} 432 V352 Q{px} 322 {px+30} 352 V432Z" fill="#07080b"/><path d="M{px-30} 432 V352 Q{px} 322 {px+30} 352 V432" stroke="#3a3e48" stroke-width="3" fill="none"/>'
+    # la imprenta, al final
+    m += f'<rect x="{PUERTA18-40}" y="350" width="80" height="82" fill="#1a120c"/><rect x="{PUERTA18-34}" y="356" width="68" height="76" fill="#0a0706"/><rect x="{PUERTA18-70}" y="300" width="140" height="30" fill="#2a2016"/><text x="{PUERTA18}" y="320" text-anchor="middle" font-family="Georgia" font-size="13" fill="#8a7a5a" letter-spacing="2">IMPRENTA UGALDE</text>'
+    # acera y adoquines
+    m += f'<rect x="-60" y="430" width="{MUNDO18+160}" height="14" fill="#2a2e36"/><rect x="-60" y="444" width="{MUNDO18+160}" height="60" fill="url(#adoq18)"/>'
+    for fx in FAR18:
+        m += f'<ellipse cx="{fx}" cy="448" rx="80" ry="16" fill="url(#warm)" opacity=".9"/><ellipse cx="{fx}" cy="448" rx="60" ry="9" fill="#ffd28a" opacity=".22"/>'
+        m += f'<rect x="{fx-3}" y="190" width="6" height="250" fill="#08090b"/><path d="M{fx-12} 186h24l-4 22h-16z" fill="#1e1a14"/><rect x="{fx-7}" y="190" width="14" height="14" fill="#ffd28a"/><path d="M{fx-10} 438h20" stroke="#08090b" stroke-width="6"/>'
+    # Mateo y nosotros
+    m += f'<g class="mS18 an18" style="transform:translate(420px,446px)"><g class="vuelta18">{sil_mateo()}</g></g>'
+    m += f'<g class="nS18 an18" style="transform:translate(120px,446px)"><g transform="translate(-40 0)">{sil_aitor()}</g>{sil_candela()}</g>'
+    # la luz de las farolas, por encima
+    for fx in FAR18:
+        m += f'<circle cx="{fx}" cy="200" r="160" fill="url(#warm)" opacity=".5"/>'
+    b += f'<g class="mundo18">{m}</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    extra = '<pattern id="adoq18" width="34" height="14" patternUnits="userSpaceOnUse"><rect width="34" height="14" fill="#1c2028"/><path d="M1 13 Q8 3 16 13 M18 6 Q25 -3 33 6" stroke="#2c313b" stroke-width="2" fill="none"/></pattern>'
+    return wrap(b, extra)
 SVG['calle18'] = calle18()
 
 # --- la imprenta clandestina, en el sótano de la Imprenta Ugalde ---
