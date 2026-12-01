@@ -3,15 +3,17 @@ const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
 function cajaPinta14(){const c=!!d14().cajaCerrada;allSel('.cajaAb',g=>g.style.display=c?'none':'');allSel('.cajaCe',g=>g.style.display=c?'':'none')}
 function devolver14(sumar){const a=$('#acts');const v=document.createElement('button');v.className='go';v.textContent='Devolver el libro';v.onclick=()=>goScene(1);a.appendChild(v)}
-let esp14={x:690,y:440},espDrag=null;const leido14={};
-function espMueve14(x,y){esp14.x=Math.max(70,Math.min(730,x));esp14.y=Math.max(60,Math.min(450,y));
-  allSel('.espClip',e=>{e.setAttribute('cx',esp14.x);e.setAttribute('cy',esp14.y)});allSel('.espMarco',e=>{e.setAttribute('cx',esp14.x);e.setAttribute('cy',esp14.y)});
-  allSel('.espMango',e=>{e.setAttribute('x',esp14.x-6);e.setAttribute('y',esp14.y+34)});allSel('.espBrillo',e=>e.setAttribute('d',`M${esp14.x-40} ${esp14.y-16} l30 -8`));lee14()}
-// lo que se va leyendo de cada renglón: cuando el espejo ha pasado por casi todo el renglón, se ha leído
-function lee14(){if(SC.svg!==SVG.libro14)return;base.querySelectorAll('.r14').forEach(g=>{const k=+g.dataset.k,bb=g.getBBox();
-  if(Math.abs(esp14.y-(bb.y+bb.height/2))>14)return;const c=leido14[k]=leido14[k]||new Set();
-  for(let x=Math.ceil(bb.x/8)*8;x<=bb.x+bb.width;x+=8)if(Math.abs(x-esp14.x)<52)c.add(x);
-  const tot=Math.floor(bb.width/8)+1;if(c.size>=tot*.85&&!c.ok){c.ok=1;run(()=>renglon14(k))}})}
+let esp14={x:700,y:438},espDrag=null;const leido14={};const EW=96,EH=56;
+// el espejo de pie: su borde izquierdo (x) es la línea del espejo; dentro se ve, dado la vuelta, lo que tiene a su izquierda
+function espMueve14(x,y){esp14.x=Math.max(110,Math.min(700,x));esp14.y=Math.max(70,Math.min(440,y));const X=esp14.x,Y=esp14.y-EH/2;
+  allSel('.espClip',e=>{e.setAttribute('x',X);e.setAttribute('y',Y)});allSel('.espMarco',e=>{e.setAttribute('x',X);e.setAttribute('y',Y)});
+  allSel('.espPie',e=>{e.setAttribute('x',X-6);e.setAttribute('y',Y+EH)});allSel('.espBrillo',e=>e.setAttribute('d',`M${X+60} ${Y+4} l-30 48`));
+  allSel('.espRef',e=>e.setAttribute('transform',`translate(${2*X-800} 0)`));lee14()}
+// un renglón se ha leído cuando, moviendo el espejo, se ha reflejado casi entero
+function lee14(){if(SC.svg!==SVG.libro14)return;const X=esp14.x;base.querySelectorAll('.r14').forEach(g=>{const k=+g.dataset.k,bb=g.getBBox();
+  const yc=bb.y+bb.height/2;if(Math.abs(esp14.y-yc)>12)return;const x0=800-(bb.x+bb.width),x1=800-bb.x; // dónde está escrito (en letra de espejo)
+  const c=leido14[k]=leido14[k]||new Set();for(let x=Math.ceil(x0/8)*8;x<=x1;x+=8)if(x<=X&&x>=X-EW)c.add(x);
+  const tot=Math.floor((x1-x0)/8)+1;if(c.size>=tot*.85&&!c.ok){c.ok=1;run(()=>renglon14(k))}})}
 async function renglon14(k){
   if(k===4){await bubble('«30-XI · 2:10 · I. Arrieta · collar de perlas y pendientes · resguardo nº 417.» Íñigo dijo la verdad.',5000);
     await pista('resguardo14','El libro de Zubeldia','En el libro de la casa de empeños, escrito al revés y leído con un espejito: «30-XI · 2:10 · I. Arrieta · collar de perlas y pendientes · resguardo nº 417 · 4.000 pts».')}
@@ -20,7 +22,7 @@ async function renglon14(k){
     await pista('olasoLib14','Olaso también empeña','En el libro de Zubeldia: «28-XI · 18:15 · E. Olaso · gemelos de oro · 150 pts». Olaso andaba mal de dinero dos días antes de la muerte.')}
   else if(k===3)await bubble('«29-XI · 21:00 · DEPÓSITO · D. J. Arrieta · sobre lacrado · no entregar sino a quien él diga.» La víspera. Don Julián sabía algo.',5200)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.libro14||!d14().reflejo||busy||tool!=='mano')return;if(!st.contains(e.target)&&e.target!==st)return;
-  const[x,y]=rel(e);espDrag=[x-esp14.x,y-esp14.y];if(Math.hypot(espDrag[0],espDrag[1])>110){espDrag=[0,0];espMueve14(x,y)}e.stopPropagation()},true);
+  const[x,y]=rel(e);espDrag=[x-esp14.x,y-esp14.y];if(Math.hypot(espDrag[0]-EW/2,espDrag[1])>120){espDrag=[EW/2,0];espMueve14(x-EW/2,y)}e.stopPropagation()},true);
 document.addEventListener('pointermove',e=>{if(!espDrag)return;const[x,y]=rel(e);espMueve14(x-espDrag[0],y-espDrag[1])});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{espDrag=null}));
 function espejoPinta14(){if(tieneEspejo14())allSel('.espejoEst',g=>g.style.display='none');
@@ -73,11 +75,11 @@ DAYS[14]=[
 // ===== El libro de Zubeldia =====
 {svg:SVG.libro14,pre:()=>espejoPinta14(),dark:0,tools:['mano'],
  enter:async()=>{espejoPinta14();const f=d14();
-   nar(f.reflejo?'El espejito, sobre el libro. <i>Muévelo con la mano para ir leyendo.</i>':'El libro de registro de Zubeldia, con su letra diminuta y apretada… escrita al revés.');
+   nar(f.reflejo?'El espejito, de pie sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>':'El libro de registro de Zubeldia, con su letra diminuta y apretada… escrita al revés.');
    const a=$('#acts');
    if(!f.reflejo){const e=document.createElement('button');e.className='go';e.textContent='Poner el espejito delante';
      e.onclick=()=>run(async()=>{if(!tieneEspejo14()){await bubble('(Si tuviera un espejo… Juraría que he visto uno en las estanterías.)',3800);return}
-       f.reflejo=1;save();espejoPinta14();nar('El espejito, sobre el libro. <i>Muévelo con la mano para ir leyendo.</i>');devolver14()});a.appendChild(e)}
+       f.reflejo=1;save();espejoPinta14();nar('El espejito, de pie sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>');devolver14()});a.appendChild(e)}
    devolver14(true)}},
 
 // ===== Esa noche =====

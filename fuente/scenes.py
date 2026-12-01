@@ -2037,15 +2037,17 @@ def libro14():
         g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
         g += f'<text x="130" y="{y+12}" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text>'
     b += g + '</g>'
-    # el espejito: se mueve con la mano; dentro se ve, del derecho, justo lo que tiene debajo
-    b += '<defs><clipPath id="espC"><ellipse class="espClip" cx="690" cy="440" rx="62" ry="34"/></clipPath></defs>'
-    b += '<g class="reflejo" style="display:none"><g clip-path="url(#espC)"><rect width="800" height="500" fill="#dfe6e8"/>'
+    # el espejito, puesto de pie sobre el libro: en él se ve reflejado (dado la vuelta) lo que queda a su izquierda,
+    # así que la letra de espejo se lee del derecho. La imagen reflejada es el libro desplazado 2·x-800.
+    b += '<defs><clipPath id="espC"><rect class="espClip" x="700" y="410" width="96" height="56"/></clipPath></defs>'
+    b += '<g class="reflejo" style="display:none"><g clip-path="url(#espC)"><rect width="800" height="500" fill="#cfd6d8"/><g class="espRef" transform="translate(600 0)">'
+    b += ''.join(f'<path d="M110 {y} H690" stroke="#aab4b8" stroke-width="1"/>' for y in range(120, 440, 52))
     for k, (fe, h, n, o, p) in enumerate(LIBRO14):
         y = 110 + k*52
-        b += f'<g class="r14" data-k="{k}"><text x="680" y="{y}" text-anchor="end" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
-        b += f'<text x="670" y="{y+12}" text-anchor="end" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text></g>'
-    b += '<path class="espBrillo" d="M650 424 l30 -8" stroke="#fff" stroke-width="3" opacity=".6"/></g>'
-    b += '<ellipse class="espMarco" cx="690" cy="440" rx="62" ry="34" fill="none" stroke="#8a6a3a" stroke-width="7"/><rect class="espMango" x="684" y="474" width="12" height="26" rx="3" fill="#8a6a3a"/></g>'
+        b += f'<g class="r14" data-k="{k}"><text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
+        b += f'<text x="130" y="{y+12}" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text></g>'
+    b += '</g><rect width="800" height="500" fill="#9ab8c8" opacity=".18"/><path class="espBrillo" d="M760 414 l-30 48" stroke="#fff" stroke-width="5" opacity=".35"/></g>'
+    b += '<rect class="espMarco" x="700" y="410" width="96" height="56" fill="none" stroke="#8a6a3a" stroke-width="6" rx="3"/><rect class="espPie" x="694" y="466" width="108" height="6" rx="2" fill="#6a4a24"/></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .35, [(400,250,360,260,1)], [(400,-40,420,'warm',.3,0)], tono=.05))
 SVG['libro14'] = libro14()
