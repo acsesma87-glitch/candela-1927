@@ -2249,7 +2249,7 @@ def cripta16():  # el camposanto junto al acantilado, en siluetas, de noche
         b+=lap(*a)
     # la tumba pequeña, delante, con la inscripción iluminada por los faroles
     b+='<path d="M330 470 V420 Q360 396 390 420 V470Z" fill="#2a2a30"/><path d="M330 420 Q360 396 390 420" stroke="#6a6a72" stroke-width="2" fill="none"/>'
-    b+='<text x="360" y="434" text-anchor="middle" font-family="Georgia" font-size="5.6" fill="#d8ccb0">JULIÁN</text><text x="360" y="442" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">ARRIETA ECHEVERRÍA</text><text x="360" y="451" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">30-XI-1907</text><text x="360" y="459" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="4.6" fill="#d8ccb0">Un día de vida</text>'
+    b+='<text x="360" y="434" text-anchor="middle" font-family="Georgia" font-size="5.6" fill="#d8ccb0">IGNACIO</text><text x="360" y="442" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">ARRIETA ECHEVERRÍA</text><text x="360" y="451" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">30-XI-1907</text><text x="360" y="459" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="4.6" fill="#d8ccb0">Un día de vida</text>'
     b+='<g><path d="M378 470 q2 -8 8 -6 q6 0 6 6z" fill="#e8e0c8"/><path d="M384 464 v-8" stroke="#e8e0c8" stroke-width="4"/></g>'
     b+='<path d="M340 470 q-4 -12 2 -18 M350 470 q2 -14 -4 -18" stroke="#3a2a20" stroke-width="1.6" fill="none"/>'
     # los resplandores de los faroles y de la luna sobre la escena

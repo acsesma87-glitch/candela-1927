@@ -73,8 +73,8 @@ DAYS[16]=[
 {svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
  laika:()=>({x:360,act:async()=>{await bubble('Laika olfatea la tumba pequeña y se tumba delante, con el hocico entre las patas. No se mueve.',4200)}}),
  spots:[
-  {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Julián Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor. Murió un 30 de noviembre. Como su padre, veinte años después.',5600);
-    await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Julián Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
+  {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después.',5600);
+    await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
   {id:'cera16',tool:'linterna',x:384,y:464,w:30,h:24,act:async()=>{await bubble('Cera de vela, gruesa, a los pies de la tumba. Alguien estuvo aquí mucho rato. Y no hace tanto.',4200)}},
   {id:'juanito16',tool:'mano',x:470,y:390,r:60,once:false,act:async()=>{const f=d16();
     if(f.juanito){await talk('Juanito','Ya le he dicho lo que vi. Y lo que no vi, porque me dormí, que uno ya tiene sus años.');endTalk();return}
