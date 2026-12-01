@@ -2283,28 +2283,41 @@ SVG['periodico17'] = diario('Sábado, 17 de diciembre de 1927', 'ROBO EN EL DISP
 def nicho17():
     import random as r; r.seed(17)
     b = '<rect width="800" height="500" fill="#1c1c20"/>'
-    # la pared de nichos
-    for row in range(3):
-        for col in range(5):
-            x = 40 + col*150; y = 30 + row*120
-            if (row, col) == (1, 2): continue
-            b += f'<rect x="{x}" y="{y}" width="130" height="100" fill="#2e2e32" stroke="#16161a" stroke-width="4"/><text x="{x+65}" y="{y+56}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#5a5a5e">{r.choice(["R. I. P.","D. E. P.","FAM. ARRIETA","ECHEVERRÍA"])}</text>'
-    b += '<rect x="340" y="150" width="130" height="100" fill="#08080a"/>'  # el nicho abierto
-    b += '<rect y="390" width="800" height="110" fill="#26262a"/>'
-    # el ataúd sacado sobre unos caballetes, con la tapa apartada
-    b += '<path d="M150 470 l20 -70 M210 470 l-20 -70 M590 470 l20 -70 M650 470 l-20 -70" stroke="#3a2a1a" stroke-width="8"/>'
-    b += '<path d="M120 400 L700 400 L680 350 L140 350Z" fill="#3a2614" stroke="#1a1008" stroke-width="3"/><path d="M150 356 L670 356 L660 344 L160 344Z" fill="#e8e0d0" opacity=".85"/>'
-    b += '<path d="M700 420 L760 300 L790 310 L730 430Z" fill="#4a3018" stroke="#1a1008" stroke-width="3"/>'
-    # el cuerpo de Julián, de perfil, tendido (cabeza a la izquierda)
-    b += '<path d="M230 346 Q400 320 640 338 L640 352 Q420 356 230 356Z" fill="#1e2026"/>'  # el traje
-    b += '<path d="M640 340 l24 -6 l2 14 l-24 4z" fill="#0c0c0e"/>'  # los zapatos
-    b += '<ellipse cx="196" cy="340" rx="34" ry="22" fill="#c8c4ba"/><path d="M166 330 Q180 312 210 318 Q226 322 228 334 Q210 326 190 330Z" fill="#7a7a7a"/>'  # cabeza y pelo canoso
-    b += '<path d="M178 350 q-8 -4 -6 -12" stroke="#9a968c" stroke-width="2" fill="none"/>'  # nariz/barbilla
-    b += '<ellipse cx="212" cy="334" rx="7" ry="9" fill="#b8b4aa" stroke="#9a968c" stroke-width="1.2"/>'  # la oreja
-    b += '<circle cx="222" cy="330" r="1.4" fill="#7a2a2a"/>'  # el pinchazo, detrás de la oreja
-    b += '<path d="M178 326 l10 -3 M182 330 l8 -2" stroke="#8a867c" stroke-width="1.4"/>'  # herida en la frente, sin sangre
-    b += '<path d="M330 352 q20 8 36 4 l4 8 q-18 6 -40 -2z" fill="#c8c4ba"/><path d="M346 360 l6 0 M352 362 l6 0 M358 362 l6 -1" stroke="#5a6a8a" stroke-width="2.4"/>'  # la mano, con las uñas azuladas
-    b += '<path d="M336 356 l12 4" stroke="#8a867c" stroke-width="1.4"/>'  # rozadura en la mano, sin sangre
+    # la pared de nichos, al fondo
+    for row in range(2):
+        for col in range(6):
+            x = 20 + col*130; y = 20 + row*100
+            if (row, col) == (1, 3): continue
+            b += f'<rect x="{x}" y="{y}" width="116" height="86" fill="#2e2e32" stroke="#16161a" stroke-width="4"/><text x="{x+58}" y="{y+48}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#5a5a5e">{r.choice(["R. I. P.","D. E. P.","FAM. ARRIETA","ECHEVERRÍA","LASA","GOÑI"])}</text>'
+    b += '<rect x="410" y="120" width="116" height="86" fill="#060608"/>'  # el nicho abierto
+    # la lápida de Julián, quitada y apoyada en el suelo
+    b += '<g transform="rotate(-6 660 270)"><rect x="590" y="214" width="140" height="96" fill="#5a5a5e" stroke="#2a2a2e" stroke-width="4"/><text x="660" y="246" text-anchor="middle" font-family="Georgia" font-size="13" fill="#1a1a1e">JULIÁN ARRIETA</text><text x="660" y="264" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1e">1871 · 1927</text><text x="660" y="286" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="9" fill="#1a1a1e">Tu esposa y tus hijos no te olvidan</text></g>'
+    b += '<rect y="300" width="800" height="200" fill="#26262a"/>'
+    # el ataúd, grande, en primer plano, sin tapa
+    b += '<path d="M40 470 L60 330 L760 320 L780 460Z" fill="#3a2614" stroke="#120a04" stroke-width="4"/><path d="M72 452 L86 344 L736 336 L752 444Z" fill="#e8e2d4"/><path d="M86 344 L736 336" stroke="#c8bfae" stroke-width="3"/>'
+    # la almohada
+    b += '<path d="M96 380 Q100 356 150 356 L250 360 Q262 380 250 404 L150 410 Q100 410 96 380Z" fill="#f2ede2" stroke="#c8bfae" stroke-width="2"/>'
+    # el cuerpo: traje oscuro con solapas, camisa y corbata
+    b += '<path d="M232 352 Q300 326 430 328 Q570 332 694 344 L702 410 Q570 422 430 420 Q300 418 232 404Z" fill="#1e2026"/>'
+    b += '<path d="M236 362 L300 352 L262 380 L300 404 L236 396Z" fill="#e8e4dc"/><path d="M262 378 L320 374" stroke="#3a1a1a" stroke-width="6"/>'
+    b += '<path d="M300 350 L340 366 L300 404" stroke="#2a2c34" stroke-width="5" fill="none"/>'
+    b += '<path d="M694 350 L738 342 L746 368 L702 376Z M698 384 L744 382 L746 404 L702 408Z" fill="#0c0c0e"/>'
+    # la cabeza, de perfil y boca arriba: la cara mirando al techo
+    b += '<path d="M206 366 L240 362 L240 396 L206 400Z" fill="#a8a49a"/>'
+    b += '<path d="M120 372 Q122 344 150 340 Q172 336 188 340 L204 326 Q212 330 210 342 Q218 348 220 356 Q230 362 232 374 Q228 394 206 402 Q170 412 140 402 Q118 392 120 372Z" fill="#c4c0b6" stroke="#8a867c" stroke-width="1.5"/>'
+    b += '<path d="M120 372 Q118 392 140 402 Q160 410 178 408 Q150 398 140 380 Q132 366 136 352 Q124 356 120 372Z" fill="#7a7672"/>'  # pelo canoso, por detrás
+    b += '<path d="M176 346 q8 -3 14 1" stroke="#5a5650" stroke-width="2" fill="none"/>'  # el ojo, cerrado
+    b += '<path d="M204 346 q8 2 14 -2" stroke="#7a7a80" stroke-width="5" fill="none" stroke-linecap="round"/>'  # el bigote
+    b += '<path d="M216 356 q6 2 10 6" stroke="#5a6a8a" stroke-width="2.6" fill="none"/>'  # los labios, azulados
+    b += '<ellipse cx="168" cy="378" rx="9" ry="12" fill="#b4b0a6" stroke="#8a867c" stroke-width="1.5"/><path d="M165 372 q5 4 3 11" stroke="#8a867c" stroke-width="1.3" fill="none"/>'  # la oreja
+    b += '<circle cx="152" cy="390" r="2" fill="#7a2a2a"/>'  # el pinchazo, detrás de la oreja
+    b += '<path d="M148 344 l14 -4 M150 350 l10 -3" stroke="#8a867c" stroke-width="2"/>'  # herida en la frente, sin sangre
+    # las manos cruzadas sobre el pecho, dedos, uñas azuladas y un arañazo sin sangre
+    b += '<path d="M380 342 Q400 332 428 340 L440 348 Q432 358 410 360 Q390 360 380 342Z" fill="#c4c0b6" stroke="#8a867c" stroke-width="1.2"/>'
+    b += '<path d="M396 358 Q420 350 446 360 L456 370 Q446 378 424 376 Q404 374 396 358Z" fill="#bcb8ae" stroke="#8a867c" stroke-width="1.2"/>'
+    b += '<path d="M428 340 l12 2 M430 345 l12 3 M446 360 l11 3 M444 366 l12 3" stroke="#a8a49a" stroke-width="3" stroke-linecap="round"/>'
+    b += '<path d="M439 342 l3 1 M441 348 l3 1 M456 363 l3 1 M455 369 l3 1" stroke="#4a5a8a" stroke-width="3"/>'
+    b += '<path d="M388 346 l18 -4" stroke="#8a867c" stroke-width="1.6"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .93, [], [], tono=.15))
 SVG['nicho17'] = nicho17()
