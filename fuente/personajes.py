@@ -388,3 +388,11 @@ def lola_espalda(L):  # de espaldas, mirándose al espejo y empolvándose
     s+='<path d="M-14 -116 Q-16 -140 0 -140 Q16 -140 14 -116 Q8 -110 0 -110 Q-8 -110 -14 -116Z" fill="#0c0808"/>'  # la melena, por detrás
     s+='<path d="M8 -134 q8 -14 18 -14 q-8 6 -12 16z" fill="#c8505a"/><circle cx="8" cy="-132" r="2.5" fill="#c9a24a"/>'
     return s
+
+# ---- Día 16: el sepulturero ----
+def sepulturero(L):  # viejo, encorvado, con boina y un farol
+    s=depie('#3a3630')(L)
+    s+='<path d="M-11 -136 Q-6 -146 6 -146 Q18 -145 18 -136 Q4 -140 -11 -136Z" fill="#1e1e22"/><circle cx="4" cy="-146" r="2" fill="#1e1e22"/>'
+    s+='<path d="M-6 -120 q-2 8 4 12 M12 -118 q2 6 -4 10" stroke="#cfcac0" stroke-width="2.5" fill="none"/>'
+    s+='<path d="M36 -73 v10" stroke="#111" stroke-width="2"/><rect x="29" y="-63" width="14" height="18" rx="2" fill="#ffe3a0" stroke="#222" stroke-width="2"/>'
+    return s

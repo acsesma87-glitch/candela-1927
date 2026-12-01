@@ -2150,3 +2150,99 @@ def cuco15():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(400,250,420,300,1)], [(330,200,320,'warm',.25,0)], tono=.06))
 SVG['cuco15'] = cuco15()
+
+# ======================= DÍA 16: LA CONSERVERA Y LA CRIPTA =======================
+G_LATA = f'<g fill="none" stroke="{ink}" stroke-width="5"><ellipse cx="130" cy="24" rx="44" ry="10"/><path d="M86 24 V82 M174 24 V82"/><path d="M86 82 Q130 102 174 82"/><path d="M98 50 h64" stroke-width="3"/></g>'
+G_CIPRES = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M80 96 Q70 50 84 14 Q98 50 88 96Z"/><path d="M150 96 V40 h40 V96"/><path d="M162 56 h16 M170 48 v20"/></g>'
+SVG['periodico16'] = diario('Viernes, 16 de diciembre de 1927', 'LA CONSERVERA ARRIETA VUELVE AL TRABAJO',
+  'Doña Leonor, al frente', G_LATA,
+  ['La viuda de Don Julián Arrieta ha tomado','las riendas de la fábrica. «Las obreras','tienen que comer», declaró, de riguroso','luto. Los envíos a Francia, por ahora,','quedan suspendidos.'],
+  'Un sepulturero con memoria', G_CIPRES,
+  ['El viejo Juanito, sepulturero de Altamar','desde hace cuarenta años, asegura conocer','«todas las visitas del cementerio, de día','y de noche». El camposanto se asoma a las','rocas del faro.'],
+  [('CONSERVAS ARRIETA', ['Bonito del Norte. Calidad superior.']),
+   ('MARMOLERÍA GOÑI', ['Lápidas y cruces. Encargos rápidos.'])],
+  'ECOS DEL BARRIO',
+  ['Doña Leonor no falta un día al cementerio.','Hay quien lo llama devoción. Hay quien','lo llama remordimiento. En Altamar, a todo','se le pone nombre.'],
+  'Niebla por la mañana. Pleamar a las 2:10.')
+
+LATAS16 = 12
+def oficina16():
+    b = '<rect width="800" height="500" fill="#1e160e"/><rect width="800" height="320" fill="url(#plkC)"/>'
+    b += '<rect x="560" y="60" width="180" height="150" fill="#3a4450" opacity=".7"/><path d="M650 60v150M560 135h180" stroke="#3a2e22" stroke-width="6"/>'
+    b += '<rect y="0" width="800" height="18" fill="#120a05"/>'
+    # el retrato: Leonor joven con un bebé
+    b += '<g transform="rotate(-2 470 110)"><rect x="430" y="60" width="80" height="100" fill="#3a2614"/><rect x="438" y="68" width="64" height="76" fill="#b8ac94"/><circle cx="462" cy="92" r="10" fill="#6a5a48"/><path d="M450 104 q12 -6 24 0 v40 h-24z" fill="#4a3c30"/><ellipse cx="478" cy="114" rx="10" ry="7" fill="#e8e0d0"/><circle cx="484" cy="110" r="5" fill="#d8c8b0"/><rect x="438" y="146" width="64" height="10" fill="#2a1a0c"/><text x="470" y="154" text-anchor="middle" font-family="Georgia" font-size="6" fill="#c8b890">30-XI-1907</text></g>'
+    # el calendario de mareas
+    b += '<g transform="rotate(2 330 110)"><rect x="280" y="56" width="110" height="110" fill="#e2d6b4"/><text x="335" y="70" text-anchor="middle" font-family="Georgia" font-size="8" fill="#3a2a14">MAREAS · DICIEMBRE</text>'
+    for k in range(1, 22):
+        x = 288 + ((k-1) % 7)*14; y = 84 + ((k-1)//7)*16
+        b += f'<text x="{x}" y="{y}" font-family="Georgia" font-size="7" fill="#3a2a14">{k}</text>'
+    b += '<circle cx="360" cy="81" r="6" fill="none" stroke="#a01a14" stroke-width="1.2"/><text x="290" y="150" font-family="Georgia" font-size="6" fill="#a01a14">○ zarpa la Esperanza</text></g>'
+    # la estantería con las latas de muestra
+    b += '<rect x="40" y="70" width="200" height="200" fill="#24180e"/>' + ''.join(f'<rect x="40" y="{y}" width="200" height="6" fill="#4a3018"/>' for y in (130, 196, 262))
+    for i in range(LATAS16):
+        x = 58 + (i % 4)*48; y = 92 + (i//4)*66
+        b += f'<g class="lata16" data-i="{i}"><rect x="{x}" y="{y}" width="30" height="38" rx="2" fill="#8a9298"/><rect x="{x}" y="{y+10}" width="30" height="18" fill="#a02a20"/><text x="{x+15}" y="{y+22}" text-anchor="middle" font-family="Georgia" font-size="5" fill="#e8dcc0">BONITO</text><ellipse cx="{x+15}" cy="{y}" rx="15" ry="3" fill="#b8c0c4"/></g>'
+    b += '<text x="140" y="290" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c8b890">MUESTRAS · BONITO DEL NORTE</text>'
+    # la mesa con el libro de envíos
+    b += '<rect x="300" y="320" width="460" height="20" fill="#6a4a2a"/><rect x="310" y="340" width="16" height="140" fill="#4a3018"/><rect x="734" y="340" width="16" height="140" fill="#4a3018"/>'
+    b += '<g transform="rotate(4 560 306)"><rect x="500" y="286" width="120" height="38" fill="#1e2a3a"/><rect x="504" y="290" width="112" height="30" fill="#e8dcc0"/></g>'
+    b += '<path d="M680 320v-30h4v30M668 290h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="682" cy="290" r="60" fill="url(#warm)" opacity=".6"/>'
+    b += '<rect y="482" width="800" height="18" fill="#22180e"/>'
+    b += aitor_quieto(470, 494, .62)
+    b += fig(CAND_PSM, 260, 488, 1.3/1.6, who='Candela')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .55, [(682,300,250,210,1),(140,180,200,170,.9),(400,110,200,100,.8)], [(682,288,190,'warm',.45,0)], tono=.12))
+SVG['oficina16'] = oficina16()
+
+RUEDA_EXT = ['BILBAO', 'LEKEITIO', 'GETARIA', 'BAYONA', 'SAN JUAN', 'BIARRITZ', 'ENTREGA A M.', 'PASAIA']
+RUEDA_INT = ['✶◆✶', '◆◆✶', '✶✶◆', '◆✶◆', '✶✶✶', '◆◆◆', '✶◆◆', '◆✶✶']
+def rueda16():
+    b = '<rect width="800" height="500" fill="#2a1c10"/>' + ''.join(f'<path d="M0 {y}q400 6 800 0" stroke="#24180e" stroke-width="2" fill="none"/>' for y in range(0, 500, 24))
+    cx, cy = 330, 250
+    b += f'<circle cx="{cx}" cy="{cy}" r="210" fill="#000" opacity=".4" transform="translate(6 8)"/><circle cx="{cx}" cy="{cy}" r="210" fill="#b8963e" stroke="#5a4018" stroke-width="4"/><circle cx="{cx}" cy="{cy}" r="200" fill="#c8a64e"/>'
+    for k, n in enumerate(RUEDA_EXT):
+        a = k*45 - 90
+        b += f'<path d="M{cx} {cy} L{cx+200*math.cos(math.radians(a-22.5)):.1f} {cy+200*math.sin(math.radians(a-22.5)):.1f}" stroke="#7a5a24" stroke-width="2"/>'
+        b += f'<text transform="translate({cx+168*math.cos(math.radians(a)):.1f} {cy+168*math.sin(math.radians(a)):.1f}) rotate({a+90})" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#3a2410">{n}</text>'
+    b += f'<g class="disco16" style="transform-origin:{cx}px {cy}px;transition:transform .4s"><circle cx="{cx}" cy="{cy}" r="138" fill="#a8823e" stroke="#5a4018" stroke-width="3"/>'
+    for k, s in enumerate(RUEDA_INT):
+        a = k*45 - 90
+        b += f'<path d="M{cx} {cy} L{cx+138*math.cos(math.radians(a-22.5)):.1f} {cy+138*math.sin(math.radians(a-22.5)):.1f}" stroke="#6a4a1a" stroke-width="1.5"/>'
+        b += f'<text transform="translate({cx+108*math.cos(math.radians(a)):.1f} {cy+108*math.sin(math.radians(a)):.1f}) rotate({a+90})" text-anchor="middle" font-family="Georgia" font-size="18" fill="#2a1a0a">{s}</text>'
+        b += f'<text transform="translate({cx+74*math.cos(math.radians(a)):.1f} {cy+74*math.sin(math.radians(a)):.1f}) rotate({a+90})" text-anchor="middle" font-family="Georgia" font-size="12" fill="#4a3010">{k+1}</text>'
+    b += f'</g><circle cx="{cx}" cy="{cy}" r="46" fill="#8a6a2e" stroke="#5a4018" stroke-width="3"/><text x="{cx}" y="{cy-6}" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="8.5" fill="#efe2b8">el día que</text><text x="{cx}" y="{cy+6}" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="8.5" fill="#efe2b8">zarpa la</text><text x="{cx}" y="{cy+18}" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="8.5" fill="#efe2b8">Esperanza</text>'
+    b += f'<path d="M{cx} {cy-214} l-9 -16 h18z" fill="#a01a14"/>'
+    # el libro de envíos al lado
+    b += '<g transform="rotate(3 650 250)"><rect x="560" y="150" width="190" height="200" fill="#e8dcc0"/><text x="655" y="176" text-anchor="middle" font-family="Georgia" font-size="12" fill="#2a1d10">ENVÍOS</text>'
+    for k, t in enumerate(['12-XI  ✶◆✶  40', '19-XI  ◆◆✶  38', '26-XI  ✶✶◆  44', '30-XI  ◆✶◆  —']):
+        b += f'<text x="580" y="{214+k*34}" font-family="Georgia" font-size="16" fill="#2a1d10">{t}</text>'
+    b += '</g><rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(400,250,440,300,1)], [(330,200,320,'warm',.25,0)], tono=.06))
+SVG['rueda16'] = rueda16()
+
+def cripta16():
+    b = '<rect width="800" height="500" fill="#1a1a1e"/>'
+    import random as r; r.seed(16)
+    for y in range(0, 420, 28):
+        o = (y//28) % 2*40
+        for x in range(-40+o, 800, 80):
+            b += f'<rect x="{x+2}" y="{y+2}" width="76" height="24" rx="2" fill="{r.choice(["#2a2a2e","#26262a","#2e2e32"])}"/>'
+    b += '<path d="M300 420 V180 Q400 80 500 180 V420Z" fill="#101014"/><path d="M330 420 V196 Q400 116 470 196 V420Z" fill="#0a0a0c"/>'
+    b += '<rect y="420" width="800" height="80" fill="#222226"/>'
+    # los nichos de la familia
+    for i, (x, t) in enumerate(((60, 'ARRIETA'), (170, 'ARRIETA'), (560, 'ECHEVERRÍA'), (670, 'ARRIETA'))):
+        b += f'<rect x="{x}" y="200" width="90" height="70" fill="#3a3a3e" stroke="#1a1a1e" stroke-width="3"/><text x="{x+45}" y="240" text-anchor="middle" font-family="Georgia" font-size="9" fill="#9a9a9e">{t}</text>'
+    # la tumba pequeña del bebé
+    b += '<rect x="360" y="330" width="80" height="90" fill="#4a4a4e" stroke="#2a2a2e" stroke-width="3"/><path d="M372 332 Q400 296 428 332Z" fill="#4a4a4e" stroke="#2a2a2e" stroke-width="3"/>'
+    b += '<text x="400" y="356" text-anchor="middle" font-family="Georgia" font-size="7.5" fill="#c8c8cc">JULIÁN</text><text x="400" y="368" text-anchor="middle" font-family="Georgia" font-size="7.5" fill="#c8c8cc">ARRIETA ECHEVERRÍA</text><text x="400" y="382" text-anchor="middle" font-family="Georgia" font-size="7" fill="#c8c8cc">30-XI-1907</text><text x="400" y="394" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="6.5" fill="#c8c8cc">Un día de vida</text>'
+    # flores secas y cera de vela
+    b += '<path d="M380 420 q-6 -20 4 -30 M392 420 q2 -22 -6 -32 M410 420 q8 -18 2 -30" stroke="#5a4a3a" stroke-width="2" fill="none"/><circle cx="384" cy="390" r="4" fill="#6a3a3a"/><circle cx="386" cy="388" r="4" fill="#7a4a3a"/><circle cx="404" cy="390" r="4" fill="#6a3a4a"/>'
+    b += '<g class="ob"><path d="M424 420 q2 -8 8 -6 q6 0 6 6z" fill="#e8e0c8"/><path d="M430 414 v-10" stroke="#e8e0c8" stroke-width="5"/></g>'
+    # el sepulturero con su farol
+    b += fig(PJ.sepulturero(-1), 620, 470, 1.25, True, who='Juanito')
+    b += fig(CAND_PSM, 240, 488, 1.3/1.6, who='Candela')
+    b += aitor_quieto(130, 494, .62)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .55, [(400,250,160,240,.7),(660,390,130,130,1),(400,380,120,100,.6)], [(656,410,140,'warm',.45,0),(400,150,160,'cold',.2,0)], tono=.15))
+SVG['cripta16'] = cripta16()
