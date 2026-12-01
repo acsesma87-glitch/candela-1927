@@ -2039,15 +2039,15 @@ def libro14():
     b += g + '</g>'
     # el espejito, puesto de pie sobre el libro: en él se ve reflejado (dado la vuelta) lo que queda a su izquierda,
     # así que la letra de espejo se lee del derecho. La imagen reflejada es el libro desplazado 2·x-800.
-    b += '<defs><clipPath id="espC"><rect class="espClip" x="700" y="410" width="96" height="56"/></clipPath></defs>'
+    b += '<defs><clipPath id="espC"><ellipse class="espClip" cx="748" cy="438" rx="46" ry="30"/></clipPath></defs>'
     b += '<g class="reflejo" style="display:none"><g clip-path="url(#espC)"><rect width="800" height="500" fill="#cfd6d8"/><g class="espRef" transform="translate(600 0)">'
     b += ''.join(f'<path d="M110 {y} H690" stroke="#aab4b8" stroke-width="1"/>' for y in range(120, 440, 52))
     for k, (fe, h, n, o, p) in enumerate(LIBRO14):
         y = 110 + k*52
         b += f'<g class="r14" data-k="{k}"><text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
         b += f'<text x="130" y="{y+12}" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text></g>'
-    b += '</g><rect width="800" height="500" fill="#9ab8c8" opacity=".18"/><path class="espBrillo" d="M760 414 l-30 48" stroke="#fff" stroke-width="5" opacity=".35"/></g>'
-    b += '<rect class="espMarco" x="700" y="410" width="96" height="56" fill="none" stroke="#8a6a3a" stroke-width="6" rx="3"/><rect class="espPie" x="694" y="466" width="108" height="6" rx="2" fill="#6a4a24"/></g>'
+    b += '</g><rect width="800" height="500" fill="#9ab8c8" opacity=".18"/><path class="espBrillo" d="M770 418 l-24 36" stroke="#fff" stroke-width="5" opacity=".35"/></g>'
+    b += '<g class="espMarco" transform="translate(748 438)"><path d="M-14 30 Q-30 52 -40 74 Q-44 82 -36 84 Q-28 80 -24 70 Q-14 50 0 32Z" fill="#9a8a62" stroke="#5a4a2a" stroke-width="1.5"/><circle cx="-30" cy="62" r="4" fill="#b8a878" stroke="#5a4a2a"/><ellipse cx="-37" cy="80" rx="6" ry="4" fill="#b8a878" stroke="#5a4a2a"/><ellipse rx="46" ry="30" fill="none" stroke="#9a8a62" stroke-width="9"/><ellipse rx="46" ry="30" fill="none" stroke="#c8b888" stroke-width="2"/><g fill="#b8a878" stroke="#5a4a2a" stroke-width=".8"><circle cx="53.8" cy="0.0" r="3.2"/><circle cx="50.5" cy="12.3" r="3.2"/><circle cx="41.2" cy="23.0" r="3.2"/><circle cx="26.9" cy="31.0" r="3.2"/><circle cx="9.3" cy="35.3" r="3.2"/><circle cx="-9.3" cy="35.3" r="3.2"/><circle cx="-26.9" cy="31.0" r="3.2"/><circle cx="-41.2" cy="23.0" r="3.2"/><circle cx="-50.5" cy="12.3" r="3.2"/><circle cx="-53.8" cy="0.0" r="3.2"/><circle cx="-50.5" cy="-12.3" r="3.2"/><circle cx="-41.2" cy="-23.0" r="3.2"/><circle cx="-26.9" cy="-31.0" r="3.2"/><circle cx="-9.3" cy="-35.3" r="3.2"/><circle cx="9.3" cy="-35.3" r="3.2"/><circle cx="26.9" cy="-31.0" r="3.2"/><circle cx="41.2" cy="-23.0" r="3.2"/><circle cx="50.5" cy="-12.3" r="3.2"/></g><path d="M-14 -36 Q-8 -50 0 -44 Q8 -50 14 -36 Q6 -40 0 -36 Q-6 -40 -14 -36Z" fill="#b8a878" stroke="#5a4a2a"/><path d="M-52 -4 q-10 -8 -4 -16 M52 -4 q10 -8 4 -16" stroke="#9a8a62" stroke-width="3" fill="none"/></g></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .35, [(400,250,360,260,1)], [(400,-40,420,'warm',.3,0)], tono=.05))
 SVG['libro14'] = libro14()

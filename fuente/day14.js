@@ -3,11 +3,11 @@ const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
 function cajaPinta14(){const c=!!d14().cajaCerrada;allSel('.cajaAb',g=>g.style.display=c?'none':'');allSel('.cajaCe',g=>g.style.display=c?'':'none')}
 function devolver14(sumar){const a=$('#acts');const v=document.createElement('button');v.className='go';v.textContent='Devolver el libro';v.onclick=()=>goScene(1);a.appendChild(v)}
-let esp14={x:700,y:438},espDrag=null;const leido14={};const EW=96,EH=56;
+let esp14={x:702,y:438},espDrag=null;const leido14={};const EW=92,EH=60;
 // el espejo de pie: su borde izquierdo (x) es la línea del espejo; dentro se ve, dado la vuelta, lo que tiene a su izquierda
 function espMueve14(x,y){esp14.x=Math.max(110,Math.min(700,x));esp14.y=Math.max(70,Math.min(440,y));const X=esp14.x,Y=esp14.y-EH/2;
-  allSel('.espClip',e=>{e.setAttribute('x',X);e.setAttribute('y',Y)});allSel('.espMarco',e=>{e.setAttribute('x',X);e.setAttribute('y',Y)});
-  allSel('.espPie',e=>{e.setAttribute('x',X-6);e.setAttribute('y',Y+EH)});allSel('.espBrillo',e=>e.setAttribute('d',`M${X+60} ${Y+4} l-30 48`));
+  allSel('.espClip',e=>{e.setAttribute('cx',X+EW/2);e.setAttribute('cy',esp14.y)});allSel('.espMarco',e=>e.setAttribute('transform',`translate(${X+EW/2} ${esp14.y})`));
+  allSel('.espBrillo',e=>e.setAttribute('d',`M${X+70} ${Y+8} l-24 36`));
   allSel('.espRef',e=>e.setAttribute('transform',`translate(${2*X-800} 0)`));lee14()}
 // un renglón se ha leído cuando, moviendo el espejo, se ha reflejado casi entero
 function lee14(){if(SC.svg!==SVG.libro14)return;const X=esp14.x;base.querySelectorAll('.r14').forEach(g=>{const k=+g.dataset.k,bb=g.getBBox();
@@ -75,11 +75,11 @@ DAYS[14]=[
 // ===== El libro de Zubeldia =====
 {svg:SVG.libro14,pre:()=>espejoPinta14(),dark:0,tools:['mano'],
  enter:async()=>{espejoPinta14();const f=d14();
-   nar(f.reflejo?'El espejito, de pie sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>':'El libro de registro de Zubeldia, con su letra diminuta y apretada… escrita al revés.');
+   nar(f.reflejo?'El espejito, sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>':'El libro de registro de Zubeldia, con su letra diminuta y apretada… escrita al revés.');
    const a=$('#acts');
    if(!f.reflejo){const e=document.createElement('button');e.className='go';e.textContent='Poner el espejito delante';
      e.onclick=()=>run(async()=>{if(!tieneEspejo14()){await bubble('(Si tuviera un espejo… Juraría que he visto uno en las estanterías.)',3800);return}
-       f.reflejo=1;save();espejoPinta14();nar('El espejito, de pie sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>');devolver14()});a.appendChild(e)}
+       f.reflejo=1;save();espejoPinta14();nar('El espejito, sobre el libro: en él se ve dado la vuelta lo que queda a su izquierda. <i>Muévelo con la mano para ir leyendo.</i>');devolver14()});a.appendChild(e)}
    devolver14(true)}},
 
 // ===== Esa noche =====
