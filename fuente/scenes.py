@@ -1065,15 +1065,8 @@ def dispensario(doctor=True, libro=False):
     b += '<path d="M300 440v-26h4v26M290 414h24M292 414l-6 12h16zM312 414l-6 12h16z" stroke="#c9a24a" stroke-width="2" fill="#c9a24a" opacity=".85"/>'
     b += '<rect x="500" y="424" width="60" height="16" fill="#2a3a2a"/><rect x="504" y="427" width="52" height="10" fill="#efe6d0"/>'
     if libro:
-        # registro de morfina abierto en el mostrador, con la hoja colgando por el borde
-        b += '<path d="M326 442L334 418H412L420 442Z" fill="#3a1e14"/>'
-        b += '<path d="M332 440L339 420Q356 417 373 421V440Z" fill="#e6dcc2"/><path d="M373 440V421Q390 417 407 420L414 440Z" fill="#efe6d0"/>'
-        b += ''.join(f'<path d="M{341-k*0.3} {425+k*3}H369M{377} {425+k*3}H{405+k*0.3}" stroke="#8a7a62" stroke-width=".7"/>' for k in range(5))
-        b += '<path d="M373 421v19" stroke="#b8ac90" stroke-width="1.2"/><path d="M382 421v32l3-4 3 4v-32" fill="#a3271c"/>'
-        b += '<g transform="rotate(-4 368 440)"><path d="M344 438H398L396 486Q380 490 364 486Q350 484 346 480Z" fill="#f2ead6" stroke="#b8ac90" stroke-width=".8"/>'
-        b += '<text x="370" y="450" text-anchor="middle" font-size="6.5" fill="#2a1d10" font-family="Georgia" font-weight="bold">MORFINA</text>'
-        b += ''.join(f'<path d="M351 {457+k*6}H{392-k}" stroke="#6a5a48" stroke-width=".7"/><path d="M352 {455+k*6}q8-2 14 0t12 0" stroke="#3a2a1a" stroke-width=".6" fill="none" opacity=".6"/>' for k in range(5))
-        b += '</g>'
+        # una esquina del registro de morfina asoma por el borde del mostrador
+        b += '<path d="M262 440L292 436L286 451Q274 449 264 447Z" fill="#efe6d0" stroke="#b8ac90" stroke-width=".7"/><path d="M268 442H284M267 445H282" stroke="#7a6a52" stroke-width=".6"/>'
     b += '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>'
     b = conluz(b, .55, [(430,260,310,270,1)], [(430,118,250,'cold',.45,26)], tono=.14)
     return wrap(b)

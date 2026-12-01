@@ -49,7 +49,7 @@ DAYS[17]=[
       persona('Don Julián Arrieta','Según el doctor, estaba muy enfermo (un tumor) y tomaba morfina para el dolor. La noche del 30 recibió dos ampollas.');
       await pista('enfermo17','Julián estaba enfermo','El doctor Salazar confiesa que Julián tenía un tumor y le quedaban meses: le ponía morfina para el dolor, en secreto. Dice que arrancó la página del registro «por respeto a un muerto». Y que a él le robaron cuatro cajas de morfina.');return}
     await talk('Dr. Salazar','Si me disculpa, tengo consulta. Los vivos también se ponen malos.');endTalk()}},
-  {id:'libro17p',tool:'mano',x:372,y:450,r:46,once:false,act:async()=>{if(!d17().doc){await bubble('(Primero hablaré con el doctor.)',2600);return}goScene(3)}},
+  {id:'libro17p',tool:'mano',x:277,y:444,r:30,once:false,act:async()=>{if(!d17().doc){await bubble('(Primero hablaré con el doctor.)',2600);return}goScene(3)}},
  ],
  enter:async()=>{nar('El dispensario del puerto, como el primer día: azulejos blancos, frascos y olor a alcohol. El doctor Salazar se lava las manos en la pila.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
