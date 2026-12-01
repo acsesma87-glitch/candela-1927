@@ -1347,7 +1347,7 @@ def oficina(gente=False):
     b += '<path d="M600 372v-26h4v26M588 346h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="602" cy="346" r="60" fill="url(#warm)" opacity=".6"/>'
     b += '<rect y="482" width="800" height="18" fill="#22180e"/>'
     if gente:
-        b += aitor_quieto(700, 494, .62)
+        b += f'<g transform="translate(1400 0) scale(-1 1)">{aitor_quieto(700, 494, .62)}</g>'
         b += fig(CAND_PSM, 270, 488, 1.3/1.6, who='Candela')
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     b = conluz(b, .6, [(602,350,250,210,1),(650,135,110,90,.5),(140,230,190,170,.7),(420,110,180,90,.6)], [(602,344,190,'warm',.45,0)], tono=.12)
