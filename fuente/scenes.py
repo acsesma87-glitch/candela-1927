@@ -2374,37 +2374,17 @@ MUNDO18 = 3300
 FAR18 = [560, 960, 1340, 1720, 2120, 2480, 2860]      # farolas (luz hasta ±75)
 POR18 = [760, 1380, 1560, 2160, 2650, 3000]           # portales (escondite: ±34)
 PUERTA18 = 3170
-SIL = '#07080b'; RIM = '#4a4e5a'
-def _pierna(cls, x, larga=80, col=SIL):
-    return f'<g class="{cls}"><path d="M{x} -{larga} V-5" stroke="{col}" stroke-width="10" stroke-linecap="round"/><path d="M{x-3} -4 h13" stroke="{col}" stroke-width="7" stroke-linecap="round"/></g>'
-def _brazo(cls, x, y, col=SIL, extra=''):
-    return f'<g class="{cls}"><path d="M{x} {y} V{y+52}" stroke="{col}" stroke-width="9" stroke-linecap="round"/>{extra}</g>'
-def sil_candela():
-    s = _pierna('pB', -2, 78, '#08090c') + _brazo('bB', -2, -128, '#08090c')
-    s += _pierna('pA', 3, 78)
-    s += f'<path d="M-15 -42 L-11 -132 Q2 -142 13 -132 L16 -42Z" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/>'
-    s += f'<path d="M-6 -136 Q-16 -126 -14 -96 Q-8 -92 -4 -100 Z" fill="#100c0a"/>'  # melena
-    s += f'<circle cx="4" cy="-150" r="12" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M15 -152 l4 4 -4 1" fill="{SIL}"/>'
-    s += f'<ellipse cx="4" cy="-160" rx="19" ry="4" fill="{SIL}" stroke="{RIM}" stroke-width="1.2"/><path d="M-6 -161 Q-6 -175 4 -175 Q15 -175 15 -161Z" fill="{SIL}"/><path d="M-6 -164h21" stroke="#3a1612" stroke-width="2.5"/>'
-    s += _brazo('bA', 6, -128)
-    return s
-def sil_aitor():
-    s = _pierna('pB', -3, 84, '#08090c') + _brazo('bB', -4, -136, '#08090c')
-    s += _pierna('pA', 4, 84)
-    s += f'<path d="M-19 -76 L-15 -142 Q2 -152 17 -142 L21 -76Z" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/>'
-    s += f'<circle cx="4" cy="-160" r="13" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M8 -150 q8 6 10 -2" fill="{SIL}" stroke="{RIM}" stroke-width="1"/>'  # barba
-    s += f'<path d="M-10 -168 h28 v-8 q-14 -6 -28 0z" fill="{SIL}" stroke="{RIM}" stroke-width="1.2"/><path d="M14 -168 l10 2" stroke="{SIL}" stroke-width="3"/>'  # gorra de sereno
-    s += _brazo('bA', 8, -136, SIL, '<rect x="2" y="-84" width="12" height="16" rx="2" fill="#16140f" stroke="#2a2418" stroke-width="1.2"/>')  # farol apagado
-    return s
-def sil_mateo():
-    s = _pierna('pB', -3, 84, '#08090c') + _brazo('bB', -4, -134, '#08090c')
-    s += _pierna('pA', 4, 84)
-    s += f'<path d="M-17 -78 L-14 -140 Q2 -150 16 -140 L18 -78Z" fill="#14161c" stroke="{RIM}" stroke-width="1.5"/>'
-    s += f'<circle cx="4" cy="-158" r="13" fill="{SIL}" stroke="{RIM}" stroke-width="1.5"/><path d="M16 -160 l4 4 -4 1" fill="{SIL}"/>'
-    s += '<path d="M-10 -160 Q-10 -175 4 -174 Q18 -174 18 -163 Q10 -168 2 -165 Q-4 -162 -6 -152Z" fill="#5a4c2a"/>'  # el pelo rubio, apagado por la noche
-    s += _brazo('bA', 8, -134)
-    s += '<g class="cerilla18" style="display:none"><circle cx="20" cy="-148" r="16" fill="url(#warm)"/><circle cx="20" cy="-148" r="2.6" fill="#ffe7a0"/><path d="M8 -134 L18 -146" stroke="#14161c" stroke-width="8" stroke-linecap="round"/></g>'
-    return s
+def negro18(frag, col='#06070a'):
+    """Silueta como las del camposanto: el dibujo del personaje, todo en negro (sin filtros, para que vaya ligero en el iPad)."""
+    frag = re.sub(r'<(?:ellipse|rect|path|circle)[^>]*?opacity="(?:0?\.[0-8][0-9]*)"[^>]*/>', '', frag)
+    frag = re.sub(r'\s(?:filter|mask|opacity)="[^"]*"', '', frag)
+    return re.sub(r'(fill|stroke)="(?!none)[^"]*"', lambda m: f'{m.group(1)}="{col}"', frag)
+def andar18(nom, frag, hip, cx):
+    """Las piernas por separado (de la cadera para abajo, cada una en su mitad) para poder moverlas al andar."""
+    c = f'<clipPath id="w18{nom}T"><rect x="-120" y="-320" width="240" height="{323+hip}"/></clipPath><clipPath id="w18{nom}L"><rect x="-120" y="{hip}" width="{120+cx}" height="{40-hip}"/></clipPath><clipPath id="w18{nom}R"><rect x="{cx}" y="{hip}" width="{120-cx}" height="{40-hip}"/></clipPath>'
+    pierna = lambda k, cl: f'<g transform="translate({cx} {hip})"><g class="{cl}"><g transform="translate({-cx} {-hip})"><g clip-path="url(#w18{nom}{k})">{frag}</g></g></g></g>'
+    return c + pierna('L', 'pB18') + pierna('R', 'pA18') + f'<g clip-path="url(#w18{nom}T)">{frag}</g>'
+MATEO_Q = PJ.NF(PJ.mateo_mira)
 def calle18():
     import random
     R = random.Random(18)
@@ -2439,8 +2419,12 @@ def calle18():
         m += f'<ellipse cx="{fx}" cy="448" rx="80" ry="16" fill="url(#warm)" opacity=".9"/><ellipse cx="{fx}" cy="448" rx="60" ry="9" fill="#ffd28a" opacity=".22"/>'
         m += f'<rect x="{fx-3}" y="190" width="6" height="250" fill="#08090b"/><path d="M{fx-12} 186h24l-4 22h-16z" fill="#1e1a14"/><rect x="{fx-7}" y="190" width="14" height="14" fill="#ffd28a"/><path d="M{fx-10} 438h20" stroke="#08090b" stroke-width="6"/>'
     # Mateo y nosotros
-    m += f'<g class="mS18 an18" style="transform:translate(420px,446px)"><g class="vuelta18">{sil_mateo()}</g></g>'
-    m += f'<g class="nS18 an18" style="transform:translate(120px,446px)"><g transform="translate(-40 0)">{sil_aitor()}</g>{sil_candela()}</g>'
+    cer = '<g class="cerilla18" style="display:none"><path d="M6 -112 L18 -142" stroke="#06070a" stroke-width="9" stroke-linecap="round"/><circle cx="22" cy="-148" r="18" fill="url(#warm)"/><circle cx="22" cy="-148" r="2.8" fill="#ffe7a0"/></g>'
+    mat = andar18('M', negro18(fig(MATEO_Q, 0, 0, .66)), -57, 1)
+    cand = andar18('C', negro18(fig(CAND_PSM, 0, 0, .6)), -40, -3)
+    ait = andar18('A', negro18(aitor_perfil(0, 0, .45)), -27, -1)
+    m += f'<g class="mS18" style="transform:translate(420px,446px)"><g class="vuelta18">{mat}{cer}</g></g>'
+    m += f'<g class="nS18" style="transform:translate(120px,446px)"><g transform="translate(-40 0)">{ait}</g>{cand}</g>'
     # la luz de las farolas, por encima
     for fx in FAR18:
         m += f'<circle cx="{fx}" cy="200" r="160" fill="url(#warm)" opacity=".5"/>'

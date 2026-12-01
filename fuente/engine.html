@@ -225,8 +225,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes ruleta{to{transform:rotate(360deg)}}
 #st .a-cabeza{transform-box:fill-box;transform-origin:30% 100%;animation:cabeza 15s ease-in-out infinite}
 @keyframes cabeza{0%,74%{transform:none}79%,91%{transform:scaleX(-1)}96%,100%{transform:none}}
-#st .an18 .pA,#st .an18 .pB,#st .an18 .bA,#st .an18 .bB{transform-box:fill-box;transform-origin:50% 0}
-#st .an18.mueve .pA,#st .an18.mueve .bB{animation:paso18 .5s ease-in-out infinite alternate}#st .an18.mueve .pB,#st .an18.mueve .bA{animation:paso18 .5s ease-in-out infinite alternate-reverse}@keyframes paso18{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
 #st .a-ola{animation:ola 4s ease-in-out infinite alternate}@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-20px)}}
 #st .a-nube{animation:nube 40s linear infinite}@keyframes nube{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
 #st .a-balanceo{transform-origin:742px 30px;animation:balanceo 7s ease-in-out infinite alternate}@keyframes balanceo{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
@@ -779,7 +777,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 235';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 236';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});

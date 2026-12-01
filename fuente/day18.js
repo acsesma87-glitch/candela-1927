@@ -11,10 +11,13 @@ const S18={run:false,walk:false,mx:420,nx:120,st:'anda',t:0,next:3,last:0,ps:0,p
 const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)<34);
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
   allSel('.mundo18',e=>e.style.transform=`translate(${-S18.cam}px,0px)`);allSel('.fondo18',e=>e.style.transform=`translate(${-S18.cam*.35}px,0px)`);
-  allSel('.mS18',e=>{e.style.transform=`translate(${S18.mx}px,446px)`;e.classList.toggle('mueve',S18.st==='anda')});
+  allSel('.mS18',e=>e.style.transform=`translate(${S18.mx}px,446px)`);
+  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?Math.sin(S18.nx/13)*20:0;
+  allSel('.mS18 .pA18',e=>e.setAttribute('transform',`rotate(${am.toFixed(1)})`));allSel('.mS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-am).toFixed(1)})`));
+  allSel('.nS18 .pA18',e=>e.setAttribute('transform',`rotate(${an.toFixed(1)})`));allSel('.nS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-an).toFixed(1)})`));
   allSel('.mS18 .vuelta18',e=>e.style.transform=S18.st==='mira'?'scale(-1,1)':'');
   allSel('.mS18 .cerilla18',e=>e.style.display=S18.st==='para'?'inline':'none');
-  allSel('.nS18',e=>{e.style.transform=`translate(${S18.nx}px,446px)`;e.classList.toggle('mueve',S18.walk)})}
+  allSel('.nS18',e=>e.style.transform=`translate(${S18.nx}px,446px)`)}
 function salida18(cp){S18.nx=cp;S18.mx=cp+300;S18.st='anda';S18.t=0;S18.next=2.4+Math.random()*2;S18.walk=false;d18().cp=cp;save();sigue18Pinta()}
 async function pillado18(txt){S18.run=false;S18.walk=false;sigue18Pinta();await bubble(txt,3600);if(SC!==DAYS[18][3])return;
   salida18(Math.max(...M18.cp.filter(c=>c<=S18.nx)));S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}
