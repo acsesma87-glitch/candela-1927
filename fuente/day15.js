@@ -1,0 +1,120 @@
+// ---------- Día 15: el cuco de la calle del Farol ----------
+const d15=()=>D(15).flags;
+// --- el mecanismo del cuco: ruedas que tienen que engranar justas, sin chocar y girando hacia el lado bueno ---
+const CUCO={S:2.4,O:[160,290],ejes:{M:[0,0],A:[50,0],B:[95.3,8.0],L:[81.3,-33.7],H:[133.4,-9.8]},piezas:[16,18,20,22,24,26,28,30],rM:30,tol:1.0};
+const ejeXY=k=>[CUCO.O[0]+CUCO.ejes[k][0]*CUCO.S,CUCO.O[1]+CUCO.ejes[k][1]*CUCO.S];
+const bandejaXY=i=>[85+i*90,446];
+let cucoDrag=null,cucoAnim=0;const cucoAng={};
+function cucoEstado(){const f=d15();f.ruedas=f.ruedas||{};return f.ruedas} // eje -> índice de pieza
+function cucoPinta(){const r=cucoEstado(),en={};Object.entries(r).forEach(([k,i])=>en[i]=k);
+  CUCO.piezas.forEach((p,i)=>{const k=en[i],[x,y]=k?ejeXY(k):bandejaXY(i),s=k?1:.5;
+    allSel(`.rueda15[data-i="${i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y}) scale(${s})`))});
+  if(d15().cuco){allSel('.regulador15',g=>g.setAttribute('transform','rotate(70 600 300)'))}}
+// qué pasa al dar cuerda
+function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM};Object.entries(r).forEach(([k,i])=>g[k]=CUCO.piezas[i]);
+  const ks=Object.keys(g),mesh={};ks.forEach(k=>mesh[k]=[]);
+  for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const p=ks[i],q=ks[j],[px,py]=CUCO.ejes[p],[qx,qy]=CUCO.ejes[q],d=Math.hypot(px-qx,py-qy),s=g[p]+g[q];
+    if(d<s-CUCO.tol)return{res:'choca',par:[p,q]};if(Math.abs(d-s)<=CUCO.tol){mesh[p].push(q);mesh[q].push(p)}}
+  const w={M:1},cola=['M'];while(cola.length){const p=cola.pop();for(const q of mesh[p]){const v=-w[p]*g[p]/g[q];if(q in w){if(Math.abs(w[q]-v)>1e-6)return{res:'bloqueo'}}else{w[q]=v;cola.push(q)}}}
+  if(!('H' in w))return{res:'nollega',w};if(w.H<0)return{res:'reves',w};return{res:'ok',w}}
+function cucoGira(w,ms){cancelAnimationFrame(cucoAnim);const t0=performance.now();let last=t0;
+  const paso=t=>{const dt=(t-last)/1000;last=t;
+    Object.entries(w).forEach(([k,v])=>{cucoAng[k]=(cucoAng[k]||0)+v*120*dt;const i=k==='M'?'M':cucoEstado()[k];allSel(`.rueda15[data-i="${i}"] .giro15`,g=>g.setAttribute('transform',`rotate(${cucoAng[k]})`))});
+    if('H' in w){cucoAng.aguja=(cucoAng.aguja||0)+w.H*40*dt;allSel('.aguja15',g=>g.style.transform=`rotate(${cucoAng.aguja}deg)`)}
+    if(t-t0<ms&&SC&&SC.svg===SVG.cuco15)cucoAnim=requestAnimationFrame(paso)};cucoAnim=requestAnimationFrame(paso)}
+async function darCuerda15(){const e=cucoEvalua();AU.sfx('arrastre');
+  if(e.res==='choca'){cucoGira({},10);await talk('Aitor','(Tira de la cadena y no se mueve nada.) Esa rueda no cabe: choca con la de al lado. Así se atasca todo.');endTalk();return}
+  if(e.res==='bloqueo'){await talk('Aitor','Se ha trabado. Tres ruedas mordiéndose en corro no pueden girar: una quiere ir para un lado y otra para el otro.');endTalk();return}
+  if(e.res==='nollega'){cucoGira(e.w,1800);await sleep(900);await talk('Aitor',Object.keys(e.w).length>1?'Algo gira, pero la fuerza no llega a las agujas. Alguna no muerde: o se queda corta o le falta compañera.':'La de la pesa gira sola. Esa no muerde con nada.');endTalk();return}
+  if(e.res==='reves'){cucoGira(e.w,2600);await sleep(1200);await talk('Aitor','¡Va para atrás, como los cangrejos! Cada rueda gira al revés que la de al lado… y con estas, las agujas acaban al revés que la pesa.');endTalk();return}
+  // ¡funciona!
+  const f=d15();f.cuco=1;save();cucoGira(e.w,6000);await sleep(1500);AU.sfx('clic');await sleep(300);AU.sfx('clic');
+  await talk('Aitor','(Se le ilumina la cara.) ¡Anda! ¡Ya anda! Escucha el péndulo… tic, tac. Esto es música, Candela.');
+  await talk('Aitor','(Mira el péndulo de cerca y frunce el ceño.) Qué raro. El regulador está girado del todo hacia la «A», adelantar. Así este reloj adelanta una barbaridad. Esto no se ha movido solo.');
+  await talk('Candela','¿Y eso importa?');
+  await talk('Aitor','A un relojero, siempre. A una detective… ya veremos.');endTalk();cucoPinta();
+  await pista('cuco15','El cuco de la casa del parto','El reloj de cuco de la casa del parto estaba parado desde la noche del 30. Al montarlo, Aitor vio el regulador del péndulo girado del todo hacia «adelantar»: así el reloj adelanta mucho. «Esto no se ha movido solo.»');
+  nar('El cuco vuelve a cantar en la calle del Farol.');const a=$('#acts');a.innerHTML='';const v=document.createElement('button');v.className='go';v.textContent='Colgar el reloj';v.onclick=()=>goScene(1);a.appendChild(v)}
+// arrastrar ruedas de la bandeja a los ejes (y quitarlas tocándolas)
+document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.cuco15||busy||tool!=='mano'||d15().cuco)return;if(!st.contains(e.target)&&e.target!==st)return;
+  const[x,y]=rel(e),r=cucoEstado(),en={};Object.entries(r).forEach(([k,i])=>en[i]=k);
+  let best=-1,bd=1e9;CUCO.piezas.forEach((p,i)=>{const k=en[i],[gx,gy]=k?ejeXY(k):bandejaXY(i),rad=k?p*CUCO.S:p*CUCO.S*.5,d=Math.hypot(x-gx,y-gy);if(d<rad&&d<bd){bd=d;best=i}});
+  if(best<0)return;e.stopPropagation();cucoDrag={i:best,x0:x,y0:y,mov:false,de:en[best]||null}},true);
+document.addEventListener('pointermove',e=>{if(!cucoDrag)return;const[x,y]=rel(e);if(Math.hypot(x-cucoDrag.x0,y-cucoDrag.y0)>6)cucoDrag.mov=true;
+  if(cucoDrag.mov)allSel(`.rueda15[data-i="${cucoDrag.i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y}) scale(.8)`))});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(!cucoDrag)return;const c=cucoDrag;cucoDrag=null;const r=cucoEstado();
+  if(c.de)delete r[c.de];
+  if(c.mov){const[x,y]=rel(e);let eje=null,bd=40;Object.keys(CUCO.ejes).forEach(k=>{if(k==='M')return;const[ex,ey]=ejeXY(k),d=Math.hypot(x-ex,y-ey);if(d<bd){bd=d;eje=k}});
+    if(eje){r[eje]=c.i;AU.sfx('clic')}}
+  save();cucoPinta()}));
+
+DAYS[15]=[
+// ===== Periódico =====
+{svg:SVG.periodico15,dark:0,tools:['mano','linterna','lupa'],cartel:'JUEVES<br>15 DE DICIEMBRE DE 1927',
+ spots:[
+  {id:'p15nino',tool:'lupa',x:539,y:250,w:280,h:110,act:async()=>{await bubble('«Puntual como un reloj.» A las tres, en la calle del Farol, el doctor estaba trayendo un niño al mundo.',4600)}},
+  {id:'p15breve',tool:'lupa',x:539,y:432,w:280,h:44,act:async()=>{await bubble('Partos, muertos y el dispensario. El doctor está en todas partes.',3600)}},
+ ],
+ enter:async()=>{nar('Jueves. Por fin amaina. Aitor desayuna con el periódico abierto por la página de los ecos del barrio.<br><br><i>Si el doctor estaba en un parto a las tres, ¿quién iba en esa barca a las dos menos diez?</i>');
+   narBtn('Ir a la calle del Farol',async()=>{narPaso('La calle del Farol de día es otra: ropa tendida, críos jugando, y los faroles rojos apagados. En el número 7 vive la comadrona.');await sleep(5000);goScene(1)})}},
+
+// ===== La casa del parto =====
+{svg:SVG.casaParto,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
+ laika:()=>({x:120,act:async()=>{await bubble('Laika se queda en la puerta, muy formal, sin entrar. Sabe que aquí hay un bebé durmiendo.',4000)}}),
+ spots:[
+  {id:'engracia15',tool:'mano',x:540,y:330,r:60,once:false,act:async()=>{const f=d15();
+    if(!f.eng){f.eng=1;save();
+      await talk('Doña Engracia','(Bajito, para no despertar al crío.) Pasen, pasen, pero sin hacer ruido. ¿Vienen por lo del doctor? Ya vino el comisario a preguntar.');
+      await talk('Candela','¿A qué hora llegó el doctor Salazar la noche del 30?');
+      await talk('Doña Engracia','A las tres en punto, hija: lo marcaba ese reloj. Lo vio toda la escalera, que estaban los vecinos en el rellano. Venía calado, con la nochecita que hacía, pero trajo al crío como un ángel.');
+      await talk('Doña Engracia','Y qué hombre tan atento: nada más llegar le dio cuerda al cuco, que andaba parado. (Suspira.) Desde aquella noche no ha vuelto a cantar. Ahora, ni hacia delante ni hacia atrás.');
+      await talk('Aitor','(Con los ojos brillantes.) ¿Me deja echarle un vistazo, señora? Los relojes son lo mío.');
+      await talk('Doña Engracia','Todo suyo, hijo. Si me lo arregla, le hago una tortilla.');endTalk();
+      persona('Doña Engracia','La comadrona de la calle del Farol. Dice que el doctor Salazar llegó al parto a las tres en punto, por su reloj de cuco, y que nada más llegar le dio cuerda al cuco.');
+      persona('Dr. Salazar','La noche del 30 atendió un parto en la calle del Farol: llegó a las tres en punto según el cuco de la comadrona, calado, y la escalera entera lo vio.');
+      await pista('parto15','El parto de las tres','Doña Engracia, la comadrona, confirma que el doctor Salazar llegó al parto de la calle del Farol a las tres en punto, según su reloj de cuco, con los vecinos de testigos. Venía calado. Nada más llegar le dio cuerda al cuco.');return}
+    await talk('Doña Engracia',f.cuco?'¡Y canta! Ay, hijo, la tortilla es suya cuando quiera.':'Si me arregla el cuco, la tortilla es suya.');endTalk()}},
+  {id:'cuco15p',tool:'mano',x:330,y:150,r:60,once:false,act:async()=>{if(!d15().eng){await bubble('(Primero hablaré con la comadrona.)',2600);return}goScene(2)}},
+  {id:'madre15',tool:'mano',x:470,y:320,r:40,once:false,act:async()=>{await talk('La madre','(Medio dormida, con el niño en brazos.) El doctor… qué manos tenía. Y qué frías. Venía helado de la calle.');endTalk()}},
+ ],
+ enter:async()=>{const f=d15();nar(f.cuco?'El cuco vuelve a cantar. Doña Engracia ya está batiendo los huevos de la tortilla.':'Un cuarto humilde y caliente. La madre dormita con el recién nacido; Doña Engracia dobla pañales junto a la cama. En la pared, un reloj de cuco parado.<br><br>Las perras se quedan en la puerta.');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir al camerino de Lola';
+   b.onclick=()=>run(async()=>{if(!hasP('parto15')){await bubble('(Primero, lo que vine a preguntar: el parto.)',3000);return}if(!d15().cuco){await bubble('(Aitor no se va de aquí sin arreglar ese cuco. Lo conozco.)',3400);return}
+     narPaso('Bajamos la calle del Farol hasta el cabaret. A esta hora el portero barre la entrada y nos deja pasar sin preguntar. Lola tiene que explicarnos lo de la carta.');await sleep(5000);goScene(3)});a.appendChild(b)}},
+
+// ===== El mecanismo del cuco =====
+{svg:SVG.cuco15,pre:()=>cucoPinta(),dark:0,tools:['mano'],
+ enter:async()=>{cucoPinta();const f=d15();
+   if(f.cuco){cucoGira(cucoEvalua().w||{},8000);nar('El cuco, ya montado. Tic, tac.');const v=document.createElement('button');v.className='go';v.textContent='Colgar el reloj';v.onclick=()=>goScene(1);$('#acts').appendChild(v);return}
+   nar('Aitor descuelga el cuco y le quita la tapa de atrás. Dentro, los ejes del mecanismo están vacíos: alguien sacó las ruedas y las dejó sueltas en la caja.<br><br><i>Arrastra las ruedas a los ejes (tocándolas, vuelven a la bandeja). Luego, «Dar cuerda».</i>');
+   const a=$('#acts');[['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
+
+// ===== El camerino de Lola =====
+{svg:SVG.camerino,dark:.1,tools:['mano','linterna','lupa','laika','eki'],
+ laika:()=>({x:230,act:async()=>{await bubble('Laika olfatea el abrigo de Lola, colgado en el biombo, y estornuda. Huele a sal… y a algas.',4200);d15().olfato=1;save()}}),
+ spots:[
+  {id:'lola15',tool:'mano',x:190,y:330,r:75,once:false,act:async()=>{const f=d15();
+    if(f.lola){await talk('Lola','Ya se lo he dicho todo. Y no quiero acabar como el farero.');endTalk();return}
+    await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te dije que esa noche ni vi a Julián.');
+    for(;;){const c=await choose('Candela','(¿Qué le enseño?)',['La carta de Julián: «te espero en el faro a la una»','La nota escondida de Anselmo','El cabo cortado de las rocas']);
+      if(c===0){await talk('Lola','(Se le cae la borla de los polvos. Se queda mirando la carta mucho rato.) Está bien. Fui. Claro que fui.');
+        await talk('Lola','Le esperé junto al faro, en las rocas, con este abrigo y un frío que pelaba. La una, la una y media… no vino. Nunca venía tarde.');
+        await talk('Lola','A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con abrigo largo, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
+        await talk('Lola','(Baja la voz.) Y ahora el farero, colgado. Si él lo vio y yo lo vi… ¿quién es la siguiente?');break}
+      await talk('Lola',c===1?'¿Y qué tengo yo que ver con el farero, que en paz descanse?':'¿Un cabo? ¿Tengo yo cara de marinero?');await talk('Candela','(Piensa. Lo que la delata es la cita.)')}
+    endTalk();f.lola=1;save();
+    persona('Lola','Confiesa que la noche del 30 esperó a Julián junto al faro y que no llegó. Hacia la 1:50 vio un farol verde en una barca a remo pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Tiene miedo.');
+    await pista('lola15','Lo que vio Lola','Lola esperó a Julián en las rocas del faro la noche del 30: no llegó nunca. Hacia la 1:50 vio un farol verde en una barca a remo, pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Lo mismo que vio Anselmo.')}},
+ ],
+ enter:async()=>{nar('El camerino de Lola, con su espejo de bombillas y su biombo. Lola se empolva sin mirarnos.');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
+   b.onclick=()=>run(async()=>{if(!hasP('lola15')){await bubble('(Lola me mintió el otro día. Hoy no me voy sin la verdad.)',3400);return}
+     narPaso('Salimos a la calle del Farol cuando encienden los faroles rojos. Aitor va silbando: ha arreglado un cuco y le deben una tortilla.');await sleep(5000);goScene(4)});a.appendChild(b)}},
+
+// ===== Esa noche =====
+{svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===15).length}.<br>El doctor estaba en un parto a las tres, con toda la escalera de testigos. Uno menos.`);
+   await sleep(5000);narAdd('Lola vio lo mismo que Anselmo: un farol verde, una barca a remo, un hombre de espaldas.<br><br>Y Anselmo está muerto. ¿Sabrá alguien que Lola también lo vio?');
+   narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 15 resuelto. El cuco vuelve a cantar.')})}},
+];
+FACES['Doña Engracia']=FACE_ENGRACIA;

@@ -2051,3 +2051,81 @@ def libro14():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .35, [(400,250,360,260,1)], [(400,-40,420,'warm',.3,0)], tono=.05))
 SVG['libro14'] = libro14()
+
+# ======================= DÍA 15: EL CUCO DE LA CALLE DEL FAROL =======================
+G_CUNA = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M70 50 Q130 110 190 50"/><path d="M70 50 H190"/><path d="M90 100 L80 116 M170 100 L180 116"/><circle cx="130" cy="40" r="10"/></g>'
+SVG['periodico15'] = diario('Jueves, 15 de diciembre de 1927', 'AMAINA EL TEMPORAL',
+  'El puerto vuelve a la calma', G_OLAS,
+  ['Tras tres días de mar gruesa, las barcas','vuelven a salir. El capitán del puerto,','Don Ernesto Olaso, levanta la prohibición','de navegar a las embarcaciones de','recreo del Club Náutico.'],
+  'Un niño en la calle del Farol', G_CUNA,
+  ['Nació la noche del 30 de noviembre, la','misma del suceso del faro. Lo trajo al','mundo el doctor Salazar, «que llegó','puntual como un reloj», según la','comadrona, Doña Engracia.'],
+  [('DOÑA ENGRACIA', ['Comadrona. Calle del Farol, 7.','A cualquier hora.']),
+   ('RELOJERÍA ALBISU', ['Relojes de cuco de la Selva Negra.'])],
+  'ECOS DEL BARRIO',
+  ['El doctor Salazar no da abasto: partos,','muertos y el dispensario del puerto. Hay','quien dice que no duerme. Hay quien dice','que no le hace falta.'],
+  'Nubes y claros. Mar en calma. Pleamar a las 12:30.')
+
+def casa_parto():
+    b = '<rect width="800" height="500" fill="#3a2e24"/>' + ''.join(f'<path d="M{x} 0 V410" stroke="#32271e" stroke-width="2"/>' for x in range(0, 800, 34))
+    b += '<rect y="410" width="800" height="90" fill="#2a1e14"/>' + ''.join(f'<path d="M0 {y} H800" stroke="#20160e" stroke-width="2"/>' for y in (430, 458, 486))
+    # ventana pequeña con cortina
+    b += '<rect x="560" y="80" width="110" height="130" fill="#6a7a86"/><path d="M615 80 V210 M560 145 H670" stroke="#2a1e14" stroke-width="6"/><path d="M552 76 q30 40 10 140 h-14z" fill="#8a3a2a" opacity=".85"/><rect x="548" y="70" width="134" height="10" fill="#2a1e14"/>'
+    # el reloj de cuco, parado
+    b += ('<g transform="translate(330 110)"><path d="M-46 0 L0 -38 L46 0Z" fill="#4a2e18"/><path d="M-52 2 L0 -44 L52 2" stroke="#2a1a0c" stroke-width="6" fill="none"/>'
+          '<rect x="-38" y="0" width="76" height="86" fill="#5a3a20"/><rect x="-10" y="-22" width="20" height="16" fill="#2a1a0c"/>'
+          '<circle cy="44" r="24" fill="#e8dcc0" stroke="#3a2412" stroke-width="3"/><path d="M0 44 v-16 M0 44 l11 4" stroke="#1a1a1a" stroke-width="2.4"/>'
+          '<path d="M-30 86 l-6 20 h72 l-6 -20" fill="#4a2e18"/><path d="M-14 106 V230 M14 106 V200" stroke="#8a7a5a" stroke-width="1.6"/>'
+          '<path d="M-20 230 q6 -26 12 0 q-6 16 -12 0z M8 200 q6 -26 12 0 q-6 16 -12 0z" fill="#6a4a24"/><path d="M0 106 V180" stroke="#8a6a3a" stroke-width="2"/><circle cy="186" r="9" fill="#a8823e"/></g>')
+    # la cama con la madre y el niño
+    b += '<rect x="420" y="330" width="330" height="80" fill="#4a3220"/><rect x="410" y="290" width="14" height="120" fill="#3a2414"/><rect x="740" y="300" width="14" height="110" fill="#3a2414"/>'
+    b += '<path d="M430 340 Q520 300 640 318 Q720 322 740 340 V372 H430Z" fill="#d8d0c0"/><path d="M470 330 Q560 304 660 320" stroke="#c0b8a8" stroke-width="3" fill="none"/>'
+    b += '<ellipse cx="452" cy="322" rx="30" ry="14" fill="#efe9dc"/><circle cx="466" cy="314" r="12" fill="#e0b494"/><path d="M454 306 q8 -10 20 -2 q-8 2 -12 10z" fill="#3a2418"/><path d="M470 312 l2 2" stroke="#3a2418" stroke-width="1.5"/>'
+    b += '<ellipse cx="500" cy="322" rx="16" ry="10" fill="#f2ede2"/><circle cx="492" cy="320" r="6" fill="#e8c0a0"/>'
+    # cuna junto a la cama
+    b += '<path d="M330 380 Q370 420 410 380 Z" fill="#6a4a2a"/><path d="M336 420 l-6 12 M404 420 l6 12" stroke="#4a2e18" stroke-width="4"/>'
+    b += fig(PJ.engracia(-1), 540, 470, 1.25, True, who='Doña Engracia')
+    b += fig(CAND_PSM, 150, 488, 1.3/1.6, who='Candela')
+    b += aitor_quieto(250, 494, .62)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .35, [(615,145,150,150,1),(470,330,240,140,.9),(330,170,120,140,.8),(200,380,200,160,.7)], [(615,145,180,'cold',.25,0),(470,330,180,'warm',.2,0)], tono=.1))
+SVG['casaParto'] = casa_parto()
+
+def _rueda(r, color='#b8963e'):
+    n = max(10, int(r*.55)); pts = []
+    for k in range(n*2):
+        a = math.pi*k/n; rr = r if k % 2 == 0 else r-6
+        a2 = a + math.pi/n*.5
+        pts += [(rr*math.cos(a), rr*math.sin(a)), (rr*math.cos(a2), rr*math.sin(a2))]
+    d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z'
+    radios = ''.join(f'<path d="M0 0 L{(r-12)*math.cos(a):.1f} {(r-12)*math.sin(a):.1f}" stroke="#6a4a1a" stroke-width="5"/>' for a in (0, 2.1, 4.2))
+    return f'<path d="{d}" fill="{color}" stroke="#5a4018" stroke-width="1.5"/><circle r="{r-12:.1f}" fill="none" stroke="#7a5a24" stroke-width="3"/>{radios}<circle r="6" fill="#3a2a14"/><text y="{-r*.45:.0f}" text-anchor="middle" font-family="Georgia" font-size="9" fill="#3a2a10">{int(r)}</text>'
+import math
+CUCO_S = 2.4
+CUCO_EJES = {'M': (0, 0), 'A': (50, 0), 'B': (95.3, 8.0), 'L': (81.3, -33.7), 'H': (133.4, -9.8)}
+CUCO_O = (160, 290)
+CUCO_PIEZAS = [16, 18, 20, 22, 24, 26, 28, 30]
+def cuco15():
+    S = CUCO_S; ox, oy = CUCO_O
+    P = lambda k: (ox + CUCO_EJES[k][0]*S, oy + CUCO_EJES[k][1]*S)
+    b = '<rect width="800" height="500" fill="#2a1c10"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#24180e" stroke-width="3"/>' for x in range(0, 800, 40))
+    b += '<rect x="60" y="60" width="600" height="320" rx="8" fill="#3a2614" stroke="#1a1008" stroke-width="6"/>'
+    # pesas y cadenas a la izquierda; el péndulo con su regulador a la derecha
+    b += '<path d="M90 70 V250 M110 70 V200" stroke="#8a7a5a" stroke-width="2" stroke-dasharray="4 3"/><path d="M80 250 q10 -40 20 0 q-10 26 -20 0z M100 200 q10 -40 20 0 q-10 26 -20 0z" fill="#6a4a24"/>'
+    b += '<g class="pendulo15"><path d="M600 80 V320" stroke="#8a6a3a" stroke-width="3"/><circle cx="600" cy="330" r="22" fill="#a8823e"/><g class="regulador15"><circle cx="600" cy="300" r="9" fill="#5a4018"/><path d="M600 300 l0 -9" stroke="#e8d8a0" stroke-width="2.5"/></g><text x="584" y="290" font-family="Georgia" font-size="9" fill="#c8b890">R</text><text x="612" y="290" font-family="Georgia" font-size="9" fill="#c8b890">A</text></g>'
+    # la esfera vista por detrás: el eje de las agujas atraviesa la tabla
+    hx, hy = P('H')
+    b += f'<circle cx="{hx}" cy="{hy}" r="62" fill="#2e1e10" stroke="#1a1008" stroke-width="3"/><g class="aguja15" style="transform-origin:{hx}px {hy}px"><path d="M{hx} {hy} V{hy-70}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/></g>'
+    # los ejes (pasadores de latón)
+    for k in CUCO_EJES:
+        x, y = P(k)
+        b += f'<circle class="eje15" data-k="{k}" cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#c8a050" stroke="#5a4018" stroke-width="2"/>'
+    # la rueda de la pesa, fija
+    mx, my = P('M')
+    b += f'<g class="rueda15 fija" data-i="M" transform="translate({mx:.1f} {my:.1f})"><g class="giro15">{_rueda(30*S, "#9a7a3a")}</g></g>'
+    # la bandeja con las ruedas sueltas
+    b += '<rect x="40" y="400" width="720" height="92" rx="6" fill="#1e140a" stroke="#4a3418" stroke-width="3"/>'
+    for i, r in enumerate(CUCO_PIEZAS):
+        b += f'<g class="rueda15" data-i="{i}" data-r="{r}" transform="translate({85 + i*90} 446) scale(.5)"><g class="giro15">{_rueda(r*S)}</g></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(400,250,420,300,1)], [(330,200,320,'warm',.25,0)], tono=.06))
+SVG['cuco15'] = cuco15()

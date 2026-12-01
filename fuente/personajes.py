@@ -351,3 +351,16 @@ def zubeldia(L):  # sentado de perfil tras el mostrador: visera verde, quevedos 
     s+='<circle cx="12" cy="-126" r="4" fill="none" stroke="#c9a24a" stroke-width="1.4"/>'
     s+='<path class="a-pluma" d="M40 -71 l10 -14" stroke="#1a1a1a" stroke-width="1.6"/>'
     return s
+
+# ---- Día 15: Doña Engracia, la comadrona ----
+def engracia(L):  # de pie, de perfil: falda larga, delantal, pañuelo a la cabeza y moño gris
+    s='<ellipse cx="2" rx="26" ry="5" fill="#000" opacity=".55"/>'
+    s+=P('M-17 -2 L-14 -62 H14 L19 -2Z','#2a2226',L)+'<path d="M-12 -2h10M4 -2h10" stroke="#060606" stroke-width="4" stroke-linecap="round"/>'
+    s+=P('M-12 -60 L-10 -110 Q2 -118 12 -108 L14 -60Z','#3e2c2c',L)
+    s+='<path d="M3 -66 H15 L20 -8 H6Z" fill="#d8d0c0"/><path d="M3 -66 l-8 -2" stroke="#d8d0c0" stroke-width="3"/>'
+    s+=S('M6 -102 Q16 -86 22 -72','#3e2c2c',8,L)+f'<circle cx="23" cy="-70" r="4.6" fill="{SK}"/><path d="M18 -66 q8 4 12 14" stroke="#e8e4dc" stroke-width="5" fill="none"/>'
+    s+=f'<rect x="-1" y="-120" width="9" height="10" fill="#b38d77"/><circle cx="4" cy="-130" r="12.5" fill="{SK}"/><path d="M4 -142 A12.5 12.5 0 0 0 4 -117Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M15 -132 l4 4 -4 1" fill="{SK}"/><circle cx="10" cy="-133" r="1.3" fill="#111"/><path d="M8 -123 q3 1 6 -1" stroke="#7a4a3a" stroke-width="1.3" fill="none"/>'
+    s+='<circle cx="-9" cy="-128" r="6" fill="#a8a29a"/>'  # moño gris
+    s+='<path d="M-10 -132 Q-8 -147 5 -146 Q17 -145 17 -134 Q8 -139 -4 -134 Z" fill="#2a2a3a"/><path d="M-6 -126 l-6 10 l8 -4" fill="#2a2a3a"/>'  # pañuelo
+    return s
