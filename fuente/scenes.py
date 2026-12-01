@@ -1843,6 +1843,10 @@ AITOR_RELOJ = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q14 64 34 
 AITOR_RT = f'<g filter="url(#desA)">{AITOR_RELOJ.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
 def aitor_reloj(x, y, s=1):
     return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_RT, "Aitor", x)}</g>'
+AITOR_FAROL = AITOR_PERFIL.replace(_BRAZOS_ESTUFA, ' <path d="M204 222q18 34 54 52" stroke="#2f333a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="262" cy="276" r="9" fill="url(#skin)"/>')
+AITOR_FT = f'<g filter="url(#desA)">{AITOR_FAROL.replace("url(#coat)","url(#coatA)").replace("url(#hair)","url(#hairA)")}</g>'
+def aitor_farol(x, y, s=1):
+    return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_FT, "Aitor", x)}</g>'
 def aitor_quieto(x, y, s=1):
     return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_QT, "Aitor", x)}</g>'
 CAND_P = PJ.NF(PJ.candela_perfil); CAND_PS = PJ.NF(lambda L: PJ.candela_perfil(L, False))
@@ -2230,7 +2234,7 @@ def cripta16():  # el camposanto junto al acantilado, en siluetas, de noche
     # el cabo del faro, a la derecha, con el faro
     b+='<path d="M540 252 Q620 236 680 232 L800 226 V300 H520Z" fill="#06080c"/>'
     b+='<path d="M692 232 L698 150 H714 L720 232Z" fill="#0a0c12"/><rect x="694" y="138" width="24" height="14" fill="#0a0c12"/><path d="M692 138 L706 126 L720 138Z" fill="#0a0c12"/><circle cx="706" cy="145" r="4" fill="#fff4c8"/>'
-    b+='<g class="a-giro" style="transform-origin:706px 145px"><path d="M706 145 L180 110 L180 180Z" fill="#fff4c8" opacity=".12"/><path d="M706 145 L1200 120 L1200 170Z" fill="#fff4c8" opacity=".12"/></g><circle cx="706" cy="145" r="18" fill="#fff4c8" opacity=".35"/>'
+    b+='<defs><linearGradient id="cbL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffbcd" stop-opacity=".75"/><stop offset=".6" stop-color="#fffbcd" stop-opacity=".18"/><stop offset="1" stop-color="#fffbcd" stop-opacity="0"/></linearGradient><linearGradient id="cbR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbcd" stop-opacity=".75"/><stop offset=".6" stop-color="#fffbcd" stop-opacity=".18"/><stop offset="1" stop-color="#fffbcd" stop-opacity="0"/></linearGradient></defs><g class="a-giro" style="transform-origin:706px 145px"><path d="M706 145 L120 100 L120 190Z" fill="url(#cbL)" opacity=".7"/><path d="M706 145 L1300 100 L1300 190Z" fill="url(#cbR)" opacity=".7"/></g><circle cx="706" cy="145" r="16" fill="#fffbcd" opacity=".45"/>'
     # el acantilado y el camposanto
     b+='<path d="M0 330 Q160 314 300 326 Q460 338 600 318 Q700 306 800 314 V500 H0Z" fill="#0b0e14"/><path d="M0 330 Q160 314 300 326 Q460 338 600 318 Q700 306 800 314" stroke="#3a4a60" stroke-width="1.5" fill="none" opacity=".6"/>'
     # tapia baja con la verja al fondo
@@ -2250,10 +2254,10 @@ def cripta16():  # el camposanto junto al acantilado, en siluetas, de noche
     b+='<path d="M340 470 q-4 -12 2 -18 M350 470 q2 -14 -4 -18" stroke="#3a2a20" stroke-width="1.6" fill="none"/>'
     # los resplandores de los faroles y de la luna sobre la escena
     b+='<rect width="800" height="500" fill="#000" opacity=".25"/>'
-    b+='<circle cx="268" cy="398" r="120" fill="url(#farolG)"/><circle cx="452" cy="398" r="110" fill="url(#farolG)"/>'
+    b+='<circle cx="285" cy="393" r="120" fill="url(#farolG)"/><circle cx="452" cy="398" r="110" fill="url(#farolG)"/>'
     # las siluetas: Aitor con su farol, Candela agachada mirando la lápida, el sepulturero con el suyo
-    aitor=f'<g filter="url(#silu)">{aitor_quieto(250,490,.62)}</g>'
-    b+=aitor+'<path d="M281 380 v8" stroke="#111" stroke-width="2"/><rect x="274" y="388" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="281" cy="397" r="6" fill="#fff4c8"/>'
+    aitor=f'<g filter="url(#silu)">{aitor_farol(250,490,.62)}</g>'
+    b+=aitor+'<path d="M285 376 v8" stroke="#111" stroke-width="2"/><rect x="278" y="384" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="285" cy="393" r="6" fill="#fff4c8"/>'
     b+=f'<g filter="url(#silu)">{fig(CAND_PSM,315,490,1.3/1.6,who="Candela")}</g>'
     b+=f'<g filter="url(#silu)">{fig(PJ.sepulturero(-1),470,490,1.25,True,who="Juanito")}</g>'
     b+='<rect x="416" y="402" width="16" height="20" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="424" cy="412" r="6" fill="#fff4c8"/>'
