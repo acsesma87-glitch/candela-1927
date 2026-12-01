@@ -8,7 +8,9 @@ function golpe16(x,y,txt){const k=K(),d=document.createElement('div');d.textCont
   requestAnimationFrame(()=>{d.style.transform='translate(-50%,-160%)'});setTimeout(()=>{d.style.opacity=0},700);setTimeout(()=>d.remove(),1400)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.oficina16||busy||tool!=='mano'||d16().lata)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);for(let i=0;i<12;i++){const[lx,ly]=lataXY(i);if(x>=lx-4&&x<=lx+34&&y>=ly-4&&y<=ly+42){e.stopPropagation();
-    const abajo=y>ly+19,son=lataSuena(i,abajo);AU.sfx(son==='hueco'?'clinc':'toc');golpe16(lx+15,ly-4,son==='hueco'?'tonc… hueco':'toc… sordo');d16().ultima=i;save();return}}},true);
+    const abajo=y>ly+19,son=lataSuena(i,abajo);AU.sfx(son==='hueco'?'clinc':'toc');golpe16(lx+15,ly-4,son==='hueco'?'tonc… hueco':'toc… sordo');d16().ultima=i;save();botonLata16();return}}},true);
+// el botón de abrir aparece solo después del primer golpe
+function botonLata16(){if($('#btnLata16'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnLata16';b.className='go';b.textContent='Abrir la última lata golpeada';b.onclick=()=>run(abrirLata16);a.insertBefore(b,a.firstChild)}
 async function abrirLata16(){const f=d16(),i=f.ultima;if(i==null){await bubble('(Primero tendré que dar unos golpecitos a las latas. Arriba y abajo.)',3600);return}
   if(LATA_VACIAS.includes(i)){await talk('Aitor','(La abre con la navaja.) Vacía. Del todo: arriba y abajo. Remedios me va a cobrar la lata.');endTalk();return}
   if(i!==LATA_DOBLE){await talk('Aitor','(La abre.) Bonito del Norte. Del bueno. (Se lo come con los dedos.) Por la causa.');endTalk();return}
@@ -56,7 +58,7 @@ DAYS[16]=[
  enter:async()=>{const f=d16();
    nar(f.rueda?'La oficina, a la luz de la vela. Ya sé lo que decía el libro.':f.lata?'La rueda de cifrado, en mi gabardina.':'La oficina de Doña Remedios. En la estantería, doce latas de muestra de «Bonito del Norte», todas iguales.<br><br><i>Dales golpecitos con la mano, arriba y abajo, y escucha.</i>');
    const a=$('#acts');
-   if(!f.lata){const b=document.createElement('button');b.className='go';b.textContent='Abrir la última lata golpeada';b.onclick=()=>run(abrirLata16);a.appendChild(b)}
+   if(!f.lata&&f.ultima!=null)botonLata16();
    else if(!f.rueda){const b=document.createElement('button');b.className='go';b.textContent='Usar la rueda con el libro de envíos';b.onclick=()=>goScene(2);a.appendChild(b)}
    const v=document.createElement('button');v.className='go';v.textContent='Ir al cementerio';
    v.onclick=()=>run(async()=>{if(!hasP('rueda16')){await bubble(f.lata?'(Antes quiero saber qué dice ese libro.)':'(Aquí hay algo escondido. Lo noto.)',3200);return}
