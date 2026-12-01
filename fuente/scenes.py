@@ -1434,11 +1434,11 @@ def camerino():
     return wrap(b)
 SVG['camerino'] = camerino()
 def camerino15():
-    # Lola, de perfil empolvándose ante el espejo; cuando se vuelve, de cara (la de siempre)
+    # Lola, de espaldas, empolvándose ante el espejo; cuando se vuelve, de cara (la de siempre)
     c = camerino()
     frente = fig(LOLA, 190, 480, 1.45, who='Lola')
     assert frente in c
-    perfil = fig(PJ.NF(PJ.lola_perfil), 205, 480, 1.45, who='Lola')
+    perfil = fig(PJ.NF(PJ.lola_espalda), 330, 480, 1.45, who='Lola')
     return c.replace(frente, f'<g class="lolaM" data-m="espejo">{perfil}</g><g class="lolaM" data-m="cara" style="display:none">{frente}</g>')
 SVG['camerino15'] = camerino15()
 

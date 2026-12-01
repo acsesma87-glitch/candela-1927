@@ -377,3 +377,14 @@ def lola_perfil(L):  # de perfil, mirando a la derecha (al espejo), empolvándos
     s+='<path d="M-10 -116 Q-14 -138 4 -138 Q16 -138 16 -128 Q8 -132 2 -128 Q-2 -122 -4 -112 Q-8 -110 -10 -116Z" fill="#0c0808"/>'  # melena corta
     s+='<path d="M-2 -134 q8 -14 18 -14 q-8 6 -12 16z" fill="#c8505a"/><circle cx="-2" cy="-132" r="2.5" fill="#c9a24a"/>'
     return s
+
+def lola_espalda(L):  # de espaldas, mirándose al espejo y empolvándose
+    s=shadow()+'<path d="M-6 0 V-40 M6 0 V-40" stroke="#c8a089" stroke-width="3.5"/><path d="M-9 0h6M3 0h6" stroke="#3a0e0e" stroke-width="3"/>'
+    s+=P('M-17 -34 L-14 -104 Q0 -112 14 -104 L17 -34Z','#5a1014',L)
+    s+='<path d="M-17 -34 l3 8 3 -8 3 8 3 -8 3 8 3 -8 3 8 3 -8 3 8 3 -8" stroke="#8a2020" stroke-width="1.5" fill="none"/><path d="M0 -104 V-40" stroke="#4a0c10" stroke-width="1.5"/>'
+    s+=S('M-14 -100 Q-24 -110 -12 -122','#c8a089',5,L)+S('M14 -100 Q26 -96 24 -80','#c8a089',5,L)  # una mano a la cara, la otra baja
+    s+='<path d="M-20 -104 Q0 -96 20 -104 Q26 -96 18 -92 Q0 -88 -18 -92 Q-26 -96 -20 -104Z" fill="#e8dcd0" opacity=".95"/>'
+    s+=f'<rect x="-4" y="-114" width="8" height="10" fill="#b38d77"/>'
+    s+='<path d="M-14 -116 Q-16 -140 0 -140 Q16 -140 14 -116 Q8 -110 0 -110 Q-8 -110 -14 -116Z" fill="#0c0808"/>'  # la melena, por detrás
+    s+='<path d="M8 -134 q8 -14 18 -14 q-8 6 -12 16z" fill="#c8505a"/><circle cx="8" cy="-132" r="2.5" fill="#c9a24a"/>'
+    return s

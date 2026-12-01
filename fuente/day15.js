@@ -107,7 +107,7 @@ DAYS[15]=[
 {svg:SVG.camerino15,pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
  laika:()=>({x:230,act:async()=>{await bubble('Laika olfatea el abrigo de Lola, colgado en el biombo, y estornuda. Huele a sal… y a algas.',4200);d15().olfato=1;save()}}),
  spots:[
-  {id:'lola15',tool:'mano',x:190,y:330,r:75,once:false,act:async()=>{const f=d15();
+  {id:'lola15',tool:'mano',x:260,y:330,r:110,once:false,act:async()=>{const f=d15();
     if(f.lola){await talk('Lola','Ya se lo he dicho todo. Y no quiero acabar como el farero.');endTalk();return}
     lolaMira15('espejo');await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te lo dije: le esperé en el faro, no vino, me volví. Eso es todo.');
     await talk('Candela','Eso dijo. Dos veces. Como quien se lo quiere creer.');
