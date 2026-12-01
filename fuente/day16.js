@@ -70,8 +70,7 @@ DAYS[16]=[
    const a=$('#acts');[['⟲ Girar',()=>gira16(-1)],['⟳ Girar',()=>gira16(1)],['Leer el libro con la rueda',()=>run(leerRueda16)],['Dejar la rueda',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== La cripta =====
-{svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
- laika:()=>({x:360,act:async()=>{await bubble('Laika olfatea la tumba pequeña y se tumba delante, con el hocico entre las patas. No se mueve.',4200)}}),
+{svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
  spots:[
   {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después. A sus pies, cera de vela, gruesa: alguien estuvo aquí mucho rato. Y no hace tanto.',8000);
     await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
