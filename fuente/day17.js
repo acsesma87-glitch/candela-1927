@@ -11,8 +11,7 @@ DAYS[17]=[
 // ===== Periódico =====
 {svg:SVG.periodico17,dark:0,tools:['mano','linterna','lupa'],cartel:'SÁBADO<br>17 DE DICIEMBRE DE 1927',
  spots:[
-  {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Medicinas robadas del dispensario. Y en el libro de envíos: «Entrega de M.» la noche del 30.',4400)}},
-  {id:'p17morf',tool:'lupa',x:539,y:250,w:280,h:110,act:async()=>{await bubble('Morfina escondida en mercancía corriente… como tabaco en latas de bonito.',4000)}},
+  {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Un robo en el dispensario del doctor Salazar. Y él no le da importancia…',4000)}},
  ],
  enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer, al despedirnos, me lo susurró: «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
@@ -74,7 +73,7 @@ DAYS[17]=[
        await talk('Aitor',c===0?'¿Y luego se tiró él solo a las rocas, ya muerto? No, Candela.':'¿Y el doctor lo tira luego a las rocas? Si fuera un error, habría avisado.');await talk('Aitor','Piénsalo otra vez.')}
      await talk('Aitor','Y en el libro de envíos de Julián, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
      await talk('Candela','¿De Mateo? Él cargaba las cajas de Julián. Y le amenazó. Y el nudo…');
-     await talk('Aitor','(Se queda callado.) Puede. O puede que Julián quisiera dejar el negocio… y a alguien no le gustara.');endTalk();
+     await talk('Aitor','(Se queda callado.) Puede. O puede que M. no sea quien pensamos.');endTalk();
      f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. ¿Y la «entrega de M.» de la noche del 30? ¿M. de Mateo, el que cargaba las cajas de Julián? Puede… o puede que no.')}
    nar('La noche cae sobre Altamar. Aitor no sale de ronda: dice que hoy no tiene cuerpo.');narBtn('Irse a dormir',()=>goScene(5))}},
 
