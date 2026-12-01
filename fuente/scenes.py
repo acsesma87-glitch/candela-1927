@@ -1908,8 +1908,8 @@ def rocas12():
 SVG['rocas12'] = rocas12()
 
 # ======================= DÍA 13: EL MUELLE CHICO Y EL RESERVADO =======================
-G_TOLDO = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M40 90 Q130 120 220 90"/><path d="M60 92 L70 60 H190 L200 92"/><path d="M130 60 V30 M130 30 l20 10 -20 10"/></g>'
-G_CRUZ = f'<g fill="none" stroke="{ink}" stroke-width="6"><path d="M130 20 V110 M100 48 H160"/></g>'
+G_TOLDO = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M40 74 Q130 98 220 74"/><path d="M60 76 L70 48 H190 L200 76"/><path d="M130 48 V20 M130 20 l20 10 -20 10"/></g>'
+G_CRUZ = f'<g fill="none" stroke="{ink}" stroke-width="6"><path d="M130 14 V92 M102 38 H158"/></g>'
 SVG['periodico13'] = diario('Martes, 13 de diciembre de 1927', 'ALTAMAR ENTIERRA A SU FARERO',
   'Pocos y en silencio', G_CRUZ,
   ['Anselmo Garmendia, farero de Altamar','durante cuarenta años, fue enterrado ayer','en San Pedro. Apenas una docena de','vecinos. Nadie de la Comandancia.','Del comisario Ibarra, ni rastro.'],
@@ -1976,7 +1976,7 @@ def reservado13():
 SVG['reservado13'] = reservado13()
 
 # ======================= DÍA 14: LA CASA DE EMPEÑOS =======================
-G_OLAS = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M20 80 q30 -40 60 0 t60 0 t60 0 t60 0"/><path d="M20 50 q30 -30 60 0 t60 0 t60 0 t60 0" stroke-width="3"/></g>'
+G_OLAS = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M20 62 q30 -24 60 0 t60 0 t60 0 t60 0"/><path d="M20 34 q30 -18 60 0 t60 0 t60 0 t60 0" stroke-width="3"/></g>'
 G_RELOJ = f'<g fill="none" stroke="{ink}" stroke-width="5"><circle cx="143" cy="56" r="34"/><path d="M143 56 v-20 M143 56 l14 8"/><path d="M143 22 v-10 M136 12 h14"/></g>'
 SVG['periodico14'] = diario('Miércoles, 14 de diciembre de 1927', 'TEMPORAL EN LA COSTA CANTÁBRICA',
   'Olas de seis metros en Altamar', G_OLAS,
@@ -2053,7 +2053,7 @@ def libro14():
 SVG['libro14'] = libro14()
 
 # ======================= DÍA 15: EL CUCO DE LA CALLE DEL FAROL =======================
-G_CUNA = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M70 50 Q130 110 190 50"/><path d="M70 50 H190"/><path d="M90 100 L80 116 M170 100 L180 116"/><circle cx="130" cy="40" r="10"/></g>'
+G_CUNA = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M80 40 Q130 92 180 40"/><path d="M80 40 H180"/><path d="M98 72 L90 86 M162 72 L170 86"/><circle cx="130" cy="28" r="9"/></g>'
 SVG['periodico15'] = diario('Jueves, 15 de diciembre de 1927', 'AMAINA EL TEMPORAL',
   'El puerto vuelve a la calma', G_OLAS,
   ['Tras tres días de mar gruesa, las barcas','vuelven a salir. El capitán del puerto,','Don Ernesto Olaso, levanta la prohibición','de navegar a las embarcaciones de','recreo del Club Náutico.'],
