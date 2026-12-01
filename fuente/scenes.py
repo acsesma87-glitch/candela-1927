@@ -1029,7 +1029,7 @@ SALAZAR_D = SALAZAR_D.replace('<rect x="-5" y="-118"', '<path d="M-22 -96q-20 20
 SALAZAR_D = re.sub(r'<g><rect x="52" y="-22".*?</g>', '', SALAZAR_D, flags=re.S)
 SALAZAR_D = PJ.NF(PJ.salazar)
 
-def dispensario(doctor=True):
+def dispensario(doctor=True, libro=False):
     b = '<defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8e948c"/><path d="M0 23.5H24M23.5 0V24" stroke="#b8b6aa" stroke-width="1"/></pattern></defs>'
     b += '<rect width="800" height="500" fill="#2a2a28"/><rect width="800" height="350" fill="url(#tile)"/><rect y="330" width="800" height="20" fill="#2a4a4a"/>'
     # diploma
@@ -1064,10 +1064,20 @@ def dispensario(doctor=True):
     b += '<rect x="250" y="440" width="340" height="14" fill="#5a4a3a"/><rect x="260" y="454" width="320" height="46" fill="#4a3a2a"/><path d="M260 480h320" stroke="#3a2c1e" stroke-width="3"/>'
     b += '<path d="M300 440v-26h4v26M290 414h24M292 414l-6 12h16zM312 414l-6 12h16z" stroke="#c9a24a" stroke-width="2" fill="#c9a24a" opacity=".85"/>'
     b += '<rect x="500" y="424" width="60" height="16" fill="#2a3a2a"/><rect x="504" y="427" width="52" height="10" fill="#efe6d0"/>'
+    if libro:
+        # registro de morfina abierto en el mostrador, con la hoja colgando por el borde
+        b += '<path d="M326 442L334 418H412L420 442Z" fill="#3a1e14"/>'
+        b += '<path d="M332 440L339 420Q356 417 373 421V440Z" fill="#e6dcc2"/><path d="M373 440V421Q390 417 407 420L414 440Z" fill="#efe6d0"/>'
+        b += ''.join(f'<path d="M{341-k*0.3} {425+k*3}H369M{377} {425+k*3}H{405+k*0.3}" stroke="#8a7a62" stroke-width=".7"/>' for k in range(5))
+        b += '<path d="M373 421v19" stroke="#b8ac90" stroke-width="1.2"/><path d="M382 421v32l3-4 3 4v-32" fill="#a3271c"/>'
+        b += '<g transform="rotate(-4 368 440)"><path d="M344 438H398L396 486Q380 490 364 486Q350 484 346 480Z" fill="#f2ead6" stroke="#b8ac90" stroke-width=".8"/>'
+        b += '<text x="370" y="450" text-anchor="middle" font-size="6.5" fill="#2a1d10" font-family="Georgia" font-weight="bold">MORFINA</text>'
+        b += ''.join(f'<path d="M351 {457+k*6}H{392-k}" stroke="#6a5a48" stroke-width=".7"/><path d="M352 {455+k*6}q8-2 14 0t12 0" stroke="#3a2a1a" stroke-width=".6" fill="none" opacity=".6"/>' for k in range(5))
+        b += '</g>'
     b += '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>'
     b = conluz(b, .55, [(430,260,310,270,1)], [(430,118,250,'cold',.45,26)], tono=.14)
     return wrap(b)
-SVG['dispensario'] = dispensario(); SVG['dispensarioV'] = dispensario(False)
+SVG['dispensario'] = dispensario(); SVG['dispensarioV'] = dispensario(False); SVG['dispensario17'] = dispensario(libro=True)
 
 # frascos del armario: (etiqueta, dosis)
 # ordenados de menos a más granos (la solución): 36 · 44 · 48 · 57,6 · 96 · 108

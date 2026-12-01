@@ -33,7 +33,7 @@ DAYS[17]=[
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario17,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  spots:[
   {id:'salazar17',tool:'mano',x:430,y:360,r:70,once:false,act:async()=>{const f=d17();
     if(!f.doc){f.doc=1;save();
@@ -49,7 +49,7 @@ DAYS[17]=[
       persona('Don Julián Arrieta','Según el doctor, estaba muy enfermo (un tumor) y tomaba morfina para el dolor. La noche del 30 recibió dos ampollas.');
       await pista('enfermo17','Julián estaba enfermo','El doctor Salazar confiesa que Julián tenía un tumor y le quedaban meses: le ponía morfina para el dolor, en secreto. Dice que arrancó la página del registro «por respeto a un muerto». Y que a él le robaron cuatro cajas de morfina.');return}
     await talk('Dr. Salazar','Si me disculpa, tengo consulta. Los vivos también se ponen malos.');endTalk()}},
-  {id:'libro17p',tool:'mano',x:265,y:462,r:46,once:false,act:async()=>{if(!d17().doc){await bubble('(Primero hablaré con el doctor.)',2600);return}goScene(3)}},
+  {id:'libro17p',tool:'mano',x:372,y:450,r:46,once:false,act:async()=>{if(!d17().doc){await bubble('(Primero hablaré con el doctor.)',2600);return}goScene(3)}},
  ],
  enter:async()=>{nar('El dispensario del puerto, como el primer día: azulejos blancos, frascos y olor a alcohol. El doctor Salazar se lava las manos en la pila.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
