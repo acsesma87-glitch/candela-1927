@@ -2,7 +2,7 @@
 const d16=()=>D(16).flags;
 // --- las latas de muestra: llenas (sordas), dos vacías (huecas enteras) y una con doble fondo (sorda arriba, hueca abajo) ---
 const LATA_VACIAS=[3,9],LATA_DOBLE=6;
-const lataXY=i=>[58+(i%4)*48,92+Math.floor(i/4)*66];
+const lataXY=i=>[58+(i%4)*48,152+Math.floor(i/4)*66];
 function lataSuena(i,abajo){if(i===LATA_DOBLE)return abajo?'hueco':'sordo';return LATA_VACIAS.includes(i)?'hueco':'sordo'}
 function golpe16(x,y,txt){const k=K(),d=document.createElement('div');d.textContent=txt;d.style.cssText=`position:absolute;left:${x*k}px;top:${y*k}px;transform:translate(-50%,-100%);font-family:Georgia;font-style:italic;font-size:${Math.max(12,14*k)}px;color:#f3ead4;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;z-index:7;transition:opacity .6s,transform .6s`;st.appendChild(d);
   requestAnimationFrame(()=>{d.style.transform='translate(-50%,-160%)'});setTimeout(()=>{d.style.opacity=0},700);setTimeout(()=>d.remove(),1400)}
@@ -48,10 +48,10 @@ DAYS[16]=[
 // ===== La oficina de la conservera =====
 {svg:SVG.oficina16,dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
  spots:[
-  {id:'retrato16',tool:'lupa',x:470,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
+  {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
     await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Nadie ha hablado nunca de ese niño.')}},
-  {id:'calendario16',tool:'lupa',x:335,y:110,w:110,h:110,act:async()=>{await bubble('Un calendario de mareas de diciembre. Un día marcado con un círculo rojo: el 6. Al pie: «○ zarpa la Esperanza». La barca de Don Julián.',5000)}},
-  {id:'envios16',tool:'lupa',x:560,y:305,w:120,h:40,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
+  {id:'calendario16',tool:'lupa',x:345,y:110,w:110,h:110,act:async()=>{await bubble('Un calendario de mareas de diciembre. Un día marcado con un círculo rojo: el 6. Al pie: «○ zarpa la Esperanza». La barca de Don Julián.',5000)}},
+  {id:'envios16',tool:'lupa',x:520,y:356,w:100,h:34,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
  ],
  enter:async()=>{const f=d16();
    nar(f.rueda?'La oficina, a la luz de la vela. Ya sé lo que decía el libro.':f.lata?'La rueda de cifrado, en mi gabardina.':'La oficina de Doña Remedios. En la estantería, doce latas de muestra de «Bonito del Norte», todas iguales.<br><br><i>Dales golpecitos con la mano, arriba y abajo, y escucha.</i>');

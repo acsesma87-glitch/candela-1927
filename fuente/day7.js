@@ -100,10 +100,10 @@ DAYS[7]=[
 {svg:SVG.oficina,dark:.12,tools:['mano','linterna','lupa'],
  laika:()=>d7().venenoL?null:(d7().venenoL=1,save(),{x:160,t:'Laika olfatea el estante de los frascos y se aparta estornudando. Ni ella quiere saber nada de eso.'}),
  spots:[
-  {id:'registro',tool:'lupa',x:250,y:286,w:150,h:44,act:async()=>{await bubble('«Registro de venenos. 14-XI · 2 frascos · Remedios (ratas del almacén). 28-XI · 1 frasco · C. Arrieta.»',5000);
+  {id:'registro',tool:'lupa',x:395,y:358,w:110,h:34,act:async()=>{await bubble('«Registro de venenos. 14-XI · 2 frascos · Remedios (ratas del almacén). 28-XI · 1 frasco · C. Arrieta.»',5000);
     await pista('matarratas','El registro del matarratas','El 28 de noviembre, dos días antes de la muerte de Don Julián, alguien firmó por un frasco de matarratas: «C. Arrieta».');
     persona('Clara Arrieta','El 28 de noviembre firmó por un frasco de matarratas en la conservera.')}},
-  {id:'envios',tool:'lupa',x:470,y:285,w:130,h:44,act:async()=>{await bubble('El libro de envíos: fechas y número de cajas… pero en vez de los destinos, unos símbolos raros. Lo copio tal cual en la libreta.',4800);
+  {id:'envios',tool:'lupa',x:520,y:356,w:100,h:34,act:async()=>{await bubble('El libro de envíos: fechas y número de cajas… pero en vez de los destinos, unos símbolos raros. Lo copio tal cual en la libreta.',4800);
     await pista('envios','El libro de envíos, en clave','12-XI ✶◆✶ 40 cajas · 19-XI ◆◆✶ 38 · 26-XI ✶✶◆ 44 · 30-XI ◆✶◆ (sin cajas). ¿Qué significan los símbolos?')}},
   {id:'frascosV',tool:'lupa',x:160,y:62,w:200,h:50,act:async()=>{await bubble('«VENENO. Matarratas.» Con una cucharada se tumba a un perro. O a un hombre.',4000)}},
  ],

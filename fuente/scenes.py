@@ -1313,27 +1313,44 @@ def maquina():
     return wrap(b)
 SVG['maquina'] = maquina()
 
-def oficina():
+def oficina(gente=False):
     b = '<rect width="800" height="500" fill="#1e160e"/>'
     b += '<rect width="800" height="320" fill="url(#plkC)"/>'
     b += '<rect x="560" y="60" width="180" height="150" fill="#8a9a9a" opacity=".5"/><path d="M650 60v150M560 135h180" stroke="#3a2e22" stroke-width="6"/>'
     # estante con frascos de matarratas
     b += '<rect x="60" y="80" width="200" height="8" fill="#2a1e14"/>'
-    for k in range(5): b += f'<rect x="{74+k*36}" y="44" width="22" height="36" rx="3" fill="#3a5a3a"/><rect x="{76+k*36}" y="56" width="18" height="12" fill="#e8dcc0"/><path d="M{80+k*36} 60h10M{80+k*36} 64h8" stroke="#8a1a1a" stroke-width="1.2"/>'
+    for k in range(5): b += f'<rect x="{74+k*36}" y="44" width="22" height="36" rx="3" fill="#3a5a3a"/><rect x="{76+k*36}" y="56" width="18" height="12" fill="#e8dcc0"/><path d="M{80+k*36} 60h10M{80+k*36} 64h8" stroke="#8a1a1a" stroke-width="1"/>'
     b += '<text x="160" y="104" text-anchor="middle" font-size="8" fill="#e8dcc0" font-family="Georgia">VENENO · MATARRATAS</text>'
-    b += '<rect y="0" width="800" height="18" fill="#120a05"/><rect x="680" y="230" width="90" height="250" fill="#24180e"/>' + ''.join(f'<rect x="690" y="{y}" width="70" height="48" fill="#2e2012" stroke="#140c06" stroke-width="2"/><rect x="716" y="{y+20}" width="18" height="5" fill="#8a6a2a"/>' for y in (240,296,352,408))
-    # mesa con el registro y el libro de envíos
-    b += '<rect x="120" y="300" width="520" height="20" fill="#6a4a2a"/><rect x="130" y="320" width="16" height="160" fill="#4a3018"/><rect x="614" y="320" width="16" height="160" fill="#4a3018"/>'
-    b += '<g transform="rotate(-3 250 288)"><rect x="180" y="268" width="140" height="36" fill="#e8dcc0"/><path d="M250 268v36" stroke="#a89a7a"/>'
-    for k in range(4): b += f'<path d="M186 {276+k*7}h58M256 {276+k*7}h{56-k*8}" stroke="#4a3a2a" stroke-width=".8"/>'
-    b += '<text x="215" y="264" text-anchor="middle" font-size="6" fill="#e8dcc0" font-family="Georgia">REGISTRO</text></g>'
-    b += '<g transform="rotate(4 470 286)"><rect x="410" y="266" width="120" height="38" fill="#1e2a3a"/><rect x="414" y="270" width="112" height="30" fill="#e8dcc0"/>'
-    for k in range(4): b += f'<text x="420" y="{278+k*7}" font-size="5.6" fill="#2a1d10" font-family="Georgia,\'Noto Serif\',serif">{["12-XI ✶◆✶ 40","19-XI ◆◆✶ 38","26-XI ✶✶◆ 44","30-XI ◆✶◆ —"][k]}</text>'
+    b += '<rect y="0" width="800" height="18" fill="#120a05"/><rect x="680" y="230" width="90" height="250" fill="#24180e"/>' + ''.join(f'<rect x="690" y="{y}" width="70" height="48" fill="#2e2012" stroke="#140c06" stroke-width="2"/><rect x="716" y="{y+20}" width="18" height="5" fill="#8a6a3a"/>' for y in (240, 296, 352, 408))
+    # el calendario de mareas
+    b += '<g transform="rotate(2 345 110)"><rect x="290" y="56" width="110" height="110" fill="#e2d6b4"/><text x="345" y="70" text-anchor="middle" font-family="Georgia" font-size="8" fill="#3a2a14">MAREAS · DICIEMBRE</text>'
+    for k in range(1, 22):
+        x = 298 + ((k-1) % 7)*14; y = 84 + ((k-1)//7)*16
+        b += f'<text x="{x}" y="{y}" font-family="Georgia" font-size="7" fill="#3a2a14">{k}</text>'
+    b += '<circle cx="370" cy="81" r="6" fill="none" stroke="#a01a14" stroke-width="1.2"/><text x="300" y="150" font-family="Georgia" font-size="6" fill="#a01a14">○ zarpa la Esperanza</text></g>'
+    # el retrato: Leonor joven con un bebé
+    b += '<g transform="rotate(-2 480 110)"><rect x="440" y="60" width="80" height="100" fill="#3a2614"/><rect x="448" y="68" width="64" height="76" fill="#b8ac94"/><circle cx="472" cy="92" r="10" fill="#6a5a48"/><path d="M460 104 q12 -6 24 0 v40 h-24z" fill="#4a3c30"/><ellipse cx="488" cy="114" rx="10" ry="7" fill="#e8e0d0"/><circle cx="494" cy="110" r="5" fill="#d8c8b0"/><rect x="448" y="146" width="64" height="10" fill="#2a1a0c"/><text x="480" y="154" text-anchor="middle" font-family="Georgia" font-size="6" fill="#c8b890">30-XI-1907</text></g>'
+    # la estantería con las latas de muestra
+    b += '<rect x="40" y="130" width="200" height="200" fill="#24180e"/>' + ''.join(f'<rect x="40" y="{y}" width="200" height="6" fill="#4a3018"/>' for y in (190, 256, 322))
+    for i in range(12):
+        x = 58 + (i % 4)*48; y = 152 + (i//4)*66
+        b += f'<g class="lata16" data-i="{i}"><rect x="{x}" y="{y}" width="30" height="38" rx="2" fill="#8a9298"/><rect x="{x}" y="{y+10}" width="30" height="18" fill="#a02a20"/><text x="{x+15}" y="{y+22}" text-anchor="middle" font-family="Georgia" font-size="5" fill="#e8dcc0">BONITO</text><ellipse cx="{x+15}" cy="{y}" rx="15" ry="3" fill="#b8c0c4"/></g>'
+    b += '<text x="140" y="346" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c8b890">MUESTRAS · BONITO DEL NORTE</text>'
+    # mesa (a la altura de la cintura) con el registro y el libro de envíos
+    b += '<rect x="320" y="372" width="300" height="14" fill="#6a4a2a"/><rect x="330" y="386" width="12" height="96" fill="#4a3018"/><rect x="598" y="386" width="12" height="96" fill="#4a3018"/>'
+    b += '<g transform="rotate(-3 400 358)"><rect x="340" y="344" width="110" height="28" fill="#e8dcc0"/><path d="M395 344v28" stroke="#a89a7a"/>'
+    for k in range(3): b += f'<path d="M346 {351+k*7}h44M402 {351+k*7}h{42-k*8}" stroke="#4a3a2a" stroke-width=".8"/>'
+    b += '<text x="395" y="340" text-anchor="middle" font-size="6" fill="#e8dcc0" font-family="Georgia">REGISTRO</text></g>'
+    b += '<g transform="rotate(4 520 356)"><rect x="470" y="340" width="100" height="32" fill="#1e2a3a"/><rect x="473" y="343" width="94" height="26" fill="#e8dcc0"/>'
+    for k in range(4): b += f'<text x="477" y="{350+k*6}" font-size="5" fill="#2a1d10" font-family="Georgia,\'Noto Serif\',serif">{["12-XI ✶◆✶ 40","19-XI ◆◆✶ 38","26-XI ✶✶◆ 44","30-XI ◆✶◆ —"][k]}</text>'
     b += '</g>'
-    b += '<path d="M560 300v-30h4v30M548 270h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="562" cy="270" r="60" fill="url(#warm)" opacity=".6"/>'
+    b += '<path d="M600 372v-26h4v26M588 346h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="602" cy="346" r="60" fill="url(#warm)" opacity=".6"/>'
     b += '<rect y="482" width="800" height="18" fill="#22180e"/>'
+    if gente:
+        b += aitor_quieto(700, 494, .62)
+        b += fig(CAND_PSM, 270, 488, 1.3/1.6, who='Candela')
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    b = conluz(b, .6, [(562,280,250,210,1),(650,135,110,90,.5)], [(562,268,190,'warm',.45,0)], tono=.12)
+    b = conluz(b, .6, [(602,350,250,210,1),(650,135,110,90,.5),(140,230,190,170,.7),(420,110,180,90,.6)], [(602,344,190,'warm',.45,0)], tono=.12)
     return wrap(b)
 SVG['oficina'] = oficina()
 
@@ -2167,32 +2184,7 @@ SVG['periodico16'] = diario('Viernes, 16 de diciembre de 1927', 'LA CONSERVERA A
 
 LATAS16 = 12
 def oficina16():
-    b = '<rect width="800" height="500" fill="#1e160e"/><rect width="800" height="320" fill="url(#plkC)"/>'
-    b += '<rect x="560" y="60" width="180" height="150" fill="#3a4450" opacity=".7"/><path d="M650 60v150M560 135h180" stroke="#3a2e22" stroke-width="6"/>'
-    b += '<rect y="0" width="800" height="18" fill="#120a05"/>'
-    # el retrato: Leonor joven con un bebé
-    b += '<g transform="rotate(-2 470 110)"><rect x="430" y="60" width="80" height="100" fill="#3a2614"/><rect x="438" y="68" width="64" height="76" fill="#b8ac94"/><circle cx="462" cy="92" r="10" fill="#6a5a48"/><path d="M450 104 q12 -6 24 0 v40 h-24z" fill="#4a3c30"/><ellipse cx="478" cy="114" rx="10" ry="7" fill="#e8e0d0"/><circle cx="484" cy="110" r="5" fill="#d8c8b0"/><rect x="438" y="146" width="64" height="10" fill="#2a1a0c"/><text x="470" y="154" text-anchor="middle" font-family="Georgia" font-size="6" fill="#c8b890">30-XI-1907</text></g>'
-    # el calendario de mareas
-    b += '<g transform="rotate(2 330 110)"><rect x="280" y="56" width="110" height="110" fill="#e2d6b4"/><text x="335" y="70" text-anchor="middle" font-family="Georgia" font-size="8" fill="#3a2a14">MAREAS · DICIEMBRE</text>'
-    for k in range(1, 22):
-        x = 288 + ((k-1) % 7)*14; y = 84 + ((k-1)//7)*16
-        b += f'<text x="{x}" y="{y}" font-family="Georgia" font-size="7" fill="#3a2a14">{k}</text>'
-    b += '<circle cx="360" cy="81" r="6" fill="none" stroke="#a01a14" stroke-width="1.2"/><text x="290" y="150" font-family="Georgia" font-size="6" fill="#a01a14">○ zarpa la Esperanza</text></g>'
-    # la estantería con las latas de muestra
-    b += '<rect x="40" y="70" width="200" height="200" fill="#24180e"/>' + ''.join(f'<rect x="40" y="{y}" width="200" height="6" fill="#4a3018"/>' for y in (130, 196, 262))
-    for i in range(LATAS16):
-        x = 58 + (i % 4)*48; y = 92 + (i//4)*66
-        b += f'<g class="lata16" data-i="{i}"><rect x="{x}" y="{y}" width="30" height="38" rx="2" fill="#8a9298"/><rect x="{x}" y="{y+10}" width="30" height="18" fill="#a02a20"/><text x="{x+15}" y="{y+22}" text-anchor="middle" font-family="Georgia" font-size="5" fill="#e8dcc0">BONITO</text><ellipse cx="{x+15}" cy="{y}" rx="15" ry="3" fill="#b8c0c4"/></g>'
-    b += '<text x="140" y="290" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c8b890">MUESTRAS · BONITO DEL NORTE</text>'
-    # la mesa con el libro de envíos
-    b += '<rect x="300" y="320" width="460" height="20" fill="#6a4a2a"/><rect x="310" y="340" width="16" height="140" fill="#4a3018"/><rect x="734" y="340" width="16" height="140" fill="#4a3018"/>'
-    b += '<g transform="rotate(4 560 306)"><rect x="500" y="286" width="120" height="38" fill="#1e2a3a"/><rect x="504" y="290" width="112" height="30" fill="#e8dcc0"/></g>'
-    b += '<path d="M680 320v-30h4v30M668 290h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="682" cy="290" r="60" fill="url(#warm)" opacity=".6"/>'
-    b += '<rect y="482" width="800" height="18" fill="#22180e"/>'
-    b += aitor_quieto(470, 494, .62)
-    b += fig(CAND_PSM, 260, 488, 1.3/1.6, who='Candela')
-    b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .55, [(682,300,250,210,1),(140,180,200,170,.9),(400,110,200,100,.8)], [(682,288,190,'warm',.45,0)], tono=.12))
+    return oficina(True)
 SVG['oficina16'] = oficina16()
 
 RUEDA_EXT = ['BILBAO', 'LEKEITIO', 'GETARIA', 'BAYONA', 'SAN JUAN', 'BIARRITZ', 'ENTREGA DE M.', 'PASAIA']
