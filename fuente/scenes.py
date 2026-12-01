@@ -2213,28 +2213,51 @@ def rueda16():
     return wrap(conluz(b, .2, [(400,250,440,300,1)], [(330,200,320,'warm',.25,0)], tono=.06))
 SVG['rueda16'] = rueda16()
 
-def cripta16():
-    b = '<rect width="800" height="500" fill="#1a1a1e"/>'
-    import random as r; r.seed(16)
-    for y in range(0, 420, 28):
-        o = (y//28) % 2*40
-        for x in range(-40+o, 800, 80):
-            b += f'<rect x="{x+2}" y="{y+2}" width="76" height="24" rx="2" fill="{r.choice(["#2a2a2e","#26262a","#2e2e32"])}"/>'
-    b += '<path d="M300 420 V180 Q400 80 500 180 V420Z" fill="#101014"/><path d="M330 420 V196 Q400 116 470 196 V420Z" fill="#0a0a0c"/>'
-    b += '<rect y="420" width="800" height="80" fill="#222226"/>'
-    # los nichos de la familia
-    for i, (x, t) in enumerate(((60, 'ARRIETA'), (170, 'ARRIETA'), (560, 'ECHEVERRÍA'), (670, 'ARRIETA'))):
-        b += f'<rect x="{x}" y="200" width="90" height="70" fill="#3a3a3e" stroke="#1a1a1e" stroke-width="3"/><text x="{x+45}" y="240" text-anchor="middle" font-family="Georgia" font-size="9" fill="#9a9a9e">{t}</text>'
-    # la tumba pequeña del bebé
-    b += '<rect x="360" y="330" width="80" height="90" fill="#4a4a4e" stroke="#2a2a2e" stroke-width="3"/><path d="M372 332 Q400 296 428 332Z" fill="#4a4a4e" stroke="#2a2a2e" stroke-width="3"/>'
-    b += '<text x="400" y="356" text-anchor="middle" font-family="Georgia" font-size="7.5" fill="#c8c8cc">JULIÁN</text><text x="400" y="368" text-anchor="middle" font-family="Georgia" font-size="7.5" fill="#c8c8cc">ARRIETA ECHEVERRÍA</text><text x="400" y="382" text-anchor="middle" font-family="Georgia" font-size="7" fill="#c8c8cc">30-XI-1907</text><text x="400" y="394" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="6.5" fill="#c8c8cc">Un día de vida</text>'
-    # flores secas y cera de vela
-    b += '<path d="M380 420 q-6 -20 4 -30 M392 420 q2 -22 -6 -32 M410 420 q8 -18 2 -30" stroke="#5a4a3a" stroke-width="2" fill="none"/><circle cx="384" cy="390" r="4" fill="#6a3a3a"/><circle cx="386" cy="388" r="4" fill="#7a4a3a"/><circle cx="404" cy="390" r="4" fill="#6a3a4a"/>'
-    b += '<g class="ob"><path d="M424 420 q2 -8 8 -6 q6 0 6 6z" fill="#e8e0c8"/><path d="M430 414 v-10" stroke="#e8e0c8" stroke-width="5"/></g>'
-    # el sepulturero con su farol
-    b += fig(PJ.sepulturero(-1), 620, 470, 1.25, True, who='Juanito')
-    b += fig(CAND_PSM, 240, 488, 1.3/1.6, who='Candela')
-    b += aitor_quieto(130, 494, .62)
-    b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .55, [(400,250,160,240,.7),(660,390,130,130,1),(400,380,120,100,.6)], [(656,410,140,'warm',.45,0),(400,150,160,'cold',.2,0)], tono=.15))
+def cripta16():  # el camposanto junto al acantilado, en siluetas, de noche
+    b='<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070e"/><stop offset=".55" stop-color="#14203a"/><stop offset="1" stop-color="#22304a"/></linearGradient>'
+    b+='<linearGradient id="marN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2840"/><stop offset="1" stop-color="#080c16"/></linearGradient>'
+    b+='<radialGradient id="lunaG"><stop offset="0" stop-color="#f4f0dc" stop-opacity=".9"/><stop offset=".25" stop-color="#c8d0e0" stop-opacity=".35"/><stop offset="1" stop-color="#c8d0e0" stop-opacity="0"/></radialGradient>'
+    b+='<radialGradient id="farolG"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset=".35" stop-color="#ffb060" stop-opacity=".28"/><stop offset="1" stop-color="#ff9040" stop-opacity="0"/></radialGradient>'
+    b+='<filter id="silu" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .02  0 0 0 0 .024  0 0 0 0 .035  0 0 0 1 0"/></filter></defs>'
+    b+='<rect width="800" height="500" fill="url(#cielo)"/>'
+    b+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#dfe4f0" opacity="{o}"/>' for x,y,r,o in ((60,40,1,.7),(140,90,.8,.5),(250,30,1.1,.8),(330,70,.7,.5),(470,24,.9,.6),(560,80,.8,.5),(700,40,1,.7),(760,110,.7,.4),(420,120,.6,.4)))
+    # luna
+    b+='<circle cx="230" cy="110" r="90" fill="url(#lunaG)"/><circle cx="230" cy="110" r="22" fill="#f2eedc"/><circle cx="224" cy="104" r="4" fill="#d8d4c0"/><circle cx="238" cy="116" r="3" fill="#d8d4c0"/>'
+    # mar en calma con el reflejo de la luna
+    b+='<rect y="230" width="800" height="120" fill="url(#marN)"/>'
+    b+=''.join(f'<path d="M{230-w} {y} h{2*w}" stroke="#e8e4cc" stroke-width="2" opacity="{o}"/>' for w,y,o in ((10,238,.8),(16,246,.7),(8,254,.6),(20,262,.5),(12,272,.45),(26,284,.35),(14,298,.3),(30,314,.22)))
+    b+='<g class="a-ola">'+''.join(f'<path d="M{x} {y} q14 -2 28 0" stroke="#4a5a74" stroke-width="1" fill="none" opacity=".6"/>' for x,y in ((420,250),(560,262),(120,270),(660,290),(340,300),(80,320)))+'</g>'
+    # el cabo del faro, a la derecha, con el faro
+    b+='<path d="M540 252 Q620 236 680 232 L800 226 V300 H520Z" fill="#06080c"/>'
+    b+='<path d="M692 232 L698 150 H714 L720 232Z" fill="#0a0c12"/><rect x="694" y="138" width="24" height="14" fill="#0a0c12"/><path d="M692 138 L706 126 L720 138Z" fill="#0a0c12"/><circle cx="706" cy="145" r="4" fill="#fff4c8"/>'
+    b+='<g class="a-giro" style="transform-origin:706px 145px"><path d="M706 145 L180 110 L180 180Z" fill="#fff4c8" opacity=".12"/><path d="M706 145 L1200 120 L1200 170Z" fill="#fff4c8" opacity=".12"/></g><circle cx="706" cy="145" r="18" fill="#fff4c8" opacity=".35"/>'
+    # el acantilado y el camposanto
+    b+='<path d="M0 330 Q160 314 300 326 Q460 338 600 318 Q700 306 800 314 V500 H0Z" fill="#0b0e14"/><path d="M0 330 Q160 314 300 326 Q460 338 600 318 Q700 306 800 314" stroke="#3a4a60" stroke-width="1.5" fill="none" opacity=".6"/>'
+    # tapia baja con la verja al fondo
+    b+='<path d="M0 352 H800" stroke="#11151c" stroke-width="10"/>'+''.join(f'<path d="M{x} 352 V330 l3 -6 l3 6 V352" fill="#11151c" stroke="#11151c" stroke-width="2"/>' for x in range(10,800,22))
+    # lápidas: rectas, rotas, torcidas y cruces
+    def lap(x,y,w,h,rot=0,rota=False,cruz=False):
+        if cruz: g=f'<path d="M{x} {y} v-{h} M{x-w/2} {y-h*.7} h{w}" stroke="#252c3a" stroke-width="7"/>'
+        elif rota: g=f'<path d="M{x-w/2} {y} V{y-h*.55} L{x-w*.1} {y-h*.7} L{x+w*.2} {y-h*.5} L{x+w/2} {y-h*.62} V{y}Z" fill="#252c3a"/>'
+        else: g=f'<path d="M{x-w/2} {y} V{y-h+w/2} A{w/2} {w/2} 0 0 1 {x+w/2} {y-h+w/2} V{y}Z" fill="#252c3a"/>'
+        return f'<g transform="rotate({rot} {x} {y})">{g}<path d="M{x-w/2+2} {y-h+w/2} A{w/2-2} {w/2-2} 0 0 1 {x+w/2-2} {y-h+w/2}" stroke="#8a96aa" stroke-width="1.5" fill="none" opacity="{0 if (rota or cruz) else .7}"/></g>'
+    for a in ((60,410,34,70,-6),(130,392,26,52,0,False,True),(470,404,30,60,9),(530,400,28,48,0,True),(600,430,36,80,-4),(740,440,32,64,7,False,True),(690,412,24,40,0,True)):
+        b+=lap(*a)
+    # la tumba pequeña, delante, con la inscripción iluminada por los faroles
+    b+='<path d="M330 470 V420 Q360 396 390 420 V470Z" fill="#2a2a30"/><path d="M330 420 Q360 396 390 420" stroke="#6a6a72" stroke-width="2" fill="none"/>'
+    b+='<text x="360" y="434" text-anchor="middle" font-family="Georgia" font-size="5.6" fill="#d8ccb0">JULIÁN</text><text x="360" y="442" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">ARRIETA ECHEVERRÍA</text><text x="360" y="451" text-anchor="middle" font-family="Georgia" font-size="5" fill="#d8ccb0">30-XI-1907</text><text x="360" y="459" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="4.6" fill="#d8ccb0">Un día de vida</text>'
+    b+='<g><path d="M378 470 q2 -8 8 -6 q6 0 6 6z" fill="#e8e0c8"/><path d="M384 464 v-8" stroke="#e8e0c8" stroke-width="4"/></g>'
+    b+='<path d="M340 470 q-4 -12 2 -18 M350 470 q2 -14 -4 -18" stroke="#3a2a20" stroke-width="1.6" fill="none"/>'
+    # los resplandores de los faroles y de la luna sobre la escena
+    b+='<rect width="800" height="500" fill="#000" opacity=".25"/>'
+    b+='<circle cx="268" cy="398" r="120" fill="url(#farolG)"/><circle cx="452" cy="398" r="110" fill="url(#farolG)"/>'
+    # las siluetas: Aitor con su farol, Candela agachada mirando la lápida, el sepulturero con el suyo
+    aitor=f'<g filter="url(#silu)">{aitor_quieto(250,490,.62)}</g>'
+    b+=aitor+'<path d="M281 380 v8" stroke="#111" stroke-width="2"/><rect x="274" y="388" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="281" cy="397" r="6" fill="#fff4c8"/>'
+    b+=f'<g filter="url(#silu)">{fig(CAND_PSM,315,490,1.3/1.6,who="Candela")}</g>'
+    b+=f'<g filter="url(#silu)">{fig(PJ.sepulturero(-1),470,490,1.25,True,who="Juanito")}</g>'
+    b+='<rect x="416" y="402" width="16" height="20" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="424" cy="412" r="6" fill="#fff4c8"/>'
+    b+='<rect y="488" width="800" height="12" fill="#05070a"/>'
+    b+='<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(b)
 SVG['cripta16'] = cripta16()

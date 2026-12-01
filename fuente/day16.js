@@ -70,13 +70,13 @@ DAYS[16]=[
    const a=$('#acts');[['⟲ Girar',()=>gira16(-1)],['⟳ Girar',()=>gira16(1)],['Leer el libro con la rueda',()=>run(leerRueda16)],['Dejar la rueda',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== La cripta =====
-{svg:SVG.cripta16,dark:.12,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CRIPTA DE LOS ARRIETA',
- laika:()=>({x:430,act:async()=>{await bubble('Laika olfatea la tumba pequeña y se tumba delante, con el hocico entre las patas. No se mueve.',4200)}}),
+{svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
+ laika:()=>({x:360,act:async()=>{await bubble('Laika olfatea la tumba pequeña y se tumba delante, con el hocico entre las patas. No se mueve.',4200)}}),
  spots:[
-  {id:'tumba16',tool:'lupa',x:400,y:370,w:80,h:60,act:async()=>{await bubble('«Julián Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor. Murió un 30 de noviembre. Como su padre, veinte años después.',5600);
-    await pista('tumba16','La tumba del bebé','En la cripta de los Arrieta hay una tumba pequeña: «Julián Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
-  {id:'cera16',tool:'linterna',x:430,y:412,w:40,h:30,act:async()=>{await bubble('Cera de vela, gruesa, a los pies de la tumba. Alguien estuvo aquí mucho rato. Y no hace tanto.',4200)}},
-  {id:'juanito16',tool:'mano',x:620,y:350,r:60,once:false,act:async()=>{const f=d16();
+  {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Julián Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor. Murió un 30 de noviembre. Como su padre, veinte años después.',5600);
+    await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Julián Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
+  {id:'cera16',tool:'linterna',x:384,y:464,w:30,h:24,act:async()=>{await bubble('Cera de vela, gruesa, a los pies de la tumba. Alguien estuvo aquí mucho rato. Y no hace tanto.',4200)}},
+  {id:'juanito16',tool:'mano',x:470,y:390,r:60,once:false,act:async()=>{const f=d16();
     if(f.juanito){await talk('Juanito','Ya le he dicho lo que vi. Y lo que no vi, porque me dormí, que uno ya tiene sus años.');endTalk();return}
     await talk('Juanito','(Levanta el farol.) ¿Quién anda ahí a estas horas? Ah, el sereno. Y compañía. Aquí los vivos vienen poco, hijo.');
     await talk('Candela','¿Viene alguien a la tumba pequeña?');
@@ -85,10 +85,10 @@ DAYS[16]=[
     await talk('Juanito','También. La vi llegar a la una, con su vela, como siempre. (Se rasca la cabeza.) Lo que no sé es cuándo se fue. Me quedé traspuesto en la caseta y cuando abrí el ojo eran las cuatro y ya no estaba.');
     await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');endTalk();
     f.juanito=1;save();
-    persona('Doña Leonor','Cada 30 de noviembre va de noche a la cripta, a la tumba de su hijo muerto en 1907. La noche del 30 llegó a la una; el sepulturero se durmió y no sabe cuándo se fue. El cementerio está a cinco minutos de las rocas del faro.');
-    await pista('leonor16','La noche de Leonor','El sepulturero vio llegar a Doña Leonor a la cripta la noche del 30 a la una, como cada año, a rezar ante la tumba de su hijo. Se quedó dormido y no sabe cuándo se fue. El cementerio está encima de las rocas del faro: se baja en cinco minutos. Leonor no tiene coartada… y lo calló.')}},
+    persona('Doña Leonor','Cada 30 de noviembre va de noche al cementerio, a la tumba de su hijo muerto en 1907. La noche del 30 llegó a la una; el sepulturero se durmió y no sabe cuándo se fue. El cementerio está a cinco minutos de las rocas del faro.');
+    await pista('leonor16','La noche de Leonor','El sepulturero vio llegar a Doña Leonor al cementerio la noche del 30 a la una, como cada año, a rezar ante la tumba de su hijo. Se quedó dormido y no sabe cuándo se fue. El cementerio está encima de las rocas del faro: se baja en cinco minutos. Leonor no tiene coartada… y lo calló.')}},
  ],
- enter:async()=>{nar('La cripta de los Arrieta: piedra húmeda, nichos con nombres y un silencio que pesa. Al fondo, el viejo Juanito con su farol. A los pies de la escalera, una tumba pequeña, con flores secas.');
+ enter:async()=>{nar('El camposanto de Altamar, en lo alto del acantilado: lápidas torcidas, cruces de hierro y, abajo, el mar en calma con la luna. Al otro lado de la bahía gira la luz del faro. El viejo Juanito se acerca con su farol. A nuestros pies, una tumba pequeña, con flores secas.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
    b.onclick=()=>run(async()=>{if(!(hasP('tumba16')&&hasP('leonor16'))){await bubble('(Esa tumba pequeña… y el sepulturero. No me voy sin saber.)',3400);return}
      narPaso('Subimos del cementerio con el día clareando. Desde arriba, entre la niebla, se ven las rocas del faro. Muy cerca. Demasiado cerca.');await sleep(5000);goScene(4)});a.appendChild(b)}},
