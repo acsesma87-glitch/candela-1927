@@ -53,16 +53,15 @@ DAYS[17]=[
  ],
  enter:async()=>{nar('El dispensario del puerto, como el primer día: azulejos blancos, frascos y olor a alcohol. El doctor Salazar se lava las manos en la pila.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('enfermo17')){await bubble('(Ese registro de la morfina… quiero verlo.)',3000);return}
+   b.onclick=()=>run(async()=>{if(!hasP('enfermo17')){await bubble(hasP('libro17')?'(Antes, que el doctor me explique esas dos ampollas del día 30.)':'(Ese registro de la morfina… quiero verlo.)',3000);return}
      narPaso('Volvemos a casa sin hablar. Aitor pone agua a calentar. Hoy toca pensar en voz alta.');await sleep(4500);goScene(4)});a.appendChild(b)}},
 
 // ===== El registro de la morfina (frotar con el lápiz) =====
 {svg:SVG.libro17,dark:0,tools:['mano'],
  spots:[
   {id:'libro17',tool:'pencil',el:'lapiz',x:610,y:285,r:90,tip:[646,338],area:[190,200,360,100],zona:[204,210,330,80],need:.5,act:async()=>{
-    await bubble('Con el grafito salen las letras que se marcaron en la hoja arrancada: «30-XI · 2 ampollas · J. A. · dolor».',5000);
     await pista('libro17','La página arrancada','En el registro de morfina del dispensario falta la página del 30. Calcada con lápiz en la hoja de debajo: «29-XI · 1 ampolla · J. A. · dolor» y «30-XI · 2 ampollas · J. A. · dolor». J. A.: Julián Arrieta.');
-    nar('«J. A.» Julián Arrieta. Dos ampollas la noche que murió.');narBtn('Devolver el registro',()=>goScene(2))}},
+    if(D(17).scene===3){nar('«J. A.» Julián Arrieta. Dos ampollas la noche que murió. Habrá que preguntarle al doctor.');narBtn('Devolver el registro',()=>goScene(2))}}},
  ],
  enter:async()=>{if(found('libro17')){rubSet(1);nar('«30-XI · 2 ampollas · J. A. · dolor».')}else nar('El registro de la morfina. La página del 30 está arrancada, pero el que escribió apretaba la pluma.<br><br><i>Coge el lápiz y frota la hoja.</i>');
    narBtn('Devolver el registro',()=>goScene(2))}},
