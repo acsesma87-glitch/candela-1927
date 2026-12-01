@@ -90,7 +90,7 @@ DAYS[15]=[
  enter:async()=>{const f=d15();nar(f.cuco?'El cuco vuelve a cantar. Doña Engracia ya está batiendo los huevos de la tortilla.':'Un cuarto humilde y caliente. La madre dormita con el recién nacido; Doña Engracia dobla pañales junto a la cama. En la pared, un reloj de cuco parado.<br><br>Las perras se quedan en la puerta.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir al camerino de Lola';
    b.onclick=()=>run(async()=>{if(!hasP('parto15')){await bubble('(Primero, lo que vine a preguntar: el parto.)',3000);return}if(!d15().cuco){await bubble('(Aitor no se va de aquí sin arreglar ese cuco. Lo conozco.)',3400);return}
-     narPaso('Bajamos la calle del Farol hasta el cabaret. A esta hora el portero barre la entrada y nos deja pasar sin preguntar. Lola tiene que explicarnos lo de la carta.');await sleep(5000);goScene(3)});a.appendChild(b)}},
+     narPaso('Bajamos la calle del Farol hasta el cabaret. A esta hora el portero barre la entrada y nos deja pasar sin preguntar. Lola se calló algo el otro día.');await sleep(5000);goScene(3)});a.appendChild(b)}},
 
 // ===== El mecanismo del cuco =====
 {svg:SVG.cuco15,pre:()=>cucoPinta(),dark:0,tools:['mano'],
@@ -108,20 +108,21 @@ DAYS[15]=[
  spots:[
   {id:'lola15',tool:'mano',x:190,y:330,r:75,once:false,act:async()=>{const f=d15();
     if(f.lola){await talk('Lola','Ya se lo he dicho todo. Y no quiero acabar como el farero.');endTalk();return}
-    await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te dije que esa noche ni vi a Julián.');
+    await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te lo dije: le esperé en el faro, no vino, me volví. Eso es todo.');
+    await talk('Candela','Eso dijo. Dos veces. Como quien se lo quiere creer.');
     for(;;){const c=await choose('Candela','(¿Qué le enseño?)',['La carta de Julián: «te espero en el faro a la una»','La nota escondida de Anselmo','El cabo cortado de las rocas']);
-      if(c===0){await talk('Lola','(Se le cae la borla de los polvos. Se queda mirando la carta mucho rato.) Está bien. Fui. Claro que fui.');
-        await talk('Lola','Le esperé junto al faro, en las rocas, con este abrigo y un frío que pelaba. La una, la una y media… no vino. Nunca venía tarde.');
-        await talk('Lola','A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con abrigo largo, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
-        await talk('Lola','(Baja la voz.) Y ahora el farero, colgado. Si él lo vio y yo lo vi… ¿quién es la siguiente?');break}
-      await talk('Lola',c===1?'¿Y qué tengo yo que ver con el farero, que en paz descanse?':'¿Un cabo? ¿Tengo yo cara de marinero?');await talk('Candela','(Piensa. Lo que la delata es la cita.)')}
+      if(c===1){await talk('Candela','Anselmo, el farero, escribió esto antes de morir: «La barca del farol verde… Si me pasa algo, que no se lo crean». Lo vio. Y lo colgaron.');
+        await talk('Lola','(Se le cae la borla de los polvos. Se vuelve despacio, blanca.) El farero… ¿también la vio?');
+        await talk('Lola','(Baja la voz.) No me volví y ya. A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con abrigo largo, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
+        await talk('Lola','Por eso dije «eso es todo». Si él lo vio y yo lo vi… ¿quién es la siguiente?');break}
+      await talk('Lola',c===0?'Esa carta ya me la enseñaste. Ya te dije que fui. Y que me volví.':'¿Un cabo? ¿Tengo yo cara de marinero?');await talk('Candela','(Piensa. Qué la haría hablar: que no es la única que lo vio.)')}
     endTalk();f.lola=1;save();
-    persona('Lola','Confiesa que la noche del 30 esperó a Julián junto al faro y que no llegó. Hacia la 1:50 vio un farol verde en una barca a remo pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Tiene miedo.');
-    await pista('lola15','Lo que vio Lola','Lola esperó a Julián en las rocas del faro la noche del 30: no llegó nunca. Hacia la 1:50 vio un farol verde en una barca a remo, pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Lo mismo que vio Anselmo.')}},
+    persona('Lola','Al saber que Anselmo también lo vio, cuenta lo que callaba: hacia la 1:50 vio un farol verde en una barca a remo pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Tiene miedo.');
+    await pista('lola15','Lo que vio Lola','Lola no se volvió y ya, como dijo: mientras esperaba a Julián en las rocas, hacia la 1:50 vio un farol verde en una barca a remo, pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Lo mismo que vio Anselmo.')}},
  ],
  enter:async()=>{nar('El camerino de Lola, con su espejo de bombillas y su biombo. Lola se empolva sin mirarnos.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('lola15')){await bubble('(Lola me mintió el otro día. Hoy no me voy sin la verdad.)',3400);return}
+   b.onclick=()=>run(async()=>{if(!hasP('lola15')){await bubble('(Lola dijo «eso es todo» dos veces. Hoy no me voy sin el resto.)',3400);return}
      narPaso('Salimos a la calle del Farol cuando encienden los faroles rojos. Aitor va silbando: ha arreglado un cuco y le deben una tortilla.');await sleep(5000);goScene(4)});a.appendChild(b)}},
 
 // ===== Esa noche =====
