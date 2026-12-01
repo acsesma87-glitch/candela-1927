@@ -19,7 +19,7 @@ async function abrirLata16(){const f=d16(),i=f.ultima;if(i==null){await bubble('
   await pista('lata16','La lata de doble fondo','En las latas de muestra de la conservera Arrieta: una con doble fondo. Arriba, bonito; debajo, picadura de tabaco y una rueda de cifrado de latón con los símbolos del libro de envíos. Julián sacaba contrabando en sus propias latas.');
   narBtn('Usar la rueda con el libro de envíos',()=>goScene(2))}
 // --- la rueda de cifrado: se gira el disco de dentro; el número bajo la flecha roja es el día que zarpa la Esperanza ---
-const RUEDA_EXT=['BILBAO','LEKEITIO','GETARIA','BAYONA','SAN JUAN','BIARRITZ','ENTREGA A M.','PASAIA'],RUEDA_INT=['✶◆✶','◆◆✶','✶✶◆','◆✶◆','✶✶✶','◆◆◆','✶◆◆','◆✶✶'];
+const RUEDA_EXT=['BILBAO','LEKEITIO','GETARIA','BAYONA','SAN JUAN','BIARRITZ','ENTREGA DE M.','PASAIA'],RUEDA_INT=['✶◆✶','◆◆✶','✶✶◆','◆✶◆','✶✶✶','◆◆◆','✶◆◆','◆✶✶'];
 function ruedaPinta16(){const r=d16().giro||0;allSel('.disco16',g=>g.style.transform=`rotate(${r*45}deg)`)}
 function gira16(n){const f=d16();f.giro=((f.giro||0)+n+8)%8;save();AU.sfx('clic');ruedaPinta16()}
 const lee16=s=>{const r=d16().giro||0;return RUEDA_EXT[(RUEDA_INT.indexOf(s)+r)%8]};
@@ -27,12 +27,12 @@ async function leerRueda16(){const r=d16().giro||0,l=['✶◆✶','◆◆✶','�
   await bubble(`12-XI: ${l[0]}. 19-XI: ${l[1]}. 26-XI: ${l[2]}. 30-XI, sin cajas: ${l[3]}.`,5200);
   if(r!==3){await talk('Candela','(Frunce el ceño.) No… El 30 no salieron cajas. ¿Cómo van a ir a '+l[3].toLowerCase().replace(/^./,c=>c.toUpperCase())+'? La rueda no está bien puesta.');endTalk();return}
   const f=d16();f.rueda=1;save();
-  await talk('Candela','Bayona, San Juan de Luz, Biarritz… Francia. Tabaco en las latas de bonito, a Francia. Y el 30, sin cajas: «Entrega a M.».');
+  await talk('Candela','Bayona, San Juan de Luz, Biarritz… Francia. Tabaco en las latas de bonito, a Francia. Y el 30, sin cajas: «Entrega de M.».');
   await talk('Aitor','¿M.? (Se rasca la barba.) M. de Mateo. El Rubio llevaba años cargando esas cajas en el muelle. Y amenazó a Don Julián delante de medio puerto.');
   await talk('Candela','O M. de cualquier cosa.');
   await talk('Aitor','O M. de Mateo.');endTalk();
-  persona('Mateo «el Rubio»','El libro de envíos de la conservera, descifrado, dice que la noche del 30 había una «Entrega a M.». Mateo cargaba esas cajas en el muelle.');
-  await pista('rueda16','El libro de envíos, descifrado','Con la rueda de la lata (bien puesta: el disco en el 6, el día que zarpa la Esperanza): 12-XI Bayona · 19-XI San Juan de Luz · 26-XI Biarritz · 30-XI, sin cajas: «ENTREGA A M.». Julián pasaba tabaco a Francia en sus latas. ¿Quién es M.?');
+  persona('Mateo «el Rubio»','El libro de envíos de la conservera, descifrado, dice que la noche del 30 había una «Entrega de M.». Mateo cargaba esas cajas en el muelle.');
+  await pista('rueda16','El libro de envíos, descifrado','Con la rueda de la lata (bien puesta: el disco en el 6, el día que zarpa la Esperanza): 12-XI Bayona · 19-XI San Juan de Luz · 26-XI Biarritz · 30-XI, sin cajas: «ENTREGA DE M.». Julián pasaba tabaco a Francia en sus latas. ¿Quién es M.?');
   narBtn('Dejar la rueda',()=>goScene(1))}
 
 DAYS[16]=[
@@ -93,7 +93,7 @@ DAYS[16]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor duerme por fin; ha sido una noche larga. Laika y Eki, junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===16).length}.<br>Julián pasaba tabaco a Francia en latas de bonito. Y el 30, sin cajas, había una «entrega a M.». Mateo cargaba esas cajas.`);
+ enter:async()=>{nar(`Aitor duerme por fin; ha sido una noche larga. Laika y Eki, junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===16).length}.<br>Julián pasaba tabaco a Francia en latas de bonito. Y el 30, sin cajas, había una «entrega de M.». Mateo cargaba esas cajas.`);
    await sleep(5000);narAdd('Y Leonor. Veinte años rezando cada 30 de noviembre a un hijo del que nadie habla. Esa noche estaba a cinco minutos de las rocas, sola, y nadie sabe cuándo se fue.<br><br>¿Pena… o tapadera?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 16 resuelto. Leonor, sin coartada.')})}},
 ];

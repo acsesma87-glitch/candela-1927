@@ -2195,7 +2195,7 @@ def oficina16():
     return wrap(conluz(b, .55, [(682,300,250,210,1),(140,180,200,170,.9),(400,110,200,100,.8)], [(682,288,190,'warm',.45,0)], tono=.12))
 SVG['oficina16'] = oficina16()
 
-RUEDA_EXT = ['BILBAO', 'LEKEITIO', 'GETARIA', 'BAYONA', 'SAN JUAN', 'BIARRITZ', 'ENTREGA A M.', 'PASAIA']
+RUEDA_EXT = ['BILBAO', 'LEKEITIO', 'GETARIA', 'BAYONA', 'SAN JUAN', 'BIARRITZ', 'ENTREGA DE M.', 'PASAIA']
 RUEDA_INT = ['✶◆✶', '◆◆✶', '✶✶◆', '◆✶◆', '✶✶✶', '◆◆◆', '✶◆◆', '◆✶✶']
 def rueda16():
     b = '<rect width="800" height="500" fill="#2a1c10"/>' + ''.join(f'<path d="M0 {y}q400 6 800 0" stroke="#24180e" stroke-width="2" fill="none"/>' for y in range(0, 500, 24))
