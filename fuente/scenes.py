@@ -2030,16 +2030,22 @@ def libro14():
     b += '<path d="M90 60 Q250 44 400 70 Q550 44 710 60 L716 450 Q550 432 400 456 Q250 432 84 450Z" fill="#000" opacity=".45" transform="translate(8 8)"/>'
     b += '<path d="M90 60 Q250 44 400 70 V456 Q250 432 84 450Z" fill="#e6dcc0"/><path d="M400 70 Q550 44 710 60 L716 450 Q550 432 400 456Z" fill="#e2d6b8"/><path d="M400 70 V456" stroke="#a89a78" stroke-width="3"/>'
     b += ''.join(f'<path d="M110 {y} H690" stroke="#c8b890" stroke-width="1"/>' for y in range(120, 440, 52))
-    def filas(cls, espejo):
-        g = f'<g class="{cls}"' + (' transform="translate(800 0) scale(-1 1)"' if espejo else '') + '>'
-        for k, (fe, h, n, o, p) in enumerate(LIBRO14):
-            y = 110 + k*52
-            g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="10.5" fill="#2a2a4a">{fe} · {h} · {n}</text>'
-            g += f'<text x="134" y="{y+15}" font-family="Georgia" font-style="italic" font-size="9.1" fill="#3a3a5a">{o} · {p}</text>'
-        return g + '</g>'
-    b += filas('alReves', True)  # lo que se ve: escrito en espejo
-    # el espejito puesto delante: refleja el libro y se puede leer
-    b += '<g class="reflejo" style="opacity:0;transition:opacity .8s"><rect x="96" y="70" width="608" height="380" rx="10" fill="#dfe6e8" stroke="#8a6a3a" stroke-width="8"/>' + filas('derecho', False) + '<path d="M120 90 L200 80 M600 420 L680 410" stroke="#fff" stroke-width="3" opacity=".6"/></g>'
+    # lo que hay escrito: en letra de espejo (cada renglón acaba a la derecha, en x=680)
+    g = '<g transform="translate(800 0) scale(-1 1)">'
+    for k, (fe, h, n, o, p) in enumerate(LIBRO14):
+        y = 110 + k*52
+        g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
+        g += f'<text x="130" y="{y+12}" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text>'
+    b += g + '</g>'
+    # el espejito: se mueve con la mano; dentro se ve, del derecho, justo lo que tiene debajo
+    b += '<defs><clipPath id="espC"><ellipse class="espClip" cx="690" cy="440" rx="62" ry="34"/></clipPath></defs>'
+    b += '<g class="reflejo" style="display:none"><g clip-path="url(#espC)"><rect width="800" height="500" fill="#dfe6e8"/>'
+    for k, (fe, h, n, o, p) in enumerate(LIBRO14):
+        y = 110 + k*52
+        b += f'<g class="r14" data-k="{k}"><text x="680" y="{y}" text-anchor="end" font-family="Georgia" font-style="italic" font-size="8" fill="#2a2a4a">{fe} · {h} · {n}</text>'
+        b += f'<text x="670" y="{y+12}" text-anchor="end" font-family="Georgia" font-style="italic" font-size="7" fill="#3a3a5a">{o} · {p}</text></g>'
+    b += '<path class="espBrillo" d="M650 424 l30 -8" stroke="#fff" stroke-width="3" opacity=".6"/></g>'
+    b += '<ellipse class="espMarco" cx="690" cy="440" rx="62" ry="34" fill="none" stroke="#8a6a3a" stroke-width="7"/><rect class="espMango" x="684" y="474" width="12" height="26" rx="3" fill="#8a6a3a"/></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .35, [(400,250,360,260,1)], [(400,-40,420,'warm',.3,0)], tono=.05))
 SVG['libro14'] = libro14()
