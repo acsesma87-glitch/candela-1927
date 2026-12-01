@@ -2342,3 +2342,149 @@ def libro17():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .4, [(380,250,380,320,1)], [(760,30,400,'warm',.38,0)], tono=.05))
 SVG['libro17'] = libro17()
+
+# ======================= DÍA 18: DONDE SIEMPRE =======================
+G_HOJA = f'<g transform="rotate(-4 125 52)"><rect x="80" y="8" width="90" height="90" fill="#efe6d0" stroke="{ink}" stroke-width="3"/><text x="125" y="40" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="22" fill="{ink}">¿?</text><path d="M92 58h66M92 68h66M92 78h50" stroke="{ink}" stroke-width="3"/></g>'
+SVG['periodico18'] = diario('Domingo, 18 de diciembre de 1927', 'HOJAS CLANDESTINAS EN LA CONSERVERA',
+  '«¿Quién quitó la reja?»', G_HOJA,
+  ['Aparecieron ayer, de madrugada, pegadas','en el portón de la conservera Arrieta y','en las tabernas del puerto. Acusan al','difunto Don Julián de la muerte del','chaval de los Goñi. Sin firma.'],
+  'Ibarra busca la imprenta', G_ASAMBLEA,
+  ['«Esto lo ha impreso alguien de aquí, y','daremos con él», dice el comisario. Los','huelguistas niegan saber nada. En el','puerto nadie ha visto nada, como de','costumbre.'],
+  [('IMPRENTA UGALDE', ['Tarjetas, esquelas, facturas.','Calle de la Ribera, 4.']),
+   ('SIDRERÍA EL ANCLA', ['Sidra, txakoli y buen pescado.'])],
+  'ECOS DEL BARRIO',
+  ['A la hija pequeña de los Arrieta se la ve','poco por el palacete y mucho por el puerto.','Dicen que no está bien que una señorita','ande sola de noche. Dicen tantas cosas…'],
+  'Nordeste flojo. Bajamar a las 9:12.')
+
+def nota18():
+    b = '<rect width="800" height="500" fill="#2a1d14"/>'
+    b += '<g transform="rotate(-2 400 250)"><rect x="230" y="120" width="340" height="250" fill="#efe6d0"/><rect x="230" y="120" width="340" height="250" fill="#000" filter="url(#paperT)"/>'
+    b += '<path d="M230 245h340M400 120v250" stroke="#d8cdb2" stroke-width="1.5"/>'
+    for k, t in enumerate(['Esta noche,', 'donde siempre.']):
+        b += f'<text x="400" y="{205+k*48}" text-anchor="middle" font-size="32" fill="#2a3a5a" font-family="Georgia" font-style="italic">{t}</text>'
+    b += '<text x="515" y="320" text-anchor="middle" font-size="26" fill="#2a3a5a" font-family="Georgia" font-style="italic">— C.</text>'
+    b += '<text x="300" y="358" font-size="6" fill="#8a7a5a" font-family="Georgia">Papelería · Imprenta Ugalde</text>'
+    b += '<circle cx="252" cy="140" r="3" fill="#8a8a80"/><circle cx="252" cy="140" r="1.2" fill="#3a3a30"/>'
+    b += '</g><rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(b)
+SVG['nota18'] = nota18()
+
+# --- la calle: seguir a Mateo sin que nos vea (las farolas cambian en cada tramo) ---
+FAROLAS18 = [[250, 560], [170, 410, 650], [330, 610]]
+MATEO_ANDA = PJ.NF(PJ.mateo_anda); MATEO_MIRA = PJ.NF(PJ.mateo_mira)
+def calle18():
+    b = '<rect width="800" height="500" fill="#07090e"/>'
+    b += '<path d="M0 60 L120 40 L240 70 L360 30 L470 64 L600 36 L720 58 L800 44 V420 H0Z" fill="#12141a"/>'
+    for x0 in range(0, 800, 120):
+        b += f'<path d="M{x0} 420 V{90+(x0//120)%3*14}" stroke="#0b0c10" stroke-width="3"/>'
+        for wy in (120, 200, 280):
+            lit = (x0//120 + wy//80) % 5 == 0
+            b += f'<rect x="{x0+30}" y="{wy}" width="26" height="40" fill="{"#5a4a2a" if lit else "#191c24"}"/>' + (f'<rect x="{x0+30}" y="{wy}" width="26" height="40" fill="url(#warm)" opacity=".5"/>' if lit else '')
+            b += f'<rect x="{x0+72}" y="{wy}" width="26" height="40" fill="#191c24"/>'
+    for x in (90, 330, 520, 740):  # portales
+        b += f'<rect x="{x-24}" y="330" width="48" height="90" fill="#050608"/><path d="M{x-24} 330 q24 -20 48 0" fill="#050608"/>'
+    b += '<rect y="420" width="800" height="80" fill="#101216"/>' + ''.join(f'<path d="M{x} 420 l-30 80" stroke="#0a0b0e" stroke-width="2"/>' for x in range(0, 860, 46))
+    b += '<path d="M0 420h800" stroke="#1c1e24" stroke-width="3"/>'
+    for t, xs in enumerate(FAROLAS18):
+        g = ''
+        for x in xs:
+            g += f'<ellipse cx="{x}" cy="452" rx="74" ry="16" fill="url(#warm)" opacity=".9"/><ellipse cx="{x}" cy="452" rx="58" ry="10" fill="#ffd28a" opacity=".28"/><rect x="{x-3}" y="190" width="6" height="250" fill="#0c0c0c"/><path d="M{x-12} 186h24l-4 22h-16z" fill="#1e1a14"/><rect x="{x-7}" y="190" width="14" height="14" fill="#ffd28a"/>'
+        b += f'<g class="far18 far18t{t}" style="display:{"inline" if t == 0 else "none"}">{g}</g>'
+    # Mateo (lo mueve el guion): andando o parado mirando atrás
+    b += f'<g class="mS" style="transform:translate(300px,0px)"><g class="mSa">{fig(MATEO_ANDA, 0, 456, .5, who="Mateo «el Rubio»")}</g><g class="mSm" style="display:none">{fig(MATEO_MIRA, 0, 456, .5, True, who="Mateo «el Rubio»")}</g></g>'
+    # nosotros
+    b += f'<g class="nS" style="transform:translate(60px,0px)">{aitor_perfil(-20, 460, .37)}{fig(CAND_PSM, 16, 458, .5, who="Candela")}</g>'
+    # la luz de las farolas, encima de la gente
+    for t, xs in enumerate(FAROLAS18):
+        g = ''.join(f'<circle cx="{x}" cy="230" r="150" fill="url(#warm)" opacity=".55"/>' for x in xs)
+        b += f'<g class="far18 far18t{t}" style="display:{"inline" if t == 0 else "none"}">{g}</g>'
+    b += '<rect width="800" height="500" fill="#05070c" opacity=".25"/><rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(b)
+SVG['calle18'] = calle18()
+
+# --- la imprenta clandestina, en el sótano de la Imprenta Ugalde ---
+CLARA_PRENSA = PJ.NF(PJ.clara_prensa); MATEO_CAJA = PJ.NF(PJ.mateo_caja)
+def underwood(x, y, s=1):  # máquina de escribir pequeña, vista de lado-frente
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-40 0 L-34 -26 H34 L40 0Z" fill="#141414"/><rect x="-46" y="-40" width="92" height="12" rx="6" fill="#1e1e1e"/>'
+            f'<rect x="-30" y="-62" width="60" height="22" fill="#efe6d0"/><path d="M-24 -54h44M-24 -48h40" stroke="#8a8a80" stroke-width="1.4"/>'
+            + ''.join(f'<circle cx="{-28+i*8}" cy="{-12+(i%2)*6}" r="2.6" fill="#d8d0bc" stroke="#333" stroke-width=".8"/>' for i in range(8)) + '</g>')
+def imprenta18():
+    b = '<rect width="800" height="500" fill="#1c1410"/>'
+    for y in range(0, 420, 20):  # ladrillo
+        o = 0 if (y//20) % 2 else 22
+        for x in range(-22, 800, 44): b += f'<rect x="{x+o}" y="{y}" width="42" height="18" fill="#2e2018" opacity=".8"/>'
+    b += '<path d="M0 0 Q400 70 800 0" fill="#120c08"/>'
+    b += '<rect y="420" width="800" height="80" fill="#17110c"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#100b08" stroke-width="2"/>' for y in (440, 465, 490))
+    # la escalera de bajada (izquierda) y el estante con el matarratas
+    b += '<path d="M0 120 L70 120 L70 420 L0 420Z" fill="#0e0a07"/>' + ''.join(f'<path d="M0 {140+k*40}h{60-k*6}" stroke="#2a1e14" stroke-width="8"/>' for k in range(7))
+    b += '<rect x="80" y="214" width="110" height="7" fill="#4a3420"/><rect x="96" y="184" width="18" height="30" rx="2" fill="#5a6a4a"/><rect x="98" y="194" width="14" height="10" fill="#efe6d0"/><text x="105" y="201.5" text-anchor="middle" font-size="3" fill="#a01a14" font-family="Georgia">VENENO</text><path d="M101 194 l8 8 M109 194 l-8 8" stroke="#a01a14" stroke-width=".7"/>'
+    b += '<rect x="130" y="196" width="40" height="18" fill="#d8ccb0"/><path d="M132 200 h30 M132 205 h26" stroke="#9a8a6a"/><path d="M164 196 q4 6 -2 10 q6 2 2 8" fill="#1c1410"/>'  # papel mordido
+    b += '<g transform="translate(150 416)"><rect x="-16" y="-6" width="32" height="6" fill="#7a5a3a"/><path d="M-12 -6 q12 -16 24 0" stroke="#9a9a9a" stroke-width="1.5" fill="none"/></g>'  # ratonera
+    # cuerdas con hojas secándose
+    b += '<path d="M90 60 Q420 92 780 54" stroke="#3a2a1a" stroke-width="2" fill="none"/>'
+    for k, x in enumerate(range(140, 760, 62)):
+        yy = 62 + 30*((x-90)/690) - 120*((x-90)/690)*((x-90)/690) + 90*((x-90)/690)
+        yy = 60 + (92-60)*4*((x-90)/690)*(1-(x-90)/690) - 6*((x-90)/690)
+        b += f'<g transform="translate({x} {yy:.0f}) rotate({(k%3-1)*2})"><rect x="-22" y="0" width="44" height="58" fill="#e8dfc8"/><text x="0" y="13" text-anchor="middle" font-size="5.2" font-family="Georgia" font-weight="bold" fill="#1f1a14">¿QUIÉN QUITÓ</text><text x="0" y="20" text-anchor="middle" font-size="5.2" font-family="Georgia" font-weight="bold" fill="#1f1a14">LA REJA?</text><path d="M-16 28h32M-16 34h32M-16 40h26M-16 46h30" stroke="#6a5a48" stroke-width="1.2"/><path d="M-4 -3v6M4 -3v6" stroke="#8a8a80" stroke-width="2"/></g>'
+    # la orden de Julián, clavada en la pared
+    b += '<g transform="rotate(3 450 190)"><rect x="424" y="160" width="52" height="66" fill="#efe6d0"/><path d="M432 174h36M432 182h36M432 190h30M432 198h34" stroke="#7a6a58" stroke-width="1.2"/><path d="M440 214 q8 -8 14 0 q6 6 12 -4" stroke="#2a3a5a" stroke-width="1.5" fill="none"/><circle cx="450" cy="164" r="2.4" fill="#a01a14"/></g>'
+    # la bombilla
+    b += '<path d="M400 0 V120" stroke="#111" stroke-width="2"/><path d="M392 120h16v8h-16z" fill="#2a2a2a"/><circle cx="400" cy="136" r="9" fill="#ffe7a8"/>'
+    # la prensa (Minerva), con su volante
+    b += '<g transform="translate(320 430)"><path d="M-70 0 L-58 -150 H40 L52 0Z" fill="#1a1a1c"/><rect x="-46" y="-140" width="72" height="90" fill="#262628"/><rect x="-40" y="-130" width="60" height="70" fill="#d8ccb0"/><path d="M-34 -120h48M-34 -110h48M-34 -100h40" stroke="#6a5a48" stroke-width="1.4"/>'
+    b += '<circle cx="70" cy="-96" r="56" fill="none" stroke="#141416" stroke-width="7"/>' + ''.join(f'<path d="M70 -96 l{56*__import__("math").cos(a):.1f} {56*__import__("math").sin(a):.1f}" stroke="#141416" stroke-width="4"/>' for a in (0, 1.05, 2.1, 3.14, 4.19, 5.24))
+    b += '<circle cx="70" cy="-96" r="8" fill="#2a2a2c"/><path d="M-58 -120 L-90 -84" stroke="#1c1c1e" stroke-width="7" stroke-linecap="round"/><circle cx="-92" cy="-82" r="6" fill="#3a2a1a"/>'
+    b += '<rect x="-30" y="-160" width="40" height="10" fill="#1e2a6a" opacity=".8"/></g>'  # tinta azul en el tintero de la prensa
+    b += fig(CLARA_PRENSA, 196, 444, 1.3/1.6, who='Clara Arrieta')
+    # la caja de tipos (derecha), con Mateo
+    b += '<g transform="translate(600 430)"><path d="M-56 0 V-90 M56 0 V-90" stroke="#3a2614" stroke-width="7"/><path d="M-66 -86 L66 -86 L58 -150 L-58 -150Z" fill="#5a3a1e"/>'
+    b += ''.join(f'<rect x="{-52+i*13}" y="{-146+j*15}" width="11" height="13" fill="#3a2614" stroke="#2a1a0c" stroke-width=".6"/><rect x="{-50+i*13}" y="{-140+j*15}" width="7" height="5" fill="#7a7a72" opacity=".7"/>' for i in range(8) for j in range(4)) + '</g>'
+    b += fig(MATEO_CAJA, 692, 446, 1.3/1.6, True, who='Mateo «el Rubio»')
+    # la mesita con la máquina de escribir, delante
+    b += '<g transform="translate(470 470)"><rect x="-70" y="-74" width="140" height="10" fill="#4a3018"/><path d="M-62 -64 V0 M62 -64 V0" stroke="#3a2412" stroke-width="7"/></g>'
+    b += underwood(470, 396, 1.0)
+    b += '<g transform="translate(424 393)"><rect x="-12" y="-10" width="24" height="10" fill="#efe6d0"/><rect x="-11" y="-13" width="22" height="3" fill="#e6dcc2"/></g>'
+    # Candela y Aitor, al pie de la escalera
+    b += fig(CAND_PS, 100, 470, 1.3/1.6, who='Candela')
+    b += aitor_perfil(46, 476, .6)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .5, [(400,280,330,260,1),(470,400,140,90,.8)], [(400,136,280,'warm',.5,26)], tono=.1))
+SVG['imprenta18'] = imprenta18()
+
+# --- la máquina de escribir de la imprenta, de cerca, con la nota de Anselmo al lado ---
+TIPO18 = {'fs': 13, 'adv': 7.8}
+def tipo18(txt, x0, y, nota):
+    """Letras de máquina, una a una. Los defectos: la nota (otra máquina) tiene la «a» caída; las dos tienen la «e» un poco alta;
+    la máquina de la imprenta tiene la «o» llena de tinta."""
+    s = ''
+    for i, ch in enumerate(txt):
+        if ch == ' ': continue
+        x = x0 + i*TIPO18['adv']; dy = 0; extra = ''; rot = ''
+        if ch in 'eé': dy = -1.4
+        if nota and ch in 'aá': dy = 2.4; rot = f' transform="rotate(9 {x+3.9:.1f} {y-4})"'
+        s += f'<text x="{x:.1f}" y="{y+dy:.1f}"{rot} font-size="{TIPO18["fs"]}" font-family="Courier New,Courier,monospace" font-weight="bold" fill="#1c1c24">{ch}</text>'
+        if not nota and ch == 'o': s += f'<ellipse cx="{x+3.9:.1f}" cy="{y-3.4:.1f}" rx="2.3" ry="2.6" fill="#1c1c24"/>'
+    return s
+TECLAS18 = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM']
+def tecla18_xy(r, i): return (322 + r*20 + i*40, 318 + r*42)
+def maquina18():
+    b = '<rect width="800" height="500" fill="#2a1c12"/>' + ''.join(f'<path d="M0 {y}q400 8 800 0" stroke="#22160e" stroke-width="2" fill="none"/>' for y in range(0, 500, 22))
+    # la nota de Anselmo, en la mesa (izquierda)
+    b += '<g transform="rotate(-3 150 320)"><rect x="34" y="236" width="236" height="150" fill="#000" opacity=".4" transform="translate(5 5)"/><rect x="34" y="236" width="236" height="150" fill="#ece3cc"/>'
+    b += tipo18('No puedo vivir con esta', 52, 284, True) + tipo18('culpa. Yo empujé a', 52, 310, True) + tipo18('Don Julián.', 52, 336, True)
+    b += '<text x="150" y="374" text-anchor="middle" font-size="7" fill="#8a7a5a" font-family="Georgia" font-style="italic">(la nota del faro)</text></g>'
+    # el papel en el rodillo
+    b += '<rect x="330" y="18" width="320" height="200" fill="#f2ead8"/><rect x="330" y="18" width="320" height="200" fill="#000" opacity=".04"/>'
+    b += '<g class="tecleo"></g>'
+    # la máquina
+    b += '<rect x="296" y="200" width="388" height="30" rx="15" fill="#141414"/><rect x="286" y="208" width="14" height="14" rx="4" fill="#2a2a2a"/><rect x="680" y="208" width="14" height="14" rx="4" fill="#2a2a2a"/>'
+    b += '<path d="M290 232 L690 232 L740 490 L240 490Z" fill="#1a1a1a"/><path d="M300 240 L680 240 L686 272 L294 272Z" fill="#0e0e0e"/>'
+    b += '<text x="490" y="262" text-anchor="middle" font-family="Georgia" font-size="14" fill="#c9a24a" letter-spacing="3">UNDERWOOD</text>'
+    for r, fila in enumerate(TECLAS18):
+        for i, ch in enumerate(fila):
+            x, y = tecla18_xy(r, i)
+            b += f'<g class="tk18" data-k="{ch}"><circle cx="{x}" cy="{y+2}" r="16" fill="#000"/><circle cx="{x}" cy="{y}" r="15" fill="#e8e0cc" stroke="#8a8a80" stroke-width="2"/><text x="{x}" y="{y+5}" text-anchor="middle" font-family="Georgia" font-size="14" fill="#1a1a1a">{ch}</text></g>'
+    b += '<rect x="400" y="436" width="220" height="24" rx="12" fill="#e8e0cc" stroke="#8a8a80" stroke-width="2"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .3, [(420,250,420,320,1)], [(480,-20,380,'warm',.3,0)], tono=.05))
+SVG['maquina18'] = maquina18()

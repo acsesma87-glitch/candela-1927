@@ -396,3 +396,39 @@ def sepulturero(L):  # viejo, encorvado, con boina y un farol
     s+='<path d="M-6 -120 q-2 8 4 12 M12 -118 q2 6 -4 10" stroke="#cfcac0" stroke-width="2.5" fill="none"/>'
     s+='<path d="M36 -73 v10" stroke="#111" stroke-width="2"/><rect x="29" y="-63" width="14" height="18" rx="2" fill="#ffe3a0" stroke="#222" stroke-width="2"/>'
     return s
+
+# ---- Día 18: Mateo y Clara de perfil (la calle y la imprenta) ----
+def _mateo_cabeza(dy=0):
+    s=f'<g transform="translate(0 {dy})"><rect x="-1" y="-122" width="10" height="12" fill="{NK}"/><circle cx="4" cy="-132" r="13.5" fill="{SK}"/><path d="M4 -145.5 A13.5 13.5 0 0 0 4 -118.5Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M16.5 -134 l4 4.5 -4 1" fill="{SK}"/><circle cx="11" cy="-135" r="1.4" fill="#111"/><path d="M9 -124 q4 -2 8 0" stroke="#a88a40" stroke-width="3" fill="none"/>'
+    s+='<path d="M-10 -134 Q-10 -150 4 -149 Q18 -149 18 -138 Q10 -144 2 -140 Q-4 -138 -6 -128 Z" fill="#d8b860"/></g>'
+    return s
+def mateo_perfil(L, paso=0):  # de pie, de perfil mirando a la derecha; paso=1: andando
+    s='<ellipse cx="2" rx="26" ry="5" fill="#000" opacity=".55"/>'
+    if paso: s+='<path d="M-2 -58 L-14 -2 M6 -58 L16 -2" stroke="#22262a" stroke-width="10" stroke-linecap="round"/><path d="M-18 -2h12M12 -2h12" stroke="#080605" stroke-width="5" stroke-linecap="round"/>'
+    else: s+='<path d="M-4 -58 L-6 -2 M6 -58 L8 -2" stroke="#22262a" stroke-width="10" stroke-linecap="round"/><path d="M-10 -2h12M4 -2h12" stroke="#080605" stroke-width="5" stroke-linecap="round"/>'
+    s+=S('M-4 -104 Q-14 -84 -8 -64','#a8a08e',10,L)  # brazo de atrás
+    s+=P('M-15 -54 L-12 -110 Q2 -118 14 -108 L16 -54Z','#bdb5a2',L)
+    s+='<path d="M2 -114 V-54" stroke="#3a2a1a" stroke-width="3.5"/><path d="M-15 -56 H16" stroke="#22262a" stroke-width="5"/>'
+    return s, _mateo_cabeza()
+def mateo_anda(L):  # andando, manos en los bolsillos
+    s,c=mateo_perfil(L,1); return s+S('M6 -104 Q14 -84 8 -62','#bdb5a2',10,L)+c
+def mateo_mira(L):  # parado, girando la cabeza hacia atrás (se dibuja volteado: mira a la izquierda)
+    s,c=mateo_perfil(L,0); return s+S('M6 -104 Q14 -84 8 -62','#bdb5a2',10,L)+c
+def mateo_caja(L):  # en la caja de tipos: un brazo al cajetín, el componedor en la otra mano
+    s,c=mateo_perfil(L,0)
+    s+=S('M6 -104 Q22 -96 36 -102','#bdb5a2',10,L)+f'<circle cx="38" cy="-103" r="5" fill="{SK}"/>'
+    s+=S('M4 -100 Q16 -80 28 -78','#a8a08e',10,L)+f'<circle cx="30" cy="-78" r="5" fill="{SK}"/><rect x="22" y="-84" width="20" height="6" fill="#8a8a8a"/>'
+    return s+c
+def clara_prensa(L):  # de pie, de perfil: una mano en la palanca de la prensa, la otra con una hoja
+    s='<ellipse cx="2" rx="24" ry="4.5" fill="#000" opacity=".55"/>'
+    s+=P('M-17 -2 L-13 -70 H13 L18 -2Z','#2e1c2a',L)+'<path d="M-10 -2h9M4 -2h10" stroke="#060606" stroke-width="4" stroke-linecap="round"/>'
+    s+=S('M-4 -100 Q-12 -82 -6 -66','#3a2434',8,L)+f'<circle cx="-6" cy="-64" r="4.5" fill="{SK}"/>'
+    s+=P('M-12 -68 L-10 -108 Q2 -116 12 -106 L14 -68Z','#3a2434',L)
+    s+='<path d="M2 -70 H14 L18 -10 H5Z" fill="#8a8478" opacity=".85"/><g fill="#1e2a6a" opacity=".8"><circle cx="9" cy="-40" r="2"/><circle cx="13" cy="-26" r="1.5"/><circle cx="7" cy="-18" r="1.2"/></g>'  # delantal con tinta
+    s+=S('M6 -102 Q18 -86 32 -84','#3a2434',8,L)+f'<circle cx="34" cy="-84" r="4.6" fill="{SK}"/><g fill="#1e2a6a"><circle cx="36" cy="-86" r="1.4"/><circle cx="33" cy="-81" r="1.1"/></g>'
+    s+=f'<rect x="-1" y="-118" width="8" height="10" fill="{NK}"/><circle cx="4" cy="-128" r="12" fill="{SK}"/><path d="M4 -140 A12 12 0 0 0 4 -116Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M15 -130 l3.5 4 -3.5 1" fill="{SK}"/><circle cx="10" cy="-131" r="1.3" fill="#111"/><path d="M9 -121 q3 1 6 -1" stroke="#7a4a3a" stroke-width="1.3" fill="none"/>'
+    s+='<path d="M3 -110 Q8 -104 13 -109" stroke="#d8d0c4" stroke-width="2.2" fill="none"/>'
+    s+='<path d="M-9 -126 Q-10 -142 4 -142 Q16 -142 16 -132 Q8 -137 0 -133 Q-4 -128 -5 -120 Z" fill="#2a1a12"/><circle cx="-9" cy="-125" r="6.5" fill="#2a1a12"/>'  # pelo recogido en moño
+    return s

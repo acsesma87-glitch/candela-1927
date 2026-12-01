@@ -50,7 +50,8 @@ DAYS[12]=[
       await talk('Comisario Ibarra','Mateo, el que amenazó a Don Julián delante de medio puerto… (Se lo piensa un segundo.) No. El farero era hombre de mar: sabía hacer ese nudo como todos aquí. Caso cerrado. No me líe usted, señorita.');
       persona('Mateo «el Rubio»','La soga de Anselmo tenía un as de guía. El guardia dice que Mateo hace esos nudos con los ojos cerrados.');return}
     await talk('Comisario Ibarra','Caso cerrado, señorita. Vaya usted a casa.')})},
-  {id:'nota12',tool:'lupa',x:434,y:365,w:24,h:16,act:async()=>{await bubble('La nota de la culpa… está escrita a máquina. Anselmo lo apuntaba todo a mano, hasta el viento. ¿Y de dónde iba a sacar un farero una máquina de escribir?',5600);
+  {id:'nota12',tool:'lupa',x:434,y:365,w:24,h:16,act:async()=>{await bubble('La nota de la culpa… está escrita a máquina. Anselmo lo apuntaba todo a mano, hasta el viento. ¿Y de dónde iba a sacar un farero una máquina de escribir? (Me la guardo en el bolsillo. Ibarra ni se va a enterar.)',6400);
+    objeto({id:'notaFaro',i:'📄',t:'La nota del faro',d:'La nota «de culpa» que apareció junto a Anselmo, escrita a máquina. Me la guardé sin que Ibarra se diera cuenta.'});
     await pista('nota12','La nota de «culpa»','La nota que dejó Anselmo («No puedo vivir con esta culpa. Yo empujé a Don Julián») está escrita a máquina. Anselmo lo escribía todo a mano, y en el faro no hay máquina de escribir.')}},
   {id:'nudo12',tool:'lupa',x:742,y:90,w:40,h:70,act:async()=>{await bubble('El nudo de la soga: un as de guía. Un nudo de marinero, de los que no se sueltan.',4200);
     await pista('nudo12','El nudo de la soga','Anselmo apareció colgado con una soga atada con un as de guía, un nudo de marinero.')}},
