@@ -72,13 +72,10 @@ DAYS[17]=[
      for(;;){const c=await choose(null,null,['Se la puso él, para acabar antes','Se la pusieron para matarle','Fue el doctor, por error']);
        if(c===1){await talk('Aitor','Detrás de la oreja, bajo el pelo, donde nadie mira. Uno no se pincha ahí solo. Y luego lo tiraron a las rocas para que pareciera una caída. Eso no es un error ni una pena: es un plan.');break}
        await talk('Aitor',c===0?'¿Y luego se tiró él solo a las rocas, ya muerto? No, Candela.':'¿Y el doctor lo tira luego a las rocas? Si fuera un error, habría avisado.');await talk('Aitor','Piénsalo otra vez.')}
-     await talk('Aitor','¿Y la morfina? A Salazar le robaron cuatro cajas. Y en el libro de envíos ponía «entrega de M.».');
-     for(;;){const c=await choose(null,null,['M. de morfina: la robada del dispensario','M. de Mateo, el estibador','M. de Olaso']);
-       if(c===0||c===1){await talk('Aitor',c===0?'Morfina robada, en las latas de Julián, hacia Francia. ¿Y quién cargaba esas cajas en el muelle? El Rubio. Mateo.':'Mateo cargaba las cajas. Y si dentro iba la morfina robada del dispensario… M. de morfina, y M. de Mateo.');break}
-       await talk('Aitor','¿Olaso con M.? Olaso empieza por O, mujer.');await talk('Aitor','Otra vez.')}
-     await talk('Candela','Mateo. El que amenazó a Julián. El del nudo.');
+     await talk('Aitor','Y en el libro de envíos de Julián, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
+     await talk('Candela','¿De Mateo? Él cargaba las cajas de Julián. Y le amenazó. Y el nudo…');
      await talk('Aitor','(Se queda callado.) Puede. O puede que Julián quisiera dejar el negocio… y a alguien no le gustara.');endTalk();
-     f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. La «entrega de M.» era morfina, la robada del dispensario, que salía en las latas de Julián. Mateo cargaba esas cajas.')}
+     f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. ¿Y la «entrega de M.» de la noche del 30? ¿M. de Mateo, el que cargaba las cajas de Julián? Puede… o puede que no.')}
    nar('La noche cae sobre Altamar. Aitor no sale de ronda: dice que hoy no tiene cuerpo.');narBtn('Irse a dormir',()=>goScene(5))}},
 
 // ===== Esa noche =====

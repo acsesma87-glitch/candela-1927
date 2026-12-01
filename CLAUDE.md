@@ -34,3 +34,6 @@ Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
 - Que NO salgan todos de frente mirando a la cámara: queda muy falso.
 - Colocarlos de forma natural: de perfil, sentados a una mesa, mirándose entre ellos, cada uno a lo suyo (como en El Ancla).
 - Todo a escala real: mesas, muebles y personas proporcionados entre sí, y nadie cortado de forma rara por un mueble.
+
+## Notas de la historia
+- Lo pendiente de la trama (pistas que aún no se han dicho, plan de los días que faltan) está en `fuente/HISTORIA.md`. Leerlo antes de escribir un día nuevo.

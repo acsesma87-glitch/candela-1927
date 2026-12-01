@@ -2927,13 +2927,10 @@ DAYS[17]=[
      for(;;){const c=await choose(null,null,['Se la puso él, para acabar antes','Se la pusieron para matarle','Fue el doctor, por error']);
        if(c===1){await talk('Aitor','Detrás de la oreja, bajo el pelo, donde nadie mira. Uno no se pincha ahí solo. Y luego lo tiraron a las rocas para que pareciera una caída. Eso no es un error ni una pena: es un plan.');break}
        await talk('Aitor',c===0?'¿Y luego se tiró él solo a las rocas, ya muerto? No, Candela.':'¿Y el doctor lo tira luego a las rocas? Si fuera un error, habría avisado.');await talk('Aitor','Piénsalo otra vez.')}
-     await talk('Aitor','¿Y la morfina? A Salazar le robaron cuatro cajas. Y en el libro de envíos ponía «entrega de M.».');
-     for(;;){const c=await choose(null,null,['M. de morfina: la robada del dispensario','M. de Mateo, el estibador','M. de Olaso']);
-       if(c===0||c===1){await talk('Aitor',c===0?'Morfina robada, en las latas de Julián, hacia Francia. ¿Y quién cargaba esas cajas en el muelle? El Rubio. Mateo.':'Mateo cargaba las cajas. Y si dentro iba la morfina robada del dispensario… M. de morfina, y M. de Mateo.');break}
-       await talk('Aitor','¿Olaso con M.? Olaso empieza por O, mujer.');await talk('Aitor','Otra vez.')}
-     await talk('Candela','Mateo. El que amenazó a Julián. El del nudo.');
+     await talk('Aitor','Y en el libro de envíos de Julián, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
+     await talk('Candela','¿De Mateo? Él cargaba las cajas de Julián. Y le amenazó. Y el nudo…');
      await talk('Aitor','(Se queda callado.) Puede. O puede que Julián quisiera dejar el negocio… y a alguien no le gustara.');endTalk();
-     f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. La «entrega de M.» era morfina, la robada del dispensario, que salía en las latas de Julián. Mateo cargaba esas cajas.')}
+     f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. ¿Y la «entrega de M.» de la noche del 30? ¿M. de Mateo, el que cargaba las cajas de Julián? Puede… o puede que no.')}
    nar('La noche cae sobre Altamar. Aitor no sale de ronda: dice que hoy no tiene cuerpo.');narBtn('Irse a dormir',()=>goScene(5))}},
 
 // ===== Esa noche =====
@@ -2962,7 +2959,7 @@ const RESUMEN={
 15:'En la casa de empeños de Zubeldia, en El Monte, leí con un espejito su libro escrito al revés: la noche del 30, a las dos y diez, Íñigo empeñó las perlas de su abuela. Zubeldia lo confirmó. La barca volvió a las dos y cuarto: Íñigo queda descartado.<br><br>En el mismo libro, Olaso empeñó unos gemelos de oro dos días antes. Y en la caja fuerte hay un sobre lacrado con el sello de los Arrieta: Don Julián lo dejó en depósito la víspera de morir, «para quien él diga».',
 16:'En la calle del Farol, la comadrona Doña Engracia me confirmó que el doctor Salazar llegó al parto a las tres en punto, con toda la escalera de testigos. Aitor le arregló el cuco y, agradecida, nos contó que el doctor llegó calado porque antes había curado en el muelle a un pescador herido.<br><br>Lola contó por fin lo que callaba: mientras esperaba a Julián en las rocas, hacia las dos menos diez vio un farol verde en una barca a remo, con un hombre de chaquetón y gorra de marino remando de espaldas. Lo mismo que vio Anselmo.',
 17:'En la conservera encontré una lata de muestra con doble fondo: tabaco y una rueda de cifrado. Con ella descifré el libro de envíos: Julián pasaba tabaco a Francia en latas de bonito, y la noche del 30, sin cajas, había una «entrega de M.». Aitor dice que M. es Mateo.<br><br>En el camposanto del acantilado, una tumba pequeña: el hijo de Leonor y Julián, muerto un 30 de noviembre de 1907. El sepulturero vio a Leonor llegar a rezar a la una, pero se durmió y no sabe cuándo se fue. El cementerio está a cinco minutos de las rocas del faro.',
-18:'Con el sepulturero, a la luz de una vela, vi el cuerpo de Julián: un pinchazo de aguja detrás de la oreja, las heridas de la caída sin sangre y las uñas azuladas. Murió antes de caer: lo pincharon y lo tiraron a las rocas.<br><br>En el dispensario, el registro de la morfina tenía arrancada la página del 30; con el lápiz salió «30-XI · 2 ampollas · J. A.». El doctor confesó que Julián tenía un tumor y él le daba morfina en secreto; y que le robaron cuatro cajas. La «entrega de M.» era morfina… y Mateo cargaba esas cajas.',
+18:'Con el sepulturero, a la luz de una vela, vi el cuerpo de Julián: un pinchazo de aguja detrás de la oreja, las heridas de la caída sin sangre y las uñas azuladas. Murió antes de caer: lo pincharon y lo tiraron a las rocas.<br><br>En el dispensario, el registro de la morfina tenía arrancada la página del 30; con el lápiz salió «30-XI · 2 ampollas · J. A.». El doctor confesó que Julián tenía un tumor y él le daba morfina en secreto; y que le robaron cuatro cajas. Y la «entrega de M.»… ¿M. de Mateo, que cargaba las cajas de Julián?',
 };
 function resumenHTML(d){return `<div style="text-align:left;font-size:17px;line-height:1.65"><b style="color:#8a2a20;font-size:19px">Lo que sé hasta ahora</b><br><span style="opacity:.6;font-size:14px">Día ${d} · ${d} de diciembre</span><br><br>${RESUMEN[d]}</div>`}
 
@@ -3059,7 +3056,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 225';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 226';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
