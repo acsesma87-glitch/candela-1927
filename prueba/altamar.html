@@ -2855,7 +2855,7 @@ FACES['Juanito']=FACE_JUANITO;
 
 // ---------- Día 17: lo que no dijo el muerto ----------
 const d17=()=>D(17).flags;
-async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('heridas17')&&hasP('unas17')))return;
+async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('unas17')))return;
   await sleep(600);
   await talk('Aitor','(En voz muy baja.) Un muerto no sangra, Candela. Cuando cayó a las rocas… ya estaba muerto.');
   await talk('Candela','Un pinchazo detrás de la oreja. Las uñas azules. Esto es una aguja. ¿Y cómo no lo vio el doctor?');
@@ -2875,10 +2875,8 @@ DAYS[17]=[
 // ===== El nicho, a la luz de la vela =====
 {svg:SVG.nicho17,dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
  spots:[
-  {id:'pinchazo17',tool:'linterna',x:152,y:390,w:16,h:16,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo. De aguja.',4000);
-    await pista('pinchazo17','El pinchazo','Detrás de la oreja izquierda de Julián, escondido bajo el pelo, un pinchazo de aguja.');await cuerpo17()}},
-  {id:'heridas17',tool:'linterna',x:156,y:346,w:30,h:20,act:async()=>{await bubble('La herida de la frente, de la caída… está limpia. Ni una gota de sangre. Igual que el arañazo de la mano.',4600);
-    await pista('heridas17','Heridas sin sangre','Las heridas de la caída, en la frente y en la mano de Julián, no sangraron: los muertos no sangran.');await cuerpo17()}},
+  {id:'pinchazo17',tool:'linterna',x:154,y:368,w:44,h:56,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo de aguja. Y la herida de la frente, de la caída… está limpia, ni una gota de sangre. Igual que el arañazo de la mano.',5600);
+    await pista('pinchazo17','El pinchazo y las heridas sin sangre','Detrás de la oreja izquierda de Julián, bajo el pelo, un pinchazo de aguja. Y las heridas de la caída, en la frente y en la mano, no sangraron: los muertos no sangran.');await cuerpo17()}},
   {id:'unas17',tool:'linterna',x:450,y:356,w:30,h:26,act:async()=>{await bubble('Las uñas… azuladas. Como los labios de quien se ahoga. Pero Julián no se ahogó.',4200);
     await pista('unas17','Las uñas azules','Las uñas de Julián están azuladas, como de alguien que se quedó sin aire.');await cuerpo17()}},
  ],
@@ -3061,7 +3059,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 224';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 225';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});

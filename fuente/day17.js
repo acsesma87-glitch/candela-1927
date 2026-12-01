@@ -1,6 +1,6 @@
 // ---------- Día 17: lo que no dijo el muerto ----------
 const d17=()=>D(17).flags;
-async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('heridas17')&&hasP('unas17')))return;
+async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('unas17')))return;
   await sleep(600);
   await talk('Aitor','(En voz muy baja.) Un muerto no sangra, Candela. Cuando cayó a las rocas… ya estaba muerto.');
   await talk('Candela','Un pinchazo detrás de la oreja. Las uñas azules. Esto es una aguja. ¿Y cómo no lo vio el doctor?');
@@ -20,10 +20,8 @@ DAYS[17]=[
 // ===== El nicho, a la luz de la vela =====
 {svg:SVG.nicho17,dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
  spots:[
-  {id:'pinchazo17',tool:'linterna',x:152,y:390,w:16,h:16,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo. De aguja.',4000);
-    await pista('pinchazo17','El pinchazo','Detrás de la oreja izquierda de Julián, escondido bajo el pelo, un pinchazo de aguja.');await cuerpo17()}},
-  {id:'heridas17',tool:'linterna',x:156,y:346,w:30,h:20,act:async()=>{await bubble('La herida de la frente, de la caída… está limpia. Ni una gota de sangre. Igual que el arañazo de la mano.',4600);
-    await pista('heridas17','Heridas sin sangre','Las heridas de la caída, en la frente y en la mano de Julián, no sangraron: los muertos no sangran.');await cuerpo17()}},
+  {id:'pinchazo17',tool:'linterna',x:154,y:368,w:44,h:56,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo de aguja. Y la herida de la frente, de la caída… está limpia, ni una gota de sangre. Igual que el arañazo de la mano.',5600);
+    await pista('pinchazo17','El pinchazo y las heridas sin sangre','Detrás de la oreja izquierda de Julián, bajo el pelo, un pinchazo de aguja. Y las heridas de la caída, en la frente y en la mano, no sangraron: los muertos no sangran.');await cuerpo17()}},
   {id:'unas17',tool:'linterna',x:450,y:356,w:30,h:26,act:async()=>{await bubble('Las uñas… azuladas. Como los labios de quien se ahoga. Pero Julián no se ahogó.',4200);
     await pista('unas17','Las uñas azules','Las uñas de Julián están azuladas, como de alguien que se quedó sin aire.');await cuerpo17()}},
  ],
