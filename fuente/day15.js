@@ -58,6 +58,7 @@ document.addEventListener('pointermove',e=>{if(!cucoDrag)return;const[x,y]=rel(e
     if(eje){r[eje]=c.i;AU.sfx('clic')}}
   save();cucoPinta()}));
 
+function lolaMira15(m){allSel('.lolaM',g=>g.style.display=g.dataset.m===m?'':'none')}
 DAYS[15]=[
 // ===== Periódico =====
 {svg:SVG.periodico15,dark:0,tools:['mano','linterna','lupa'],cartel:'JUEVES<br>15 DE DICIEMBRE DE 1927',
@@ -103,16 +104,16 @@ DAYS[15]=[
    const a=$('#acts');[['Mirar la etiqueta',()=>run(etiqueta15)],['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino,dark:.1,tools:['mano','linterna','lupa','laika','eki'],
+{svg:SVG.camerino15,pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
  laika:()=>({x:230,act:async()=>{await bubble('Laika olfatea el abrigo de Lola, colgado en el biombo, y estornuda. Huele a sal… y a algas.',4200);d15().olfato=1;save()}}),
  spots:[
   {id:'lola15',tool:'mano',x:190,y:330,r:75,once:false,act:async()=>{const f=d15();
     if(f.lola){await talk('Lola','Ya se lo he dicho todo. Y no quiero acabar como el farero.');endTalk();return}
-    await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te lo dije: le esperé en el faro, no vino, me volví. Eso es todo.');
+    lolaMira15('espejo');await talk('Lola','(Sin volverse del espejo.) Otra vez la argentina. Ya te lo dije: le esperé en el faro, no vino, me volví. Eso es todo.');
     await talk('Candela','Eso dijo. Dos veces. Como quien se lo quiere creer.');
     for(;;){const c=await choose('Candela','(¿Qué le enseño?)',['La carta de Julián: «te espero en el faro a la una»','La nota escondida de Anselmo','El cabo cortado de las rocas']);
       if(c===1){await talk('Candela','Anselmo, el farero, escribió esto antes de morir: «La barca del farol verde… Si me pasa algo, que no se lo crean». Lo vio. Y lo colgaron.');
-        await talk('Lola','(Se le cae la borla de los polvos. Se vuelve despacio, blanca.) El farero… ¿también la vio?');
+        lolaMira15('cara');await talk('Lola','(Se le cae la borla de los polvos. Se vuelve despacio, blanca.) El farero… ¿también la vio?');
         await talk('Lola','(Baja la voz.) No me volví y ya. A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con chaquetón y gorra de marino, de los del puerto, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
         await talk('Lola','Por eso dije «eso es todo». Si él lo vio y yo lo vi… ¿quién es la siguiente?');break}
       await talk('Lola',c===0?'Esa carta ya me la enseñaste. Ya te dije que fui. Y que me volví.':'¿Un cabo? ¿Tengo yo cara de marinero?');await talk('Candela','(Piensa. Qué la haría hablar: que no es la única que lo vio.)')}

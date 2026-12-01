@@ -1433,6 +1433,14 @@ def camerino():
     b = conluz(b, .55, [(370,160,270,240,1),(190,330,120,200,1)], [(370,140,200,'warm',.35,0)], tono=.1)
     return wrap(b)
 SVG['camerino'] = camerino()
+def camerino15():
+    # Lola, de perfil empolvándose ante el espejo; cuando se vuelve, de cara (la de siempre)
+    c = camerino()
+    frente = fig(LOLA, 190, 480, 1.45, who='Lola')
+    assert frente in c
+    perfil = fig(PJ.NF(PJ.lola_perfil), 205, 480, 1.45, who='Lola')
+    return c.replace(frente, f'<g class="lolaM" data-m="espejo">{perfil}</g><g class="lolaM" data-m="cara" style="display:none">{frente}</g>')
+SVG['camerino15'] = camerino15()
 
 # la carta rota: 8 trozos (4x2) de 90x100; el texto completo va en <defs>
 CARTA_TXT = ['Lola:', 'Esta noche se acaba todo. Ya no puedo', 'seguir con esta mentira. Te espero en el', 'faro a la una, para despedirme como Dios', 'manda. Lo de la niña está arreglado: pase', 'lo que pase, no os faltará de nada.', 'J. · 30 de noviembre']

@@ -364,3 +364,16 @@ def engracia(L):  # de pie, de perfil: falda larga, delantal, pañuelo a la cabe
     s+='<circle cx="-9" cy="-128" r="6" fill="#a8a29a"/>'  # moño gris
     s+='<path d="M-10 -132 Q-8 -147 5 -146 Q17 -145 17 -134 Q8 -139 -4 -134 Z" fill="#2a2a3a"/><path d="M-6 -126 l-6 10 l8 -4" fill="#2a2a3a"/>'  # pañuelo
     return s
+
+def lola_perfil(L):  # de perfil, mirando a la derecha (al espejo), empolvándose
+    s=shadow()+'<path d="M-2 0 V-40 M6 0 V-40" stroke="#c8a089" stroke-width="3.5"/><path d="M-4 0h7M4 0h8" stroke="#3a0e0e" stroke-width="3"/>'
+    s+=P('M-13 -34 L-10 -104 Q2 -112 12 -102 L15 -34Z','#6a1418',L)
+    s+='<path d="M-13 -34 l3 8 3 -8 3 8 3 -8 3 8 3 -8 3 8 3 -8" stroke="#8a2020" stroke-width="1.5" fill="none"/>'
+    s+=S('M-6 -100 Q-14 -82 -10 -64','#c8a089',5,L)  # brazo de atrás
+    s+='<path d="M-14 -104 Q0 -96 16 -104 Q22 -96 14 -92 Q0 -88 -14 -92 Q-20 -96 -14 -104Z" fill="#e8dcd0" opacity=".95"/>'  # la boa
+    s+=S('M8 -100 Q22 -96 20 -116','#c8a089',5,L)+'<circle cx="20" cy="-119" r="4" fill="#f4e8d8"/>'  # la borla de los polvos, a la cara
+    s+=f'<rect x="-1" y="-114" width="8" height="10" fill="#b38d77"/><circle cx="4" cy="-124" r="12" fill="{SK}"/>'
+    s+=f'<path d="M15 -126 l3.5 4 -3.5 1" fill="{SK}"/><circle cx="10" cy="-127" r="1.3" fill="#111"/><path d="M11 -117 q3 1 5 -1" stroke="#b01818" stroke-width="2.2" fill="none"/>'
+    s+='<path d="M-10 -116 Q-14 -138 4 -138 Q16 -138 16 -128 Q8 -132 2 -128 Q-2 -122 -4 -112 Q-8 -110 -10 -116Z" fill="#0c0808"/>'  # melena corta
+    s+='<path d="M-2 -134 q8 -14 18 -14 q-8 6 -12 16z" fill="#c8505a"/><circle cx="-2" cy="-132" r="2.5" fill="#c9a24a"/>'
+    return s
