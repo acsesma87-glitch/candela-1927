@@ -243,7 +243,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* dentro de la lupa, todo quieto: se redibuja con cada movimiento del dedo */
 #lens *{animation:none!important;transition:none!important}
 /* ===== Tanda 2 (se quita poniendo ANIM2=false) ===== */
-.anim2 #st .resp{transform-box:fill-box;transform-origin:50% 100%;animation:resp 3.4s ease-in-out infinite alternate}
+.anim2 #st .resp{transform-box:fill-box;transform-origin:50% 100%}
 @keyframes resp{from{transform:scaleY(1)}to{transform:scaleY(1.012)}}
 .anim2 #st .resp.habla{animation:habla .45s ease-in-out infinite alternate}
 @keyframes habla{from{transform:rotate(-.8deg) translateY(0)}to{transform:rotate(.8deg) translateY(-1.5px)}}
@@ -539,7 +539,7 @@ function ligero(){[lens,lit,$('#recu')].forEach(c=>c.querySelectorAll('[filter="
 // Lo que ya se ha descubierto con la linterna no vuelve a quedar a oscuras del todo: queda en penumbra,
 // lo justo para volver a encontrarlo (y cogerlo con la mano o mirarlo con la lupa).
 function revelados(){const recu=$('#recu'),nada='linear-gradient(transparent,transparent)';if(!SC){recu.style.webkitMaskImage=recu.style.maskImage=nada;return}const k=K(),zonas=(SC.spots||[]).filter(s=>s.tool==='linterna'&&found(s.id)).map(s=>({x:s.x,y:s.y,w:(s.w||(s.reach||40)*2)/2+14,h:(s.h||(s.reach||40)*2)/2+14}));
-  if(!zonas.length){recu.style.webkitMaskImage=recu.style.maskImage=nada;return}
+  if(!zonas.length){recu.style.webkitMaskImage=recu.style.maskImage=nada;if(CAPA.recu){recu.innerHTML='';CAPA.recu=0}return}capa('recu');
   recu.style.webkitMaskImage=recu.style.maskImage=zonas.map(z=>`radial-gradient(ellipse ${z.w*k}px ${z.h*k}px at ${z.x*k}px ${z.y*k}px, rgba(0,0,0,.21) 0%, rgba(0,0,0,.14) 55%, transparent 100%)`).join(',')}
 function draw(){if(!SC)return;const k=K(),x=px*k,y=py*k,l=L(),z=2.6;
   st.style.setProperty('--x',x+'px');st.style.setProperty('--y',y+'px');st.style.setProperty('--r',RL()+'px');
@@ -549,9 +549,10 @@ function draw(){if(!SC)return;const k=K(),x=px*k,y=py*k,l=L(),z=2.6;
 function rel(e){const[ax,ay]=toApp(e.clientX,e.clientY);const r=st.getBoundingClientRect();
   // r está en coordenadas de pantalla; pasamos a las de la app
   const o=rot?[r.top,app.clientHeight-r.right]:[r.left,r.top];return[(ax-o[0])/K(),(ay-o[1])/K()]}
-const mv=(x,y)=>{const m=tool==='lupa'?0:marg();px=Math.min(800-m,Math.max(m,x));py=Math.min(500-m,Math.max(m,y));draw()};
+let drawQ=0;const drawSoon=()=>{if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;draw()})};
+const mv=(x,y)=>{const m=tool==='lupa'?0:marg();px=Math.min(800-m,Math.max(m,x));py=Math.min(500-m,Math.max(m,y));drawSoon()};
 const GAIN=1.5;
-function setTool(t,force){if(busy&&t!=='mano'&&!force)return;tool=t;st.classList.toggle('t-linterna',t==='linterna');st.classList.toggle('t-lupa',t==='lupa');
+function setTool(t,force){if(busy&&t!=='mano'&&!force)return;tool=t;capasHerramienta();st.classList.toggle('t-linterna',t==='linterna');st.classList.toggle('t-lupa',t==='lupa');
   ['Mano','Linterna','Lupa'].forEach(n=>$('#t'+n).setAttribute('aria-pressed',t===n.toLowerCase()));
   const b=$('#t'+t[0].toUpperCase()+t.slice(1));if(b)b.classList.remove('new');draw()}
 // al elegir o cambiar de herramienta, la luz o el cristal vuelven al centro: hay que llevarlos otra vez a la pista
@@ -563,8 +564,19 @@ function unlockTool(t){if(!S.tools.includes(t)){S.tools.push(t);save()}toolsUI()
 const NIEBLA={topo:1,faro:1,faroL:1,trato:1,muelle:1,portal:1};
 function nieblaEscena(){} // niebla en movimiento quitada: dejaba una raya vertical (la costura de la textura)
 $('#niebla').firstChild.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" numOctaves="3" seed="9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .85 0 0 0 0 .86 0 0 0 0 .87 0 0 0 1.3 -.5"/></filter><rect width="800" height="500" filter="url(#f)"/></svg>')+'")';
+// Rendimiento (iPad/iPhone): la escena se pinta una sola vez. Las copias para la linterna, la lupa y lo ya
+// revelado se crean solo cuando hacen falta (copiando la escena tal como está) y se borran al dejar de usarse.
+const CAPA={lit:0,recu:0,lens:0};
+function capasFuera(){lit.innerHTML='';$('#recu').innerHTML='';lens.innerHTML='';lensSvg=null;CAPA.lit=CAPA.recu=CAPA.lens=0}
+function capa(n){if(!SC||CAPA[n])return;const src=base.innerHTML;
+  if(n==='lit')lit.innerHTML=src;
+  else if(n==='recu')$('#recu').innerHTML=src;
+  else{lens.innerHTML=src;lens.appendChild(LD);lens.querySelectorAll('.ol').forEach(e=>e.remove());lensSvg=lens.querySelector('svg');if(lensSvg)lensSvg.setAttribute('preserveAspectRatio','xMidYMid slice')}
+  CAPA[n]=1;ligero();if(n==='lens')draw()}
+function capasHerramienta(){if(tool==='linterna')capa('lit');else if(CAPA.lit){lit.innerHTML='';CAPA.lit=0}
+  if(tool==='lupa')capa('lens');else if(CAPA.lens){lens.innerHTML='';lensSvg=null;CAPA.lens=0}}
 function loadScene(sc){
-  SC=sc;base.innerHTML=sc.svg;lit.innerHTML=sc.svg;$('#recu').innerHTML=sc.svg;lens.innerHTML=sc.svg;lens.appendChild(LD);lens.querySelectorAll('.ol').forEach(e=>e.remove());ligero();lensSvg=lens.querySelector('svg');lensSvg.setAttribute('preserveAspectRatio','xMidYMid slice');applyDrags();
+  SC=sc;base.innerHTML=sc.svg;capasFuera();applyDrags();
   dark.style.opacity=sc.dark||0;toolsUI();ekiStop();pickClose();st.classList.remove('dogs');LK.getAnimations().forEach(x=>x.cancel());EK.getAnimations().forEach(x=>x.cancel());LK.classList.remove('on','lie','run','sniff');EK.classList.remove('on','lie','run','happy');st.querySelectorAll('.spark').forEach(e=>e.remove());placed=false;px=400;py=250;setTool('mano',1);sizeStage();laikaHome();ekiHome();marks();musicaEscena(sc);nieblaEscena();revelados()}
 function marks(){st.querySelectorAll('.spark').forEach(e=>e.remove());if(!SC)return;const k=K();
   (SC.spots||[]).forEach(s=>{if(s.glow&&!(s.glow===true?!found(s.id):s.glow())===false){}
@@ -573,7 +585,7 @@ const found=id=>D(curDay).found.includes(id);
 function markFound(id){const d=D(curDay);if(!d.found.includes(id)){d.found.push(id);save()}}
 
 // --- toques ---
-document.addEventListener('pointerdown',e=>{if(!st.contains(e.target)&&e.target!==st)return;if(!SC||$('#dlg').classList.contains('on'))return;
+document.addEventListener('pointerdown',e=>{const enSt=st.contains(e.target)||e.target===st,enMarco=$('#stageWrap').contains(e.target);if(!enSt&&!(enMarco&&(tool==='lupa'||tool==='linterna')))return;if(!SC||$('#dlg').classList.contains('on'))return;
   const[x,y]=rel(e);
   if(pk){if(e.target.closest&&e.target.closest('#pkTurn'))return;if(!pk.hold){pk.ang=Math.max(5,Math.min(175,x/800*180))}pk.drag=true;return}
   if(tool==='mano'&&!busy){const pc=(SC.spots||[]).find(s=>s.tool==='pencil'&&!found(s.id)&&Math.hypot(s.x-x,s.y-y)<(s.r||70));if(pc){pencilStart(pc,x,y);return}}
@@ -623,7 +635,7 @@ function pickLoop(t){if(!pk)return;const dt=Math.min(50,t-pk.last);pk.last=t;
   const off=e=>{if(pk){pk.hold=false}b.classList.remove('on')};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)})();
 function setDrag(id,dx){[base,lit,lens].forEach(c=>{const g=c.querySelector('#'+id);if(g)g.setAttribute('transform',`translate(${dx} 0)`)})}
 function applyDrags(){const f=D(curDay).flags;Object.keys(f).filter(k=>k.startsWith('drag_')).forEach(k=>setDrag(k.slice(5),f[k]))}
-function swapSvg(svg){SC.svg=svg;base.innerHTML=svg;lit.innerHTML=svg;$('#recu').innerHTML=svg;lens.innerHTML=svg;lens.appendChild(LD);lens.querySelectorAll('.ol').forEach(e=>e.remove());ligero();lensSvg=lens.querySelector('svg');lensSvg.setAttribute('preserveAspectRatio','xMidYMid slice');applyDrags();draw();nieblaEscena();revelados()}
+function swapSvg(svg){SC.svg=svg;base.innerHTML=svg;capasFuera();applyDrags();capasHerramienta();draw();nieblaEscena();revelados()}
 function tapHand(x,y){const k=K(),h=$('#hand');h.style.left=x*k+'px';h.style.top=y*k+'px';h.classList.remove('on');void h.offsetWidth;h.classList.add('on');
   const r=document.createElement('div');r.className='ring';r.style.left=x*k+'px';r.style.top=y*k+'px';st.appendChild(r);setTimeout(()=>r.remove(),650)}
 function handSpot(x,y){const sp=(SC.spots||[]).filter(s=>s.tool==='mano'&&(!s.when||s.when())).find(s=>Math.hypot(s.x-x,s.y-y)<(s.r||40));
@@ -754,7 +766,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 186';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 187';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
