@@ -573,10 +573,10 @@ function visPx(){return tool==='lupa'?L()/2:RL()*.8}
 const marg=()=>visPx()*.4/K();
 // lo que se ve dentro de la lupa es justo lo que hay debajo de ella; para llegar a los bordes, la lupa puede salirse a medias de la escena
 function focus(){return[px,py]}
-let lensSvg=null;const LD=document.createElement('div');LD.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none';
+let lensSvg=null;const LW=document.createElement('div');LW.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none';let LWs='';const LD=document.createElement('div');LD.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none';
 const LDL=$('#laika').cloneNode(true),LDE=$('#eki').cloneNode(true);[LDL,LDE].forEach(n=>{n.removeAttribute('id');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));LD.appendChild(n)});
-function lensDogs(){if(tool!=='lupa')return;const z=2.6,k=K(),l=L(),[fx,fy]=focus();LD.style.width=st.clientWidth+'px';LD.style.height=st.clientHeight+'px';
-  LD.style.transform=`translate(${(l-12)/2-fx*k*z}px,${(l-12)/2-fy*k*z}px) scale(${z})`;
+function lensDogs(){if(tool!=='lupa')return;const z=2.6;LD.style.width=st.clientWidth+'px';LD.style.height=st.clientHeight+'px';
+  LD.style.transform=`scale(${z})`;
   [[LDL,$('#laika'),$('#flipL')],[LDE,$('#eki'),$('#flipE')]].forEach(([c,o,f])=>{c.className=o.className;c.style.transform=getComputedStyle(o).transform;c.firstElementChild.style.transform=f.style.transform})}
 // La lupa y la linterna se redibujan con cada movimiento del dedo: sin los filtros caros (niebla y textura
 // del papel) van fluidas también en el iPad. Dentro del cristal y de la luz no se nota su falta.
@@ -590,7 +590,9 @@ function draw(){if(!SC)return;const k=K(),x=px*k,y=py*k,l=L(),z=2.6;
   st.style.setProperty('--x',x+'px');st.style.setProperty('--y',y+'px');st.style.setProperty('--r',RL()+'px');
   lens.style.width=lens.style.height=l+'px';lens.style.transform=`translate(${x-l/2}px,${y-l/2}px)`;
   lensH.style.transform=`translate(${x+l*.36}px,${y+l*.36}px) rotate(-45deg)`;
-  if(lensSvg){const[fx,fy]=focus(),vw=(l-12)/k/z;lensSvg.setAttribute('viewBox',`${fx-vw/2} ${fy-vw/2} ${vw} ${vw}`)}}
+  // iPad: el cristal no se redibuja al moverse. La escena ampliada se pinta una vez (capa propia) y solo se desplaza.
+  if(lensSvg){const[fx,fy]=focus(),w=st.clientWidth*z,h=st.clientHeight*z,sz=w+'x'+h;if(sz!==LWs){LWs=sz;LW.style.width=w+'px';LW.style.height=h+'px'}
+    LW.style.transform=`translate3d(${(l-12)/2-fx*k*z}px,${(l-12)/2-fy*k*z}px,0)`}}
 function rel(e){const[ax,ay]=toApp(e.clientX,e.clientY);const r=st.getBoundingClientRect();
   // r está en coordenadas de pantalla; pasamos a las de la app
   const o=rot?[r.top,app.clientHeight-r.right]:[r.left,r.top];return[(ax-o[0])/K(),(ay-o[1])/K()]}
@@ -616,7 +618,7 @@ function capasFuera(){lit.innerHTML='';$('#recu').innerHTML='';lens.innerHTML=''
 function capa(n){if(!SC||CAPA[n])return;const src=base.innerHTML;
   if(n==='lit')lit.innerHTML=src;
   else if(n==='recu')$('#recu').innerHTML=src;
-  else{lens.innerHTML=src;lens.appendChild(LD);lens.querySelectorAll('.ol').forEach(e=>e.remove());lensSvg=lens.querySelector('svg');if(lensSvg)lensSvg.setAttribute('preserveAspectRatio','xMidYMid slice')}
+  else{lens.innerHTML='';LW.innerHTML=src;LW.appendChild(LD);lens.appendChild(LW);LWs='';lens.querySelectorAll('.ol').forEach(e=>e.remove());lensSvg=LW}
   CAPA[n]=1;ligero();if(n==='lens')draw()}
 function capasHerramienta(){if(tool==='linterna')capa('lit');else if(CAPA.lit){lit.innerHTML='';CAPA.lit=0}
   if(tool==='lupa')capa('lens');else if(CAPA.lens){lens.innerHTML='';lensSvg=null;CAPA.lens=0}}
@@ -3055,7 +3057,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 229';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 230';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
