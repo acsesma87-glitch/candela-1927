@@ -2265,3 +2265,64 @@ def cripta16():  # el camposanto junto al acantilado, en siluetas, de noche
     b+='<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(b)
 SVG['cripta16'] = cripta16()
+
+# ======================= DÍA 17: LO QUE NO DIJO EL MUERTO =======================
+G_VENTANA = f'<g fill="none" stroke="{ink}" stroke-width="5"><rect x="90" y="16" width="80" height="80"/><path d="M130 16 V96 M90 56 H170"/><path d="M96 24 l20 22 M150 70 l14 18" stroke-width="3"/></g>'
+G_AMPOLLA = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M118 92 V40 Q118 26 130 26 Q142 26 142 40 V92 Z"/><path d="M124 26 V12 h12 V26"/><path d="M118 62 h24" stroke-width="3"/></g>'
+SVG['periodico17'] = diario('Sábado, 17 de diciembre de 1927', 'ROBO EN EL DISPENSARIO DEL PUERTO',
+  'Forzaron una ventana', G_VENTANA,
+  ['Unos desconocidos entraron la semana','pasada en el dispensario del doctor','Salazar y se llevaron medicinas. El','doctor no le dio importancia: «Siempre','hay quien busca consuelo en un frasco».'],
+  'La morfina, a precio de oro', G_AMPOLLA,
+  ['En los muelles se paga cada ampolla','como si fuera oro. La Guardia Civil','sospecha de un contrabando que sale','del puerto escondido en mercancía','corriente. «Lo atraparemos», dicen.'],
+  [('DR. R. SALAZAR', ['Dispensario del puerto.','Consulta de 9 a 13.']),
+   ('FUNERARIA ARRUTI', ['Lápidas, nichos y traslados.'])],
+  'ECOS DEL BARRIO',
+  ['El viejo Juanito, el sepulturero, anda','estos días muy callado. Dicen que le','visitó una señorita argentina. En Altamar','las visitas al cementerio se comentan','más que las bodas.'],
+  'Frío seco. Pleamar a las 3:30.')
+
+def nicho17():
+    import random as r; r.seed(17)
+    b = '<rect width="800" height="500" fill="#1c1c20"/>'
+    # la pared de nichos
+    for row in range(3):
+        for col in range(5):
+            x = 40 + col*150; y = 30 + row*120
+            if (row, col) == (1, 2): continue
+            b += f'<rect x="{x}" y="{y}" width="130" height="100" fill="#2e2e32" stroke="#16161a" stroke-width="4"/><text x="{x+65}" y="{y+56}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#5a5a5e">{r.choice(["R. I. P.","D. E. P.","FAM. ARRIETA","ECHEVERRÍA"])}</text>'
+    b += '<rect x="340" y="150" width="130" height="100" fill="#08080a"/>'  # el nicho abierto
+    b += '<rect y="390" width="800" height="110" fill="#26262a"/>'
+    # el ataúd sacado sobre unos caballetes, con la tapa apartada
+    b += '<path d="M150 470 l20 -70 M210 470 l-20 -70 M590 470 l20 -70 M650 470 l-20 -70" stroke="#3a2a1a" stroke-width="8"/>'
+    b += '<path d="M120 400 L700 400 L680 350 L140 350Z" fill="#3a2614" stroke="#1a1008" stroke-width="3"/><path d="M150 356 L670 356 L660 344 L160 344Z" fill="#e8e0d0" opacity=".85"/>'
+    b += '<path d="M700 420 L760 300 L790 310 L730 430Z" fill="#4a3018" stroke="#1a1008" stroke-width="3"/>'
+    # el cuerpo de Julián, de perfil, tendido (cabeza a la izquierda)
+    b += '<path d="M230 346 Q400 320 640 338 L640 352 Q420 356 230 356Z" fill="#1e2026"/>'  # el traje
+    b += '<path d="M640 340 l24 -6 l2 14 l-24 4z" fill="#0c0c0e"/>'  # los zapatos
+    b += '<ellipse cx="196" cy="340" rx="34" ry="22" fill="#c8c4ba"/><path d="M166 330 Q180 312 210 318 Q226 322 228 334 Q210 326 190 330Z" fill="#7a7a7a"/>'  # cabeza y pelo canoso
+    b += '<path d="M178 350 q-8 -4 -6 -12" stroke="#9a968c" stroke-width="2" fill="none"/>'  # nariz/barbilla
+    b += '<ellipse cx="212" cy="334" rx="7" ry="9" fill="#b8b4aa" stroke="#9a968c" stroke-width="1.2"/>'  # la oreja
+    b += '<circle cx="222" cy="330" r="1.4" fill="#7a2a2a"/>'  # el pinchazo, detrás de la oreja
+    b += '<path d="M178 326 l10 -3 M182 330 l8 -2" stroke="#8a867c" stroke-width="1.4"/>'  # herida en la frente, sin sangre
+    b += '<path d="M330 352 q20 8 36 4 l4 8 q-18 6 -40 -2z" fill="#c8c4ba"/><path d="M346 360 l6 0 M352 362 l6 0 M358 362 l6 -1" stroke="#5a6a8a" stroke-width="2.4"/>'  # la mano, con las uñas azuladas
+    b += '<path d="M336 356 l12 4" stroke="#8a867c" stroke-width="1.4"/>'  # rozadura en la mano, sin sangre
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .93, [], [], tono=.15))
+SVG['nicho17'] = nicho17()
+
+def libro17():
+    b = '<rect width="800" height="500" fill="#2a1a0e"/>'
+    for k in range(0, 500, 22): b += f'<path d="M0 {k}q400 {8 if k%44 else -6} 800 0" stroke="#1e1208" stroke-width="2" fill="none"/>'
+    b += '<rect x="180" y="40" width="380" height="420" fill="#000" opacity=".4" transform="translate(6 8)"/>'
+    b += '<rect x="180" y="40" width="380" height="420" fill="#ece4d0"/><rect x="180" y="40" width="380" height="420" fill="#000" filter="url(#paperT)"/>'
+    b += '<text x="370" y="70" text-anchor="middle" font-family="Georgia" font-size="13" fill="#2a1d10">REGISTRO DE ESTUPEFACIENTES</text>'
+    b += '<path d="M196 30 L210 34 L204 42 L214 50 L206 56" stroke="#e8dcc0" stroke-width="3" fill="none"/><text x="370" y="92" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="9" fill="#8a3a2a">(la hoja de encima, arrancada)</text>'
+    for k in range(12): b += f'<path d="M196 {120+k*28}H544" stroke="#cfc4a8" stroke-width="1"/>'
+    b += '<mask id="rubMask"><rect width="800" height="500" fill="#000"/><g id="rubPts"></g></mask>'
+    txt = ['28-XI · 1 ampolla · Vda. Lasa', '29-XI · 1 ampolla · J. A. · dolor', '30-XI · 2 ampollas · J. A. · dolor']
+    marcas = ''.join(f'<text x="214" y="{232+k*28}" font-size="16" fill="#efe6d0" font-family="Georgia" font-style="italic">{t}</text>' for k, t in enumerate(txt))
+    b += f'<g mask="url(#rubMask)"><rect x="190" y="200" width="360" height="100" fill="#4a4a50"/>{marcas}</g>'
+    b += f'<g id="rubFull" opacity="0"><rect x="190" y="200" width="360" height="100" fill="#4a4a50"/>{marcas}</g>'
+    b += '<g id="lapiz"><g transform="translate(640 330) rotate(-35)"><rect x="-6" y="-110" width="12" height="100" fill="#c9a24a"/><rect x="-6" y="-120" width="12" height="12" fill="#e8a0a0"/><path d="M-6 -10l6 18 6-18z" fill="#e8d0a8"/><path d="M-2 2l2 6 2-6z" fill="#2a2a2a"/></g></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .4, [(380,250,380,320,1)], [(760,30,400,'warm',.38,0)], tono=.05))
+SVG['libro17'] = libro17()
