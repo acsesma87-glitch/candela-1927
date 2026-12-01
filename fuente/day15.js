@@ -38,12 +38,12 @@ async function darCuerda15(){const e=cucoEvalua();AU.sfx('arrastre');
   const f=d15();f.cuco=1;save();cucoGira(e.w,6000);await sleep(1500);AU.sfx('clic');await sleep(300);AU.sfx('clic');
   await talk('Aitor','(Se le ilumina la cara.) ¡Anda! ¡Ya anda! Escucha el péndulo… tic, tac. Esto es música, Candela.');
   endTalk();await sleep(400);AU.sfx('clic');
-  await talk('Doña Engracia','(Con las manos juntas, emocionada.) ¡Canta! Ay, hijo, qué manos. (Baja la voz y mira hacia la puerta.) Mire, hay una cosa que no le dije al comisario, porque no me preguntó.');
-  await talk('Doña Engracia','El doctor no venía mojado de lluvia. Traía los bajos del pantalón empapados y blancos de sal, y olía a algas. Le dije que parecía que venía del muelle… y no me contestó. Se lavó las manos tres veces antes de tocar a la parturienta.');
-  await talk('Candela','¿Del muelle? ¿A esas horas?');
-  await talk('Doña Engracia','Eso mismo pensé yo. Pero a las tres estaba aquí, eso se lo juro por mis muertos. Y trajo al crío como un ángel.');endTalk();
-  persona('Dr. Salazar','Llegó al parto de la calle del Farol con los bajos del pantalón empapados y blancos de sal y oliendo a algas, como si viniera del muelle. Se lavó las manos tres veces.');
-  await pista('cuco15','Agua de mar','Doña Engracia, agradecida por el cuco, cuenta lo que no le dijo al comisario: el doctor Salazar llegó al parto con los bajos del pantalón empapados y blancos de sal, oliendo a algas, «como si viniera del muelle». Se lavó las manos tres veces. A las tres, eso sí, estaba allí.');
+  await talk('Doña Engracia','(Con las manos juntas, emocionada.) ¡Canta! Ay, hijo, qué manos. Ya verá qué tortilla.');
+  await talk('Candela','Doña Engracia, ¿cómo venía el doctor esa noche?');
+  await talk('Doña Engracia','Calado hasta los huesos y oliendo a puerto, el pobre. Venía de atender a un pescador que se había abierto la mano con un anzuelo en el muelle. Nos lo contó mientras se lavaba. Qué hombre: de un herido a un parto, sin parar.');
+  await talk('Aitor','(En voz baja.) A ese hombre no le da tiempo ni a dormir.');endTalk();
+  persona('Dr. Salazar','Llegó al parto calado y oliendo a puerto: dijo que venía de atender en el muelle a un pescador que se había abierto la mano con un anzuelo.');
+  await pista('cuco15','El pescador herido','Doña Engracia, agradecida por el cuco: el doctor Salazar llegó al parto calado y oliendo a puerto porque venía de curar en el muelle a un pescador que se había abierto la mano con un anzuelo. Después, a las tres, el parto.');
   nar('El cuco vuelve a cantar en la calle del Farol.');const a=$('#acts');a.innerHTML='';const v=document.createElement('button');v.className='go';v.textContent='Colgar el reloj';v.onclick=()=>goScene(1);a.appendChild(v)}
 // arrastrar ruedas de la bandeja a los ejes (y quitarlas tocándolas)
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.cuco15||busy||tool!=='mano'||d15().cuco)return;if(!st.contains(e.target)&&e.target!==st)return;
@@ -113,12 +113,12 @@ DAYS[15]=[
     for(;;){const c=await choose('Candela','(¿Qué le enseño?)',['La carta de Julián: «te espero en el faro a la una»','La nota escondida de Anselmo','El cabo cortado de las rocas']);
       if(c===1){await talk('Candela','Anselmo, el farero, escribió esto antes de morir: «La barca del farol verde… Si me pasa algo, que no se lo crean». Lo vio. Y lo colgaron.');
         await talk('Lola','(Se le cae la borla de los polvos. Se vuelve despacio, blanca.) El farero… ¿también la vio?');
-        await talk('Lola','(Baja la voz.) No me volví y ya. A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con abrigo largo, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
+        await talk('Lola','(Baja la voz.) No me volví y ya. A eso de las dos menos diez vi una luz verde en el agua. Un farol verde, en una barca que venía a remo, despacito, pegada a las rocas. Un hombre con chaquetón y gorra de marino, de los del puerto, de espaldas, remando. Me dio un miedo… Salí corriendo y no paré hasta aquí.');
         await talk('Lola','Por eso dije «eso es todo». Si él lo vio y yo lo vi… ¿quién es la siguiente?');break}
       await talk('Lola',c===0?'Esa carta ya me la enseñaste. Ya te dije que fui. Y que me volví.':'¿Un cabo? ¿Tengo yo cara de marinero?');await talk('Candela','(Piensa. Qué la haría hablar: que no es la única que lo vio.)')}
     endTalk();f.lola=1;save();
-    persona('Lola','Al saber que Anselmo también lo vio, cuenta lo que callaba: hacia la 1:50 vio un farol verde en una barca a remo pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Tiene miedo.');
-    await pista('lola15','Lo que vio Lola','Lola no se volvió y ya, como dijo: mientras esperaba a Julián en las rocas, hacia la 1:50 vio un farol verde en una barca a remo, pegada a las rocas, con un hombre de abrigo largo remando de espaldas. Lo mismo que vio Anselmo.')}},
+    persona('Lola','Al saber que Anselmo también lo vio, cuenta lo que callaba: hacia la 1:50 vio un farol verde en una barca a remo pegada a las rocas, con un hombre de chaquetón y gorra de marino remando de espaldas. Tiene miedo.');
+    await pista('lola15','Lo que vio Lola','Lola no se volvió y ya, como dijo: mientras esperaba a Julián en las rocas, hacia la 1:50 vio un farol verde en una barca a remo, pegada a las rocas, con un hombre de chaquetón y gorra de marino remando de espaldas. Lo mismo que vio Anselmo.')}},
  ],
  enter:async()=>{nar('El camerino de Lola, con su espejo de bombillas y su biombo. Lola se empolva sin mirarnos.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
@@ -127,8 +127,8 @@ DAYS[15]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===15).length}.<br>El doctor estaba en un parto a las tres, con toda la escalera de testigos… pero llegó con los bajos empapados de agua de mar.`);
-   await sleep(5000);narAdd('Lola vio lo mismo que Anselmo: un farol verde, una barca a remo, un hombre de espaldas.<br><br>Y Anselmo está muerto. ¿Sabrá alguien que Lola también lo vio?');
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===15).length}.<br>El doctor estaba en un parto a las tres, con toda la escalera de testigos, y antes curando a un pescador. Uno menos.<br><br>Y el de la barca llevaba chaquetón y gorra de marino. Como Olaso. Como medio puerto.`);
+   await sleep(5000);narAdd('Lola vio lo mismo que Anselmo: un farol verde, una barca a remo, un hombre de espaldas con gorra de marino.<br><br>Y Anselmo está muerto. ¿Sabrá alguien que Lola también lo vio?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 15 resuelto. El cuco vuelve a cantar.')})}},
 ];
 FACES['Doña Engracia']=FACE_ENGRACIA;
