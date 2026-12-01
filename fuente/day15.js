@@ -10,7 +10,7 @@ function cucoEstado(){const f=d15();f.ruedas=f.ruedas||{};return f.ruedas} // ej
 function cucoPinta(){const r=cucoEstado(),en={};Object.entries(r).forEach(([k,i])=>en[i]=k);
   CUCO.piezas.forEach((p,i)=>{const k=en[i],[x,y]=k?ejeXY(k):bandejaXY(i);
     allSel(`.rueda15[data-i="${i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y})`))});
-  if(d15().cuco){allSel('.regulador15',g=>g.setAttribute('transform','rotate(70 600 300)'))}}
+}
 // qué pasa al dar cuerda
 function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM,B:18,H:24};Object.entries(r).forEach(([k,i])=>g[k]=CUCO.piezas[i]);
   const ks=Object.keys(g),mesh={};ks.forEach(k=>mesh[k]=[]);
@@ -37,10 +37,13 @@ async function darCuerda15(){const e=cucoEvalua();AU.sfx('arrastre');
   // ¡funciona!
   const f=d15();f.cuco=1;save();cucoGira(e.w,6000);await sleep(1500);AU.sfx('clic');await sleep(300);AU.sfx('clic');
   await talk('Aitor','(Se le ilumina la cara.) ¡Anda! ¡Ya anda! Escucha el péndulo… tic, tac. Esto es música, Candela.');
-  await talk('Aitor','(Mira el péndulo de cerca y frunce el ceño.) Qué raro. El regulador está girado del todo hacia la «A», adelantar. Así este reloj adelanta una barbaridad. Esto no se ha movido solo.');
-  await talk('Candela','¿Y eso importa?');
-  await talk('Aitor','A un relojero, siempre. A una detective… ya veremos.');endTalk();cucoPinta();
-  await pista('cuco15','El cuco de la casa del parto','El reloj de cuco de la casa del parto estaba parado desde la noche del 30. Al montarlo, Aitor vio el regulador del péndulo girado del todo hacia «adelantar»: así el reloj adelanta mucho. «Esto no se ha movido solo.»');
+  endTalk();await sleep(400);AU.sfx('clic');
+  await talk('Doña Engracia','(Con las manos juntas, emocionada.) ¡Canta! Ay, hijo, qué manos. (Baja la voz y mira hacia la puerta.) Mire, hay una cosa que no le dije al comisario, porque no me preguntó.');
+  await talk('Doña Engracia','El doctor no venía mojado de lluvia. Traía los bajos del pantalón empapados y blancos de sal, y olía a algas. Le dije que parecía que venía del muelle… y no me contestó. Se lavó las manos tres veces antes de tocar a la parturienta.');
+  await talk('Candela','¿Del muelle? ¿A esas horas?');
+  await talk('Doña Engracia','Eso mismo pensé yo. Pero a las tres estaba aquí, eso se lo juro por mis muertos. Y trajo al crío como un ángel.');endTalk();
+  persona('Dr. Salazar','Llegó al parto de la calle del Farol con los bajos del pantalón empapados y blancos de sal y oliendo a algas, como si viniera del muelle. Se lavó las manos tres veces.');
+  await pista('cuco15','Agua de mar','Doña Engracia, agradecida por el cuco, cuenta lo que no le dijo al comisario: el doctor Salazar llegó al parto con los bajos del pantalón empapados y blancos de sal, oliendo a algas, «como si viniera del muelle». Se lavó las manos tres veces. A las tres, eso sí, estaba allí.');
   nar('El cuco vuelve a cantar en la calle del Farol.');const a=$('#acts');a.innerHTML='';const v=document.createElement('button');v.className='go';v.textContent='Colgar el reloj';v.onclick=()=>goScene(1);a.appendChild(v)}
 // arrastrar ruedas de la bandeja a los ejes (y quitarlas tocándolas)
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.cuco15||busy||tool!=='mano'||d15().cuco)return;if(!st.contains(e.target)&&e.target!==st)return;
@@ -74,12 +77,12 @@ DAYS[15]=[
       await talk('Doña Engracia','(Bajito, para no despertar al crío.) Pasen, pasen, pero sin hacer ruido. ¿Vienen por lo del doctor? Ya vino el comisario a preguntar.');
       await talk('Candela','¿A qué hora llegó el doctor Salazar la noche del 30?');
       await talk('Doña Engracia','A las tres en punto, hija: lo marcaba ese reloj. Lo vio toda la escalera, que estaban los vecinos en el rellano. Venía calado, con la nochecita que hacía, pero trajo al crío como un ángel.');
-      await talk('Doña Engracia','Y qué hombre tan atento: nada más llegar le dio cuerda al cuco, que andaba parado. (Suspira.) Desde aquella noche no ha vuelto a cantar. Ahora, ni hacia delante ni hacia atrás.');
+      await talk('Doña Engracia','(Señala el cuco.) Y ese, desde aquella noche, no ha vuelto a cantar. Con el portazo del comisario, digo yo.');
       await talk('Aitor','(Con los ojos brillantes.) ¿Me deja echarle un vistazo, señora? Los relojes son lo mío.');
       await talk('Doña Engracia','Todo suyo, hijo. Si me lo arregla, le hago una tortilla.');endTalk();
-      persona('Doña Engracia','La comadrona de la calle del Farol. Dice que el doctor Salazar llegó al parto a las tres en punto, por su reloj de cuco, y que nada más llegar le dio cuerda al cuco.');
+      persona('Doña Engracia','La comadrona de la calle del Farol. Dice que el doctor Salazar llegó al parto a las tres en punto, por su reloj de cuco, con la escalera entera de testigos.');
       persona('Dr. Salazar','La noche del 30 atendió un parto en la calle del Farol: llegó a las tres en punto según el cuco de la comadrona, calado, y la escalera entera lo vio.');
-      await pista('parto15','El parto de las tres','Doña Engracia, la comadrona, confirma que el doctor Salazar llegó al parto de la calle del Farol a las tres en punto, según su reloj de cuco, con los vecinos de testigos. Venía calado. Nada más llegar le dio cuerda al cuco.');return}
+      await pista('parto15','El parto de las tres','Doña Engracia, la comadrona, confirma que el doctor Salazar llegó al parto de la calle del Farol a las tres en punto, según su reloj de cuco, con los vecinos de testigos. Venía calado..');return}
     await talk('Doña Engracia',f.cuco?'¡Y canta! Ay, hijo, la tortilla es suya cuando quiera.':'Si me arregla el cuco, la tortilla es suya.');endTalk()}},
   {id:'cuco15p',tool:'mano',x:330,y:150,r:60,once:false,act:async()=>{if(!d15().eng){await bubble('(Primero hablaré con la comadrona.)',2600);return}goScene(2)}},
   {id:'madre15',tool:'mano',x:470,y:320,r:40,once:false,act:async()=>{await talk('La madre','(Medio dormida, con el niño en brazos.) El doctor… qué manos tenía. Y qué frías. Venía helado de la calle.');endTalk()}},
@@ -123,7 +126,7 @@ DAYS[15]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===15).length}.<br>El doctor estaba en un parto a las tres, con toda la escalera de testigos. Uno menos.`);
+ enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===15).length}.<br>El doctor estaba en un parto a las tres, con toda la escalera de testigos… pero llegó con los bajos empapados de agua de mar.`);
    await sleep(5000);narAdd('Lola vio lo mismo que Anselmo: un farol verde, una barca a remo, un hombre de espaldas.<br><br>Y Anselmo está muerto. ¿Sabrá alguien que Lola también lo vio?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 15 resuelto. El cuco vuelve a cantar.')})}},
 ];

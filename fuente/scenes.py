@@ -2117,7 +2117,7 @@ def cuco15():
     b += '<rect x="60" y="40" width="640" height="326" rx="8" fill="#3a2614" stroke="#1a1008" stroke-width="6"/>'
     # pesas y cadenas a la izquierda; el péndulo con su regulador a la derecha
     b += '<path d="M90 70 V250 M110 70 V200" stroke="#8a7a5a" stroke-width="2" stroke-dasharray="4 3"/><path d="M80 250 q10 -40 20 0 q-10 26 -20 0z M100 200 q10 -40 20 0 q-10 26 -20 0z" fill="#6a4a24"/>'
-    b += '<g class="pendulo15"><path d="M600 80 V320" stroke="#8a6a3a" stroke-width="3"/><circle cx="600" cy="330" r="22" fill="#a8823e"/><g class="regulador15"><circle cx="600" cy="300" r="9" fill="#5a4018"/><path d="M600 300 l0 -9" stroke="#e8d8a0" stroke-width="2.5"/></g><text x="584" y="290" font-family="Georgia" font-size="9" fill="#c8b890">R</text><text x="612" y="290" font-family="Georgia" font-size="9" fill="#c8b890">A</text></g>'
+    b += '<g class="pendulo15"><path d="M600 80 V320" stroke="#8a6a3a" stroke-width="3"/><circle cx="600" cy="330" r="22" fill="#a8823e"/></g>'
     # la esfera vista por detrás: el eje de las agujas atraviesa la tabla
     hx, hy = P('H')
     b += f'<circle cx="{hx}" cy="{hy}" r="46" fill="#2e1e10" stroke="#1a1008" stroke-width="3"/><g class="aguja15" style="transform-origin:{hx}px {hy}px"><path d="M{hx} {hy} V{hy-52}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/></g>'
