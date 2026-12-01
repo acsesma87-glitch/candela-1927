@@ -1,6 +1,7 @@
 // ---------- Día 14: la casa de empeños ----------
 const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
+function cajaPinta14(){const c=!!d14().cajaCerrada;allSel('.cajaAb',g=>g.style.display=c?'none':'');allSel('.cajaCe',g=>g.style.display=c?'':'none')}
 function espejoPinta14(){if(tieneEspejo14())allSel('.espejoEst',g=>g.style.display='none');
   const f=d14();allSel('.reflejo',g=>g.style.opacity=f.reflejo?1:0)}
 
@@ -15,7 +16,7 @@ DAYS[14]=[
    narBtn('Ir a El Monte',async()=>{narPaso('Subimos a El Monte por la carretera de la costa: los trece kilómetros del mapa de Tomás. Si Íñigo dice la verdad, el coche pasó por aquí aquella noche.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa de empeños =====
-{svg:SVG.tienda14,pre:()=>espejoPinta14(),dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
+{svg:SVG.tienda14,pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
  laika:()=>({x:400,act:async()=>{await bubble('Laika, atada en la puerta, le ladra muy seria al loro disecado. El loro no se inmuta.',4000)}}),
  spots:[
   {id:'zubeldia14',tool:'mano',x:650,y:310,r:60,once:false,act:async()=>{const f=d14();
@@ -33,12 +34,13 @@ DAYS[14]=[
       await pista('inigo14','Íñigo, descartado','Zubeldia confirma que Íñigo estaba en su casa de empeños de El Monte la noche del 30 a las 2:10. La barca del farol verde volvió a las 2:15: Íñigo no podía estar en las dos cosas. No fue él.');return}
     if(hasP('sobre14')&&!f.sobre){f.sobre=1;save();
       await talk('Candela','¿Y ese sobre de la caja fuerte, con el sello de los Arrieta?');
-      await talk('Zubeldia','(Cierra la caja fuerte con el pie, sin levantarse.) Eso no está empeñado, señorita: está en depósito. Me lo trajo Don Julián en persona la víspera, que en paz descanse. Y no se entrega más que a quien él dijo. Ni a usted, ni a Ibarra, ni al obispo.');endTalk();
+      endTalk();d14().cajaCerrada=1;save();cajaPinta14();AU.sfx('golpe');await sleep(900);
+      await talk('Zubeldia','(Cierra la caja fuerte.) Eso no está empeñado, señorita: está en depósito. Me lo trajo Don Julián en persona la víspera, que en paz descanse. Y no se entrega más que a quien él dijo. Ni a usted, ni a Ibarra, ni al obispo.');endTalk();
       persona('Zubeldia','El prestamista de El Monte. Escribe su libro al revés. Guarda en depósito un sobre lacrado que le dejó Don Julián la víspera de morir, y solo lo entregará a quien él dijo.');return}
     await talk('Zubeldia','¿Algo más? Que el negocio no se atiende solo.');endTalk()}},
   {id:'espejito14',tool:'mano',x:90,y:368,r:26,act:async()=>{objeto({id:'espejito',i:'🪞',t:'Espejito de mano',d:'De la casa de empeños de Zubeldia. «Llévelo, señorita, que está empeñado desde la guerra de Cuba.»'});espejoPinta14();
     await bubble('Un espejito de mano, con el marco de latón. Me lo guardo en la gabardina; Zubeldia ni levanta la vista.',4200)}},
-  {id:'sobre14',tool:'lupa',x:712,y:251,w:50,h:36,act:async()=>{await bubble('En la caja fuerte, un sobre lacrado. El sello del lacre… es el de los Arrieta, el mismo del testamento de la caja de Don Julián.',5200);
+  {id:'sobre14',tool:'lupa',x:712,y:251,w:50,h:36,when:()=>!d14().cajaCerrada,act:async()=>{await bubble('En la caja fuerte, un sobre lacrado. El sello del lacre… es el de los Arrieta, el mismo del testamento de la caja de Don Julián.',5200);
     await pista('sobre14','El sobre de la caja fuerte','En la caja fuerte de Zubeldia hay un sobre lacrado con el sello de los Arrieta. Según el libro, Don Julián lo dejó en depósito la víspera de su muerte: «no entregar sino a quien él diga».')}},
   {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}goScene(2)}},
  ],

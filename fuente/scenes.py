@@ -2004,7 +2004,9 @@ def tienda14():
     b += '<g class="espejoEst"><g transform="translate(90 362)"><ellipse rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/><rect x="-3" y="20" width="6" height="12" fill="#8a6a3a"/></g></g>'
     # la caja fuerte, entreabierta, con el sobre lacrado
     b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/>'
-    b += '<path d="M660 152 L620 140 V312 L660 300Z" fill="#3a3e40"/><circle cx="634" cy="226" r="8" fill="#8a8a8a"/>'
+    b += '<g class="cajaAb"><path d="M660 152 L620 140 V312 L660 300Z" fill="#3a3e40"/><circle cx="634" cy="226" r="8" fill="#8a8a8a"/></g>'
+    # la puerta cerrada (se ve cuando Zubeldia cierra la caja)
+    b += '<g class="cajaCe" style="display:none"><rect x="666" y="156" width="108" height="138" rx="4" fill="#3a3e40"/><circle cx="720" cy="225" r="16" fill="#5a5e60"/><circle cx="720" cy="225" r="10" fill="#8a8a8a"/><path d="M720 225 l7 -5" stroke="#2a2a2a" stroke-width="2.5"/><rect x="748" y="210" width="10" height="30" rx="3" fill="#6a6e70"/></g>'
     # Zubeldia, sentado detrás del mostrador
     b += fig(PJ.zubeldia(1), 650, 450, 1.25, True, who='Zubeldia')
     b += '<rect x="400" y="372" width="400" height="60" fill="#4a3018"/><rect x="396" y="364" width="404" height="12" fill="#6a4426"/><path d="M420 384 h360 M420 420 h360" stroke="#3a2412" stroke-width="3"/>'
@@ -2031,8 +2033,8 @@ def libro14():
         g = f'<g class="{cls}"' + (' transform="translate(800 0) scale(-1 1)"' if espejo else '') + '>'
         for k, (fe, h, n, o, p) in enumerate(LIBRO14):
             y = 110 + k*52
-            g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="15" fill="#2a2a4a">{fe} · {h} · {n}</text>'
-            g += f'<text x="140" y="{y+20}" font-family="Georgia" font-style="italic" font-size="13" fill="#3a3a5a">{o} · {p}</text>'
+            g += f'<text x="120" y="{y}" font-family="Georgia" font-style="italic" font-size="10.5" fill="#2a2a4a">{fe} · {h} · {n}</text>'
+            g += f'<text x="134" y="{y+15}" font-family="Georgia" font-style="italic" font-size="9.1" fill="#3a3a5a">{o} · {p}</text>'
         return g + '</g>'
     b += filas('alReves', True)  # lo que se ve: escrito en espejo
     # el espejito puesto delante: refleja el libro y se puede leer

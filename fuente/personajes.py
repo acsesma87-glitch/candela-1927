@@ -312,7 +312,7 @@ def candela_perfil(L, lupa=True):  # de pie, de perfil mirando a la derecha; mis
     s='<ellipse cx="2" rx="24" ry="4.5" fill="#000" opacity=".55"/>'
     s+='<path d="M-2 -44 V-4 M6 -44 V-4" stroke="#2a2420" stroke-width="6" stroke-linecap="round"/><path d="M-5 -3h11M3 -3h12" stroke="#140c08" stroke-width="4.5" stroke-linecap="round"/>'
     # brazo de atrás con el maletín
-    s+=S('M-6 -112 Q-14 -88 -12 -66',c2,8,L)+f'<circle cx="-12" cy="-64" r="4.5" fill="{SK}"/><rect x="-24" y="-60" width="24" height="19" rx="2" fill="#4a2e1a"/><path d="M-18 -60v-4h12v4" stroke="#2a1a0e" stroke-width="2" fill="none"/>'
+    s+=S('M-6 -112 Q-14 -88 -12 -66',c2,8,L)+f'<circle cx="-12" cy="-64" r="4.5" fill="{SK}"/><rect x="-24" y="-60" width="24" height="19" rx="2" fill="#4a2e1a"/>'
     s+=P('M-15 -42 L-12 -118 Q0 -128 12 -118 L15 -42Z',c,L)
     s+=f'<path d="M-14 -80 h29" stroke="{ln}" stroke-width="3.5"/><path d="M10 -120 L14 -104 L6 -102Z" fill="{ln}"/><path d="M13 -118 V-42" stroke="{ln}" stroke-width="1.5"/>'
     if lupa:  # brazo levantado con la lupa
@@ -349,6 +349,5 @@ def zubeldia(L):  # sentado de perfil tras el mostrador: visera verde, quevedos 
     s+='<path d="M14 -94 L36 -74" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
     s+='<path d="M-6 -134 Q4 -142 18 -136 L30 -132 L16 -128 Q4 -132 -6 -128Z" fill="#2e6a3e" opacity=".9"/>'
     s+='<circle cx="12" cy="-126" r="4" fill="none" stroke="#c9a24a" stroke-width="1.4"/>'
-    s+='<path d="M-9 -122 q-2 8 2 12 M-8 -112 q6 4 12 2" stroke="#cfcac0" stroke-width="3" fill="none"/>'
     s+='<path class="a-pluma" d="M40 -71 l10 -14" stroke="#1a1a1a" stroke-width="1.6"/>'
     return s
