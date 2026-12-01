@@ -58,7 +58,7 @@ DAYS[16]=[
  enter:async()=>{const f=d16();
    nar(f.rueda?'La oficina, a la luz de la vela. Ya sé lo que decía el libro.':f.lata?'La rueda de cifrado, en mi gabardina.':'La oficina de Doña Remedios. En la estantería, doce latas de muestra de «Bonito del Norte», todas iguales.<br><br><i>Dales golpecitos con la mano, arriba y abajo, y escucha.</i>');
    const a=$('#acts');
-   if(!f.lata&&f.ultima!=null)botonLata16();
+   if(!f.lata){if(f.ultima!=null)botonLata16()}
    else if(!f.rueda){const b=document.createElement('button');b.className='go';b.textContent='Usar la rueda con el libro de envíos';b.onclick=()=>goScene(2);a.appendChild(b)}
    const v=document.createElement('button');v.className='go';v.textContent='Ir al cementerio';
    v.onclick=()=>run(async()=>{if(!hasP('rueda16')){await bubble(f.lata?'(Antes quiero saber qué dice ese libro.)':'(Aquí hay algo escondido. Lo noto.)',3200);return}
