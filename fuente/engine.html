@@ -45,8 +45,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scene .lay{position:absolute;inset:0}
 .scene .lay svg,.lens svg{width:100%;height:100%;display:block}
 .dark{position:absolute;inset:0;background:#000;pointer-events:none}
-.lit{opacity:0;-webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 0,#000 calc(var(--r,90px)*.4),rgba(0,0,0,.6) calc(var(--r,90px)*.75),transparent var(--r,90px));mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 0,#000 calc(var(--r,90px)*.4),rgba(0,0,0,.6) calc(var(--r,90px)*.75),transparent var(--r,90px));filter:brightness(1.27)}
-.scene.t-linterna .lit{opacity:1}
+.litW{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;opacity:0;will-change:transform;-webkit-mask-image:radial-gradient(circle closest-side,#000 0,#000 40%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 0,#000 40%,rgba(0,0,0,.6) 75%,transparent 100%)}
+.litW .lit{position:absolute;inset:auto;left:0;top:0;will-change:transform;filter:brightness(1.27)}
+.scene.t-linterna .litW{opacity:1}
 .recu{pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}#recu .ob{display:none}#recu *{animation:none!important}
 #base .ol{display:none}#lit .ob,#recu .ob{display:none}
 .shake{animation:shake .5s}@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -54,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lens{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;display:none;border:6px solid var(--brass);box-shadow:0 0 0 2px #5a4318,0 8px 24px #000c;pointer-events:none;z-index:5;background:#000}
 .lensH{position:absolute;left:0;top:0;width:12px;height:56px;margin-left:-6px;background:linear-gradient(90deg,#3a2414,#6b4426 50%,#3a2414);border-radius:4px;display:none;pointer-events:none;z-index:4;transform-origin:50% 0}
 .scene.t-lupa .lens,.scene.t-lupa .lensH{display:block}
-.scene.dogs .lens,.scene.dogs .lensH{display:none!important}.scene.dogs .lit{opacity:0!important}
+.scene.dogs .lens,.scene.dogs .lensH{display:none!important}.scene.dogs .litW{opacity:0!important}
 .hand{position:absolute;width:52px;height:52px;margin:-8px 0 0 -16px;pointer-events:none;opacity:0;z-index:6;filter:drop-shadow(0 3px 4px #000c)}
 .hand.on{animation:tap .7s ease-out}
 @keyframes tap{0%{opacity:0;transform:translateY(-10px) scale(1.1)}25%{opacity:1;transform:none}45%{transform:scale(.88)}65%{transform:none;opacity:1}100%{opacity:0}}
@@ -282,7 +283,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="stageWrap">
    <div class="scene" id="st">
     <div class="lay" id="base"></div><div class="niebla" id="niebla"><div></div></div><div class="dark" id="dark"></div>
-    <div class="lay recu" id="recu"></div><div class="lay lit" id="lit"></div>
+    <div class="lay recu" id="recu"></div><div class="litW" id="litW"><div class="lay lit" id="lit"></div></div>
     <div class="lens" id="lens"></div><div class="lensH" id="lensH"></div>
     <svg class="hand" id="hand" viewBox="0 0 60 60"><path d="M22 52c-6-4-12-12-14-18-1-3 2-5 4-3l6 7V10c0-3 4-3 4 0v18-22c0-3 4-3 4 0v22-20c0-3 4-3 4 0v20-16c0-3 4-3 4 0v24c0 8-2 14-6 16z" fill="#e9dfc7" stroke="#2a2018" stroke-width="2.4" stroke-linejoin="round"/></svg>
     <div class="dog" id="laika"><div id="flipL">{{LAIKA}}</div></div>
@@ -514,7 +515,7 @@ function bubCal(t){$('#calCd').textContent=t;clearTimeout(bubCal.t);bubCal.t=set
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')sizeStage()}
 
 // ================= escena =================
-const st=$('#st'),base=$('#base'),lit=$('#lit'),lens=$('#lens'),lensH=$('#lensH'),dark=$('#dark');
+const st=$('#st'),base=$('#base'),lit=$('#lit'),litW=$('#litW'),lens=$('#lens'),lensH=$('#lensH'),dark=$('#dark');
 let SC=null,tool='mano',px=400,py=250,placed=false,grab=null,busy=false,curDay=0;
 function sizeStage(){
   const g=$('#game');if(!g.classList.contains('on'))return;
@@ -544,7 +545,9 @@ function revelados(){const recu=$('#recu'),nada='linear-gradient(transparent,tra
   recu.style.webkitMaskImage=recu.style.maskImage=zonas.map(z=>`radial-gradient(ellipse ${z.w*k}px ${z.h*k}px at ${z.x*k}px ${z.y*k}px, rgba(0,0,0,.21) 0%, rgba(0,0,0,.14) 55%, transparent 100%)`).join(',')}
 function draw(){if(!SC)return;const k=K(),x=px*k,y=py*k,l=L(),z=2.6;
   // las variables de la luz van en la propia capa de la linterna (en toda la escena obligaban a recalcular miles de elementos a cada movimiento)
-  lit.style.setProperty('--x',x+'px');lit.style.setProperty('--y',y+'px');lit.style.setProperty('--r',RL()+'px');
+  // linterna (iPad): la escena iluminada se pinta una vez; solo se desplaza la «ventana» de luz (mismo tamaño y difuminado)
+  {const r=RL(),w=st.clientWidth,h=st.clientHeight,ls=litW.style,is=lit.style;setSi(ls,'width',2*r+'px');setSi(ls,'height',2*r+'px');setSi(is,'width',w+'px');setSi(is,'height',h+'px');
+   ls.transform=`translate3d(${x-r}px,${y-r}px,0)`;is.transform=`translate3d(${r-x}px,${r-y}px,0)`}
   lens.style.width=lens.style.height=l+'px';lens.style.transform=`translate(${x-l/2}px,${y-l/2}px)`;
   lensH.style.transform=`translate(${x+l*.36}px,${y+l*.36}px) rotate(-45deg)`;
   // iPad: el cristal no se redibuja al moverse. La escena ampliada se pinta una vez (capa propia) y solo se desplaza.
@@ -773,7 +776,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 232';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 233';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
