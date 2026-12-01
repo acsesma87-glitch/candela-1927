@@ -1,14 +1,15 @@
 // ---------- Día 15: el cuco de la calle del Farol ----------
 const d15=()=>D(15).flags;
 // --- el mecanismo del cuco: ruedas que tienen que engranar justas, sin chocar y girando hacia el lado bueno ---
-const CUCO={S:2.4,O:[160,290],ejes:{M:[0,0],A:[50,0],B:[95.3,8.0],L:[81.3,-33.7],H:[133.4,-9.8]},piezas:[16,18,20,22,24,26,28,30],rM:30,tol:1.0};
+const CUCO={S:1.7,O:[170,215],ejes:{M:[0,0],A:[50,0],B:[95.3,8.0],L:[81.3,-33.7],H:[133.4,-9.8]},piezas:[16,18,20,22,24,26,28,30],rM:30,tol:1.0};
 const ejeXY=k=>[CUCO.O[0]+CUCO.ejes[k][0]*CUCO.S,CUCO.O[1]+CUCO.ejes[k][1]*CUCO.S];
-const bandejaXY=i=>[85+i*90,446];
+const CUCO_BAND=(()=>{let x=18;return CUCO.piezas.map(r=>{x+=r*CUCO.S;const p=[Math.round(x*10)/10,437];x+=r*CUCO.S+6;return p})})();
+const bandejaXY=i=>CUCO_BAND[i];
 let cucoDrag=null,cucoAnim=0;const cucoAng={};
 function cucoEstado(){const f=d15();f.ruedas=f.ruedas||{};return f.ruedas} // eje -> índice de pieza
 function cucoPinta(){const r=cucoEstado(),en={};Object.entries(r).forEach(([k,i])=>en[i]=k);
-  CUCO.piezas.forEach((p,i)=>{const k=en[i],[x,y]=k?ejeXY(k):bandejaXY(i),s=k?1:.5;
-    allSel(`.rueda15[data-i="${i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y}) scale(${s})`))});
+  CUCO.piezas.forEach((p,i)=>{const k=en[i],[x,y]=k?ejeXY(k):bandejaXY(i);
+    allSel(`.rueda15[data-i="${i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y})`))});
   if(d15().cuco){allSel('.regulador15',g=>g.setAttribute('transform','rotate(70 600 300)'))}}
 // qué pasa al dar cuerda
 function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM};Object.entries(r).forEach(([k,i])=>g[k]=CUCO.piezas[i]);
@@ -38,10 +39,10 @@ async function darCuerda15(){const e=cucoEvalua();AU.sfx('arrastre');
 // arrastrar ruedas de la bandeja a los ejes (y quitarlas tocándolas)
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.cuco15||busy||tool!=='mano'||d15().cuco)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e),r=cucoEstado(),en={};Object.entries(r).forEach(([k,i])=>en[i]=k);
-  let best=-1,bd=1e9;CUCO.piezas.forEach((p,i)=>{const k=en[i],[gx,gy]=k?ejeXY(k):bandejaXY(i),rad=k?p*CUCO.S:p*CUCO.S*.5,d=Math.hypot(x-gx,y-gy);if(d<rad&&d<bd){bd=d;best=i}});
+  let best=-1,bd=1e9;CUCO.piezas.forEach((p,i)=>{const k=en[i],[gx,gy]=k?ejeXY(k):bandejaXY(i),rad=p*CUCO.S,d=Math.hypot(x-gx,y-gy);if(d<rad&&d<bd){bd=d;best=i}});
   if(best<0)return;e.stopPropagation();cucoDrag={i:best,x0:x,y0:y,mov:false,de:en[best]||null}},true);
 document.addEventListener('pointermove',e=>{if(!cucoDrag)return;const[x,y]=rel(e);if(Math.hypot(x-cucoDrag.x0,y-cucoDrag.y0)>6)cucoDrag.mov=true;
-  if(cucoDrag.mov)allSel(`.rueda15[data-i="${cucoDrag.i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y}) scale(.8)`))});
+  if(cucoDrag.mov)allSel(`.rueda15[data-i="${cucoDrag.i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y})`))});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(!cucoDrag)return;const c=cucoDrag;cucoDrag=null;const r=cucoEstado();
   if(c.de)delete r[c.de];
   if(c.mov){const[x,y]=rel(e);let eje=null,bd=40;Object.keys(CUCO.ejes).forEach(k=>{if(k==='M')return;const[ex,ey]=ejeXY(k),d=Math.hypot(x-ex,y-ey);if(d<bd){bd=d;eje=k}});

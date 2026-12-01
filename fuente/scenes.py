@@ -2090,42 +2090,49 @@ def casa_parto():
     return wrap(conluz(b, .35, [(615,145,150,150,1),(470,330,240,140,.9),(330,170,120,140,.8),(200,380,200,160,.7)], [(615,145,180,'cold',.25,0),(470,330,180,'warm',.2,0)], tono=.1))
 SVG['casaParto'] = casa_parto()
 
-def _rueda(r, color='#b8963e'):
-    n = max(10, int(r*.55)); pts = []
-    for k in range(n*2):
-        a = math.pi*k/n; rr = r if k % 2 == 0 else r-6
-        a2 = a + math.pi/n*.5
-        pts += [(rr*math.cos(a), rr*math.sin(a)), (rr*math.cos(a2), rr*math.sin(a2))]
+def _rueda(r, dientes, color='#b8963e'):
+    # una rueda con tantos dientes como su número (el número es el de dientes)
+    n = dientes; pts = []
+    for k in range(n):
+        a0 = 2*math.pi*k/n; w = math.pi/n
+        for a, rr in ((a0 - w*.55, r-5), (a0 - w*.3, r), (a0 + w*.3, r), (a0 + w*.55, r-5)):
+            pts.append((rr*math.cos(a), rr*math.sin(a)))
     d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z'
-    radios = ''.join(f'<path d="M0 0 L{(r-12)*math.cos(a):.1f} {(r-12)*math.sin(a):.1f}" stroke="#6a4a1a" stroke-width="5"/>' for a in (0, 2.1, 4.2))
-    return f'<path d="{d}" fill="{color}" stroke="#5a4018" stroke-width="1.5"/><circle r="{r-12:.1f}" fill="none" stroke="#7a5a24" stroke-width="3"/>{radios}<circle r="6" fill="#3a2a14"/><text y="{-r*.45:.0f}" text-anchor="middle" font-family="Georgia" font-size="9" fill="#3a2a10">{int(r)}</text>'
+    radios = ''.join(f'<path d="M0 0 L{(r-12)*math.cos(a):.1f} {(r-12)*math.sin(a):.1f}" stroke="#6a4a1a" stroke-width="4"/>' for a in (0, 2.1, 4.2))
+    return f'<path d="{d}" fill="{color}" stroke="#5a4018" stroke-width="1.2"/><circle r="{r-11:.1f}" fill="none" stroke="#7a5a24" stroke-width="2.5"/>{radios}<circle r="5" fill="#3a2a14"/><text y="{-r*.42:.0f}" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#3a2a10">{dientes}</text>'
 import math
-CUCO_S = 2.4
+CUCO_S = 1.7
 CUCO_EJES = {'M': (0, 0), 'A': (50, 0), 'B': (95.3, 8.0), 'L': (81.3, -33.7), 'H': (133.4, -9.8)}
-CUCO_O = (160, 290)
+CUCO_O = (170, 215)
 CUCO_PIEZAS = [16, 18, 20, 22, 24, 26, 28, 30]
+# en la bandeja, cada rueda a su tamaño de verdad, una al lado de otra
+CUCO_BANDEJA = []
+_x = 18
+for _r in CUCO_PIEZAS:
+    _x += _r*1.7; CUCO_BANDEJA.append((round(_x, 1), 437)); _x += _r*1.7 + 6
 def cuco15():
     S = CUCO_S; ox, oy = CUCO_O
     P = lambda k: (ox + CUCO_EJES[k][0]*S, oy + CUCO_EJES[k][1]*S)
     b = '<rect width="800" height="500" fill="#2a1c10"/>' + ''.join(f'<path d="M{x} 0 V500" stroke="#24180e" stroke-width="3"/>' for x in range(0, 800, 40))
-    b += '<rect x="60" y="60" width="600" height="320" rx="8" fill="#3a2614" stroke="#1a1008" stroke-width="6"/>'
+    b += '<rect x="60" y="40" width="640" height="326" rx="8" fill="#3a2614" stroke="#1a1008" stroke-width="6"/>'
     # pesas y cadenas a la izquierda; el péndulo con su regulador a la derecha
     b += '<path d="M90 70 V250 M110 70 V200" stroke="#8a7a5a" stroke-width="2" stroke-dasharray="4 3"/><path d="M80 250 q10 -40 20 0 q-10 26 -20 0z M100 200 q10 -40 20 0 q-10 26 -20 0z" fill="#6a4a24"/>'
     b += '<g class="pendulo15"><path d="M600 80 V320" stroke="#8a6a3a" stroke-width="3"/><circle cx="600" cy="330" r="22" fill="#a8823e"/><g class="regulador15"><circle cx="600" cy="300" r="9" fill="#5a4018"/><path d="M600 300 l0 -9" stroke="#e8d8a0" stroke-width="2.5"/></g><text x="584" y="290" font-family="Georgia" font-size="9" fill="#c8b890">R</text><text x="612" y="290" font-family="Georgia" font-size="9" fill="#c8b890">A</text></g>'
     # la esfera vista por detrás: el eje de las agujas atraviesa la tabla
     hx, hy = P('H')
-    b += f'<circle cx="{hx}" cy="{hy}" r="62" fill="#2e1e10" stroke="#1a1008" stroke-width="3"/><g class="aguja15" style="transform-origin:{hx}px {hy}px"><path d="M{hx} {hy} V{hy-70}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/></g>'
+    b += f'<circle cx="{hx}" cy="{hy}" r="46" fill="#2e1e10" stroke="#1a1008" stroke-width="3"/><g class="aguja15" style="transform-origin:{hx}px {hy}px"><path d="M{hx} {hy} V{hy-52}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/></g>'
     # los ejes (pasadores de latón)
     for k in CUCO_EJES:
         x, y = P(k)
         b += f'<circle class="eje15" data-k="{k}" cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#c8a050" stroke="#5a4018" stroke-width="2"/>'
     # la rueda de la pesa, fija
     mx, my = P('M')
-    b += f'<g class="rueda15 fija" data-i="M" transform="translate({mx:.1f} {my:.1f})"><g class="giro15">{_rueda(30*S, "#9a7a3a")}</g></g>'
+    b += f'<g class="rueda15 fija" data-i="M" transform="translate({mx:.1f} {my:.1f})"><g class="giro15">{_rueda(30*S, 30, "#9a7a3a")}</g></g>'
     # la bandeja con las ruedas sueltas
-    b += '<rect x="40" y="400" width="720" height="92" rx="6" fill="#1e140a" stroke="#4a3418" stroke-width="3"/>'
+    b += '<rect x="10" y="378" width="780" height="118" rx="6" fill="#1e140a" stroke="#4a3418" stroke-width="3"/>'
     for i, r in enumerate(CUCO_PIEZAS):
-        b += f'<g class="rueda15" data-i="{i}" data-r="{r}" transform="translate({85 + i*90} 446) scale(.5)"><g class="giro15">{_rueda(r*S)}</g></g>'
+        x, y = CUCO_BANDEJA[i]
+        b += f'<g class="rueda15" data-i="{i}" data-r="{r}" transform="translate({x} {y})"><g class="giro15">{_rueda(r*S, r)}</g></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(400,250,420,300,1)], [(330,200,320,'warm',.25,0)], tono=.06))
 SVG['cuco15'] = cuco15()
