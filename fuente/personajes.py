@@ -307,12 +307,12 @@ def candela_sentada(L):  # sentada de perfil mirando a la derecha; mismo abrigo,
     return s
 
 # ---- Día 12 ----
-def candela_perfil(L, lupa=True):  # de pie, de perfil mirando a la derecha; mismo abrigo, pelo y sombrero
+def candela_perfil(L, lupa=True, maletin=True):  # de pie, de perfil mirando a la derecha; mismo abrigo, pelo y sombrero
     c='#6e6248'; c2='#5e5440'; ln='#4e4434'
     s='<ellipse cx="2" rx="24" ry="4.5" fill="#000" opacity=".55"/>'
     s+='<path d="M-2 -44 V-4 M6 -44 V-4" stroke="#2a2420" stroke-width="6" stroke-linecap="round"/><path d="M-5 -3h11M3 -3h12" stroke="#140c08" stroke-width="4.5" stroke-linecap="round"/>'
     # brazo de atrás con el maletín
-    s+=S('M-6 -112 Q-14 -88 -12 -66',c2,8,L)+f'<circle cx="-12" cy="-64" r="4.5" fill="{SK}"/><rect x="-24" y="-60" width="24" height="19" rx="2" fill="#4a2e1a"/>'
+    s+=S('M-6 -112 Q-14 -88 -12 -66',c2,8,L)+f'<circle cx="-12" cy="-64" r="4.5" fill="{SK}"/>'+('<rect x="-24" y="-60" width="24" height="19" rx="2" fill="#4a2e1a"/><path d="M-18 -60v-4h12v4" stroke="#2a1a0e" stroke-width="2" fill="none"/>' if maletin else '')
     s+=P('M-15 -42 L-12 -118 Q0 -128 12 -118 L15 -42Z',c,L)
     s+=f'<path d="M-14 -80 h29" stroke="{ln}" stroke-width="3.5"/><path d="M10 -120 L14 -104 L6 -102Z" fill="{ln}"/><path d="M13 -118 V-42" stroke="{ln}" stroke-width="1.5"/>'
     if lupa:  # brazo levantado con la lupa

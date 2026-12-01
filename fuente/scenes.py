@@ -1821,6 +1821,7 @@ def aitor_reloj(x, y, s=1):
 def aitor_quieto(x, y, s=1):
     return f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">{resp(AITOR_QT, "Aitor", x)}</g>'
 CAND_P = PJ.NF(PJ.candela_perfil); CAND_PS = PJ.NF(lambda L: PJ.candela_perfil(L, False))
+CAND_PSM = PJ.NF(lambda L: PJ.candela_perfil(L, False, False))  # sin maletín (día 14)
 
 G_SELLO = f'<g transform="rotate(-8 130 60)"><rect x="40" y="25" width="180" height="70" fill="none" stroke="{ink}" stroke-width="6"/><text x="130" y="72" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="30" fill="{ink}">CERRADO</text></g>'
 G_ESPOSAS_AB = f'<g fill="none" stroke="{ink}" stroke-width="6"><circle cx="80" cy="64" r="26"/><path d="M196 64 a26 26 0 1 1 -10 -20"/><path d="M106 64 h26" stroke-dasharray="6 4"/></g>'
@@ -2012,7 +2013,7 @@ def tienda14():
     b += '<rect x="400" y="372" width="400" height="60" fill="#4a3018"/><rect x="396" y="364" width="404" height="12" fill="#6a4426"/><path d="M420 384 h360 M420 420 h360" stroke="#3a2412" stroke-width="3"/>'
     b += '<g transform="translate(574 358)"><path d="M-26 6 L0 -2 L26 6 L26 9 L0 3 L-26 9Z" fill="#e2d8bc"/></g><path d="M610 364 v-16 h4 v16" fill="#2a2a2a"/>'
     b += '<g transform="translate(760 364)"><path d="M-8 0 h16 l-3 -11 h-10z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
-    b += fig(CAND_PS, 450, 488, 1.3/1.6, who='Candela')
+    b += fig(CAND_PSM, 450, 488, 1.3/1.6, who='Candela')
     b += f'<g transform="translate({2*230} 0) scale(-1 1)">{aitor_reloj(230, 494, .62)}</g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .45, [(520,300,300,200,1),(160,240,200,220,.8),(720,240,100,100,.6)], [(560,200,260,'warm',.35,0),(760,340,80,'warm',.3,0)], tono=.12))
