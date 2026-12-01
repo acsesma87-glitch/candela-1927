@@ -1,7 +1,7 @@
 // ---------- Día 15: el cuco de la calle del Farol ----------
 const d15=()=>D(15).flags;
 // --- el mecanismo del cuco: ruedas que tienen que engranar justas, sin chocar y girando hacia el lado bueno ---
-const CUCO={S:1.7,O:[170,215],ejes:{M:[0,0],A:[50,0],B:[95.3,8.0],L:[81.3,-33.7],H:[133.4,-9.8]},piezas:[16,18,20,22,24,26,28,30],rM:30,tol:1.0};
+const CUCO={S:1.7,O:[170,215],ejes:{M:[0,0],A:[50,0],B:[95.3,8.0],L:[81.3,-33.7],H:[133.4,-9.8]},piezas:[16,20,22,26,28],rM:30,tol:1.0};
 const ejeXY=k=>[CUCO.O[0]+CUCO.ejes[k][0]*CUCO.S,CUCO.O[1]+CUCO.ejes[k][1]*CUCO.S];
 const CUCO_BAND=(()=>{let x=18;return CUCO.piezas.map(r=>{x+=r*CUCO.S;const p=[Math.round(x*10)/10,437];x+=r*CUCO.S+6;return p})})();
 const bandejaXY=i=>CUCO_BAND[i];
@@ -12,7 +12,7 @@ function cucoPinta(){const r=cucoEstado(),en={};Object.entries(r).forEach(([k,i]
     allSel(`.rueda15[data-i="${i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y})`))});
   if(d15().cuco){allSel('.regulador15',g=>g.setAttribute('transform','rotate(70 600 300)'))}}
 // qué pasa al dar cuerda
-function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM};Object.entries(r).forEach(([k,i])=>g[k]=CUCO.piezas[i]);
+function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM,B:18,H:24};Object.entries(r).forEach(([k,i])=>g[k]=CUCO.piezas[i]);
   const ks=Object.keys(g),mesh={};ks.forEach(k=>mesh[k]=[]);
   for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const p=ks[i],q=ks[j],[px,py]=CUCO.ejes[p],[qx,qy]=CUCO.ejes[q],d=Math.hypot(px-qx,py-qy),s=g[p]+g[q];
     if(d<s-CUCO.tol)return{res:'choca',par:[p,q]};if(Math.abs(d-s)<=CUCO.tol){mesh[p].push(q);mesh[q].push(p)}}
@@ -20,9 +20,15 @@ function cucoEvalua(){const r=cucoEstado(),g={M:CUCO.rM};Object.entries(r).forEa
   if(!('H' in w))return{res:'nollega',w};if(w.H<0)return{res:'reves',w};return{res:'ok',w}}
 function cucoGira(w,ms){cancelAnimationFrame(cucoAnim);const t0=performance.now();let last=t0;
   const paso=t=>{const dt=(t-last)/1000;last=t;
-    Object.entries(w).forEach(([k,v])=>{cucoAng[k]=(cucoAng[k]||0)+v*120*dt;const i=k==='M'?'M':cucoEstado()[k];allSel(`.rueda15[data-i="${i}"] .giro15`,g=>g.setAttribute('transform',`rotate(${cucoAng[k]})`))});
+    Object.entries(w).forEach(([k,v])=>{cucoAng[k]=(cucoAng[k]||0)+v*120*dt;const i=(k==='M'||k==='B'||k==='H')?k:cucoEstado()[k];allSel(`.rueda15[data-i="${i}"] .giro15`,g=>g.setAttribute('transform',`rotate(${cucoAng[k]})`))});
     if('H' in w){cucoAng.aguja=(cucoAng.aguja||0)+w.H*40*dt;allSel('.aguja15',g=>g.style.transform=`rotate(${cucoAng.aguja}deg)`)}
     if(t-t0<ms&&SC&&SC.svg===SVG.cuco15)cucoAnim=requestAnimationFrame(paso)};cucoAnim=requestAnimationFrame(paso)}
+// la etiqueta de Albisu: esquema del mecanismo con las distancias entre ejes; los dientes de las dos ruedas que faltan, borrados
+async function etiqueta15(){const E=CUCO.ejes,sx=x=>40+x*2.2,sy=y=>130+y*2.2,n={M:'30',A:'··',L:'··',B:'18',H:'24'};
+  const lin=[['M','A',50],['A','L',46],['L','B',44],['B','H',42]].map(([p,q,dd])=>{const[x1,y1]=E[p],[x2,y2]=E[q];return `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="#7a6a4a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${(sx(x1)+sx(x2))/2}" y="${(sy(y1)+sy(y2))/2-6}" text-anchor="middle" font-size="13" fill="#2a2a4a" font-style="italic">${dd}</text>`}).join('');
+  const ejes=Object.entries(E).map(([k,[x,y]])=>`<circle cx="${sx(x)}" cy="${sy(y)}" r="16" fill="none" stroke="#3a2a14" stroke-width="2"/><text x="${sx(x)}" y="${sy(y)+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="#3a2a14">${n[k]}</text>`+(n[k]==='··'?`<ellipse cx="${sx(x)}" cy="${sy(y)}" rx="20" ry="13" fill="#a8946a" opacity=".55"/>`:'')).join('');
+  await docShow(`<div style="font-family:Georgia;color:#2a1a0c;text-align:center"><b>RELOJERÍA ALBISU · ALTAMAR</b><br><i style="font-size:13px">Tren de rodaje. Dientes de cada rueda y distancia entre ejes, en líneas.</i><br><svg viewBox="0 0 400 200" style="width:100%;max-width:420px;background:#e8dcbc;margin-top:8px">${lin}${ejes}<text x="${sx(E.M[0])}" y="${sy(E.M[1])+34}" text-anchor="middle" font-size="11" fill="#5a4a2a">pesa</text><text x="${sx(E.H[0])}" y="${sy(E.H[1])+34}" text-anchor="middle" font-size="11" fill="#5a4a2a">agujas</text></svg><br><span style="font-size:12px">(Dos manchas de humedad tapan dos números.)</span></div>`);
+  const f=d15();if(!f.etiq){f.etiq=1;save();await talk('Aitor','Albisu apuntaba la distancia entre ejes. Es lo que se hace: dos ruedas que se muerden, sus dientes suman justo esa distancia. Ni uno más, ni uno menos.');endTalk()}}
 async function darCuerda15(){const e=cucoEvalua();AU.sfx('arrastre');
   if(e.res==='choca'){cucoGira({},10);await talk('Aitor','(Tira de la cadena y no se mueve nada.) Esa rueda no cabe: choca con la de al lado. Así se atasca todo.');endTalk();return}
   if(e.res==='bloqueo'){await talk('Aitor','Se ha trabado. Tres ruedas mordiéndose en corro no pueden girar: una quiere ir para un lado y otra para el otro.');endTalk();return}
@@ -45,7 +51,7 @@ document.addEventListener('pointermove',e=>{if(!cucoDrag)return;const[x,y]=rel(e
   if(cucoDrag.mov)allSel(`.rueda15[data-i="${cucoDrag.i}"]`,g=>g.setAttribute('transform',`translate(${x} ${y})`))});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(!cucoDrag)return;const c=cucoDrag;cucoDrag=null;const r=cucoEstado();
   if(c.de)delete r[c.de];
-  if(c.mov){const[x,y]=rel(e);let eje=null,bd=40;Object.keys(CUCO.ejes).forEach(k=>{if(k==='M')return;const[ex,ey]=ejeXY(k),d=Math.hypot(x-ex,y-ey);if(d<bd){bd=d;eje=k}});
+  if(c.mov){const[x,y]=rel(e);let eje=null,bd=40;['A','L'].forEach(k=>{const[ex,ey]=ejeXY(k),d=Math.hypot(x-ex,y-ey);if(d<bd){bd=d;eje=k}});
     if(eje){r[eje]=c.i;AU.sfx('clic')}}
   save();cucoPinta()}));
 
@@ -87,8 +93,11 @@ DAYS[15]=[
 {svg:SVG.cuco15,pre:()=>cucoPinta(),dark:0,tools:['mano'],
  enter:async()=>{cucoPinta();const f=d15();
    if(f.cuco){cucoGira(cucoEvalua().w||{},8000);nar('El cuco, ya montado. Tic, tac.');const v=document.createElement('button');v.className='go';v.textContent='Colgar el reloj';v.onclick=()=>goScene(1);$('#acts').appendChild(v);return}
-   nar('Aitor descuelga el cuco y le quita la tapa de atrás. Dentro, los ejes del mecanismo están vacíos: alguien sacó las ruedas y las dejó sueltas en la caja.<br><br><i>Arrastra las ruedas a los ejes (tocándolas, vuelven a la bandeja). Luego, «Dar cuerda».</i>');
-   const a=$('#acts');[['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
+   if(!f.rota){f.rota=1;save();await talk('Aitor','(Descuelga el cuco y le quita la tapa de atrás.) Ya decía yo. Mira esta rueda: le faltan tres dientes, partidos de cuajo. Y la de su lado, la loca, ni está: se habrá caído al tirar fuerte de la cadena.');
+     await talk('Doña Engracia','Mi Eusebio, que en paz descanse, tenía un cuco igual. Ahí guardo las ruedas que le sobraron. (Le da una lata de galletas.)');
+     await talk('Aitor','Pues hay que dar con las dos que faltan. Y a ojo no vale: si no muerden justas, o se atascan o patinan.');endTalk()}
+   nar('Faltan dos ruedas: la de la pesa y la «loca» de arriba. En la lata, las de repuesto.<br><br><i>Arrastra las ruedas a los ejes vacíos (tocándolas, vuelven a la lata). En la tapa, la etiqueta del relojero.</i>');
+   const a=$('#acts');[['Mirar la etiqueta',()=>run(etiqueta15)],['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El camerino de Lola =====
 {svg:SVG.camerino,dark:.1,tools:['mano','linterna','lupa','laika','eki'],

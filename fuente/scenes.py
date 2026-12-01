@@ -2104,7 +2104,7 @@ import math
 CUCO_S = 1.7
 CUCO_EJES = {'M': (0, 0), 'A': (50, 0), 'B': (95.3, 8.0), 'L': (81.3, -33.7), 'H': (133.4, -9.8)}
 CUCO_O = (170, 215)
-CUCO_PIEZAS = [16, 18, 20, 22, 24, 26, 28, 30]
+CUCO_PIEZAS = [16, 20, 22, 26, 28]  # la lata de repuestos
 # en la bandeja, cada rueda a su tamaño de verdad, una al lado de otra
 CUCO_BANDEJA = []
 _x = 18
@@ -2128,7 +2128,13 @@ def cuco15():
     # la rueda de la pesa, fija
     mx, my = P('M')
     b += f'<g class="rueda15 fija" data-i="M" transform="translate({mx:.1f} {my:.1f})"><g class="giro15">{_rueda(30*S, 30, "#9a7a3a")}</g></g>'
-    # la bandeja con las ruedas sueltas
+    # las ruedas que siguen en su sitio (la 18 y la 24 de las agujas)
+    for k, r in (('B', 18), ('H', 24)):
+        x, y = P(k)
+        b += f'<g class="rueda15 fija" data-i="{k}" transform="translate({x:.1f} {y:.1f})"><g class="giro15">{_rueda(r*S, r, "#a8883e")}</g></g>'
+    # la etiqueta de Albisu, pegada por dentro de la tapa
+    b += '<g transform="translate(470 70) rotate(2)"><rect width="96" height="62" fill="#e2d6b4"/><text x="48" y="14" text-anchor="middle" font-family="Georgia" font-size="9" fill="#3a2a14">ALBISU</text><path d="M14 30 h20 M40 40 h40 M16 50 h30" stroke="#6a5a3a" stroke-width="2"/><ellipse cx="62" cy="34" rx="16" ry="9" fill="#a8946a" opacity=".5"/></g>'
+    # la bandeja: la lata de repuestos de Doña Engracia
     b += '<rect x="10" y="378" width="780" height="118" rx="6" fill="#1e140a" stroke="#4a3418" stroke-width="3"/>'
     for i, r in enumerate(CUCO_PIEZAS):
         x, y = CUCO_BANDEJA[i]
