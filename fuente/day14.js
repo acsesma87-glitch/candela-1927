@@ -3,11 +3,11 @@ const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
 function cajaPinta14(){const c=!!d14().cajaCerrada;allSel('.cajaAb',g=>g.style.display=c?'none':'');allSel('.cajaCe',g=>g.style.display=c?'':'none')}
 function devolver14(sumar){const a=$('#acts');const v=document.createElement('button');v.className='go';v.textContent='Devolver el libro';v.onclick=()=>goScene(1);a.appendChild(v)}
-let esp14={x:702,y:438},espDrag=null;const leido14={};const EW=92,EH=60;
+let esp14={x:718,y:420},espDrag=null;const leido14={};const EW=60,EH=88;
 // el espejo de pie: su borde izquierdo (x) es la línea del espejo; dentro se ve, dado la vuelta, lo que tiene a su izquierda
-function espMueve14(x,y){esp14.x=Math.max(110,Math.min(700,x));esp14.y=Math.max(70,Math.min(440,y));const X=esp14.x,Y=esp14.y-EH/2;
+function espMueve14(x,y){esp14.x=Math.max(110,Math.min(700,x));esp14.y=Math.max(70,Math.min(410,y));const X=esp14.x,Y=esp14.y-EH/2;
   allSel('.espClip',e=>{e.setAttribute('cx',X+EW/2);e.setAttribute('cy',esp14.y)});allSel('.espMarco',e=>e.setAttribute('transform',`translate(${X+EW/2} ${esp14.y})`));
-  allSel('.espBrillo',e=>e.setAttribute('d',`M${X+70} ${Y+8} l-24 36`));
+  allSel('.espBrillo',e=>e.setAttribute('d',`M${X+44} ${Y+12} l-18 40`));
   allSel('.espRef',e=>e.setAttribute('transform',`translate(${2*X-800} 0)`));lee14()}
 // un renglón se ha leído cuando, moviendo el espejo, se ha reflejado casi entero
 function lee14(){if(SC.svg!==SVG.libro14)return;const X=esp14.x;base.querySelectorAll('.r14').forEach(g=>{const k=+g.dataset.k,bb=g.getBBox();
