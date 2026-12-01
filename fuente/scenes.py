@@ -1338,12 +1338,12 @@ def oficina(gente=False):
     b += '<text x="140" y="346" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c8b890">MUESTRAS · BONITO DEL NORTE</text>'
     # mesa (a la altura de la cintura) con el registro y el libro de envíos
     b += '<rect x="320" y="372" width="300" height="14" fill="#6a4a2a"/><rect x="330" y="386" width="12" height="96" fill="#4a3018"/><rect x="598" y="386" width="12" height="96" fill="#4a3018"/>'
-    b += '<g transform="rotate(-3 400 358)"><rect x="340" y="344" width="110" height="28" fill="#e8dcc0"/><path d="M395 344v28" stroke="#a89a7a"/>'
+    b += '<g transform="translate(395 368) scale(.55) translate(-395 -368)"><g transform="rotate(-3 400 358)"><rect x="340" y="344" width="110" height="28" fill="#e8dcc0"/><path d="M395 344v28" stroke="#a89a7a"/>'
     for k in range(3): b += f'<path d="M346 {351+k*7}h44M402 {351+k*7}h{42-k*8}" stroke="#4a3a2a" stroke-width=".8"/>'
-    b += '<text x="395" y="340" text-anchor="middle" font-size="6" fill="#e8dcc0" font-family="Georgia">REGISTRO</text></g>'
-    b += '<g transform="rotate(4 520 356)"><rect x="470" y="340" width="100" height="32" fill="#1e2a3a"/><rect x="473" y="343" width="94" height="26" fill="#e8dcc0"/>'
+    b += '<text x="395" y="340" text-anchor="middle" font-size="6" fill="#e8dcc0" font-family="Georgia">REGISTRO</text></g></g>'
+    b += '<g transform="translate(520 370) scale(.55) translate(-520 -370)"><g transform="rotate(4 520 356)"><rect x="470" y="340" width="100" height="32" fill="#1e2a3a"/><rect x="473" y="343" width="94" height="26" fill="#e8dcc0"/>'
     for k in range(4): b += f'<text x="477" y="{350+k*6}" font-size="5" fill="#2a1d10" font-family="Georgia,\'Noto Serif\',serif">{["12-XI ✶◆✶ 40","19-XI ◆◆✶ 38","26-XI ✶✶◆ 44","30-XI ◆✶◆ —"][k]}</text>'
-    b += '</g>'
+    b += '</g></g>'
     b += '<path d="M600 372v-26h4v26M588 346h28l-6-10h-16z" fill="#2a2a2a"/><circle cx="602" cy="346" r="60" fill="url(#warm)" opacity=".6"/>'
     b += '<rect y="482" width="800" height="18" fill="#22180e"/>'
     if gente:

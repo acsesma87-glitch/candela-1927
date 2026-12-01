@@ -53,7 +53,7 @@ DAYS[16]=[
   {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
     await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Nadie ha hablado nunca de ese niño.')}},
   {id:'calendario16',tool:'lupa',x:345,y:110,w:110,h:110,act:async()=>{await bubble('Un calendario de mareas de diciembre. Un día marcado con un círculo rojo: el 6. Al pie: «○ zarpa la Esperanza». La barca de Don Julián.',5000)}},
-  {id:'envios16',tool:'lupa',x:520,y:356,w:100,h:34,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
+  {id:'envios16',tool:'lupa',x:520,y:362,w:60,h:24,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
  ],
  enter:async()=>{const f=d16();
    nar(f.rueda?'La oficina, a la luz de la vela. Ya sé lo que decía el libro.':f.lata?'La rueda de cifrado, en mi gabardina.':'La oficina de Doña Remedios. En la estantería, doce latas de muestra de «Bonito del Norte», todas iguales.<br><br><i>Dales golpecitos con la mano, arriba y abajo, y escucha.</i>');
