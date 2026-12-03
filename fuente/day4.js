@@ -57,6 +57,7 @@ DAYS[4]=[
   {id:'aitorS',tool:'mano',x:560,y:330,r:62,once:false,act:async()=>{const f=d4();
     if(f.distr){await talk('Aitor','Ahora, Candela. Que no te vean.');endTalk();return}
     if(!f.leonor1){await talk('Aitor','(En voz baja.) No le quites ojo a la viuda. Ni ella a nosotros.');endTalk();return}
+    if(!(f.inigo1&&f.clara1&&f.ben1&&found('baston')&&found('tinta'))){await talk('Aitor','(En voz baja.) Todavía no. Antes fíjate bien en todos: aquí cada uno esconde algo.');endTalk();return}
     const c=await choose('Candela','(Le hablo a Aitor al oído.)',['«Necesito entrar en el despacho. ¿Me cubres?»','Nada, luego te cuento.']);
     if(c===1){endTalk();return}
     await talk('Aitor','(Traga saliva.) …Déjamelo a mí.');endTalk();await sleep(500);AU.sfx('cristales');swapSvg(SVG.salonCa);await shake();
