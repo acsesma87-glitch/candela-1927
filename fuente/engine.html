@@ -576,10 +576,14 @@ $('#niebla').firstChild.style.backgroundImage='url("data:image/svg+xml,'+encodeU
 // revelado se crean solo cuando hacen falta (copiando la escena tal como está) y se borran al dejar de usarse.
 const CAPA={lit:0,recu:0,lens:0};
 function capasFuera(){lit.innerHTML='';$('#recu').innerHTML='';lens.innerHTML='';lensSvg=null;CAPA.lit=CAPA.recu=CAPA.lens=0}
+// las copias (lupa, linterna) se hacen copiando el dibujo; lo que se movió con una animación ya terminada (la tapa del secreter, un cajón…) se copia en su posición final
+function copiaAnim(dst){const bs=base.querySelectorAll('*');let ds=null;bs.forEach((e,i)=>{const an=(e.getAnimations?e.getAnimations():[]).filter(a=>a.playState==='finished'&&!(window.CSSAnimation&&a instanceof CSSAnimation));if(!an.length)return;
+  ds=ds||dst.querySelectorAll('*');const d=ds[i];if(!d)return;d.style.transformBox=e.style.transformBox;d.style.transformOrigin=e.style.transformOrigin;
+  an.forEach(a=>{try{const t=a.effect.getTiming();d.animate(a.effect.getKeyframes(),{duration:t.duration,easing:t.easing,fill:'forwards',iterations:t.iterations,direction:t.direction}).finish()}catch(_){}})})}
 function capa(n){if(!SC||CAPA[n])return;const src=base.innerHTML;
-  if(n==='lit')lit.innerHTML=src;
+  if(n==='lit'){lit.innerHTML=src;copiaAnim(lit)}
   else if(n==='recu')$('#recu').innerHTML=src;
-  else{lens.innerHTML='';LW.innerHTML=src;LW.appendChild(LD);lens.appendChild(LW);LWs='';lens.querySelectorAll('.ol').forEach(e=>e.remove());lensSvg=LW}
+  else{lens.innerHTML='';LW.innerHTML=src;copiaAnim(LW);LW.appendChild(LD);lens.appendChild(LW);LWs='';lens.querySelectorAll('.ol').forEach(e=>e.remove());lensSvg=LW}
   CAPA[n]=1;ligero();if(n==='lens')draw()}
 function capasHerramienta(){if(tool==='linterna')capa('lit');else if(CAPA.lit){lit.innerHTML='';CAPA.lit=0}
   if(tool==='lupa')capa('lens');else if(CAPA.lens){lens.innerHTML='';lensSvg=null;CAPA.lens=0}}
@@ -777,7 +781,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-if(ALL){$('#ver').textContent=' · versión de prueba 238';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+if(ALL){$('#ver').textContent=' · versión de prueba 239';const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
