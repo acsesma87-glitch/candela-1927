@@ -2370,10 +2370,10 @@ def nota18():
 SVG['nota18'] = nota18()
 
 # --- la calle de la Ribera: seguir a Mateo sin que nos vea (la calle avanza con nosotros) ---
-MUNDO18 = 3300
-FAR18 = [560, 960, 1340, 1720, 2120, 2480, 2860]      # farolas (luz hasta ±75)
-POR18 = [760, 1380, 1560, 2160, 2650, 3000]           # portales (escondite: ±34)
-PUERTA18 = 3170
+MUNDO18 = 1900
+FAR18 = [560, 930, 1240, 1560]      # farolas (luz hasta ±75)
+POR18 = [760, 1270, 1450, 1680]           # portales (escondite: ±34)
+PUERTA18 = 1780
 def negro18(frag, col='#06070a'):
     """Silueta como las del camposanto: el dibujo del personaje, todo en negro (sin filtros, para que vaya ligero en el iPad)."""
     frag = re.sub(r'<(?:ellipse|rect|path|circle)[^>]*?opacity="(?:0?\.[0-8][0-9]*)"[^>]*/>', '', frag)

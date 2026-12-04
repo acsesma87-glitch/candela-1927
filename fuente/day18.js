@@ -6,7 +6,7 @@ function boton18(){const f=d18();if(!(f.paco&&f.nota)||$('#btnSigue18'))return;c
 // --- seguir a Mateo por la calle de la Ribera: la calle avanza con nosotros.
 // Mateo anda; a veces se para a encender un pitillo… y mira atrás. Si nos ve movernos, o quietos bajo una farola (fuera de un portal), nos pilla.
 // Si nos acercamos demasiado, nos oye; si nos quedamos atrás, lo perdemos.
-const M18={W:3300,far:[560,960,1340,1720,2120,2480,2860],por:[760,1380,1560,2160,2650,3000],puerta:3170,cp:[120,1150,2200]};
+const M18={W:1900,far:[560,930,1240,1560],por:[760,1270,1450,1680],puerta:1780,cp:[120,1000]};
 const S18={run:false,walk:false,mx:420,nx:120,st:'anda',t:0,next:3,last:0,ps:0,pm:0,cam:0};
 const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)<34);
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
@@ -22,10 +22,10 @@ function salida18(cp){S18.nx=cp;S18.mx=cp+300;S18.st='anda';S18.t=0;S18.next=2.4
 async function pillado18(txt){S18.run=false;S18.walk=false;sigue18Pinta();await bubble(txt,3600);if(SC!==DAYS[18][3])return;
   salida18(Math.max(...M18.cp.filter(c=>c<=S18.nx)));S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}
 function sigue18(now){if(!S18.run||SC!==DAYS[18][3])return;const dt=Math.min(.05,(now-S18.last)/1000);S18.last=now;S18.t+=dt;
-  if(S18.st==='anda'){S18.mx+=44*dt;if((S18.pm+=dt)>.5){S18.pm=0;AU.sfx('paso',.35)}if(S18.t>S18.next&&S18.mx<M18.puerta-120){S18.st='para';S18.t=0;AU.sfx('arrastre')}}
+  if(S18.st==='anda'){S18.mx+=50*dt;if((S18.pm+=dt)>.5){S18.pm=0;AU.sfx('paso',.35)}if(S18.t>S18.next&&S18.mx<M18.puerta-120){S18.st='para';S18.t=0;AU.sfx('arrastre')}}
   else if(S18.st==='para'){if(S18.t>1.4){S18.st='mira';S18.t=0;S18.next=1.5+Math.random()*1.1}}
   else if(S18.st==='mira'){if(S18.t>S18.next){S18.st='anda';S18.t=0;S18.next=2.2+Math.random()*2.6}}
-  if(S18.walk){S18.nx+=72*dt;if((S18.ps+=dt)>.5){S18.ps=0;AU.sfx('paso',.15)}}
+  if(S18.walk){S18.nx+=80*dt;if((S18.ps+=dt)>.5){S18.ps=0;AU.sfx('paso',.15)}}
   if(S18.mx>=M18.puerta){S18.mx=M18.puerta}
   sigue18Pinta();
   const gap=S18.mx-S18.nx;
