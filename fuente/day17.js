@@ -30,7 +30,10 @@ DAYS[17]=[
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario17,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario17,
+ ekiSpots:[
+  {who:'Dr. Salazar',x:430,y:360,act:async()=>{await bubble('Eki da dos pasos hacia el doctor, olfatea el aire… y se vuelve a mis pies. Como la otra vez.',4200);ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
+ ],dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  spots:[
   {id:'salazar17',tool:'mano',x:430,y:360,r:70,once:false,act:async()=>{const f=d17();
     if(!f.doc){f.doc=1;save();

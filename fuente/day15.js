@@ -104,7 +104,10 @@ DAYS[15]=[
    const a=$('#acts');[['Mirar la etiqueta',()=>run(etiqueta15)],['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino15,pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
+{svg:SVG.camerino15,
+ ekiSpots:[
+  {who:'Lola',x:260,y:330,act:async()=>{await bubble('Eki va derecha a Lola y le apoya la cabeza en la rodilla, como la otra vez. Lola le rasca detrás de las orejas sin dejar de mirarse al espejo.',4600);ekiLog('Lola','le cae bien: se deja rascar detrás de las orejas.')}},
+ ],pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
  laika:()=>({x:230,act:async()=>{await bubble('Laika olfatea el abrigo de Lola, colgado en el biombo, y estornuda. Huele a sal… y a algas.',4200);d15().olfato=1;save()}}),
  spots:[
   {id:'lola15',tool:'mano',x:260,y:330,r:110,once:false,act:async()=>{const f=d15();

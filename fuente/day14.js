@@ -39,7 +39,10 @@ DAYS[14]=[
    narBtn('Ir a El Monte',async()=>{narPaso('Subimos a El Monte por la carretera de la costa: los trece kilómetros del mapa de Tomás. Si Íñigo dice la verdad, el coche pasó por aquí aquella noche.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa de empeños =====
-{svg:SVG.tienda14,pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
+{svg:SVG.tienda14,
+ ekiSpots:[
+  {who:'Zubeldia',x:650,y:310,act:async()=>{await bubble('Eki estornuda tres veces con el polvo de la tienda. Zubeldia saca una galleta de un cajón: «Para la señorita».',4400);ekiLog('Zubeldia, el prestamista','le da una galleta.')}},
+ ],pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
  laika:()=>({x:400,act:async()=>{await bubble('Laika, atada en la puerta, le ladra muy seria al loro disecado. El loro no se inmuta.',4000)}}),
  spots:[
   {id:'zubeldia14',tool:'mano',x:650,y:310,r:60,once:false,act:async()=>{const f=d14();

@@ -27,7 +27,10 @@ DAYS[9]=[
    narBtn('Ir al Casino',async()=>{narPaso('Por la noche, Aitor se pone la chaqueta buena, la de los entierros. «Al Casino no se entra con el capote de sereno», dice. A mí me presta un broche de su madre.');await sleep(5000);goScene(1)})}},
 
 // ===== El Casino =====
-{svg:SVG.casino,dark:.06,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CASINO',
+{svg:SVG.casino,
+ ekiSpots:[
+  {who:'El crupier',x:600,y:330,act:async()=>{await bubble('Eki se cuela entre las mesas hasta el crupier. Él, sin dejar de mover las fichas: «Aquí no se admiten perros». Y le guiña un ojo.',4400);ekiLog('El crupier','la deja estar (con un guiño).')}},
+ ],dark:.06,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CASINO',
  spots:[
   {id:'crupier9',tool:'mano',x:600,y:330,r:55,once:false,act:async()=>{const f=d9();
     if(f.crupier){await talk('El crupier','Hagan juego, señores. (Ni me mira.)');endTalk();return}
@@ -68,7 +71,10 @@ DAYS[9]=[
    narBtn('Dejar de mirar',()=>goScene(1))}},
 
 // ===== El Ancla: Paco vende un dato =====
-{svg:SVG.taberna,dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>TABERNA EL ANCLA',
+{svg:SVG.taberna,
+ ekiSpots:[
+  {who:'Paco',x:560,y:240,act:async()=>{await bubble('Eki se planta delante de la barra. Paco suspira y le baja un trozo de chorizo: «Tú siempre a tu hora».',4000);ekiLog('Paco, el tabernero','le cae genial (y le da chorizo).')}},
+ ],dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>TABERNA EL ANCLA',
  spots:[
   {id:'paco9',tool:'mano',x:560,y:240,r:60,once:false,act:async()=>{const f=d9();
     if(f.paco){await talk('Paco','Lo dicho: yo no he dicho nada.');endTalk();return}

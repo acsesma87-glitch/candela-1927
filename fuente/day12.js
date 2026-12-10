@@ -35,7 +35,10 @@ DAYS[12]=[
    narBtn('Ir al faro',async()=>{narPaso('Corremos por el camino del faro. En la puerta hay un guardia, y dentro, la voz de Ibarra.');await sleep(5000);goScene(1)})}},
 
 // ===== El faro, esa mañana =====
-{svg:SVG.faro12,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, AL ALBA',
+{svg:SVG.faro12,
+ ekiSpots:[
+  {who:'Comisario Ibarra',x:190,y:380,act:async()=>{await bubble('Eki va hacia Ibarra moviendo el rabo. Ibarra da un paso atrás: «¡Quite ese chucho de mi escena!». Eki vuelve muy digna.',4400);ekiLog('Comisario Ibarra','no le gustan los perros: «¡Quite ese chucho!».')}},
+ ],dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, AL ALBA',
  laika:()=>({x:548,act:async()=>{await bubble('Laika se va derecha a la puertecilla de la leñera y rasca la madera, gimiendo.',4200);d12().olfato=1;save()}}),
  spots:[
   {id:'ibarra12',tool:'mano',x:190,y:380,r:70,once:false,act:()=>conPolicia12(async()=>{const f=d12();

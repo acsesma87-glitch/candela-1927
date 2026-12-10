@@ -611,7 +611,9 @@ function setTool(t,force){if(busy&&t!=='mano'&&!force)return;tool=t;capasHerrami
 // al elegir o cambiar de herramienta, la luz o el cristal vuelven al centro: hay que llevarlos otra vez a la pista
 function centra(t){if(t===tool||busy)return;const li=t==='lupa'&&SC&&SC.lupaIni;px=li?li[0]:400;py=li?li[1]:250;placed=true;grab=null;dwell={};SC&&(SC.spots||[]).forEach(s=>s._in=false)}
 $('#tMano').onclick=()=>setTool('mano');$('#tLinterna').onclick=()=>{if(tool!=='linterna')AU.sfx('clic');centra('linterna');setTool('linterna')};$('#tLupa').onclick=()=>{centra('lupa');setTool('lupa')};
-function toolsUI(){['linterna','lupa','laika','eki'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hid',!S.tools.includes(t)||!!(SC&&SC.tools&&!SC.tools.includes(t))))}
+// las perras: Laika donde hay algo que olfatear y Eki donde hay gente a la que saludar (aunque la escena no las nombre en sus herramientas)
+function perraOK(t){if(!S.tools.includes(t))return false;if(!SC||!SC.tools||SC.tools.includes(t))return true;return t==='eki'?!!SC.ekiSpots:!!SC.laika}
+function toolsUI(){['linterna','lupa','laika','eki'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hid',(t==='laika'||t==='eki')?!perraOK(t):(!S.tools.includes(t)||!!(SC&&SC.tools&&!SC.tools.includes(t)))))}
 function unlockTool(t){if(!S.tools.includes(t)){S.tools.push(t);save()}toolsUI();if(t==='eki')ekiHome();$('#t'+t[0].toUpperCase()+t.slice(1)).classList.add('new')}
 
 const NIEBLA={topo:1,faro:1,faroL:1,trato:1,muelle:1,portal:1};
@@ -748,7 +750,7 @@ function dogS(){const s=SC&&SC.perra||1;LK.style.width=(12.5*s)+'%';$('#eki').st
 function laikaHome(){if(!SC||SC.laikaHome==null||(SC.tools&&!SC.tools.includes('laika')&&!SC.sleep)||(S.tools.includes('eki')&&SC.ekiHome==null&&!SC.solaLaika)){LK.classList.remove('on');return}
   const W=st.clientWidth,dw=W*.125*dogS();LK.getAnimations().forEach(a=>a.cancel());LK.style.transform=`translateX(${SC.laikaHome*K()-dw/2}px)`;FL.style.transform=SC.laikaFlip?'scaleX(-1)':'none';LK.classList.remove('run','sniff','lie');LK.classList.add('on');if(!SC.laikaStand)LK.classList.add('lie')}
 async function laika(){
-  if(busy||!SC||(SC.tools&&!SC.tools.includes('laika')))return;busy=true;st.classList.add('dogs');$('#tLaika').disabled=true;$('#tLaika').classList.remove('new');
+  if(busy||!SC||!perraOK('laika'))return;busy=true;st.classList.add('dogs');$('#tLaika').disabled=true;$('#tLaika').classList.remove('new');
   const W=st.clientWidth,dw=W*.125*dogS(),k=K(),c=SC.laika&&SC.laika(),stop=c&&c.x!=null?c.x*k-dw*.9:W*(.15+Math.random()*.55),home=SC.laikaHome!=null?SC.laikaHome*k-dw/2:-dw;
   const go=(a,b,ms)=>{FL.style.transform=b<a?'scaleX(-1)':'none';return LK.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:Math.max(400,ms),fill:'forwards',easing:'linear'}).finished};
   AU.sfx('guau');LK.classList.remove('lie');LK.classList.add('on','run');await go(home,W-dw*.8,(W-dw*.8-home)*2.4);await go(W-dw*.8,stop,1400);
@@ -1945,7 +1947,10 @@ DAYS[9]=[
    narBtn('Ir al Casino',async()=>{narPaso('Por la noche, Aitor se pone la chaqueta buena, la de los entierros. «Al Casino no se entra con el capote de sereno», dice. A mí me presta un broche de su madre.');await sleep(5000);goScene(1)})}},
 
 // ===== El Casino =====
-{svg:SVG.casino,dark:.06,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CASINO',
+{svg:SVG.casino,
+ ekiSpots:[
+  {who:'El crupier',x:600,y:330,act:async()=>{await bubble('Eki se cuela entre las mesas hasta el crupier. Él, sin dejar de mover las fichas: «Aquí no se admiten perros». Y le guiña un ojo.',4400);ekiLog('El crupier','la deja estar (con un guiño).')}},
+ ],dark:.06,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CASINO',
  spots:[
   {id:'crupier9',tool:'mano',x:600,y:330,r:55,once:false,act:async()=>{const f=d9();
     if(f.crupier){await talk('El crupier','Hagan juego, señores. (Ni me mira.)');endTalk();return}
@@ -1986,7 +1991,10 @@ DAYS[9]=[
    narBtn('Dejar de mirar',()=>goScene(1))}},
 
 // ===== El Ancla: Paco vende un dato =====
-{svg:SVG.taberna,dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>TABERNA EL ANCLA',
+{svg:SVG.taberna,
+ ekiSpots:[
+  {who:'Paco',x:560,y:240,act:async()=>{await bubble('Eki se planta delante de la barra. Paco suspira y le baja un trozo de chorizo: «Tú siempre a tu hora».',4000);ekiLog('Paco, el tabernero','le cae genial (y le da chorizo).')}},
+ ],dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>TABERNA EL ANCLA',
  spots:[
   {id:'paco9',tool:'mano',x:560,y:240,r:60,once:false,act:async()=>{const f=d9();
     if(f.paco){await talk('Paco','Lo dicho: yo no he dicho nada.');endTalk();return}
@@ -2065,7 +2073,10 @@ DAYS[10]=[
    narBtn('Ir a las caballerizas',async()=>{narPaso('Las Caballerizas Iriondo están en la cuesta, detrás del palacete. Huele a heno, a cuero y a estiércol. Laika tira de la correa como si conociera el sitio de toda la vida.');await sleep(5000);goScene(1)})}},
 
 // ===== Las caballerizas =====
-{svg:SVG.caballerizas,perra:.66,ekiHome:310,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
+{svg:SVG.caballerizas,
+ ekiSpots:[
+  {who:'Tomás',x:520,y:350,act:async()=>{await bubble('Eki olfatea las botas de Tomás, que huelen a caballo, y le da un lametón en la mano. Tomás, por fin, se ríe.',4400);ekiLog('Tomás, el mozo de cuadras','le cae bien: huele a caballo.')}},
+ ],perra:.66,ekiHome:310,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
  laika:()=>({x:480,act:async()=>{const f=d10();await bubble(f.camisa?'Laika vuelve a la paja y se tumba encima, muy satisfecha de sí misma.':'Laika se va derecha a las balas de paja. Escarba, gruñe bajito y no hay manera de sacarla de ahí.',4600);f.olfato=1;save()}}),
  spots:[
   {id:'tomas10',tool:'mano',x:520,y:350,r:55,once:false,act:async()=>{const f=d10();
@@ -2341,7 +2352,10 @@ DAYS[12]=[
    narBtn('Ir al faro',async()=>{narPaso('Corremos por el camino del faro. En la puerta hay un guardia, y dentro, la voz de Ibarra.');await sleep(5000);goScene(1)})}},
 
 // ===== El faro, esa mañana =====
-{svg:SVG.faro12,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, AL ALBA',
+{svg:SVG.faro12,
+ ekiSpots:[
+  {who:'Comisario Ibarra',x:190,y:380,act:async()=>{await bubble('Eki va hacia Ibarra moviendo el rabo. Ibarra da un paso atrás: «¡Quite ese chucho de mi escena!». Eki vuelve muy digna.',4400);ekiLog('Comisario Ibarra','no le gustan los perros: «¡Quite ese chucho!».')}},
+ ],dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, AL ALBA',
  laika:()=>({x:548,act:async()=>{await bubble('Laika se va derecha a la puertecilla de la leñera y rasca la madera, gimiendo.',4200);d12().olfato=1;save()}}),
  spots:[
   {id:'ibarra12',tool:'mano',x:190,y:380,r:70,once:false,act:()=>conPolicia12(async()=>{const f=d12();
@@ -2469,7 +2483,10 @@ DAYS[13]=[
    narBtn('Ir al muelle chico',async()=>{narPaso('El muelle chico está al otro lado del puerto, donde amarran las barcas de recreo de los señores. Huele a alquitrán nuevo.');await sleep(5000);goScene(1)})}},
 
 // ===== El muelle chico =====
-{svg:SVG.muelleChico,dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
+{svg:SVG.muelleChico,
+ ekiSpots:[
+  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso… y Olaso la aparta con la bota sin mirarla. Eki se queda a un metro, con las orejas hacia atrás.',4400);ekiLog('Olaso','la aparta con la bota.')}},
+ ],dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
  laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
  spots:[
   ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
@@ -2579,7 +2596,10 @@ DAYS[14]=[
    narBtn('Ir a El Monte',async()=>{narPaso('Subimos a El Monte por la carretera de la costa: los trece kilómetros del mapa de Tomás. Si Íñigo dice la verdad, el coche pasó por aquí aquella noche.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa de empeños =====
-{svg:SVG.tienda14,pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
+{svg:SVG.tienda14,
+ ekiSpots:[
+  {who:'Zubeldia',x:650,y:310,act:async()=>{await bubble('Eki estornuda tres veces con el polvo de la tienda. Zubeldia saca una galleta de un cajón: «Para la señorita».',4400);ekiLog('Zubeldia, el prestamista','le da una galleta.')}},
+ ],pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
  laika:()=>({x:400,act:async()=>{await bubble('Laika, atada en la puerta, le ladra muy seria al loro disecado. El loro no se inmuta.',4000)}}),
  spots:[
   {id:'zubeldia14',tool:'mano',x:650,y:310,r:60,once:false,act:async()=>{const f=d14();
@@ -2736,7 +2756,10 @@ DAYS[15]=[
    const a=$('#acts');[['Mirar la etiqueta',()=>run(etiqueta15)],['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino15,pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
+{svg:SVG.camerino15,
+ ekiSpots:[
+  {who:'Lola',x:260,y:330,act:async()=>{await bubble('Eki va derecha a Lola y le apoya la cabeza en la rodilla, como la otra vez. Lola le rasca detrás de las orejas sin dejar de mirarse al espejo.',4600);ekiLog('Lola','le cae bien: se deja rascar detrás de las orejas.')}},
+ ],pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
  laika:()=>({x:230,act:async()=>{await bubble('Laika olfatea el abrigo de Lola, colgado en el biombo, y estornuda. Huele a sal… y a algas.',4200);d15().olfato=1;save()}}),
  spots:[
   {id:'lola15',tool:'mano',x:260,y:330,r:110,once:false,act:async()=>{const f=d15();
@@ -2899,7 +2922,10 @@ DAYS[17]=[
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario17,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario17,
+ ekiSpots:[
+  {who:'Dr. Salazar',x:430,y:360,act:async()=>{await bubble('Eki da dos pasos hacia el doctor, olfatea el aire… y se vuelve a mis pies. Como la otra vez.',4200);ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
+ ],dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  spots:[
   {id:'salazar17',tool:'mano',x:430,y:360,r:70,once:false,act:async()=>{const f=d17();
     if(!f.doc){f.doc=1;save();
@@ -3249,7 +3275,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 241';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 242';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

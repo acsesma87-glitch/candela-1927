@@ -566,7 +566,9 @@ function setTool(t,force){if(busy&&t!=='mano'&&!force)return;tool=t;capasHerrami
 // al elegir o cambiar de herramienta, la luz o el cristal vuelven al centro: hay que llevarlos otra vez a la pista
 function centra(t){if(t===tool||busy)return;const li=t==='lupa'&&SC&&SC.lupaIni;px=li?li[0]:400;py=li?li[1]:250;placed=true;grab=null;dwell={};SC&&(SC.spots||[]).forEach(s=>s._in=false)}
 $('#tMano').onclick=()=>setTool('mano');$('#tLinterna').onclick=()=>{if(tool!=='linterna')AU.sfx('clic');centra('linterna');setTool('linterna')};$('#tLupa').onclick=()=>{centra('lupa');setTool('lupa')};
-function toolsUI(){['linterna','lupa','laika','eki'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hid',!S.tools.includes(t)||!!(SC&&SC.tools&&!SC.tools.includes(t))))}
+// las perras: Laika donde hay algo que olfatear y Eki donde hay gente a la que saludar (aunque la escena no las nombre en sus herramientas)
+function perraOK(t){if(!S.tools.includes(t))return false;if(!SC||!SC.tools||SC.tools.includes(t))return true;return t==='eki'?!!SC.ekiSpots:!!SC.laika}
+function toolsUI(){['linterna','lupa','laika','eki'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hid',(t==='laika'||t==='eki')?!perraOK(t):(!S.tools.includes(t)||!!(SC&&SC.tools&&!SC.tools.includes(t)))))}
 function unlockTool(t){if(!S.tools.includes(t)){S.tools.push(t);save()}toolsUI();if(t==='eki')ekiHome();$('#t'+t[0].toUpperCase()+t.slice(1)).classList.add('new')}
 
 const NIEBLA={topo:1,faro:1,faroL:1,trato:1,muelle:1,portal:1};
@@ -703,7 +705,7 @@ function dogS(){const s=SC&&SC.perra||1;LK.style.width=(12.5*s)+'%';$('#eki').st
 function laikaHome(){if(!SC||SC.laikaHome==null||(SC.tools&&!SC.tools.includes('laika')&&!SC.sleep)||(S.tools.includes('eki')&&SC.ekiHome==null&&!SC.solaLaika)){LK.classList.remove('on');return}
   const W=st.clientWidth,dw=W*.125*dogS();LK.getAnimations().forEach(a=>a.cancel());LK.style.transform=`translateX(${SC.laikaHome*K()-dw/2}px)`;FL.style.transform=SC.laikaFlip?'scaleX(-1)':'none';LK.classList.remove('run','sniff','lie');LK.classList.add('on');if(!SC.laikaStand)LK.classList.add('lie')}
 async function laika(){
-  if(busy||!SC||(SC.tools&&!SC.tools.includes('laika')))return;busy=true;st.classList.add('dogs');$('#tLaika').disabled=true;$('#tLaika').classList.remove('new');
+  if(busy||!SC||!perraOK('laika'))return;busy=true;st.classList.add('dogs');$('#tLaika').disabled=true;$('#tLaika').classList.remove('new');
   const W=st.clientWidth,dw=W*.125*dogS(),k=K(),c=SC.laika&&SC.laika(),stop=c&&c.x!=null?c.x*k-dw*.9:W*(.15+Math.random()*.55),home=SC.laikaHome!=null?SC.laikaHome*k-dw/2:-dw;
   const go=(a,b,ms)=>{FL.style.transform=b<a?'scaleX(-1)':'none';return LK.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:Math.max(400,ms),fill:'forwards',easing:'linear'}).finished};
   AU.sfx('guau');LK.classList.remove('lie');LK.classList.add('on','run');await go(home,W-dw*.8,(W-dw*.8-home)*2.4);await go(W-dw*.8,stop,1400);
@@ -781,7 +783,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 241';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 242';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

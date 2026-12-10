@@ -48,7 +48,10 @@ DAYS[13]=[
    narBtn('Ir al muelle chico',async()=>{narPaso('El muelle chico está al otro lado del puerto, donde amarran las barcas de recreo de los señores. Huele a alquitrán nuevo.');await sleep(5000);goScene(1)})}},
 
 // ===== El muelle chico =====
-{svg:SVG.muelleChico,dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
+{svg:SVG.muelleChico,
+ ekiSpots:[
+  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso… y Olaso la aparta con la bota sin mirarla. Eki se queda a un metro, con las orejas hacia atrás.',4400);ekiLog('Olaso','la aparta con la bota.')}},
+ ],dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
  laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
  spots:[
   ...[0,1,2,3,4,5].map(i=>({id:'barca13_'+i,tool:'lupa',x:232+i*100,y:312+(i%2)*14,w:96,h:44,once:false,act:()=>barca13(i)})),
