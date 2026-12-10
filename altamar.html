@@ -612,7 +612,7 @@ function setTool(t,force){if(busy&&t!=='mano'&&!force)return;tool=t;capasHerrami
 function centra(t){if(t===tool||busy)return;const li=t==='lupa'&&SC&&SC.lupaIni;px=li?li[0]:400;py=li?li[1]:250;placed=true;grab=null;dwell={};SC&&(SC.spots||[]).forEach(s=>s._in=false)}
 $('#tMano').onclick=()=>setTool('mano');$('#tLinterna').onclick=()=>{if(tool!=='linterna')AU.sfx('clic');centra('linterna');setTool('linterna')};$('#tLupa').onclick=()=>{centra('lupa');setTool('lupa')};
 // las perras: Laika donde hay algo que olfatear y Eki donde hay gente a la que saludar (aunque la escena no las nombre en sus herramientas)
-function perraOK(t){if(!S.tools.includes(t))return false;if(!SC||!SC.tools||SC.tools.includes(t))return true;return t==='eki'?!!SC.ekiSpots:!!SC.laika}
+function perraOK(t){if(!S.tools.includes(t))return false;if(t==='eki')return !!(SC&&SC.ekiSpots&&SC.ekiSpots.some(p=>!p.when||p.when()));if(!SC||!SC.tools||SC.tools.includes(t))return true;return !!SC.laika}
 function toolsUI(){['linterna','lupa','laika','eki'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hid',(t==='laika'||t==='eki')?!perraOK(t):(!S.tools.includes(t)||!!(SC&&SC.tools&&!SC.tools.includes(t)))))}
 function unlockTool(t){if(!S.tools.includes(t)){S.tools.push(t);save()}toolsUI();if(t==='eki')ekiHome();$('#t'+t[0].toUpperCase()+t.slice(1)).classList.add('new')}
 
@@ -699,7 +699,7 @@ function tapHand(x,y){const k=K(),h=$('#hand');h.style.left=x*k+'px';h.style.top
   const r=document.createElement('div');r.className='ring';r.style.left=x*k+'px';r.style.top=y*k+'px';st.appendChild(r);setTimeout(()=>r.remove(),650)}
 function handSpot(x,y){const sp=(SC.spots||[]).filter(s=>s.tool==='mano'&&(!s.when||s.when())).find(s=>Math.hypot(s.x-x,s.y-y)<(s.r||40));
   if(sp)run(sp.act)}
-async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();SC&&SC.check&&SC.check()}}
+async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check()}}
 // --- linterna / lupa: la pista cuenta si se queda dentro de la luz o del cristal ---
 let dwell={},lastT=0;
 function loop(t){const dt=t-lastT;lastT=t;if(SC)lensDogs();
@@ -3275,7 +3275,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 242';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 243';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
