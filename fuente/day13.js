@@ -6,6 +6,9 @@ async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
   if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`);return}
   await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`,4400);
   await barcasFin13()}
+// el botón de volver a casa solo sale cuando ya se ha hablado con Íñigo y se ha jugado la partida con Olaso
+function casa13(){if(!(hasP('inigo13')&&hasP('duenos13'))||$('#btnCasa13'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnCasa13';b.className='go';b.textContent='Volver a casa';
+  b.onclick=()=>run(async()=>{narPaso('Salimos al aire frío. Desde el puerto llega el chapoteo de las barcas contra el muelle.');await sleep(4500);goScene(3)});a.appendChild(b)}
 async function barcasFin13(){if(hasP('barcas13'))return;{await sleep(400);
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo dos. La «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo… pero es blanca entera. Y no tiene farol.',6400);
     await pista('barcas13','Las barcas del muelle chico','De todas las barcas del muelle chico, solo dos son blancas y verdes y llevan hilo rojo en los cabos: la «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo, pero es blanca entera, y no tiene farol: solo el gancho. El club náutico cambió los cabos de los socios el sábado.')}}
@@ -108,9 +111,8 @@ DAYS[13]=[
     await pista('pistola13','La pistola de Olaso','Olaso lleva una pistola bajo el chaquetón, incluso jugando a las cartas.')}},
  ],
  enter:async()=>{nar('El reservado: humo, tapete verde y una lámpara baja. Olaso juega contra un caballero con puro; el crupier reparte. Apoyado junto a la puerta, fumando y mirando a nadie, Íñigo Arrieta.<br><br>Aitor se queda cerca de él, sin quitarle ojo.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!(hasP('inigo13')&&hasP('duenos13'))){await bubble('(No me voy de aquí sin hablar con Íñigo… ni sin sacarle algo a Olaso.)');return}
-     narPaso('Salimos al aire frío. Desde el puerto llega el chapoteo de las barcas contra el muelle.');await sleep(4500);goScene(3)});a.appendChild(b)}},
+   casa13()},
+ check:()=>casa13()},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
