@@ -7,6 +7,31 @@ async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('unas17')))return;
   await talk('Aitor','De noche, con lluvia, con medio puerto mirando… Un pinchazo detrás de la oreja, bajo el pelo. Yo tampoco lo habría visto.');endTalk();
   await pista('antes17','Murió antes de caer','En el cuerpo de Julián: un pinchazo de aguja detrás de la oreja, heridas de la caída sin una gota de sangre y las uñas azuladas. Murió antes de caer a las rocas. Lo pincharon.')}
 
+// --- el interrogatorio: el doctor va poniendo excusas y Candela le contradice con lo que tiene en la libreta ---
+const OPS17=['El frasquito de la despensa','La ficha médica de Don Julián','El registro de morfina: la entrada del 29','El impermeable del doctor','El reloj parado a las 4:45','No decir nada… todavía'];
+const PASOS17=[
+ {dice:'(Mira el registro sin tocarlo.) ¿La hoja del 30? La arranqué yo. Se me cayó el tintero encima y quedó hecha un asco. Nada más.',ok:0,
+  bien:'En la despensa del palacete había un frasquito suyo: «Sr. Arrieta. Una cucharada si hay dolor. R. S.». Usted le llevaba medicinas a casa.'},
+ {dice:'(Deja de secarse las manos.) Le llevaba lo que se le lleva a un paciente. Jarabe para la tos, nada más.',ok:1,
+  bien:'En su cajón secreto estaba la ficha de Don Julián: un tumor de estómago, meses de vida. Para eso no se da jarabe, doctor.'},
+ {dice:'(Alza la barbilla.) ¿Morfina? A Don Julián, jamás. Soy médico, no boticario de contrabandistas.',ok:2,
+  bien:'Aquí está, de su puño y letra: «29-XI · 1 ampolla · J. A. · dolor». El día antes de morir.'},
+];
+const MAL17=['Un frasquito… ¿Y qué? Ahora no hablábamos de eso, señorita.','No sé qué tiene que ver eso con lo que le digo.','Eso no viene a cuento ahora.','¿Mi impermeable? Llovía, señorita. Como todas las noches de este invierno.','¿Un reloj parado? Será que nadie le dio cuerda.'];
+async function interroga17(){const f=d17();f.paso=f.paso||0;
+  if(!f.inter){f.inter=1;save();await talk('Candela','Al registro de la morfina le falta una hoja, doctor. La del 30.')}
+  while(f.paso<PASOS17.length){const P=PASOS17[f.paso];await talk('Dr. Salazar',P.dice);
+    const c=await choose('Candela','(¿Con qué le contradigo?)',OPS17);
+    if(c===5){await talk('Candela','(Mejor no apretarle todavía.)');endTalk();return}
+    if(c!==P.ok){await talk('Dr. Salazar',MAL17[c]);await talk('Candela','(Con eso no le he pillado. Tendré que pensarlo mejor.)');endTalk();return}
+    await talk('Candela',P.bien);f.paso++;save()}
+  f.enfermo=1;save();
+  await talk('Dr. Salazar','(Se sienta despacio. Se quita las gafas.) …Está bien. Sí. El 29, una. El 30, dos. Me las pidió él: el dolor no le dejaba ni respirar.');
+  await talk('Dr. Salazar','Tenía un tumor. Le quedaban meses, y no quería que su familia lo supiera. Arranqué la hoja porque un médico que le da morfina a un amigo para que aguante… no queda bien en ningún registro. (Baja la voz.) Usted haría lo mismo.');endTalk();
+  persona('Dr. Salazar','Acaba confesando que Julián tenía un tumor y que le daba morfina para el dolor, en secreto: una ampolla el 29 y dos el 30. Arrancó la hoja del 30 del registro «porque no queda bien». Le robaron cuatro cajas de morfina.');
+  persona('Don Julián Arrieta','Según el doctor, estaba muy enfermo (un tumor) y tomaba morfina para el dolor. La noche del 30 recibió dos ampollas.');
+  await pista('enfermo17','Julián estaba enfermo','El doctor Salazar acaba confesando que Julián tenía un tumor y le quedaban meses: le daba morfina para el dolor, en secreto. Una ampolla el 29 y dos el 30. Arrancó la hoja del registro «porque no queda bien». Y dice que a él le robaron cuatro cajas de morfina.')}
+
 DAYS[17]=[
 // ===== Periódico =====
 {svg:SVG.periodico17,dark:0,tools:['mano','linterna','lupa'],cartel:'SÁBADO<br>17 DE DICIEMBRE DE 1927',
@@ -41,29 +66,20 @@ DAYS[17]=[
       await talk('Dr. Salazar','(Señala la ventana con la cabeza.) Forzaron el cierre y se llevaron cuatro cajas de morfina. Ya se lo dije a Ibarra. Contrabandistas: en los muelles se vende a precio de oro.');
       await talk('Candela','¿Lleva usted un registro de la morfina?');
       await talk('Dr. Salazar','Por supuesto, señorita. Ahí lo tiene, en el mostrador. Ya verá que está todo en orden.');endTalk();return}
-    if(hasP('libro17')&&!f.enfermo){f.enfermo=1;save();
-      await talk('Candela','Dos ampollas, el 30. «J. A.» Y alguien arrancó la página.');
-      await talk('Dr. Salazar','(Se le endurece la cara un instante. Luego suspira.) Ay, señorita… Está bien. Don Julián estaba enfermo. Muy enfermo: un tumor. Le quedaban meses.');
-      await talk('Dr. Salazar','Yo le ponía la morfina para el dolor. Nadie debía saberlo, ni su familia: así me lo pidió. La página la arranqué yo, por respeto a un muerto. (Baja la voz.) Usted haría lo mismo.');endTalk();
-      persona('Dr. Salazar','Dice que Julián tenía un tumor y le quedaban meses; él le ponía morfina para el dolor, en secreto. Admite que arrancó la página del 30 del registro, «por respeto». Le robaron cuatro cajas de morfina.');
-      persona('Don Julián Arrieta','Según el doctor, estaba muy enfermo (un tumor) y tomaba morfina para el dolor. La noche del 30 recibió dos ampollas.');
-      await pista('enfermo17','Julián estaba enfermo','El doctor Salazar confiesa que Julián tenía un tumor y le quedaban meses: le ponía morfina para el dolor, en secreto. Dice que arrancó la página del registro «por respeto a un muerto». Y que a él le robaron cuatro cajas de morfina.');return}
+    if(hasP('libro17')&&!f.enfermo){await interroga17();return}
     await talk('Dr. Salazar','Si me disculpa, tengo consulta. Los vivos también se ponen malos.');endTalk()}},
   {id:'libro17p',tool:'mano',x:277,y:444,r:30,once:false,act:async()=>{if(!d17().doc){await bubble('(Primero hablaré con el doctor.)',2600);return}goScene(3)}},
  ],
  enter:async()=>{nar('El dispensario del puerto, como el primer día: azulejos blancos, frascos y olor a alcohol. El doctor Salazar se lava las manos en la pila.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('enfermo17')){await bubble(hasP('libro17')?'(Antes, que el doctor me explique esas dos ampollas del día 30.)':'(Ese registro de la morfina… quiero verlo.)',3000);return}
+   b.onclick=()=>run(async()=>{if(!hasP('enfermo17')){await bubble(hasP('libro17')?'(Antes, que el doctor me explique por qué falta la hoja del 30.)':'(Ese registro de la morfina… quiero verlo.)',3000);return}
      narPaso('Volvemos a casa sin hablar. Aitor pone agua a calentar. Hoy toca pensar en voz alta.');await sleep(4500);goScene(4)});a.appendChild(b)}},
 
 // ===== El registro de la morfina (frotar con el lápiz) =====
 {svg:SVG.libro17,dark:0,tools:['mano'],
- spots:[
-  {id:'libro17',tool:'pencil',el:'lapiz',x:610,y:285,r:90,tip:[646,338],area:[190,200,360,100],zona:[204,210,330,80],need:.5,act:async()=>{
-    await pista('libro17','La página arrancada','En el registro de morfina del dispensario falta la página del 30. Calcada con lápiz en la hoja de debajo: «29-XI · 1 ampolla · J. A. · dolor» y «30-XI · 2 ampollas · J. A. · dolor». J. A.: Julián Arrieta.');
-    if(D(17).scene===3){nar('«J. A.» Julián Arrieta. Dos ampollas la noche que murió. Habrá que preguntarle al doctor.');narBtn('Devolver el registro',()=>goScene(2))}}},
- ],
- enter:async()=>{if(found('libro17')){rubSet(1);nar('«30-XI · 2 ampollas · J. A. · dolor».')}else nar('El registro de la morfina. La página del 30 está arrancada, pero el que escribió apretaba la pluma.<br><br><i>Coge el lápiz y frota la hoja.</i>');
+ enter:async()=>{nar('El registro de la morfina. Se lee bien hasta el 29. La hoja del 30 está arrancada: solo queda el borde roto junto al lomo.');
+   if(!hasP('libro17')){await sleep(700);await bubble('«29-XI · 1 ampolla · J. A. · dolor». J. A.: Julián Arrieta. El día antes de morir. Y la hoja siguiente, la del 30, arrancada.',5200);
+     await pista('libro17','La hoja arrancada','En el registro de morfina del dispensario falta la hoja del 30, arrancada. En la anterior: «29-XI · 1 ampolla · J. A. · dolor». J. A.: Julián Arrieta.')}
    narBtn('Devolver el registro',()=>goScene(2))}},
 
 // ===== En casa: atar cabos =====

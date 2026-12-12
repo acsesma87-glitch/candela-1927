@@ -2327,21 +2327,23 @@ def nicho17():
 SVG['nicho17'] = nicho17()
 
 def libro17():
+    """El registro de estupefacientes, abierto: se lee hasta el 29; la hoja del 30 está arrancada (queda el borde roto)."""
     b = '<rect width="800" height="500" fill="#2a1a0e"/>'
     for k in range(0, 500, 22): b += f'<path d="M0 {k}q400 {8 if k%44 else -6} 800 0" stroke="#1e1208" stroke-width="2" fill="none"/>'
-    b += '<rect x="180" y="40" width="380" height="420" fill="#000" opacity=".4" transform="translate(6 8)"/>'
-    b += '<rect x="180" y="40" width="380" height="420" fill="#ece4d0"/><rect x="180" y="40" width="380" height="420" fill="#000" filter="url(#paperT)"/>'
-    b += '<text x="370" y="70" text-anchor="middle" font-family="Georgia" font-size="13" fill="#2a1d10">REGISTRO DE ESTUPEFACIENTES</text>'
-    b += '<path d="M196 30 L210 34 L204 42 L214 50 L206 56" stroke="#e8dcc0" stroke-width="3" fill="none"/><text x="370" y="92" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="9" fill="#8a3a2a">(la hoja de encima, arrancada)</text>'
-    for k in range(12): b += f'<path d="M196 {120+k*28}H544" stroke="#cfc4a8" stroke-width="1"/>'
-    b += '<mask id="rubMask"><rect width="800" height="500" fill="#000"/><g id="rubPts"></g></mask>'
-    txt = ['28-XI · 1 ampolla · Vda. Lasa', '29-XI · 1 ampolla · J. A. · dolor', '30-XI · 2 ampollas · J. A. · dolor']
-    marcas = ''.join(f'<text x="214" y="{232+k*28}" font-size="16" fill="#efe6d0" font-family="Georgia" font-style="italic">{t}</text>' for k, t in enumerate(txt))
-    b += f'<g mask="url(#rubMask)"><rect x="190" y="200" width="360" height="100" fill="#4a4a50"/>{marcas}</g>'
-    b += f'<g id="rubFull" opacity="0"><rect x="190" y="200" width="360" height="100" fill="#4a4a50"/>{marcas}</g>'
-    b += '<g id="lapiz"><g transform="translate(640 330) rotate(-35)"><rect x="-6" y="-110" width="12" height="100" fill="#c9a24a"/><rect x="-6" y="-120" width="12" height="12" fill="#e8a0a0"/><path d="M-6 -10l6 18 6-18z" fill="#e8d0a8"/><path d="M-2 2l2 6 2-6z" fill="#2a2a2a"/></g></g>'
+    b += '<path d="M90 50 L400 60 L710 50 V460 L400 470 L90 460Z" fill="#3a2614"/>'
+    b += '<path d="M100 58 L396 66 V462 L100 452Z" fill="#ece4d0"/><path d="M400 58v410" stroke="#8a7a5a" stroke-width="3"/>'
+    b += '<text x="248" y="96" text-anchor="middle" font-family="Georgia" font-size="13" fill="#2a1d10">REGISTRO DE ESTUPEFACIENTES</text><text x="248" y="114" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#5a4a3a">Morfina, clorhidrato. Ampollas de 1 c.c.</text>'
+    for k in range(11): b += f'<path d="M116 {150+k*28}H380" stroke="#cfc4a8" stroke-width="1"/>'
+    filas = ['22-XI · 1 ampolla · Sr. Echániz', '24-XI · 1 ampolla · Vda. Lasa', '26-XI · 2 ampollas · pescador, fractura', '28-XI · 1 ampolla · Vda. Lasa', '29-XI · 1 ampolla · J. A. · dolor']
+    b += ''.join(f'<text x="124" y="{176+k*28}" font-size="15" fill="#2a2a4a" font-family="Georgia" font-style="italic">{t}</text>' for k, t in enumerate(filas))
+    b += '<path d="M124 186 h0" /><path d="M378 338 q-6 4 -14 0" stroke="#2a2a4a" stroke-width="1.2" fill="none"/>'  # rúbrica
+    # la página de la derecha: arrancada, solo queda el borde roto junto al lomo
+    b += '<path d="M404 66 L430 64 L424 90 L436 118 L426 150 L438 186 L428 220 L440 260 L430 300 L442 340 L430 380 L440 420 L428 462 L404 462Z" fill="#e6dcc4"/>'
+    b += '<path d="M430 64 L424 90 L436 118 L426 150 L438 186 L428 220 L440 260 L430 300 L442 340 L430 380 L440 420 L428 462" stroke="#b8ac90" stroke-width="1.5" fill="none"/>'
+    b += '<path d="M450 80 h240 v380 h-240z" fill="#2e1e10" opacity=".55"/>'
+    b += '<text x="560" y="270" text-anchor="middle" font-family="Georgia" font-size="12" font-style="italic" fill="#c8b88a" opacity=".7">(la hoja del 30, arrancada)</text>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .4, [(380,250,380,320,1)], [(760,30,400,'warm',.38,0)], tono=.05))
+    return wrap(conluz(b, .35, [(380,260,400,320,1)], [(760,30,400,'warm',.38,0)], tono=.05))
 SVG['libro17'] = libro17()
 
 # ======================= DÍA 18: DONDE SIEMPRE =======================
