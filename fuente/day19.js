@@ -2,8 +2,8 @@
 const d19=()=>D(19).flags;
 // --- la trinca del banco de popa: un cabo liado entre cabillas. Se sacan y se vuelven a clavar donde se quiera;
 // la trinca se suelta cuando ningún tramo de cabo pasa por encima de otro (sin cortarlo, para que nadie note que hemos estado aquí) ---
-const CABO19E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[0,2],[2,4],[4,6],[6,8],[8,0],[0,4],[4,8]];
-const CABO19P=[[590,200],[310,360],[510,120],[510,360],[390,400],[230,280],[310,120],[230,200],[590,280],[390,80]];
+const CABO19E=[[4,5],[3,7],[0,8],[6,10],[0,11],[4,10],[1,3],[1,7],[7,10],[5,10],[9,10],[2,3],[9,11],[8,11],[1,9],[0,1],[0,2],[7,9],[3,6],[1,2],[4,11],[6,7]];
+const CABO19P=[[190,320],[350,120],[550,400],[510,280],[190,200],[390,400],[230,280],[390,80],[510,360],[270,400],[550,320],[590,200]];// 12 cabillas, 22 tramos, 75 cruces al empezar (hay solución en la rejilla)
 let cabo19Drag=null;
 function cabo19Pos(){const f=d19();if(!f.cabo||f.cabo.length!==CABO19P.length)f.cabo=CABO19P.map(p=>p.slice());return f.cabo}
 function cabo19Cruza(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0}
