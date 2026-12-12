@@ -2723,9 +2723,11 @@ def humo20(pts, op=.6):
 
 def casa20():  # la casa de siempre, de madrugada: por la ventana, el resplandor de un fuego junto al muelle
     c = noche()
-    # solo un resplandor naranja en los cristales, que va y viene (el fuego no se ve)
-    fuego = ('<g class="a-brillo"><rect x="556" y="68" width="154" height="154" fill="#ff8a3a" opacity=".14"/></g>'
-             '<g class="a-brillo" style="animation-duration:1.4s"><rect x="556" y="150" width="154" height="72" fill="#ff7a2a" opacity=".12"/></g>')
+    # un resplandor de fuego que tiembla en los cristales (el fuego no se ve) y un poco de luz que entra
+    fuego = ('<defs><linearGradient id="fueV20" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".75"/><stop offset=".6" stop-color="#ff9a3a" stop-opacity=".3"/><stop offset="1" stop-color="#ffb060" stop-opacity=".08"/></linearGradient></defs>'
+             '<g class="a-fuego"><rect x="556" y="68" width="154" height="154" fill="url(#fueV20)"/></g>'
+             '<g class="a-fuego2"><rect x="556" y="120" width="154" height="102" fill="#ff8a2a" opacity=".28"/></g>'
+             '<g class="a-fuego"><circle cx="633" cy="230" r="230" fill="url(#warm)" opacity=".32"/></g>')
     return c.replace('<rect width="800" height="500" fill="url(#vig)"/></svg>', fuego + '<rect width="800" height="500" fill="url(#vig)"/></svg>')
 SVG['casa20'] = casa20()
 
@@ -2822,6 +2824,13 @@ def polea20():
     b += aitor_vuelto(700, 470, .6)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     extra = ''.join(f'<g id="p20{k}">{fig(g, 0, 0, s)}</g>' for k, (g, s) in P20.items())
+    # tirados en el suelo, con equis en los ojos: las personas de lado; el perro, patas arriba
+    X = lambda x, y: f'<path d="M{x-3.4:.1f} {y-3.4:.1f} l6.8 6.8 M{x+3.4:.1f} {y-3.4:.1f} l-6.8 6.8" stroke="#111" stroke-width="1.8"/>'
+    for k, ex, ey in (('padre', 11, -135), ('madre', 10, -131), ('nino', 7, -70)):
+        f = 1.6*P20[k][1]
+        extra += f'<g id="p20X{k}"><g transform="translate(0 -13) rotate(-90)"><use href="#p20{k}"/>{X(ex*f, ey*f)}</g></g>'
+    f = 1.6*P20['perro'][1]
+    extra += f'<g id="p20Xperro"><g transform="translate(0 -36) rotate(180)"><use href="#p20perro"/>{X(19*f, -30*f)}</g></g>'
     return wrap(conluz(b, .2, [(190, 250, 320, 300, 1), (560, 250, 260, 300, .7)], [(190, 330, 260, 'warm', .4, 0)], tono=.08), extra)
 SVG['polea20'] = polea20()
 

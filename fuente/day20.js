@@ -13,7 +13,7 @@ function pol20Y(t){const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return[P20.yT+(P20.
 // en la plataforma: el que más pesa, detrás; el otro, delante y un poco a la derecha
 function pol20En(c,donde,y){const s=pol20(),dentro=Object.keys(s.p).filter(k=>s.p[k]===donde).sort((a,b)=>P20.kg[b]-P20.kg[a]),x=P20.cx[c];
   return dentro.map((k,i)=>[k,dentro.length===1?x:x-12+i*30,y-4+i*7])}
-function pol20Pinta(t=0,choque=0){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
+function pol20Pinta(t=0,choque=0,muertos=null){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
   if(choque){yTop=P20.yT+choque*70;yBot=P20.yB-choque*70}
   const cTop=s.top,cBot=s.top==='L'?'R':'L',Y={[cTop]:yTop,[cBot]:yBot};let h='';
   const item=(k,x,y)=>{h+=`<use href="#p20${k}" x="${x}" y="${y}"/>`};
@@ -24,18 +24,28 @@ function pol20Pinta(t=0,choque=0){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA
     h+=`<path d="M${x-52} ${y-8} H${x+50} L${x+58} ${y+4} H${x-44}Z" fill="#9a7a4a"/><path d="M${x-44} ${y+4} H${x+58} V${y+12} H${x-44}Z" fill="#5a4426"/>`+[-30,-6,18,42].map(d=>`<path d="M${x+d} ${y-8} l4 12" stroke="#6a5030" stroke-width="1.4"/>`).join('');
     pol20En(c,c===cTop?'cT':'cB',y).forEach(([k,px,py])=>item(k,px,py));
     h+=`<path d="M${x-42} ${y+2} L${x} ${ry+8} L${x+56} ${y+2}" ${cuerda} opacity=".8"/>`});// cuerdas de las esquinas de delante
+  if(muertos)muertos.forEach(([k,x,y])=>{h+=`<use href="#p20X${k}" x="${x}" y="${y}"/>`});
   allSel('.polea20',g=>g.innerHTML=h)}
 // ¿se mueve? se mira cada vez que se mete o se saca algo de una plataforma
 async function pol20Mira(k,antes){const s=pol20(),wd=pol20Peso('cT'),wu=pol20Peso('cB');if(wd<=wu)return;
-  if(wd-wu>P20.max){pol20Anim=1;AU.sfx('arrastre');const t0=performance.now();
-    await new Promise(r=>{const f=n=>{const t=Math.min(1,(n-t0)/260);pol20Pinta(0,Math.sin(Math.PI*t)*.9);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
-    s.p[k]=antes;save();pol20Anim=null;pol20Pinta();AU.sfx('golpe');
-    await talk('Aitor','(Frena la cuerda con todo su peso.) ¡Quieto! ¡La de arriba pesa demasiado más que la de abajo! Así se estrella contra el suelo.');endTalk();return}
+  if(wd-wu>P20.max){// se estrella: la plataforma cae de golpe, quedan tirados un momento y vuelta a empezar
+    pol20Anim=1;AU.sfx('arrastre');const t0=performance.now(),dentro=Object.keys(s.p).filter(q=>s.p[q]==='cT');
+    await new Promise(r=>{const f=n=>{const t=Math.min(1,(n-t0)/420);pol20Pinta(t*t*.999);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
+    AU.sfx('golpe');AU.sfx('cristales');
+    dentro.forEach(q=>s.p[q]='X');
+    const cx=P20.cx[s.top],muertos=dentro.sort((a,b)=>P20.kg[b]-P20.kg[a]).map((q,i)=>[q,cx-30+i*44,P20.yB+4]);
+    pol20Pinta(.999,0,muertos);st.classList.add('shake');setTimeout(()=>st.classList.remove('shake'),500);
+    await sleep(1400);d20().pol=null;save();pol20Anim=null;pol20Pinta();AU.sfx('arrastre');
+    await bubble('(Así no: pesaba demasiado más que la otra. Otra vez, desde el principio.)',3000);return}
   pol20Anim=1;AU.sfx('arrastre');const t0=performance.now(),dur=2000;
   await new Promise(r=>{const f=n=>{const t=Math.min(1,(n-t0)/dur);pol20Pinta(t);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
   Object.keys(s.p).forEach(q=>{if(s.p[q]==='cT')s.p[q]='B';else if(s.p[q]==='cB')s.p[q]='T'});s.top=s.top==='L'?'R':'L';
-  pol20Anim=null;save();pol20Pinta();AU.sfx('golpe',.4);
-  if(P20.todos.every(q=>s.p[q]==='B'))await baja20()}
+  save();pol20Pinta();AU.sfx('golpe',.4);
+  if(P20.todos.every(q=>s.p[q]==='B')){pol20Anim=null;await baja20();return}
+  if(s.top==='R'){await sleep(500);AU.sfx('arrastre');const t1=performance.now();// Aitor tira de la cuerda: la de la izquierda vuelve arriba, junto al balcón
+    await new Promise(r=>{const f=n=>{const t=Math.min(1,(n-t1)/1300);pol20Pinta(t);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
+    s.top='L';save();pol20Pinta()}
+  pol20Anim=null}
 async function pol20Toca(x,y){const s=pol20();if(pol20Anim)return;
   let best=null;const mira=(k,px,py)=>{const d=Math.hypot(px-x,(py-(k==='perro'?20:60))-y);if(d<(k==='perro'?36:58)&&(!best||d<best[0]))best=[d,k]};
   const cTop=s.top,cBot=cTop==='L'?'R':'L';

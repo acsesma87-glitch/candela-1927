@@ -189,6 +189,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #st .a-llama{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.3s ease-in-out infinite alternate}
 @keyframes llama{0%{transform:scale(1,1)}35%{transform:scale(.92,1.08) skewX(3deg)}70%{transform:scale(1.04,.95) skewX(-2deg)}100%{transform:scale(.96,1.05)}}
 #st .a-brillo{animation:brillo 2.2s ease-in-out infinite alternate}
+#st .a-fuego{animation:fuegoP 1.3s linear infinite}#st .a-fuego2{animation:fuegoP .83s linear infinite reverse}
+@keyframes fuegoP{0%{opacity:.5}9%{opacity:.85}17%{opacity:.6}26%{opacity:1}38%{opacity:.65}47%{opacity:.9}59%{opacity:.45}68%{opacity:.8}80%{opacity:.6}91%{opacity:.95}100%{opacity:.5}}
 @keyframes brillo{0%{opacity:1}50%{opacity:.82}100%{opacity:.95}}
 #st .a-humo{transform-box:fill-box;transform-origin:50% 100%;animation:humo 3.4s ease-in-out infinite}
 @keyframes humo{0%{transform:translateY(8px) scale(.9);opacity:0}30%{opacity:1}100%{transform:translateY(-16px) scale(1.15);opacity:0}}
@@ -446,7 +448,10 @@ const AU=(()=>{
   function duck(d){ducked=d;if(cur){const t=ctx.currentTime;cur.g.gain.cancelScheduledValues(t);cur.g.gain.setValueAtTime(cur.g.gain.value,t);cur.g.gain.linearRampToValueAtTime(lv(),t+.8)}}
   // ---------- efectos ----------
   const FX={
-    campanas(){const t=ctx.currentTime;for(let k=0;k<6;k++){campana(sfxB,t+k*.55,62+(k%2)*5,.7)}},
+    campanas(){// a rebato: golpes rápidos y secos de una campana grande (parciales inarmónicos + chasquido del badajo)
+      const t=ctx.currentTime,f0=hz(64);for(let k=0;k<16;k++){const tt=t+k*.28+R(0,.02),v=k%2?.8:1;
+        [[.5,.05],[1,.09],[1.19,.06],[1.5,.04],[2,.07],[2.74,.04],[3.76,.025],[5.4,.015]].forEach(([m,a])=>{const g=ctx.createGain();g.connect(sfxB);g.gain.setValueAtTime(a*v*1.4,tt);g.gain.exponentialRampToValueAtTime(.0003,tt+(m<1.6?1.4:.5));osc('sine',f0*m*(1+R(-.002,.002)),tt,1.5,g)});
+        const g=ctx.createGain(),fl=filt('bandpass',R(2600,3400),2,sfxB);g.connect(fl);g.gain.setValueAtTime(.5*v,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.05);noise(tt,.06,g)}},
     fuego(){const t=ctx.currentTime;for(let k=0;k<22;k++){const tt=t+R(0,2.4),g=ctx.createGain(),f=filt('bandpass',R(700,2600),1,sfxB);g.connect(f);g.gain.setValueAtTime(R(.06,.2),tt);g.gain.exponentialRampToValueAtTime(.001,tt+R(.03,.09));noise(tt,.1,g)}},
     papel(){const t=ctx.currentTime;for(let k=0;k<5;k++){const tt=t+k*.06+R(0,.03),g=ctx.createGain(),f=filt('bandpass',R(2500,4500),1,sfxB);g.connect(f);g.gain.setValueAtTime(.3,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.09);noise(tt,.1,g)}},
     pista(){const t=ctx.currentTime;campana(sfxB,t,88,.975);campana(sfxB,t+.16,93,.825)},
@@ -797,7 +802,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 280';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 281';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
