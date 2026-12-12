@@ -52,7 +52,9 @@ const CORCHO={
   ['m','Quiere cerrar el caso como suicidio «antes del almuerzo».',()=>cL('Comisario Ibarra','almuerzo')],
   ['o','Según los «Ecos del barrio», un comisario frecuenta la calle del Farol.',()=>cL('Comisario Ibarra','Ecos')]]},
  'Don Fermín Olaso':{f:CARA_X,n:[
-  ['m','Presiona para que el caso se cierre «de una vez» como un accidente.',()=>cL('Don Fermín Olaso','Presiona')]]},
+  ['m','Presiona para que el caso se cierre «de una vez» como un accidente.',()=>cL('Don Fermín Olaso','Presiona')],
+  ['o','Josefa Goñi vio la noche del 30 a un hombre con chaquetón y gorra bajar un bulto de la barca del farol verde en las rocas: cree que era él.',()=>cP('testigo20')],
+  ['o','En el umbral de los Goñi, después del fuego, un botón dorado con un ancla, como los de su chaquetón.',()=>cP('boton20')]]},
  'Benigna':{f:FACE_BENIGNA,n:[
   ['o','Es el ama de llaves del palacete.',()=>cL('Benigna','ama de llaves')],
   ['c','De la nota anónima: «Yo no he visto nada». Pero se quedó quieta un segundo.',()=>cL('Benigna','no he visto nada')]]},

@@ -2704,3 +2704,133 @@ def escondite19():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .3, [(400,250,380,260,1)], tono=.05))
 SVG['escondite19'] = escondite19()
+
+# ======================= DÍA 20: fuego en casa de los Goñi =======================
+JOSEFA = PJ.NF(PJ.josefa); AMONA = PJ.NF(PJ.amona); MIREN = PJ.NF(PJ.miren); AMONA_M = PJ.NF(PJ.amona_manta)
+def aitor_vuelto(x, y, s=1):  # Aitor de pie mirando a la izquierda
+    return f'<g transform="translate({2*x} 0) scale(-1 1)">{aitor_quieto(x, y, s)}</g>'
+def llamas20(x, y, w, h, n=5):
+    """Lengüetas de fuego que salen de un hueco (x,y = borde de abajo a la izquierda)."""
+    s = ''
+    for k in range(n):
+        cx = x + w*(k+.5)/n; hh = h*(.6 + .4*((k*37) % 10)/10)
+        s += f'<path class="a-llama" style="animation-delay:-{k*230}ms" d="M{cx-w/n*.6:.0f} {y} Q{cx-w/n*.5:.0f} {y-hh*.5:.0f} {cx:.0f} {y-hh:.0f} Q{cx+w/n*.5:.0f} {y-hh*.5:.0f} {cx+w/n*.6:.0f} {y}Z" fill="{("#ff8a20","#ffb040","#ff6a10")[k%3]}"/>'
+        s += f'<path class="a-llama" style="animation-delay:-{k*170+90}ms" d="M{cx-w/n*.3:.0f} {y} Q{cx-w/n*.2:.0f} {y-hh*.3:.0f} {cx:.0f} {y-hh*.55:.0f} Q{cx+w/n*.2:.0f} {y-hh*.3:.0f} {cx+w/n*.3:.0f} {y}Z" fill="#ffe08a"/>'
+    return s
+def humo20(pts, op=.6):
+    return '<g class="a-humo"><g filter="url(#b5)" opacity="%s">' % op + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*1.3:.0f}" fill="#4a4440"/>' for x, y, r in pts) + '</g></g>'
+
+def casa20():  # la casa de siempre, de madrugada: por la ventana, el resplandor de un fuego junto al muelle
+    c = noche()
+    fuego = ('<g class="a-brillo"><rect x="556" y="68" width="154" height="154" fill="#ff7a2a" opacity=".16"/></g>'
+             '<path d="M556 222 L600 200 L640 210 L680 196 L710 206 V222Z" fill="#0a0c12"/>' + llamas20(624, 206, 30, 14, 3) +
+             '<g class="a-brillo"><circle cx="640" cy="200" r="160" fill="url(#warm)" opacity=".35"/></g>')
+    return c.replace('<rect width="800" height="500" fill="url(#vig)"/></svg>', fuego + '<rect width="800" height="500" fill="url(#vig)"/></svg>')
+SVG['casa20'] = casa20()
+
+def goni20(arde=True):
+    """La casa de los Goñi (estrecha, de pescadores) en la calle del muelle. arde=False: al amanecer, ya apagada."""
+    b = ''
+    piedra = '#3a2c24' if arde else '#2e2622'
+    b += f'<path d="M170 440 V92 L300 36 L430 92 V440Z" fill="{piedra}"/>' + ''.join(f'<path d="M172 {y}H428" stroke="#2a2018" stroke-width="2"/>' for y in range(120, 440, 26))
+    b += '<path d="M160 96 L300 30 L440 96" stroke="#241a14" stroke-width="12" fill="none"/>'
+    # el desván con su puerta de carga y la viga de la polea
+    b += '<rect x="276" y="70" width="48" height="50" fill="#1e140e"/><rect x="300" y="88" width="200" height="11" fill="#4a3424"/>'
+    # ventana de arriba
+    if arde:
+        b += '<rect x="300" y="170" width="84" height="92" fill="#e08a40"/>' + humo20([(320, 190, 16), (360, 182, 14)], .5)
+    else:
+        b += '<rect x="300" y="170" width="84" height="92" fill="#120e0c"/>'
+    b += '<rect x="300" y="170" width="84" height="92" fill="none" stroke="#1e140e" stroke-width="6"/><path d="M342 170v92" stroke="#1e140e" stroke-width="3"/><rect x="294" y="260" width="96" height="8" fill="#2a2018"/>'
+    # planta baja: puerta y ventana
+    b += '<rect x="212" y="338" width="58" height="102" fill="#2a1a10"/>' + ''.join(f'<path d="M{x} 338v102" stroke="#1a100a" stroke-width="2"/>' for x in (226, 241, 256))
+    b += '<circle cx="208" cy="394" r="5" fill="none" stroke="#6a6a64" stroke-width="2.4"/><circle cx="276" cy="392" r="5" fill="none" stroke="#6a6a64" stroke-width="2.4"/>'
+    if arde:
+        b += '<rect x="318" y="350" width="80" height="62" fill="#ff7a20"/>' + llamas20(318, 412, 80, 60, 5) + llamas20(322, 352, 72, 70, 4)
+        b += '<path d="M318 350 Q330 300 350 250 L380 250 Q392 300 398 350Z" fill="#1a1210" opacity=".5"/>'
+        b += humo20([(360, 300, 34), (390, 230, 40), (350, 150, 46), (400, 80, 54), (330, 30, 60)], .75)
+    else:
+        b += '<rect x="318" y="350" width="80" height="62" fill="#0e0a08"/><path d="M318 350 Q330 290 352 230 L382 230 Q394 290 398 350Z" fill="#0c0a0a" opacity=".85"/>'
+        b += '<path d="M212 338 Q230 300 250 280 L262 280 Q268 316 270 338Z" fill="#0c0a0a" opacity=".7"/>' + humo20([(370, 300, 18), (380, 250, 22)], .35)
+    return b
+
+def calle20(arde=True, zoom=1):
+    b = f'<rect width="800" height="500" fill="{"#0a0d16" if arde else "#3a4250"}"/>'
+    if not arde: b += '<rect y="0" width="800" height="260" fill="url(#skyD)" opacity=".55"/>'
+    # el muelle y el agua, a la derecha
+    b += f'<rect x="560" y="300" width="240" height="140" fill="{"#0e1822" if arde else "#3a4a52"}"/>' + ''.join(f'<path d="M560 {y}q30 -4 60 0t60 0t60 0t60 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for y in range(316, 440, 18))
+    b += '<path d="M640 300 V170 M720 300 V196" stroke="#16181c" stroke-width="3"/><path d="M610 306 h70 l-10 12 h-50z M700 308 h50 l-8 10 h-36z" fill="#16181c"/>'
+    # la casa vecina (izquierda) y la de los Goñi
+    casas = '<rect x="0" y="130" width="170" height="310" fill="#1e1a18"/>' + ''.join(f'<rect x="{x}" y="{y}" width="34" height="46" fill="#0e0c0c"/>' for x in (30, 100) for y in (180, 280))
+    casas += '<rect x="430" y="170" width="130" height="270" fill="#221c1a"/><rect x="470" y="220" width="40" height="50" fill="#0e0c0c"/>' if zoom == 1 else ''
+    casas += goni20(arde)
+    b += casas if zoom == 1 else f'<g transform="translate({300-300*zoom} {440-440*zoom}) scale({zoom})">{casas}</g>'
+    # la calle
+    b += f'<rect y="440" width="800" height="60" fill="{"#1e1a16" if arde else "#3a3630"}"/>' + ''.join(f'<path d="M{x} 446 q14 -6 28 0" stroke="#14100c" stroke-width="2" fill="none"/>' for x in range(0, 800, 34))
+    return b
+
+def fuego20():
+    b = calle20(True)
+    b += '<g class="a-brillo"><circle cx="350" cy="360" r="320" fill="url(#warm)" opacity=".6"/></g>'
+    # la familia, asomada a la ventana de arriba
+    b += '<clipPath id="ven20"><rect x="303" y="173" width="78" height="86"/></clipPath><g clip-path="url(#ven20)">'
+    b += fig(AMONA, 322, 292, .4, who='La abuela') + fig(JOSEFA, 344, 300, .42, who='Josefa Goñi') + fig(MIREN, 366, 284, .5, who='La niña')
+    b += '</g>'
+    # la polea con sus dos cestas (una a la altura de la ventana, otra en la calle)
+    b += '<circle cx="476" cy="104" r="10" fill="#2a2018" stroke="#6a5a44" stroke-width="3"/><path d="M466 104 V244 M486 104 V404" stroke="#a8946a" stroke-width="2"/>'
+    for cx, y in ((458, 244), (496, 404)):
+        b += f'<path d="M{cx-18} {y+6} Q{cx} {y-16} {cx+18} {y+6}" stroke="#a8946a" stroke-width="2" fill="none"/><path d="M{cx-20} {y+6} h40 l-4 28 h-32z" fill="#8a6a3a"/>' + ''.join(f'<path d="M{cx-18} {y+12+k*7}h36" stroke="#5a4426" stroke-width="2"/>' for k in range(3))
+    # el remo que atranca la puerta (y, quitado, en el suelo)
+    b += '<g class="remo20"><path d="M196 396 L292 391" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round"/><path d="M288 384 l28 -2 l2 16 l-28 2z" fill="#8a6a3a"/></g>'
+    b += '<g class="remoS20" style="display:none"><path d="M120 458 L214 452" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round"/><path d="M210 444 l28 -2 l2 16 l-28 2z" fill="#8a6a3a"/></g>'
+    # los vecinos, en cadena con cubos desde el muelle
+    for x, f in ((640, True), (700, True)):
+        b += fig(PJ.depie('#2a2a30')(-1), x, 446, .66, True, who='Un vecino') + f'<path d="M{x-24} 398 l-9 0 l2 13 h10z" fill="#5a5a5a"/>'
+    # Candela y Aitor, mirando a la casa
+    b += fig(CAND_PS, 596, 448, .37, True, who='Candela') + aitor_vuelto(552, 450, .29)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .3, [(350, 330, 320, 260, 1), (640, 400, 160, 120, .5)], [(358, 380, 220, 'warm', .5, 0)], tono=.1))
+SVG['fuego20'] = fuego20()
+
+# --- el puzle de la polea: la fachada de cerca, la ventana arriba y la calle abajo; las cestas y la gente las mueve day20.js ---
+P20 = {'madre': (JOSEFA, .3), 'amona': (AMONA, .3), 'nina': (MIREN, .3)}
+def polea20():
+    b = '<rect width="800" height="500" fill="#0a0d16"/>'
+    b += '<rect x="0" y="0" width="380" height="460" fill="#3a2c24"/>' + ''.join(f'<path d="M0 {y}H380" stroke="#2a2018" stroke-width="2"/>' for y in range(24, 460, 26))
+    # la ventana de arriba, con el fuego ya dentro
+    b += '<rect x="60" y="40" width="290" height="160" fill="#c86a2a"/>' + humo20([(120, 80, 30), (220, 70, 36), (300, 90, 30)], .6) + llamas20(70, 200, 90, 50, 3)
+    b += '<rect x="60" y="40" width="290" height="160" fill="none" stroke="#1e140e" stroke-width="8"/><rect x="40" y="200" width="330" height="12" fill="#2a2018"/>'
+    # la planta baja ardiendo y la calle
+    b += '<rect x="110" y="300" width="160" height="110" fill="#ff7a20"/>' + llamas20(110, 410, 160, 90, 6) + llamas20(116, 302, 148, 80, 5)
+    b += humo20([(190, 280, 40), (230, 230, 34)], .55)
+    b += '<rect y="455" width="800" height="45" fill="#1e1a16"/>' + ''.join(f'<path d="M{x} 462 q14 -6 28 0" stroke="#14100c" stroke-width="2" fill="none"/>' for x in range(0, 800, 34))
+    b += '<g class="a-brillo"><circle cx="190" cy="360" r="300" fill="url(#warm)" opacity=".55"/></g>'
+    # la viga y la polea
+    b += '<rect x="330" y="16" width="150" height="14" fill="#4a3424"/><circle cx="445" cy="38" r="16" fill="#2a2018" stroke="#8a7454" stroke-width="4"/><circle cx="445" cy="38" r="4" fill="#8a7454"/>'
+    # lo que se mueve: cestas, cuerdas, gente y cosas (lo pinta day20.js)
+    b += '<g class="polea20"></g>'
+    # Aitor, abajo, sujetando la cuerda
+    b += aitor_vuelto(650, 470, .6)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    extra = ''.join(f'<g id="p20{k}">{fig(g, 0, 0, s)}</g>' for k, (g, s) in P20.items())
+    extra += ('<g id="p20saco"><path d="M-16 0 Q-20 -24 -12 -40 L-8 -46 L8 -46 L12 -40 Q20 -24 16 0Z" fill="#b8ac90"/><path d="M-8 -46 L0 -52 L8 -46" stroke="#6a5a3a" stroke-width="3" fill="none"/>'
+              '<text x="0" y="-16" text-anchor="middle" font-family="Georgia" font-size="9" fill="#5a4a2a" font-weight="bold">SAL</text></g>'
+              '<g id="p20cesto"><path d="M-17 -18 h34 l-4 18 h-26z" fill="#9a7a44"/><path d="M-16 -12h32M-15 -6h30" stroke="#6a5226" stroke-width="2"/><path d="M-14 -18 q6 -10 14 -6 q8 -6 14 2 q-4 6 -28 4z" fill="#e8e2d6"/></g>')
+    return wrap(conluz(b, .2, [(190, 250, 320, 300, 1), (560, 250, 260, 300, .7)], [(190, 330, 260, 'warm', .4, 0)], tono=.08), extra)
+SVG['polea20'] = polea20()
+
+def despues20():  # la misma calle al amanecer, ya apagado el fuego (más de cerca)
+    b = calle20(False, 1.7)
+    b += '<rect x="151" y="266" width="98" height="174" fill="#0a0808"/>'  # la puerta, abierta y negra
+    b += '<g><path d="M60 470 L210 460" stroke="#8a6a3a" stroke-width="9" stroke-linecap="round"/><path d="M204 450 l40 -3 l3 22 l-40 3z" fill="#8a6a3a"/><text x="226" y="464" text-anchor="middle" font-family="Georgia" font-size="6" fill="#3a2410" transform="rotate(-4 226 462)">C.N.A.</text></g>'
+    b += '<rect x="40" y="404" width="26" height="34" rx="3" fill="#7a6a4a"/><rect x="46" y="398" width="12" height="7" fill="#5a4a2a"/><path d="M44 414h18" stroke="#5a4a2a" stroke-width="2"/>'  # la lata de petróleo
+    b += '<circle cx="266" cy="444" r="3.4" fill="#c9a24a"/><circle cx="266" cy="444" r="1.3" fill="#8a6a2a"/>'  # el botón, en el barro del umbral
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="4" fill="#2a3036" opacity=".8"/>' for x, y, r in ((300, 470, 40), (520, 480, 60), (160, 486, 30)))
+    # la familia: la abuela en una caja de pescado, envuelta en una manta; Josefa de pie con la niña
+    b += fig(AMONA_M, 318, 464, .66, who='La abuela') + fig(JOSEFA, 470, 468, .68, who='Josefa Goñi') + fig(MIREN, 506, 470, .82, who='La niña')
+    # el doctor, arrodillado junto a la abuela (aparece luego)
+    b += '<g class="doc20" style="display:none">' + fig(PJ.NF(PJ.salazar_k), 376, 468, .62, who='Dr. Salazar') + '</g>'
+    b += fig(CAND_PS, 676, 472, .66, True, who='Candela') + aitor_vuelto(604, 474, .51)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .12, [(400, 300, 400, 300, 1)], tono=.05))
+SVG['despues20'] = despues20()

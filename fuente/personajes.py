@@ -432,3 +432,40 @@ def clara_prensa(L):  # de pie, de perfil: una mano en la palanca de la prensa, 
     s+='<path d="M3 -110 Q8 -104 13 -109" stroke="#d8d0c4" stroke-width="2.2" fill="none"/>'
     s+='<path d="M-9 -126 Q-10 -142 4 -142 Q16 -142 16 -132 Q8 -137 0 -133 Q-4 -128 -5 -120 Z" fill="#2a1a12"/><circle cx="-9" cy="-125" r="6.5" fill="#2a1a12"/>'  # pelo recogido en moño
     return s
+
+# ---------- Día 20: la familia Goñi ----------
+def josefa(L):  # la madre: de perfil mirando a la derecha; camisón claro, toquilla oscura por los hombros, pelo recogido
+    s='<ellipse cx="2" rx="24" ry="5" fill="#000" opacity=".55"/>'
+    s+=P('M-16 -2 L-13 -64 H13 L17 -2Z','#cfc6b4',L)+'<path d="M-10 -2h9M4 -2h9" stroke="#2a1e16" stroke-width="4" stroke-linecap="round"/>'
+    s+=P('M-12 -62 L-10 -108 Q2 -116 12 -106 L14 -62Z','#d8d0c0',L)
+    s+=P('M-14 -70 L-12 -108 Q2 -118 14 -106 L16 -76 Q2 -66 -14 -70Z','#5a2e2a',L)  # toquilla
+    s+=S('M6 -100 Q18 -86 22 -72','#5a2e2a',8,L)+f'<circle cx="23" cy="-70" r="4.5" fill="{SK}"/>'
+    s+=f'<rect x="-1" y="-118" width="9" height="10" fill="#b38d77"/><circle cx="4" cy="-128" r="12" fill="{SK}"/><path d="M4 -140 A12 12 0 0 0 4 -116Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M15 -130 l4 4 -4 1" fill="{SK}"/><circle cx="10" cy="-131" r="1.3" fill="#111"/><path d="M8 -121 q3 1 6 -1" stroke="#7a4a3a" stroke-width="1.3" fill="none"/>'
+    s+='<path d="M-9 -126 Q-10 -142 4 -142 Q16 -142 16 -132 Q8 -137 -2 -133 Q-6 -128 -9 -120Z" fill="#2a1a14"/><circle cx="-9" cy="-130" r="6.5" fill="#2a1a14"/>'
+    return s
+def amona(L):  # la abuela: de perfil, encorvada, de negro, moño blanco y bastón
+    s='<ellipse cx="4" rx="24" ry="5" fill="#000" opacity=".55"/>'
+    s+=P('M-15 -2 L-12 -56 H14 L18 -2Z','#1a1618',L)+'<path d="M-9 -2h9M5 -2h9" stroke="#060606" stroke-width="4" stroke-linecap="round"/>'
+    s+=P('M-12 -54 L-8 -96 Q6 -106 16 -92 L14 -54Z','#221c1e',L)
+    s+=S('M10 -90 Q22 -74 26 -58','#221c1e',8,L)+f'<circle cx="26" cy="-56" r="4.5" fill="{SK}"/><path d="M27 -58 L31 -2" stroke="#4a3424" stroke-width="3"/>'
+    s+=f'<rect x="3" y="-104" width="9" height="9" fill="#b38d77"/><circle cx="10" cy="-112" r="11.5" fill="#c9a892"/><path d="M10 -123.5 A11.5 11.5 0 0 0 10 -100.5Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M20 -114 l4 4 -4 1" fill="#c9a892"/><circle cx="16" cy="-115" r="1.2" fill="#111"/><path d="M13 -106 q3 1 6 0" stroke="#6a4a3a" stroke-width="1.2" fill="none"/><path d="M14 -118 l5 -1" stroke="#6a5a4a" stroke-width="1"/>'
+    s+='<path d="M-1 -110 Q-1 -125 10 -125 Q21 -125 21 -116 Q12 -120 4 -116 Q1 -110 -1 -104Z" fill="#d8d4cc"/><circle cx="-2" cy="-114" r="6" fill="#d8d4cc"/>'
+    return s
+def miren(L):  # la niña: camisón blanco, pelo oscuro, de perfil
+    s='<ellipse cx="2" rx="16" ry="4" fill="#000" opacity=".55"/>'
+    s+='<path d="M-4 0 V-12 M4 0 V-12" stroke="#c8a089" stroke-width="3"/>'
+    s+=P('M-11 -10 L-8 -52 Q1 -58 9 -52 L12 -10Z','#e8e2d6',L)
+    s+=S('M5 -48 Q14 -40 16 -30','#e8e2d6',6,L)+f'<circle cx="16" cy="-28" r="3.5" fill="{SK}"/>'
+    s+=f'<circle cx="2" cy="-66" r="10" fill="{SK}"/><path d="M2 -76 A10 10 0 0 0 2 -56Z" fill="#000" opacity=".35"/><circle cx="7" cy="-68" r="1.1" fill="#111"/><path d="M11 -68 l3 3 -3 1" fill="{SK}"/>'
+    s+='<path d="M-9 -62 Q-10 -78 3 -78 Q13 -78 13 -70 Q5 -74 -2 -70 Q-6 -64 -8 -52Z" fill="#2a1a14"/>'
+    return s
+def amona_manta(L):  # sentada en una caja de pescado, envuelta en una manta, tosiendo (de perfil, mira a la derecha)
+    s='<ellipse cx="2" rx="30" ry="5" fill="#000" opacity=".55"/><rect x="-24" y="-26" width="48" height="26" fill="#5a4630"/><path d="M-24 -13h48" stroke="#3a2c1e" stroke-width="2"/>'
+    s+=P('M-20 -24 Q-24 -60 -10 -84 Q6 -96 18 -82 Q28 -56 24 -24Z','#6a6a5a',L)+'<path d="M-16 -50 L22 -54 M-18 -36 L24 -40" stroke="#4a4a3e" stroke-width="2"/>'
+    s+=f'<circle cx="21" cy="-58" r="4.5" fill="#c9a892"/>'
+    s+=f'<circle cx="8" cy="-96" r="11" fill="#c9a892"/><path d="M8 -107 A11 11 0 0 0 8 -85Z" fill="#000" opacity=".38"/><circle cx="14" cy="-98" r="1.2" fill="#111"/><path d="M15 -90 q3 0 5 1" stroke="#6a4a3a" stroke-width="1.4" fill="none"/>'
+    s+='<path d="M-6 -88 Q-8 -112 8 -112 Q22 -112 22 -100 Q12 -106 2 -102 Q-2 -94 -6 -86Z" fill="#d8d4cc"/>'
+    s+=P('M-14 -86 Q-12 -114 8 -114 Q24 -112 22 -96 Q10 -108 -2 -100 Q-8 -92 -14 -82Z','#6a6a5a',L)  # la manta por la cabeza
+    return s
