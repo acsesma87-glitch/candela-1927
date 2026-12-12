@@ -40,9 +40,10 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC!==DAYS[18][3]||!S18.run)r
 
 // --- la máquina de escribir de la imprenta ---
 const TECLAS18=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'],tecla18XY=(r,i)=>[322+r*20+i*40,318+r*42];
-function tipo18JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const x=x0+i*7.8,dy='eé'.includes(ch)?-1.4:0;
-  s+=`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" font-size="13" font-family="Courier New,Courier,monospace" font-weight="bold" fill="#1c1c24">${ch}</text>`;
-  if(ch==='o')s+=`<ellipse cx="${(x+3.9).toFixed(1)}" cy="${(y-3.4).toFixed(1)}" rx="2.3" ry="2.6" fill="#1c1c24"/>`});return s}
+function mota18(i,ch,y){const h=(i*73+Math.trunc(y)*31+ch.charCodeAt(0)*17)%100;if(h>=34)return null;return[((h*7)%11)-5+3.9,((h*13)%9)-9,.5+.12*(h%4)]}
+function tipo18JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const x=x0+i*7.8,c=(a,b,r)=>`<circle cx="${(x+a).toFixed(1)}" cy="${(y+b).toFixed(1)}" r="${r}" fill="#1c1c24"/>`;
+  s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="13" font-family="Courier New,Courier,monospace" font-weight="bold" fill="#1c1c24">${ch}</text>`;
+  if('eé'.includes(ch))s+=c(1.2,1.4,.8);if(ch==='o')s+=c(3.9,-5.6,1);const m=mota18(i,ch,y);if(m)s+=c(m[0],m[1],m[2].toFixed(2))});return s}
 function papel18(){const t=d18().txt||'';let h='';for(let l=0;l*36<t.length&&l<8;l++)h+=tipo18JS(t.slice(l*36,l*36+36),342,48+l*21);allSel('.tecleo',g=>g.innerHTML=h)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.maquina18||busy||tool!=='mano')return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);let ch=null;
@@ -58,15 +59,15 @@ async function veredicto18(){const f=d18();
   if(c===0){await talk('Aitor','¿Segura? Yo no pondría la mano en el fuego.');endTalk();return}
   const keys='aeonu',k=await choose('Aitor','¿En qué lo ves?',['En la «a»','En la «e»','En la «o»','En la «n»','En la «u»']),ch=keys[k];
   if(!(f.txt||'').includes(ch)){await talk('Aitor',`Pero si todavía no has escrito ninguna «${ch}» con esta máquina…`);endTalk();return}
-  if(ch==='e'){await talk('Aitor','La «e» sale un pelín alta en las dos. Eso, si acaso, dice que se parecen.');endTalk();return}
-  if(ch==='o'){await talk('Aitor','¿Esa «o» llena de tinta? Eso es suciedad: se limpia con un alfiler y en paz. No demuestra nada.');endTalk();return}
-  if(ch!=='a'){await talk('Aitor',`¿La «${ch}»? Yo las veo iguales.`);endTalk();return}
-  await talk('Candela','La «a». En la nota de Anselmo todas las «a» caen por debajo del renglón, torcidas. Esta máquina las escribe derechas.');
-  await talk('Aitor','(Mira una y otra vez.) Una tecla torcida no se endereza sola… La misma marca, la misma letra. Pero no es esta máquina.');
+  if(ch==='e'){await talk('Aitor','La «e» lleva la misma motita abajo en las dos. Eso, si acaso, dice que son de la misma marca.');endTalk();return}
+  if(ch==='o'){await talk('Aitor','¿La motita de dentro de la «o»? Tinta seca: se limpia con un alfiler y en paz. No demuestra nada.');endTalk();return}
+  if(ch!=='a'){await talk('Aitor',`¿La «${ch}»? Las motas de alrededor salen donde caen, en una letra sí y en otra no. Eso no es de la máquina.`);endTalk();return}
+  await talk('Candela','La «a». En la nota de Anselmo, todas las «a» llevan la misma motita pegada arriba, a la derecha. Todas. Eso no es una mota suelta: es el tipo, que está mellado. Y las «a» de esta máquina salen limpias.');
+  await talk('Aitor','(Mira una y otra vez, con la nariz pegada al papel.) Un tipo mellado no se arregla solo… La misma marca, la misma letra. Pero no es esta máquina.');
   await talk('Candela','Entonces en Altamar hay otra Underwood. Y quien escribió la nota de Anselmo la tiene.');
   await talk('Aitor','(Resopla.) Una oficina, un despacho, un notario… Media Altamar con dinero tiene una de estas.');endTalk();
   f.maq=1;save();
-  await pista('maquina18','La otra Underwood','La nota de Anselmo está escrita con una Underwood como la de la imprenta, pero no con esa: en la nota, la «a» cae por debajo del renglón, torcida; la máquina de la imprenta la escribe derecha. Hay otra Underwood en Altamar.');
+  await pista('maquina18','La otra Underwood','La nota de Anselmo está escrita con una Underwood como la de la imprenta, pero no con esa: en la nota, todas las «a» llevan la misma motita pegada arriba a la derecha (el tipo está mellado); las de la imprenta salen limpias. Hay otra Underwood en Altamar.');
   narBtn('Volver a la imprenta',()=>goScene(4))}
 
 DAYS[18]=[
@@ -169,7 +170,7 @@ DAYS[18]=[
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
  enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Aitor se ha quedado frito en la silla, con las botas puestas.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===18).length}.<br>C. es Clara: imprime de noche contra su padre. Pero de una a cuatro estuvo sola. Y Mateo desapareció de una a dos y media y no dice adónde.`);
-   await sleep(5000);narAdd('Y la nota de Anselmo no salió de esa imprenta. Salió de otra Underwood, con la «a» torcida.<br><br>¿Dónde hay una máquina así en Altamar?');
+   await sleep(5000);narAdd('Y la nota de Anselmo no salió de esa imprenta. Salió de otra Underwood, con la «a» mellada.<br><br>¿Dónde hay una máquina así en Altamar?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 18 resuelto. Mateo, sin coartada.')})}},
 ];
 FACES['Paco']=FACES['Paco']||FACE_PACO;

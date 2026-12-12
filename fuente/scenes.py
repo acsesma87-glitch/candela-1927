@@ -2488,18 +2488,28 @@ SVG['imprenta18'] = imprenta18()
 
 # --- la máquina de escribir de la imprenta, de cerca, con la nota de Anselmo al lado ---
 TIPO18 = {'fs': 13, 'adv': 7.8}
+def mota18(i, ch, y):
+    """Motas de tinta al azar alrededor de las letras (las dos máquinas las tienen; no significan nada)."""
+    h = (i*73 + int(y)*31 + ord(ch)*17) % 100
+    if h >= 34: return None
+    return (((h*7) % 11) - 5 + 3.9, ((h*13) % 9) - 9, .5 + .12*(h % 4))
 def tipo18(txt, x0, y, nota):
-    """Letras de máquina, una a una. Los defectos: la nota (otra máquina) tiene la «a» caída; las dos tienen la «e» un poco alta;
-    la máquina de la imprenta tiene la «o» llena de tinta."""
+    """Letras de máquina con la tinta corrida. La diferencia está en las motitas:
+    · la «a» de la máquina de la nota lleva siempre una motita pegada arriba a la derecha (el tipo está mellado); la de la imprenta, no.
+    · la «e» de las dos lleva una motita abajo a la izquierda (son la misma marca).
+    · la «o» de la imprenta lleva una motita dentro (tinta seca: se limpia).
+    Además, motas al azar alrededor de cualquier letra, en las dos."""
     s = ''
     for i, ch in enumerate(txt):
         if ch == ' ': continue
-        x = x0 + i*TIPO18['adv']; dy = 0; extra = ''; rot = ''
-        if ch in 'eé': dy = -1.4
-        if nota and ch in 'aá': dy = 2.4; rot = f' transform="rotate(9 {x+3.9:.1f} {y-4})"'
-        s += f'<text x="{x:.1f}" y="{y+dy:.1f}"{rot} font-size="{TIPO18["fs"]}" font-family="Courier New,Courier,monospace" font-weight="bold" fill="#1c1c24">{ch}</text>'
-        if not nota and ch == 'o': s += f'<ellipse cx="{x+3.9:.1f}" cy="{y-3.4:.1f}" rx="2.3" ry="2.6" fill="#1c1c24"/>'
-    return s
+        x = x0 + i*TIPO18['adv']
+        s += f'<text x="{x:.1f}" y="{y:.1f}" font-size="{TIPO18["fs"]}" font-family="Courier New,Courier,monospace" font-weight="bold" fill="#1c1c24">{ch}</text>'
+        if nota and ch in 'aá': s += f'<circle cx="{x+7.4:.1f}" cy="{y-8.2:.1f}" r=".85" fill="#1c1c24"/>'
+        if ch in 'eé': s += f'<circle cx="{x+1.2:.1f}" cy="{y+1.4:.1f}" r=".8" fill="#1c1c24"/>'
+        if not nota and ch == 'o': s += f'<circle cx="{x+3.9:.1f}" cy="{y-5.6:.1f}" r="1" fill="#1c1c24"/>'
+        m = mota18(i, ch, y)
+        if m: s += f'<circle cx="{x+m[0]:.1f}" cy="{y+m[1]:.1f}" r="{m[2]:.2f}" fill="#1c1c24"/>'
+    return f'<g filter="url(#tinta18)">{s}</g>'
 TECLAS18 = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM']
 def tecla18_xy(r, i): return (322 + r*20 + i*40, 318 + r*42)
 def maquina18():
@@ -2510,7 +2520,7 @@ def maquina18():
     b += '<text x="150" y="374" text-anchor="middle" font-size="7" fill="#8a7a5a" font-family="Georgia" font-style="italic">(la nota del faro)</text></g>'
     # el papel en el rodillo
     b += '<rect x="330" y="18" width="320" height="200" fill="#f2ead8"/><rect x="330" y="18" width="320" height="200" fill="#000" opacity=".04"/>'
-    b += '<g class="tecleo"></g>'
+    b += '<g class="tecleo" filter="url(#tinta18)"></g>'
     # la máquina
     b += '<rect x="296" y="200" width="388" height="30" rx="15" fill="#141414"/><rect x="286" y="208" width="14" height="14" rx="4" fill="#2a2a2a"/><rect x="680" y="208" width="14" height="14" rx="4" fill="#2a2a2a"/>'
     b += '<path d="M290 232 L690 232 L740 490 L240 490Z" fill="#1a1a1a"/><path d="M300 240 L680 240 L686 272 L294 272Z" fill="#0e0e0e"/>'
@@ -2521,7 +2531,7 @@ def maquina18():
             b += f'<g class="tk18" data-k="{ch}"><circle cx="{x}" cy="{y+2}" r="16" fill="#000"/><circle cx="{x}" cy="{y}" r="15" fill="#e8e0cc" stroke="#8a8a80" stroke-width="2"/><text x="{x}" y="{y+5}" text-anchor="middle" font-family="Georgia" font-size="14" fill="#1a1a1a">{ch}</text></g>'
     b += '<rect x="400" y="436" width="220" height="24" rx="12" fill="#e8e0cc" stroke="#8a8a80" stroke-width="2"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .3, [(420,250,420,320,1)], [(480,-20,380,'warm',.3,0)], tono=.05))
+    return wrap(conluz(b, .3, [(420,250,420,320,1)], [(480,-20,380,'warm',.3,0)], tono=.05), '<filter id="tinta18" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter>')
 SVG['maquina18'] = maquina18()
 
 # ======================= DÍA 14: EL TALONARIO DE ZUBELDIA =======================
