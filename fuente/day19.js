@@ -29,6 +29,13 @@ async function abre19(){const f=d19();f.abierto=1;save();cabo19Pinta();AU.sfx('c
   await bubble('Ningún tramo pisa a otro: el cabo se afloja de golpe y la trinca se suelta sola. La tapa del banco de popa se levanta.',4600);
   goScene(5)}
 
+// Aitor va hasta el borde del pantalán, se arrodilla junto a la Gaviota y rasca el casco con la navaja
+async function rasca19(){allSel('.ait19',g=>{g.style.transition='transform 1.8s ease-in-out';g.style.transform='translate(238px,0px)'});
+  for(let k=0;k<4;k++){AU.sfx('paso',.3);await sleep(450)}
+  allSel('.ait19',g=>g.style.display='none');allSel('.aitK19',g=>g.style.display='inline');await sleep(500);
+  AU.sfx('arrastre');allSel('.brazo19',g=>g.animate([{transform:'rotate(0deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0deg)'}],{duration:320,iterations:5}));await sleep(1100);
+  allSel('.rasp19',g=>g.style.display='inline');await sleep(500)}
+function levanta19(){allSel('.aitK19',g=>g.style.display='none');allSel('.ait19',g=>{g.style.transition='none';g.style.transform='translate(238px,0px)';g.style.display='inline'})}
 DAYS[19]=[
 // ===== Periódico =====
 {svg:SVG.periodico19,dark:0,tools:['mano','linterna','lupa'],cartel:'LUNES<br>19 DE DICIEMBRE DE 1927',
@@ -75,19 +82,19 @@ DAYS[19]=[
    narBtn('Dejar el registro',()=>goScene(1))}},
 
 // ===== El muelle chico, de noche =====
-{svg:SVG.muelle19,pre:()=>{if(d19().rasp)allSel('.rasp19',g=>g.style.display='inline')},dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL MUELLE CHICO, DE NOCHE',laikaHome:40,ekiHome:250,
+{svg:SVG.muelle19,pre:()=>{if(d19().rasp){allSel('.rasp19',g=>g.style.display='inline');levanta19()}},dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL MUELLE CHICO, DE NOCHE',laikaHome:30,ekiHome:100,
  laika:()=>({x:300,act:async()=>{await bubble('Laika olfatea el cabo de la Gaviota y estornuda: alquitrán nuevo.',3600)}}),
  spots:[
-  {id:'farolG19',tool:'lupa',x:475,y:136,w:40,h:30,act:async()=>{await bubble('En lo alto del mástil, el gancho del farol. Vacío, como el día de los estibadores.',3800)}},
-  {id:'casco19',tool:'mano',x:400,y:300,r:70,once:false,act:async()=>{const f=d19();
+  {id:'farolG19',tool:'lupa',x:520,y:214,w:40,h:30,act:async()=>{await bubble('En lo alto del mástil, el gancho del farol. Vacío, como el día de los estibadores.',3800)}},
+  {id:'casco19',tool:'mano',x:380,y:378,r:45,once:false,act:async()=>{const f=d19();
     if(f.rasp){await bubble('Debajo del blanco, verde. La Gaviota era blanca y verde.',3000);return}
-    await talk('Aitor','(Se agacha en el borde del pantalán y saca la navaja.) Espera. Déjame comprobar una cosa.');
-    f.rasp=1;save();AU.sfx('arrastre');allSel('.rasp19',g=>g.style.display='inline');await sleep(600);
-    await talk('Aitor','(Rasca el casco a la altura del agua. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura de un día encima de otra de años.');
+    await talk('Aitor','Espera. Déjame comprobar una cosa.');endTalk();
+    await rasca19();f.rasp=1;save();
+    await talk('Aitor','(De rodillas en el borde del pantalán, rasca el casco con la navaja. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura de un día encima de otra de años.');
     await talk('Candela','Blanca y verde. Como la vio Anselmo la noche del 30. Como la raya de las rocas. La pintaron de blanco al día siguiente.');
-    await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();
+    await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();levanta19();
     await pista('casco19','La Gaviota era verde','Bajo la pintura blanca, la Gaviota es verde: era blanca y verde, como la barca que vio Anselmo la noche del 30 y como la raya de las rocas. La pintaron de blanco el 1 de diciembre, el día después.')}},
-  {id:'subir19',tool:'mano',x:520,y:240,r:60,once:false,act:async()=>{if(!hasP('casco19')){await bubble('(Antes de subir, quiero ver bien esa barca por fuera.)',3200);return}
+  {id:'subir19',tool:'mano',x:590,y:360,r:55,once:false,act:async()=>{if(!hasP('casco19')){await bubble('(Antes de subir, quiero ver bien esa barca por fuera.)',3200);return}
     if(d19().abierto){goScene(5);return}
     if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Salta a la barca y te da la mano.) Mira: la tapa del banco de popa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
  ],

@@ -2636,27 +2636,42 @@ def registro19():
     return wrap(b)
 SVG['registro19'] = registro19()
 
+AITOR_QT_SINMANO = AITOR_QT.replace('<circle cx="210" cy="322" r="9" fill="url(#skin)"/>', '')
+def aitor_agachado(x, y, s=1, brazo=''):
+    """Aitor de rodillas (una rodilla en el suelo), inclinado hacia delante; 'brazo' va encima (coordenadas de la figura, pies en 205,462)."""
+    g = f'<g transform="translate({x-205*s} {y-462*s}) scale({s})">'
+    g += '<clipPath id="agA19"><rect x="0" y="0" width="400" height="462"/></clipPath>'
+    g += '<path d="M190 452 L128 458" stroke="#16181c" stroke-width="22" stroke-linecap="round"/><path d="M122 446 v14" stroke="#0c0d10" stroke-width="12" stroke-linecap="round"/>'  # la pierna de atrás, con la rodilla en el suelo
+    g += '<path d="M205 428 L262 424 L266 452" stroke="#1c1f24" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 456 h32" stroke="#0c0d10" stroke-width="12" stroke-linecap="round"/>'  # la de delante
+    g += f'<g clip-path="url(#agA19)"><g transform="rotate(20 200 410) translate(0 70)">{AITOR_QT_SINMANO}</g></g>'
+    return g + brazo + '</g>'
+# el brazo que rasca (coordenadas de la figura): del hombro a la mano, con la navaja
+BRAZO19 = ('<g class="brazo19" style="transform-origin:247px 315px"><path d="M247 315 L288 390" stroke="#2f333a" stroke-width="20" stroke-linecap="round"/>'
+           '<circle cx="291" cy="396" r="9" fill="#c8a089"/><path d="M296 399 l14 7" stroke="#d8dce0" stroke-width="3.4" stroke-linecap="round"/></g>')
 def muelle19():
     b = '<rect width="800" height="500" fill="#0b1019"/><circle cx="660" cy="70" r="22" fill="#d8dccc" opacity=".8"/>'
     b += '<path d="M0 230 L120 200 L260 214 L380 190 L520 206 L660 196 L800 210 V260 H0Z" fill="#141a22"/>'  # el otro lado del puerto
     b += '<rect y="250" width="800" height="250" fill="#18242c"/>' + ''.join(f'<path d="M{-40+(k%2)*40} {270+k*22}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(10))
-    # la Gaviota, amarrada, recién pintada de blanco
-    g = '<g transform="translate(470 330)">'
+    # la Gaviota, recién pintada de blanco, abarloada al pantalán (la proa toca el final de las tablas)
+    g = '<g transform="translate(515 410)">'
     g += '<path d="M-170 -60 L170 -60 Q190 -58 196 -46 L170 10 L-150 10 L-184 -46 Q-180 -60 -170 -60Z" fill="#f4f0e4"/>'
-    g += '<path d="M-184 -46 L196 -46" stroke="#cfc8b8" stroke-width="3"/><text x="20" y="-24" text-anchor="middle" font-family="Georgia" font-size="14" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
+    g += '<path d="M-184 -46 L196 -46" stroke="#cfc8b8" stroke-width="3"/><text x="40" y="-28" text-anchor="middle" font-family="Georgia" font-size="14" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
     g += '<path d="M0 -60 V-210" stroke="#2a2622" stroke-width="5"/><path d="M0 -196 h10 v6" stroke="#2a2622" stroke-width="2" fill="none"/>'
-    g += '<g class="rasp19" style="display:none"><path d="M-120 -16 l40 -3 l4 12 l-42 3z" fill="#3a7a4a"/><path d="M-118 -14 l36 -2 M-117 -9 l38 -3 M-116 -4 l37 -2" stroke="#2a5a3a" stroke-width="1"/><path d="M-124 -18 l50 -4 l5 18 l-52 4z" fill="none" stroke="#e8e2d0" stroke-width="2" stroke-dasharray="3 2"/></g>'
+    g += '<g class="rasp19" style="display:none"><path d="M-156 -38 l34 -2 l3 12 l-36 2z" fill="#3a7a4a"/><path d="M-154 -35 l30 -2 M-153 -31 l31 -2 M-152 -27 l31 -1" stroke="#2a5a3a" stroke-width="1"/><path d="M-159 -40 l42 -3 l4 17 l-44 3z" fill="none" stroke="#f4f0e4" stroke-width="2" stroke-dasharray="2 3"/></g>'
     g += '</g>'
     b += g
-    b += '<rect y="335" width="800" height="165" fill="#18242c" opacity=".88"/>' + ''.join(f'<path d="M{(k%3)*30} {350+k*18}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(8))
-    b += '<path d="M290 270 q-20 40 -60 60" stroke="#3a2a1a" stroke-width="3" fill="none"/><path d="M286 272 q-20 40 -60 60" stroke="#a01a14" stroke-width="1" stroke-dasharray="3 6" fill="none"/>'  # el cabo nuevo, con su hilo rojo
+    b += '<rect y="404" width="800" height="96" fill="#18242c" opacity=".9"/>' + ''.join(f'<path d="M{(k%3)*30} {414+k*16}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(5))
+    b += '<path d="M338 366 q-50 30 -100 28" stroke="#3a2a1a" stroke-width="3" fill="none"/><path d="M338 364 q-50 30 -100 28" stroke="#a01a14" stroke-width="1" stroke-dasharray="3 6" fill="none"/>'  # el cabo nuevo, con su hilo rojo
     # el pantalán
-    b += '<path d="M0 400 L330 400 L330 418 L0 418Z" fill="#4a3a28"/>' + ''.join(f'<path d="M{x} 400v18" stroke="#2a1e14" stroke-width="2"/>' for x in range(0, 330, 22))
-    b += '<path d="M0 418 L330 418 L320 500 L0 500Z" fill="#2a2018"/>' + ''.join(f'<rect x="{x}" y="418" width="10" height="82" fill="#1e1610"/>' for x in (40, 160, 290))
+    b += '<path d="M0 400 L372 400 L372 418 L0 418Z" fill="#4a3a28"/>' + ''.join(f'<path d="M{x} 400v18" stroke="#2a1e14" stroke-width="2"/>' for x in range(0, 372, 22))
+    b += '<path d="M0 418 L372 418 L362 500 L0 500Z" fill="#2a2018"/>' + ''.join(f'<rect x="{x}" y="418" width="10" height="82" fill="#1e1610"/>' for x in (40, 160, 290, 350))
     b += '<rect x="226" y="386" width="14" height="16" rx="4" fill="#2a2622"/>'
-    b += fig(CAND_PS, 150, 404, 1.3/1.6*.9, who='Candela') + aitor_quieto(80, 406, .64*.9)
+    b += fig(CAND_PS, 150, 404, 1.3/1.6*.9, who='Candela')
+    b += '<g class="ait19">' + aitor_quieto(80, 406, .64*.9) + '</g>'
+    b += '<g class="aitK19" style="display:none">' + aitor_agachado(AIT19X, 406, .64*.9, BRAZO19) + '</g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .35, [(470,280,340,180,.9),(150,330,200,180,.8)], [(660,70,200,'warm',.12,0)], tono=.1))
+    return wrap(conluz(b, .35, [(515,360,340,180,.9),(150,330,200,180,.8)], [(660,70,200,'warm',.12,0)], tono=.1))
+AIT19X = 318
 SVG['muelle19'] = muelle19()
 
 # --- la trinca del banco de popa: un cabo liado entre cabillas que se pueden sacar y volver a clavar (puzle) ---
