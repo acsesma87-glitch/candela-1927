@@ -105,16 +105,16 @@ DAYS[20]=[
     await talk('Josefa Goñi','(Envuelta en una manta, con la cara negra de humo.) Yo no dormía. Olí el petróleo y bajé… y la puerta no abría. Alguien la había atrancado por fuera. Ya ardía todo.');
     await talk('Candela','¿Quién querría hacerles esto, Josefa?');
     await talk('Josefa Goñi','(Mira al crío. Baja la voz.) La noche que murió Don Julián, Joxe tenía fiebre y yo estaba en vela, con ella en brazos, junto a esa ventana. Da al muelle chico y a las rocas.');
-    await talk('Josefa Goñi','Hacia la una vi llegar una barca a las rocas, con un farol verde. Bajó un hombre con chaquetón y gorra de marino… cargando un bulto grande. Pesaba. Lo arrastraba.');
+    await talk('Josefa Goñi','Pasadas las dos menos cuarto, casi a las dos, vi llegar a las rocas una barca a remo, con un farol verde. Bajó un hombre con chaquetón y gorra de marino… cargando un bulto grande. Pesaba. Lo arrastraba.');
     await talk('Josefa Goñi','Yo encendí el quinqué para ver mejor. Y el hombre se paró… y miró hacia mi ventana. Apagué enseguida.');
     await talk('Candela','¿Le vio la cara?');
     await talk('Josefa Goñi','La cara no. Pero era la barca del farol verde, y el chaquetón… (Traga saliva.) Era Olaso. Tenía que ser Olaso.');
     await talk('Aitor','¿Y por qué no lo dijo cuando apareció Don Julián en las rocas?');
     await talk('Josefa Goñi','¿A quién? (Mira a su marido.) Olaso manda en el puerto. Patxi trabaja en el muelle porque él lo deja. Y Don Julián… (Aprieta los labios.) A Don Julián, en esta casa, no lo lloró nadie. Mi hijo tenía dieciséis años.');endTalk();
     f.josefa=1;save();
-    persona('Josefa Goñi','La madre de los Goñi. La noche del 30, hacia la una, vio desde su ventana llegar a las rocas una barca con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto. Encendió el quinqué y el hombre miró hacia su ventana. Cree que era Olaso. No dijo nada por miedo.');
+    persona('Josefa Goñi','La madre de los Goñi. La noche del 30, casi a las dos, vio desde su ventana llegar a las rocas una barca a remo con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto. Encendió el quinqué y el hombre miró hacia su ventana. Cree que era Olaso. No dijo nada por miedo.');
     persona('Olaso','Josefa Goñi cree que el hombre de la barca del farol verde que arrastró un bulto a las rocas la noche del 30 era él.');
-    await pista('testigo20','La testigo de la ventana','Josefa Goñi vio la noche del 30, hacia la una, llegar a las rocas una barca con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto pesado. Encendió el quinqué y el hombre miró a su ventana. Cree que era Olaso. Veinte días después, alguien les atranca la puerta y prende fuego a la casa.');
+    await pista('testigo20','La testigo de la ventana','Josefa Goñi vio la noche del 30, casi a las dos, llegar a las rocas una barca a remo con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto pesado. Encendió el quinqué y el hombre miró a su ventana. Cree que era Olaso. Veinte días después, alguien les atranca la puerta y prende fuego a la casa.');
     if(!f.doctor){f.doctor=1;save();await sleep(600);allSel('.doc20',g=>g.style.display='inline');AU.sfx('paso');
       await talk('Dr. Salazar','(Llega con el maletín, sin aliento, y se arrodilla junto a Patxi.) Me han avisado los de la cadena. A ver, Patxi, respire despacio… así.');
       await talk('Dr. Salazar','Humo, nada más. Aire limpio, leche caliente y que no hable mucho. (Le da unas palmaditas.) Es usted de hierro, Patxi.');endTalk()}}},
