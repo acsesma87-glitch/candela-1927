@@ -2780,6 +2780,10 @@ def fuego20():
     b += '<circle cx="476" cy="104" r="10" fill="#2a2018" stroke="#6a5a44" stroke-width="3"/><path d="M466 104 V244 M486 104 V404" stroke="#a8946a" stroke-width="2"/>'
     for cx, y in ((458, 244), (496, 404)):
         b += f'<path d="M{cx-18} {y+6} Q{cx} {y-16} {cx+18} {y+6}" stroke="#a8946a" stroke-width="2" fill="none"/><path d="M{cx-20} {y+6} h40 l-4 28 h-32z" fill="#8a6a3a"/>' + ''.join(f'<path d="M{cx-18} {y+12+k*7}h36" stroke="#5a4426" stroke-width="2"/>' for k in range(3))
+    # la puerta, abierta y ardiendo (al quitar el remo)
+    b += ('<g class="puertaA20" style="display:none"><rect x="212" y="338" width="58" height="102" fill="#ff7a20"/>' + llamas20(212, 440, 58, 80, 4) + llamas20(214, 340, 54, 46, 3) +
+          '<path d="M212 338 L196 332 L196 446 L212 440Z" fill="#2a1a10"/><path d="M204 335v108" stroke="#1a100a" stroke-width="2"/>' +
+          humo20([(240, 320, 22), (250, 270, 28)], .6) + '<g class="a-brillo"><circle cx="241" cy="400" r="120" fill="url(#warm)" opacity=".6"/></g></g>')
     # el remo que atranca la puerta (y, quitado, en el suelo)
     b += '<g class="remo20"><path d="M196 396 L292 391" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round"/><path d="M288 384 l28 -2 l2 16 l-28 2z" fill="#8a6a3a"/></g>'
     b += '<g class="remoS20" style="display:none"><path d="M120 458 L214 452" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round"/><path d="M210 444 l28 -2 l2 16 l-28 2z" fill="#8a6a3a"/></g>'

@@ -66,11 +66,7 @@ DAYS[20]=[
    narPaso('Bajamos corriendo hacia el puerto. Las campanas siguen tocando a fuego.');await sleep(3600);goScene(1)}},
 
 // ===== La casa ardiendo =====
-{svg:SVG.fuego20,pre:()=>{if(d20().puerta){allSel('.remo20',g=>g.style.display='none');allSel('.remoS20',g=>g.style.display='inline')}},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CALLE DEL PUERTO',laikaHome:470,ekiHome:640,
- laika:()=>({x:420,act:async()=>{await bubble('Laika ladra a la ventana de arriba sin parar, como si pudiera apagar el fuego a ladridos.',3600)}}),
- ekiSpots:[
-  {who:'La puerta',x:241,y:400,act:async()=>{await bubble('Eki olfatea la puerta y estornuda. Huele a petróleo. Luego tira de mí hacia el muelle chico… y se para en el borde, donde ya solo hay agua.',5200);ekiLog('La puerta de los Goñi','petróleo; el rastro acaba en el agua del muelle chico')}},
- ],
+{svg:SVG.fuego20,pre:()=>{if(d20().puerta){allSel('.remo20',g=>g.style.display='none');allSel('.remoS20,.puertaA20',g=>g.style.display='inline')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA CALLE DEL PUERTO',
  spots:[
   {id:'ventana20f',tool:'lupa',x:342,y:216,w:90,h:100,act:async()=>{await bubble('En la ventana de arriba: Josefa, la de Goñi, con la niña agarrada a la falda, y la amona. Gritan, pero el fuego no deja oír.',4600)}},
   {id:'vecinos20',tool:'mano',x:670,y:400,r:50,act:async()=>{await talk('Un vecino','(Pasando un cubo.) ¡No llega el agua! ¡La escalera está ardiendo por dentro!');endTalk()}},
@@ -79,6 +75,7 @@ DAYS[20]=[
     f.puerta=1;save();
     await talk('Aitor','(Corre a la puerta. Hay un remo metido en las argollas, atrancándola.) ¡La han atrancado por fuera!');
     AU.sfx('arrastre');allSel('.remo20',g=>g.style.display='none');allSel('.remoS20',g=>g.style.display='inline');await sleep(500);
+    AU.sfx('golpe');AU.sfx('fuego');allSel('.puertaA20',g=>g.style.display='inline');await sleep(700);
     await talk('Aitor','(Saca el remo de un tirón y abre. Una bocanada de fuego le echa atrás.) ¡La escalera arde! ¡Por aquí no se puede!');
     await talk('Candela','(Señala arriba.) ¡Aitor! ¡La polea de las redes!');endTalk()}},
   {id:'polea20s',tool:'mano',x:478,y:330,r:60,once:false,act:async()=>{if(!d20().puerta){await bubble('(Primero, la puerta: a lo mejor se puede entrar.)',2800);return}
@@ -94,12 +91,7 @@ DAYS[20]=[
    [['Soltar la cuerda',()=>run(pol20Suelta)],['Volver a empezar',()=>{if(pol20Anim)return;d20().pol=null;save();pol20Pinta();AU.sfx('arrastre')}]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== Al amanecer =====
-{svg:SVG.despues20,pre:()=>{if(d20().doctor)allSel('.doc20',g=>g.style.display='inline')},salida:{btn:['Volver a casa'],need:['testigo20','remo20','boton20']},dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>AL AMANECER',laikaHome:520,ekiHome:740,
- laika:()=>({x:360,act:async()=>{await bubble('Laika se tumba a los pies de la amona, encima de la manta. La amona le rasca las orejas sin dejar de toser.',4200)}}),
- ekiSpots:[
-  {who:'Josefa Goñi',x:470,y:380,act:async()=>{await bubble('Eki le lame la mano a Josefa. Ella se agacha y le da un beso en la cabeza.',3400);ekiLog('Josefa Goñi','se deja acariciar')}},
-  {who:'Dr. Salazar',x:376,y:400,when:()=>!!d20().doctor,act:async()=>{await bubble('Eki da un rodeo para no pasar junto al doctor y se queda pegada a mis piernas.',3800);ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
- ],
+{svg:SVG.despues20,pre:()=>{if(d20().doctor)allSel('.doc20',g=>g.style.display='inline')},salida:{btn:['Volver a casa'],need:['testigo20','remo20','boton20']},dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>AL AMANECER',
  spots:[
   {id:'josefa20',tool:'mano',x:470,y:380,r:44,once:false,act:async()=>{const f=d20();
     if(f.josefa){await talk('Josefa Goñi','Ahora ya lo sabe. Haga lo que tenga que hacer, señorita. Pero que no le pase nada a la niña.');endTalk();return}
