@@ -58,16 +58,12 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.polea20||busy||
 
 DAYS[20]=[
 // ===== De madrugada, en casa =====
-{svg:SVG.casa20,dark:.3,tools:['mano','linterna','lupa'],laikaHome:300,ekiHome:380,cartel:'MARTES<br>20 DE DICIEMBRE DE 1927<br><small>DE MADRUGADA</small>',
- spots:[
-  {id:'ventana20',tool:'mano',x:633,y:145,w:160,h:160,once:false,act:async()=>{const f=d20();
-    if(!f.visto){f.visto=1;save();AU.sfx('campanas');
-      await talk('Aitor','(Se asoma a la ventana, en camiseta.) Eso es en el muelle. En la calle del Puerto…');
-      await talk('Candela','¿Qué casa es?');
-      await talk('Aitor','La de los Goñi. (Ya se está poniendo las botas.) La del chaval de la máquina.');endTalk()}
-    narBtn('Correr al muelle',()=>run(async()=>{narPaso('Bajamos corriendo. Las campanas de Santa María siguen tocando a fuego. Huele a humo y a petróleo.');await sleep(4200);goScene(1)}))}},
- ],
- enter:async()=>{AU.sfx('guau');nar('Laika ladra a la ventana. Son más de las tres. Por los cristales entra una luz naranja que no es la del faro… y a lo lejos tocan las campanas.')}},
+{svg:SVG.casa20,dark:.3,tools:[],laikaHome:300,ekiHome:380,cartel:'MARTES<br>20 DE DICIEMBRE DE 1927<br><small>DE MADRUGADA</small>',
+ enter:async()=>{nar('Laika ladra como loca. A lo lejos, las campanas tocan a fuego.');
+   AU.sfx('guau');AU.sfx('campanas');await sleep(1600);AU.sfx('guau');await sleep(1700);AU.sfx('campanas');await sleep(1700);
+   await talk('Aitor','(Vuelve de la ventana, poniéndose el chaquetón.) Me he asomado: se está quemando una casa en el puerto. ¡Tengo que ir corriendo!');
+   await talk('Candela','(Ya está cogiendo el abrigo.) Voy contigo. Cuatro manos ayudan más que dos.');endTalk();
+   narPaso('Bajamos corriendo hacia el puerto. Las campanas siguen tocando a fuego.');await sleep(3600);goScene(1)}},
 
 // ===== La casa ardiendo =====
 {svg:SVG.fuego20,pre:()=>{if(d20().puerta){allSel('.remo20',g=>g.style.display='none');allSel('.remoS20',g=>g.style.display='inline')}},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CALLE DEL PUERTO',laikaHome:470,ekiHome:640,

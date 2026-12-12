@@ -2722,9 +2722,9 @@ def humo20(pts, op=.6):
 
 def casa20():  # la casa de siempre, de madrugada: por la ventana, el resplandor de un fuego junto al muelle
     c = noche()
-    fuego = ('<g class="a-brillo"><rect x="556" y="68" width="154" height="154" fill="#ff7a2a" opacity=".16"/></g>'
-             '<path d="M556 222 L600 200 L640 210 L680 196 L710 206 V222Z" fill="#0a0c12"/>' + llamas20(624, 206, 30, 14, 3) +
-             '<g class="a-brillo"><circle cx="640" cy="200" r="160" fill="url(#warm)" opacity=".35"/></g>')
+    # solo un resplandor naranja en los cristales, que va y viene (el fuego no se ve)
+    fuego = ('<g class="a-brillo"><rect x="556" y="68" width="154" height="154" fill="#ff8a3a" opacity=".14"/></g>'
+             '<g class="a-brillo" style="animation-duration:1.4s"><rect x="556" y="150" width="154" height="72" fill="#ff7a2a" opacity=".12"/></g>')
     return c.replace('<rect width="800" height="500" fill="url(#vig)"/></svg>', fuego + '<rect width="800" height="500" fill="url(#vig)"/></svg>')
 SVG['casa20'] = casa20()
 
