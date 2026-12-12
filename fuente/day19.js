@@ -1,31 +1,32 @@
 // ---------- Día 19: la Gaviota ----------
 const d19=()=>D(19).flags;
-// --- el suelo de la Gaviota: tablas que solo se deslizan a lo largo; la de la argolla tiene que entrar en el cajón de popa ---
-const TAB19=[[0,2,2,1],[3,1,2,0],[2,2,2,0],[0,0,2,1],[2,0,2,0],[4,1,2,1],[5,3,2,0],[3,3,2,0],[1,4,2,1],[4,3,2,0],[0,3,2,0]];
-const T19={W:6,H:5,X:190,Y:70,C:70};
-let tab19Drag=null;
-function tab19Pos(){const f=d19();if(!f.tab||f.tab.length!==TAB19.length)f.tab=TAB19.map(([x,y])=>[x,y]);return f.tab}
-function tab19Pinta(extra){const p=tab19Pos();TAB19.forEach(([,,l,h],i)=>{let[x,y]=p[i];if(extra&&extra.i===i){if(h)x+=extra.d;else y+=extra.d}
-  allSel(`.tb19[data-i="${i}"]`,g=>g.style.transform=`translate(${T19.X+x*T19.C}px,${T19.Y+y*T19.C}px)`)})}
-function tab19Celdas(i,x,y){const[,,l,h]=TAB19[i];return Array.from({length:l},(_,k)=>h?[x+k,y]:[x,y+k])}
-function tab19Libre(i){// cuánto puede moverse la tabla i hacia atrás (min) y hacia delante (max)
-  const p=tab19Pos(),occ=new Set();p.forEach(([x,y],j)=>{if(j!==i)tab19Celdas(j,x,y).forEach(([a,b])=>occ.add(a+','+b))});
-  const[x,y]=p[i],[,,l,h]=TAB19[i];const libre=(a,b)=>a>=0&&b>=0&&a<T19.W&&b<T19.H&&!occ.has(a+','+b);
-  let mn=0,mx=0;while(tab19Celdas(i,h?x+mn-1:x,h?y:y+mn-1).every(([a,b])=>libre(a,b)))mn--;while(tab19Celdas(i,h?x+mx+1:x,h?y:y+mx+1).every(([a,b])=>libre(a,b)))mx++;
-  if(i===0&&x+mx===T19.W-l)mx+=.6;// la de la argolla puede meterse en el cajón de popa
-  return[mn,mx]}
-document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.tablas19||busy||tool!=='mano'||d19().abierto)return;if(!st.contains(e.target)&&e.target!==st)return;
-  const[px,py]=rel(e),cx=Math.floor((px-T19.X)/T19.C),cy=Math.floor((py-T19.Y)/T19.C),p=tab19Pos();
-  const i=p.findIndex(([x,y],j)=>tab19Celdas(j,x,y).some(([a,b])=>a===cx&&b===cy));if(i<0)return;
-  tab19Drag={i,px,py,lim:tab19Libre(i),d:0};e.stopPropagation()},true);
-document.addEventListener('pointermove',e=>{if(!tab19Drag)return;const[px,py]=rel(e),h=TAB19[tab19Drag.i][3];
-  const d=((h?px-tab19Drag.px:py-tab19Drag.py)/T19.C);tab19Drag.d=Math.max(tab19Drag.lim[0],Math.min(tab19Drag.lim[1],d));tab19Pinta(tab19Drag)});
-['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(!tab19Drag)return;const g=tab19Drag;tab19Drag=null;
-  const p=tab19Pos(),h=TAB19[g.i][3],[,,l]=TAB19[g.i];
-  const tope=Math.floor(g.lim[1]);if(g.i===0&&g.lim[1]%1&&g.d>tope+.3){p[0][0]=T19.W-l;save();tab19Pinta({i:0,d:.6});run(abre19);return}
-  const n=Math.round(g.d);if(n){if(h)p[g.i][0]+=n;else p[g.i][1]+=n;d19().mov=(d19().mov||0)+1;save();AU.sfx('arrastre')}tab19Pinta()}));
-async function abre19(){const f=d19();f.abierto=1;save();AU.sfx('clic');
-  await bubble('La tabla de la argolla entra hasta el fondo del cajón de popa… y algo hace «clac». Debajo del banco de popa se abre una trampilla.',4600);
+// --- la trinca del banco de popa: un cabo liado entre cabillas. Se sacan y se vuelven a clavar donde se quiera;
+// la trinca se suelta cuando ningún tramo de cabo pasa por encima de otro (sin cortarlo, para que nadie note que hemos estado aquí) ---
+const CABO19E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[0,2],[2,4],[4,6],[6,8],[8,0],[0,4],[4,8]];
+const CABO19P=[[590,200],[310,360],[510,120],[510,360],[390,400],[230,280],[310,120],[230,200],[590,280],[390,80]];
+let cabo19Drag=null;
+function cabo19Pos(){const f=d19();if(!f.cabo||f.cabo.length!==CABO19P.length)f.cabo=CABO19P.map(p=>p.slice());return f.cabo}
+function cabo19Cruza(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0}
+function cabo19Cruces(){const P=cabo19Pos(),m=new Set();let n=0;
+  CABO19E.forEach(([a,b],i)=>CABO19E.forEach(([c,d],j)=>{if(j<=i||new Set([a,b,c,d]).size<4)return;if(cabo19Cruza(P[a],P[b],P[c],P[d])){n++;m.add(i);m.add(j)}}));return{n,m}}
+function cabo19Pinta(){const P=cabo19Pos(),{m}=cabo19Cruces(),flojo=!!d19().abierto;let h='';
+  CABO19E.forEach(([a,b],i)=>{const[x1,y1]=P[a],[x2,y2]=P[b],tenso=m.has(i)&&!flojo,mx=(x1+x2)/2,my=(y1+y2)/2+(tenso?0:10);
+    const d=`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;h+=`<path d="${d}" stroke="#2a1e10" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${tenso?'#b89a62':'#cdb682'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="7 3"/>`});
+  P.forEach(([x,y])=>{h+=`<circle cx="${x}" cy="${y+3}" r="15" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="14" fill="#a8885a" stroke="#3a2614" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="#7a5a34"/>`});
+  allSel('.cabo19',g=>g.innerHTML=h)}
+document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.cabo19||busy||tool!=='mano'||d19().abierto)return;if(!st.contains(e.target)&&e.target!==st)return;
+  const[x,y]=rel(e),P=cabo19Pos();let k=-1,dm=30;P.forEach(([px,py],i)=>{const d=Math.hypot(px-x,py-y);if(d<dm){dm=d;k=i}});if(k<0)return;
+  cabo19Drag={k,dx:P[k][0]-x,dy:P[k][1]-y};AU.sfx('tic');e.stopPropagation()},true);
+document.addEventListener('pointermove',e=>{if(!cabo19Drag)return;const[x,y]=rel(e),P=cabo19Pos();
+  P[cabo19Drag.k]=[Math.max(178,Math.min(622,x+cabo19Drag.dx)),Math.max(72,Math.min(428,y+cabo19Drag.dy))];cabo19Pinta()});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(!cabo19Drag)return;const cabo19Drag0=cabo19Drag.k;cabo19Drag=null;
+  // la cabilla se clava en el agujero libre más cercano
+  const P=cabo19Pos(),k=cabo19Drag0,[x,y]=P[k];let best=null;
+  for(let hx=190;hx<=610;hx+=40)for(let hy=80;hy<=420;hy+=40){if(P.some((q,i)=>i!==k&&q[0]===hx&&q[1]===hy))continue;const d=Math.hypot(hx-x,hy-y);if(!best||d<best[0])best=[d,hx,hy]}
+  P[k]=[best[1],best[2]];save();cabo19Pinta();AU.sfx('clic');
+  if(!cabo19Cruces().n)run(abre19)}));
+async function abre19(){const f=d19();f.abierto=1;save();cabo19Pinta();AU.sfx('cerradura');
+  await bubble('Ningún tramo pisa a otro: el cabo se afloja de golpe y la trinca se suelta sola. La tapa del banco de popa se levanta.',4600);
   goScene(5)}
 
 DAYS[19]=[
@@ -85,16 +86,16 @@ DAYS[19]=[
     await pista('roce19','La rozadura de la proa','La proa de la Gaviota tiene una rozadura de roca, y alguien ha empezado a taparla con pintura verde fresca. Pintar el fondo «con prisa» era para esto.')}},
   {id:'subir19',tool:'mano',x:415,y:300,r:60,once:false,act:async()=>{if(!(hasP('casco19')&&hasP('roce19'))){await bubble('(Antes de subir, quiero ver bien el casco por fuera.)',3200);return}
     if(d19().abierto){goScene(5);return}
-    if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Le da la mano para subir.) Rápido, que no nos vea el conserje.');endTalk()}goScene(4)}},
+    if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Le da la mano para subir. Señala el banco de popa.) Mira: esa tapa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
  ],
  enter:async()=>{nar('La Gaviota, en seco sobre la cuna. Al lado, un bote de pintura y una brocha. En el mástil, el gancho vacío donde iba el farol.')}},
 
-// ===== El suelo de la Gaviota (puzle) =====
-{svg:SVG.tablas19,pre:()=>tab19Pinta(),dark:0,tools:['mano'],
- enter:async()=>{tab19Pinta();
-   nar('El suelo de la Gaviota, visto desde arriba: tablas sueltas que solo se deslizan a lo largo. Una lleva una argolla de latón. Al fondo, bajo el banco de popa, un cajón con un hueco justo de su ancho.<br><br><i>Arrastra las tablas con el dedo.</i>');
+// ===== La trinca del banco de popa (puzle) =====
+{svg:SVG.cabo19,pre:()=>cabo19Pinta(),dark:0,tools:['mano'],
+ enter:async()=>{cabo19Pinta();
+   nar('La tapa del banco de popa está trincada con un cabo, liado a propósito entre las cabillas del cabillero. Las cabillas se pueden sacar y clavar en otro agujero.<br><br><i>Arrastra las cabillas. Hay que soltar la trinca sin cortar el cabo.</i>');
    const a=$('#acts');a.innerHTML='';
-   [['Volver a colocarlas',()=>{d19().tab=null;save();tab19Pinta();AU.sfx('arrastre')}],['Bajar de la barca',()=>goScene(3)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
+   [['Dejar las cabillas como estaban',()=>{d19().cabo=null;save();cabo19Pinta();AU.sfx('arrastre')}],['Bajar de la barca',()=>goScene(3)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El escondite =====
 {svg:SVG.escondite19,salida:{btn:['Dejarlo todo como estaba'],need:['hoja19','farol19','chaqueton19']},dark:0,tools:['mano','lupa'],
@@ -112,7 +113,7 @@ DAYS[19]=[
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Dejarlo todo como estaba';
    b.onclick=()=>run(async()=>{if(!(hasP('hoja19')&&hasP('farol19')&&hasP('chaqueton19'))){await bubble('(Antes, quiero ver bien todo lo que hay aquí.)',3000);return}
      await talk('Candela','¿Nos lo llevamos a Ibarra?');
-     await talk('Aitor','Si nos lo llevamos, quien lo guardó aquí sabrá que lo sabemos. Lo dejamos todo como estaba. (Coloca las tablas una a una.)');endTalk();
+     await talk('Aitor','Si nos lo llevamos, quien lo guardó aquí sabrá que lo sabemos. Lo dejamos todo como estaba. (Vuelve a liar el cabo entre las cabillas, vuelta por vuelta, como lo encontramos.)');endTalk();
      narPaso('Bajamos de la barca sin hacer ruido. El conserje sigue con su periódico.');await sleep(4200);goScene(6)});a.appendChild(b)}},
 
 // ===== Esa noche =====

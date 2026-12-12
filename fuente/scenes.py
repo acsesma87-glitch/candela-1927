@@ -2658,28 +2658,16 @@ def varadero19():
     return wrap(b)
 SVG['varadero19'] = varadero19()
 
-# --- el suelo de la Gaviota, visto desde arriba: tablas que se deslizan (puzle) ---
-TAB19 = [(0,2,2,True),(3,1,2,False),(2,2,2,False),(0,0,2,True),(2,0,2,False),(4,1,2,True),(5,3,2,False),(3,3,2,False),(1,4,2,True),(4,3,2,False),(0,3,2,False)]
-TAB19_O, TAB19_C = (190, 70), 70
-def tablas19():
-    x0, y0 = TAB19_O; C = TAB19_C
+# --- la trinca del banco de popa: un cabo liado entre cabillas que se pueden sacar y volver a clavar (puzle) ---
+def cabo19():
     b = '<rect width="800" height="500" fill="#3a4a52"/>' + ''.join(f'<path d="M0 {y}q40 -6 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#4a5a62" stroke-width="2" fill="none"/>' for y in range(20, 500, 34))
-    b += f'<path d="M{x0-110} {y0+175} Q{x0-60} {y0-30} {x0} {y0-20} H{x0+6*C+40} V{y0+5*C+20} H{x0} Q{x0-60} {y0+5*C+30} {x0-110} {y0+175}Z" fill="#f0ece0" stroke="#c8c0b0" stroke-width="6"/>'
-    b += f'<rect x="{x0-8}" y="{y0-8}" width="{6*C+16}" height="{5*C+16}" fill="#2a1e14"/>'
-    b += ''.join(f'<rect x="{x0+i*C}" y="{y0+j*C}" width="{C}" height="{C}" fill="#1e150e" stroke="#2a1e14" stroke-width="2"/>' for i in range(6) for j in range(5))
-    # la popa: el cajón donde tiene que entrar la tabla de la argolla
-    b += f'<rect x="{x0+6*C}" y="{y0+2*C+4}" width="40" height="{C-8}" fill="#0e0a06"/><path d="M{x0+6*C} {y0+2*C+4}v{C-8}" stroke="#c9a24a" stroke-width="2" stroke-dasharray="4 4"/>'
-    for i, (x, y, l, h) in enumerate(TAB19):
-        w, hh = (l*C, C) if h else (C, l*C)
-        col = '#a8743e' if i == 0 else ('#8a6238' if i % 2 else '#7a5630')
-        g = f'<rect x="4" y="4" width="{w-8}" height="{hh-8}" rx="5" fill="{col}" stroke="#3a2614" stroke-width="2"/>'
-        g += ''.join(f'<path d="M{10} {12+k*12}h{w-20}" stroke="#5a3e24" stroke-width="1" opacity=".5"/>' for k in range((hh-16)//12)) if h else ''.join(f'<path d="M{12+k*12} 10v{hh-20}" stroke="#5a3e24" stroke-width="1" opacity=".5"/>' for k in range((w-16)//12))
-        g += f'<circle cx="10" cy="10" r="2.4" fill="#3a3a3a"/><circle cx="{w-10}" cy="{hh-10}" r="2.4" fill="#3a3a3a"/>'
-        if i == 0: g += f'<circle cx="{w/2}" cy="{hh/2}" r="11" fill="none" stroke="#c9a24a" stroke-width="4"/>'  # la argolla
-        b += f'<g class="tb19" data-i="{i}" style="transform:translate({x0+x*C}px,{y0+y*C}px)">{g}</g>'
+    b += '<rect x="150" y="50" width="500" height="400" rx="12" fill="#6a4a2a" stroke="#3a2614" stroke-width="12"/>' + ''.join(f'<path d="M156 {y}h488" stroke="#5a3e22" stroke-width="3"/>' for y in range(96, 450, 46))
+    b += ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="#3a2614"/>' for x in range(190, 620, 40) for y in range(80, 430, 40))  # los agujeros del cabillero
+    b += '<path d="M640 230 h40 v40 h-40" fill="none" stroke="#c9a24a" stroke-width="4"/><circle cx="672" cy="250" r="9" fill="none" stroke="#c9a24a" stroke-width="3"/>'  # el cierre de la tapa
+    b += '<g class="cabo19"></g>'
     b += '<rect width="800" height="500" fill="url(#vig)" opacity=".6"/>'
     return wrap(b)
-SVG['tablas19'] = tablas19()
+SVG['cabo19'] = cabo19()
 
 def escondite19():
     b = '<rect width="800" height="500" fill="#1e150e"/><rect x="80" y="60" width="640" height="380" fill="#120c08" stroke="#5a3e24" stroke-width="14"/>'
