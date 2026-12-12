@@ -2573,15 +2573,15 @@ SVG['talonario14'] = talonario14()
 # ======================= DÍA 19: LA GAVIOTA =======================
 G_BARCA = f'<g><path d="M70 60h110l-16 26h-80z" fill="none" stroke="{ink}" stroke-width="4"/><path d="M125 60v-46" stroke="{ink}" stroke-width="4"/><path d="M125 18l34 36h-34z" fill="none" stroke="{ink}" stroke-width="3"/><path d="M40 96q20 -8 40 0t40 0t40 0t40 0" stroke="{ink}" stroke-width="3" fill="none"/></g>'
 SVG['periodico19'] = diario('Lunes, 19 de diciembre de 1927', 'IBARRA DA POR CERRADO EL CASO DEL FARERO',
-  'Varadas las barcas del club', G_BARCA,
-  ['El Club Náutico ha subido a la grada','varias de sus embarcaciones para','repintarlas antes de las regatas','de Navidad. «Orden de Capitanía», dice','el conserje. Nadie sabe a qué viene tanta prisa.'],
+  'El club prepara sus regatas', G_BARCA,
+  ['El Club Náutico de Altamar celebrará','el día de Navidad sus tradicionales','regatas en la bahía. Este año, dicen,','con más barcas que nunca y con el','capitán del puerto como juez de salida.'],
   'Sigue la huelga en el muelle', G_ASAMBLEA,
   ['Los estibadores no vuelven al trabajo.','La conservera Arrieta, sin dueño desde','hace casi tres semanas, tiene la','producción parada y las cajas a medio','cargar en el muelle chico.'],
   [('CLUB NÁUTICO DE ALTAMAR', ['Regatas de Navidad, día 25.','Inscripciones en la caseta.']),
    ('PINTURAS ZURUTUZA', ['Pintura para barcas.','Blanca, verde y roja.'])],
   'ECOS DEL PUERTO',
-  ['El capitán del puerto, Don Ernesto Olaso,','ha sido visto muy temprano en el club,','dando órdenes. Dicen que tiene prisa por','dejar las barcas como nuevas. Dicen','tantas cosas…'],
-  'Viento del sur. Bajamar a las 10:40.')
+  ['Al capitán del puerto, Don Ernesto Olaso,','se le ve estos días de muy mal humor.','Dicen que no duerme. Dicen que debe','dinero. Dicen tantas cosas…'],
+  'Viento del sur. Bajamar a las 22:40.')
 
 FERMIN_S = PJ.NF(PJ.sentado('#4a4a3a', True))
 def club19():
@@ -2589,7 +2589,7 @@ def club19():
     b += '<rect y="420" width="800" height="80" fill="#2a1e14"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#20160e" stroke-width="2"/>' for y in (436, 456, 478))
     # la ventana: el puerto y, en la grada, la Gaviota
     b += '<rect x="300" y="80" width="230" height="150" fill="url(#skyD)"/><rect x="300" y="170" width="230" height="60" fill="#5a6a72"/>'
-    b += '<path d="M300 200 L420 186 L530 196 V230 H300Z" fill="#6a5a48"/><g transform="translate(415 182) scale(.45)"><path d="M-60 0h120l-14 24h-92z" fill="#f0ece0"/><path d="M-50 16h100l-6 8h-88z" fill="#3a7a4a"/><path d="M0 0v-56" stroke="#2a2622" stroke-width="3"/></g>'
+    b += '<g transform="translate(415 196) scale(.45)"><path d="M-60 0h120l-14 24h-92z" fill="#f0ece0"/><path d="M0 0v-56" stroke="#2a2622" stroke-width="3"/></g><rect x="300" y="203" width="230" height="27" fill="#5a6a72" opacity=".85"/>'
     b += '<rect x="300" y="80" width="230" height="150" fill="none" stroke="#5a4028" stroke-width="10"/><path d="M415 80v150M300 155h230" stroke="#5a4028" stroke-width="6"/>'
     # el tablero de llaves
     b += '<rect x="70" y="110" width="170" height="130" fill="#5a3e24" stroke="#3a2614" stroke-width="5"/><text x="155" y="130" text-anchor="middle" font-family="Georgia" font-size="11" fill="#e8dcc0" letter-spacing="1">LLAVES</text>'
@@ -2623,7 +2623,7 @@ def registro19():
         y = 130 + k*30
         b += f'<text x="96" y="{y}" font-family="Georgia" font-size="15" font-style="italic" fill="#2a2a4a">{n}</text><text x="370" y="{y}" text-anchor="end" font-family="Georgia" font-size="13" fill="#2a2a4a">{"25 pts" if k != 8 else "—"}</text><path d="M90 {y+6}h284" stroke="#c8bca0" stroke-width="1"/>'
     b += '<text x="568" y="96" text-anchor="middle" font-family="Georgia" font-size="17" font-weight="bold" fill="#2a1d10">GASTOS DEL CLUB</text>'
-    gastos = [('14-IV', 'Cabos alquitranados, hilo rojo', '(para la Gaviota)'), ('2-VI', 'Barniz y estopa', ''), ('11-IX', 'Vela nueva, San Telmo', ''), ('17-XII', 'Pintura blanca', '(varar la Gaviota:'), ('', '', 'orden del Cap. Olaso)')]
+    gastos = [('14-IV', 'Cabos alquitranados, hilo rojo', '(para la Gaviota)'), ('2-VI', 'Barniz y estopa', ''), ('11-IX', 'Vela nueva, San Telmo', ''), ('1-XII', 'Pintura blanca, Gaviota', '(una mano entera:'), ('', '', 'orden del Cap. Olaso)')]
     y = 134
     for f, t, n in gastos:
         if f: b += f'<text x="428" y="{y}" font-family="Georgia" font-size="13" fill="#2a2a4a">{f}</text>'
@@ -2636,27 +2636,28 @@ def registro19():
     return wrap(b)
 SVG['registro19'] = registro19()
 
-def gaviota_lado(x, y, s=1, rozada=True):
-    g = f'<g transform="translate({x} {y}) scale({s})">'
-    g += '<path d="M-150 -80 L150 -80 Q170 -78 176 -66 L140 20 Q0 34 -130 20 L-164 -66 Q-160 -80 -150 -80Z" fill="#f0ece0"/>'
-    g += '<path d="M-150 -34 L162 -34 L140 20 Q0 34 -130 20Z" fill="#3a7a4a"/><path d="M-152 -34 H162" stroke="#2a2622" stroke-width="2"/>'
-    g += '<path d="M-164 -66 L176 -66" stroke="#c8c0b0" stroke-width="3"/><text x="20" y="-48" text-anchor="middle" font-family="Georgia" font-size="13" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
-    if rozada:
-        g += '<path d="M118 -56 l30 4 l-6 14 l-28 -4z" fill="#a8b0a4"/><path d="M120 -54 l24 3 M118 -48 l22 3 M116 -42 l26 4" stroke="#6a6a60" stroke-width="1.2"/>'  # rozadura
-        g += '<path d="M128 -60 q10 -4 22 2 l-4 10 q-10 -4 -20 -2z" fill="#fbf8ee" opacity=".95"/>'  # brochazo de pintura blanca fresca encima
-    g += '<path d="M0 -80 V-210" stroke="#2a2622" stroke-width="5"/><path d="M0 -196 h10 v6" stroke="#2a2622" stroke-width="2" fill="none"/>'
+def muelle19():
+    b = '<rect width="800" height="500" fill="#0b1019"/><circle cx="660" cy="70" r="22" fill="#d8dccc" opacity=".8"/>'
+    b += '<path d="M0 230 L120 200 L260 214 L380 190 L520 206 L660 196 L800 210 V260 H0Z" fill="#141a22"/>'  # el otro lado del puerto
+    b += '<rect y="250" width="800" height="250" fill="#18242c"/>' + ''.join(f'<path d="M{-40+(k%2)*40} {270+k*22}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(10))
+    # la Gaviota, amarrada, recién pintada de blanco
+    g = '<g transform="translate(470 330)">'
+    g += '<path d="M-170 -60 L170 -60 Q190 -58 196 -46 L170 10 L-150 10 L-184 -46 Q-180 -60 -170 -60Z" fill="#f4f0e4"/>'
+    g += '<path d="M-184 -46 L196 -46" stroke="#cfc8b8" stroke-width="3"/><text x="20" y="-24" text-anchor="middle" font-family="Georgia" font-size="14" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
+    g += '<path d="M0 -60 V-210" stroke="#2a2622" stroke-width="5"/><path d="M0 -196 h10 v6" stroke="#2a2622" stroke-width="2" fill="none"/>'
+    g += '<g class="rasp19" style="display:none"><path d="M-120 -16 l40 -3 l4 12 l-42 3z" fill="#3a7a4a"/><path d="M-118 -14 l36 -2 M-117 -9 l38 -3 M-116 -4 l37 -2" stroke="#2a5a3a" stroke-width="1"/><path d="M-124 -18 l50 -4 l5 18 l-52 4z" fill="none" stroke="#e8e2d0" stroke-width="2" stroke-dasharray="3 2"/></g>'
     g += '</g>'
-    return g
-def varadero19():
-    b = '<rect width="800" height="500" fill="url(#skyD)"/><rect y="250" width="800" height="70" fill="#5a6a72"/>' + ''.join(f'<path d="M0 {262+k*14}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#7a8a90" stroke-width="1.2" fill="none"/>' for k in range(4))
-    b += '<path d="M0 300 L800 280 V500 H0Z" fill="#6a5e50"/><path d="M200 500 L360 290 L520 290 L680 500Z" fill="#7a6a58"/>' + ''.join(f'<path d="M{260+k*30} 500 L{388+k*14} 290" stroke="#5a4e40" stroke-width="5"/>' for k in range(7))
-    b += '<path d="M300 420 h220 M330 380 h170" stroke="#3a2a1a" stroke-width="10"/><path d="M320 420 v-40 M500 420 v-40" stroke="#3a2a1a" stroke-width="8"/>'  # la cuna
-    b += gaviota_lado(415, 370, .95)
-    b += '<g transform="translate(600 440)"><rect x="-14" y="-24" width="28" height="24" fill="#5a6a6a"/><ellipse cy="-24" rx="14" ry="4" fill="#f4f0e4"/><path d="M14 -10 l30 -30" stroke="#7a5a3a" stroke-width="4"/><path d="M44 -40 l6 -8" stroke="#f4f0e4" stroke-width="6"/></g>'  # bote de pintura y brocha
-    b += fig(CAND_PS, 150, 472, 1.3/1.6, who='Candela') + aitor_quieto(72, 476, .64)
-    b += '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>'
-    return wrap(b)
-SVG['varadero19'] = varadero19()
+    b += g
+    b += '<rect y="335" width="800" height="165" fill="#18242c" opacity=".88"/>' + ''.join(f'<path d="M{(k%3)*30} {350+k*18}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(8))
+    b += '<path d="M290 270 q-20 40 -60 60" stroke="#3a2a1a" stroke-width="3" fill="none"/><path d="M286 272 q-20 40 -60 60" stroke="#a01a14" stroke-width="1" stroke-dasharray="3 6" fill="none"/>'  # el cabo nuevo, con su hilo rojo
+    # el pantalán
+    b += '<path d="M0 400 L330 400 L330 418 L0 418Z" fill="#4a3a28"/>' + ''.join(f'<path d="M{x} 400v18" stroke="#2a1e14" stroke-width="2"/>' for x in range(0, 330, 22))
+    b += '<path d="M0 418 L330 418 L320 500 L0 500Z" fill="#2a2018"/>' + ''.join(f'<rect x="{x}" y="418" width="10" height="82" fill="#1e1610"/>' for x in (40, 160, 290))
+    b += '<rect x="226" y="386" width="14" height="16" rx="4" fill="#2a2622"/>'
+    b += fig(CAND_PS, 150, 404, 1.3/1.6*.9, who='Candela') + aitor_quieto(80, 406, .64*.9)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .35, [(470,280,340,180,.9),(150,330,200,180,.8)], [(660,70,200,'warm',.12,0)], tono=.1))
+SVG['muelle19'] = muelle19()
 
 # --- la trinca del banco de popa: un cabo liado entre cabillas que se pueden sacar y volver a clavar (puzle) ---
 def cabo19():

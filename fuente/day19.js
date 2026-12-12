@@ -33,14 +33,13 @@ DAYS[19]=[
 // ===== Periódico =====
 {svg:SVG.periodico19,dark:0,tools:['mano','linterna','lupa'],cartel:'LUNES<br>19 DE DICIEMBRE DE 1927',
  spots:[
-  {id:'p19barcas',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Varadas «por orden de Capitanía» para repintarlas. La Gaviota también, seguro. Y con prisa.',4000)}},
-  {id:'p19ecos',tool:'lupa',x:600,y:420,w:300,h:80,act:async()=>{await bubble('Olaso, muy temprano en el club, dando órdenes. Qué casualidad.',3600)}},
+  {id:'p19ecos',tool:'lupa',x:600,y:420,w:300,h:80,act:async()=>{await bubble('Olaso, de mal humor y sin dormir. Debe dinero… y algo más, me temo.',3600)}},
  ],
- enter:async()=>{nar('Lunes. Ibarra da por cerrado lo de Anselmo: «el farero se quitó la vida». Y el periódico dice que han sacado del agua las barcas del club.<br><br><i>La Gaviota no es de nadie, según Olaso. Algo será de alguien.</i>');
+ enter:async()=>{nar('Lunes. Ibarra da por cerrado lo de Anselmo: «el farero se quitó la vida».<br><br><i>La Gaviota no es de nadie, según Olaso. Algo será de alguien. En el club náutico lo sabrán.</i>');
    narBtn('Ir al club náutico',async()=>{narPaso('El club náutico es una caseta de madera junto a la grada, con olor a brea y a barniz.');await sleep(4200);goScene(1)})}},
 
 // ===== El club náutico =====
-{svg:SVG.club19,salida:{btn:['Salir a la grada'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
+{svg:SVG.club19,salida:{btn:['Esperar a la noche'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
  ekiSpots:[
   {who:'Fermín, el conserje',x:690,y:350,act:async()=>{await bubble('Eki se mete debajo de la mesa del conserje. Fermín, sin dejar el periódico, le da una corteza de pan. Se nota que no es la primera vez.',4600);ekiLog('Fermín, el conserje del club','le da cortezas de pan (no es la primera vez).')}},
  ],
@@ -54,41 +53,46 @@ DAYS[19]=[
     await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
     await talk('Fermín, el conserje','Y el sábado vino él mismo a mandarla sacar del agua. Que la pintaran. Con una prisa…');endTalk();
     f.fermin=1;save();
-    persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarla, con prisa.');
-    await pista('llave19','La llave de la Gaviota','La Gaviota no es de ningún particular: es del club náutico y la usan los socios. Pero la llave la tiene Olaso en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarla.')}},
+    persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El 1 de diciembre, el día después del crimen, mandó pintarla entera de blanco.');
+    await pista('llave19','La llave de la Gaviota','La Gaviota no es de ningún particular: es del club náutico y la usan los socios. Pero la llave la tiene Olaso en Capitanía desde hace un año. Y el 1 de diciembre, el día después del crimen, mandó pintarla entera de blanco.')}},
   {id:'llaves19',tool:'lupa',x:155,y:175,w:170,h:130,act:async()=>{await bubble('El tablero de llaves del club. Todas en su gancho… menos la de la Gaviota. En su sitio, una etiqueta: «EN CAPITANÍA».',4600)}},
   {id:'registro19p',tool:'mano',x:460,y:300,r:44,once:false,act:async()=>{goScene(2)}},
  ],
- enter:async()=>{const f=d19();nar('La caseta del club: trofeos, una foto de regata y un tablero de llaves. Detrás de su mesa, el conserje lee el periódico. Por la ventana se ve la grada, con una barca blanca subida a la cuna.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Salir a la grada';
+ enter:async()=>{const f=d19();nar('La caseta del club: trofeos, una foto de regata y un tablero de llaves. Detrás de su mesa, el conserje lee el periódico. Por la ventana se ve el muelle chico.');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Esperar a la noche';
    b.onclick=()=>run(async()=>{if(!(hasP('llave19')&&hasP('socios19')&&hasP('cabos19'))){await bubble('(Todavía no. Quiero saber de quién es esa barca… y qué dicen las cuentas del club.)',3800);return}
-     narPaso('Fuera huele a pintura fresca. La Gaviota está subida a la cuna, con la quilla al aire.');await sleep(4200);goScene(3)});a.appendChild(b)}},
+     narPaso('Esperamos a que se haga de noche y a que el conserje cierre. Luego bajamos al muelle chico, donde amarra la Gaviota.');await sleep(4600);goScene(3)});a.appendChild(b)}},
 
 // ===== El registro del club =====
 {svg:SVG.registro19,dark:0,tools:['mano','lupa'],
  spots:[
   {id:'socios19',tool:'lupa',x:232,y:250,w:320,h:320,act:async()=>{await bubble('Los socios del club: Olaso, Don Julián (con su cruz), Íñigo, el doctor Salazar, Iriondo el de las cuadras, Ugalde el impresor, Zurutuza el de las pinturas, el notario Echániz, Patxi Goñi (sin cuota este año) y un tal Amézaga.',7000);
     await pista('socios19','Los socios del club','Pueden usar la Gaviota los socios del club: Olaso, Don Julián, Íñigo Arrieta, el doctor Salazar, Iriondo, Ugalde, Zurutuza, el notario Echániz, Patxi Goñi y Amézaga. Pero tienen que pedirle la llave a Olaso.')}},
-  {id:'cabos19',tool:'lupa',x:568,y:190,w:300,h:220,act:async()=>{await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 17 de diciembre: «pintura blanca; varar la Gaviota, orden del Cap. Olaso».',7000);
+  {id:'cabos19',tool:'lupa',x:568,y:190,w:300,h:220,act:async()=>{await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 1 de diciembre, el día después de la muerte de Julián: «pintura blanca, Gaviota, una mano entera, orden del Cap. Olaso».',7000);
     await talk('Candela','(Baja la voz.) Olaso nos dijo que el club había cambiado los cabos de los socios «el sábado». Aquí no consta ningún cabo desde abril.');
-    await talk('Aitor','Mintió. Y el mismo sábado manda pintar la barca.');endTalk();
-    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 17 de diciembre mandó varar la Gaviota y pintarla de blanco.')}},
+    await talk('Aitor','Mintió. Y el día después del crimen manda pintar la barca entera. (Se rasca la barba.) Una barca no se pinta en diciembre, Candela. Se pinta en primavera.');endTalk();
+    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 1 de diciembre, el día después del crimen, mandó pintar la Gaviota entera de blanco.')}},
  ],
  enter:async()=>{nar('El registro del club: a la izquierda, los socios y sus cuotas; a la derecha, los gastos.');narBtn('Dejar el registro',()=>goScene(1))}},
 
-// ===== La grada: la Gaviota en seco =====
-{svg:SVG.varadero19,dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA GRADA DEL CLUB',laikaHome:300,ekiHome:720,
- laika:()=>({x:600,act:async()=>{await bubble('Laika olfatea el bote de pintura y estornuda. Pintura fresca: de esta mañana, como mucho.',4000)}}),
+// ===== El muelle chico, de noche =====
+{svg:SVG.muelle19,pre:()=>{if(d19().rasp)allSel('.rasp19',g=>g.style.display='inline')},dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL MUELLE CHICO, DE NOCHE',laikaHome:40,ekiHome:250,
+ laika:()=>({x:300,act:async()=>{await bubble('Laika olfatea el cabo de la Gaviota y estornuda: alquitrán nuevo.',3600)}}),
  spots:[
-  {id:'casco19',tool:'lupa',x:415,y:350,w:300,h:50,act:async()=>{await bubble('Por encima, la Gaviota es blanca. Por debajo de la línea del agua… verde. En el agua no se ve. En seco, es blanca y verde: como la raya de pintura de las rocas del faro.',6000);
-    await pista('casco19','El casco de la Gaviota','La Gaviota es blanca por encima y verde por debajo de la línea de flotación: en el agua parece blanca, pero es blanca y verde, como la raya de pintura de las rocas del faro.')}},
-  {id:'roce19',tool:'lupa',x:545,y:320,w:60,h:40,act:async()=>{await bubble('En la proa, una rozadura larga, de roca… a medio tapar con un brochazo de pintura blanca todavía fresca.',4600);
-    await pista('roce19','La rozadura de la proa','La proa de la Gaviota tiene una rozadura de roca, y alguien ha empezado a taparla con pintura blanca fresca. Pintarla «con prisa» era para esto.')}},
-  {id:'subir19',tool:'mano',x:415,y:300,r:60,once:false,act:async()=>{if(!(hasP('casco19')&&hasP('roce19'))){await bubble('(Antes de subir, quiero ver bien el casco por fuera.)',3200);return}
+  {id:'farolG19',tool:'lupa',x:475,y:136,w:40,h:30,act:async()=>{await bubble('En lo alto del mástil, el gancho del farol. Vacío, como el día de los estibadores.',3800)}},
+  {id:'casco19',tool:'mano',x:400,y:300,r:70,once:false,act:async()=>{const f=d19();
+    if(f.rasp){await bubble('Debajo del blanco, verde. La Gaviota era blanca y verde.',3000);return}
+    await talk('Aitor','(Se agacha en el borde del pantalán y saca la navaja.) Espera. Déjame comprobar una cosa.');
+    f.rasp=1;save();AU.sfx('arrastre');allSel('.rasp19',g=>g.style.display='inline');await sleep(600);
+    await talk('Aitor','(Rasca el casco a la altura del agua. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura de un día encima de otra de años.');
+    await talk('Candela','Blanca y verde. Como la vio Anselmo la noche del 30. Como la raya de las rocas. La pintaron de blanco al día siguiente.');
+    await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();
+    await pista('casco19','La Gaviota era verde','Bajo la pintura blanca, la Gaviota es verde: era blanca y verde, como la barca que vio Anselmo la noche del 30 y como la raya de las rocas. La pintaron de blanco el 1 de diciembre, el día después.')}},
+  {id:'subir19',tool:'mano',x:520,y:240,r:60,once:false,act:async()=>{if(!hasP('casco19')){await bubble('(Antes de subir, quiero ver bien esa barca por fuera.)',3200);return}
     if(d19().abierto){goScene(5);return}
-    if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Le da la mano para subir. Señala el banco de popa.) Mira: esa tapa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
+    if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Salta a la barca y te da la mano.) Mira: la tapa del banco de popa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
  ],
- enter:async()=>{nar('La Gaviota, en seco sobre la cuna. Al lado, un bote de pintura y una brocha. En el mástil, el gancho vacío donde iba el farol.')}},
+ enter:async()=>{nar('El muelle chico, de noche. La Gaviota, en su amarre, blanquísima a la luz de la luna. En el mástil, el gancho vacío del farol.')}},
 
 // ===== La trinca del banco de popa (puzle) =====
 {svg:SVG.cabo19,pre:()=>cabo19Pinta(),dark:0,tools:['mano'],
@@ -118,7 +122,7 @@ DAYS[19]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Aitor repasa la libreta a la luz del quinqué.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===19).length}.<br>La Gaviota es la barca del farol verde, la del contrabando. La llave la tiene Olaso. Olaso mintió con los cabos y mandó pintar la rozadura de la proa. Y en el escondite, un chaquetón con botones de Capitanía.`);
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Aitor repasa la libreta a la luz del quinqué.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===19).length}.<br>La Gaviota es la barca del farol verde, la del contrabando. Era blanca y verde, y Olaso la mandó pintar de blanco el día después del crimen. La llave la tiene él. Mintió con los cabos. Y en el escondite, un chaquetón con botones de Capitanía.`);
    await sleep(5000);narAdd('Todo apunta al capitán del puerto.<br><br>Fuera, el viento ha cambiado. Huele a humo… será alguna chimenea.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 19 resuelto. Todo apunta a Olaso.')})}},
 ];
