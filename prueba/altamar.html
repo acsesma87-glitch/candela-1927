@@ -3053,7 +3053,8 @@ const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
   allSel('.mundo18',e=>e.style.transform=`translate(${-S18.cam}px,0px)`);allSel('.fondo18',e=>e.style.transform=`translate(${-S18.cam*.35}px,0px)`);
   allSel('.mS18',e=>e.style.transform=`translate(${S18.mx}px,446px)`);
-  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?Math.sin(S18.nx/13)*20:0;
+  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?-(6+Math.abs(Math.sin(S18.nx/26))*16):0;// nosotros: zancada abierta y piernas juntas, sin que se crucen (al cruzarse parecía un palo)
+  
   allSel('.mS18 .pA18',e=>e.setAttribute('transform',`rotate(${am.toFixed(1)})`));allSel('.mS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-am).toFixed(1)})`));
   allSel('.nS18 .pA18',e=>e.setAttribute('transform',`rotate(${an.toFixed(1)})`));allSel('.nS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-an).toFixed(1)})`));
   allSel('.mS18 .vuelta18',e=>e.style.transform=S18.st==='mira'?'scale(-1,1)':'');
@@ -3466,7 +3467,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 265';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 266';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

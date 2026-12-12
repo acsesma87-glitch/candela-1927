@@ -12,7 +12,8 @@ const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
   allSel('.mundo18',e=>e.style.transform=`translate(${-S18.cam}px,0px)`);allSel('.fondo18',e=>e.style.transform=`translate(${-S18.cam*.35}px,0px)`);
   allSel('.mS18',e=>e.style.transform=`translate(${S18.mx}px,446px)`);
-  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?Math.sin(S18.nx/13)*20:0;
+  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?-(6+Math.abs(Math.sin(S18.nx/26))*16):0;// nosotros: zancada abierta y piernas juntas, sin que se crucen (al cruzarse parecía un palo)
+  
   allSel('.mS18 .pA18',e=>e.setAttribute('transform',`rotate(${am.toFixed(1)})`));allSel('.mS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-am).toFixed(1)})`));
   allSel('.nS18 .pA18',e=>e.setAttribute('transform',`rotate(${an.toFixed(1)})`));allSel('.nS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-an).toFixed(1)})`));
   allSel('.mS18 .vuelta18',e=>e.style.transform=S18.st==='mira'?'scale(-1,1)':'');
