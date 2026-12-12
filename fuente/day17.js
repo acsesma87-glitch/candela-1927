@@ -13,7 +13,7 @@ DAYS[17]=[
  spots:[
   {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Un robo en el dispensario del doctor Salazar. Y él no le da importancia…',4000)}},
  ],
- enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer, al despedirnos, me lo susurró: «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
+ enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer Juanito me lo dijo: a Julián lo amortajó él, y no le cuadraba. «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
 
 // ===== El nicho, a la luz de la vela =====

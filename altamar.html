@@ -2912,7 +2912,9 @@ DAYS[16]=[
     await talk('Juanito','Doña Leonor. Cada 30 de noviembre, de noche, desde hace veinte años. Con su vela y su rosario, delante del angelito. No falla nunca. Viene sola, sin decírselo a nadie: Don Julián no la acompañó ni una vez. Ahora ya da igual.');
     await talk('Candela','¿Y este año? ¿La noche del 30?');
     await talk('Juanito','También. La vi llegar a la una, con su vela, como siempre. (Se rasca la cabeza.) Lo que no sé es cuándo se fue. Me quedé traspuesto en la caseta y cuando abrí el ojo eran las cuatro y ya no estaba.');
-    await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');endTalk();
+    await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');
+    await talk('Juanito','(Baja la voz.) A Don Julián lo amortajé yo. Cuarenta años sacando ahogados de esas rocas, hijo: llegan con la boca llena de arena y las uñas rotas de agarrarse. Este venía limpio. Como si se hubiera caído ya muerto.');
+    await talk('Juanito','Se lo dije al comisario. Me mandó a cavar. (Escupe.) Si el comisario no quiere mirar, que mire la señorita. El sábado, antes del alba, yo estaré aquí.');endTalk();
     f.juanito=1;save();
     persona('Doña Leonor','Cada 30 de noviembre va de noche al cementerio, a la tumba de su hijo muerto en 1907. La noche del 30 llegó a la una; el sepulturero se durmió y no sabe cuándo se fue. El cementerio está a cinco minutos de las rocas del faro.');
     await pista('leonor16','La noche de Leonor','El sepulturero vio llegar a Doña Leonor al cementerio la noche del 30 a la una, como cada año, a rezar ante la tumba de su hijo. Se quedó dormido y no sabe cuándo se fue. El cementerio está encima de las rocas del faro: se baja en cinco minutos. Leonor no tiene coartada… y lo calló.')}},
@@ -2945,7 +2947,7 @@ DAYS[17]=[
  spots:[
   {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Un robo en el dispensario del doctor Salazar. Y él no le da importancia…',4000)}},
  ],
- enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer, al despedirnos, me lo susurró: «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
+ enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer Juanito me lo dijo: a Julián lo amortajó él, y no le cuadraba. «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
 
 // ===== El nicho, a la luz de la vela =====
@@ -3441,7 +3443,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 253';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 254';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

@@ -81,7 +81,9 @@ DAYS[16]=[
     await talk('Juanito','Doña Leonor. Cada 30 de noviembre, de noche, desde hace veinte años. Con su vela y su rosario, delante del angelito. No falla nunca. Viene sola, sin decírselo a nadie: Don Julián no la acompañó ni una vez. Ahora ya da igual.');
     await talk('Candela','¿Y este año? ¿La noche del 30?');
     await talk('Juanito','También. La vi llegar a la una, con su vela, como siempre. (Se rasca la cabeza.) Lo que no sé es cuándo se fue. Me quedé traspuesto en la caseta y cuando abrí el ojo eran las cuatro y ya no estaba.');
-    await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');endTalk();
+    await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');
+    await talk('Juanito','(Baja la voz.) A Don Julián lo amortajé yo. Cuarenta años sacando ahogados de esas rocas, hijo: llegan con la boca llena de arena y las uñas rotas de agarrarse. Este venía limpio. Como si se hubiera caído ya muerto.');
+    await talk('Juanito','Se lo dije al comisario. Me mandó a cavar. (Escupe.) Si el comisario no quiere mirar, que mire la señorita. El sábado, antes del alba, yo estaré aquí.');endTalk();
     f.juanito=1;save();
     persona('Doña Leonor','Cada 30 de noviembre va de noche al cementerio, a la tumba de su hijo muerto en 1907. La noche del 30 llegó a la una; el sepulturero se durmió y no sabe cuándo se fue. El cementerio está a cinco minutos de las rocas del faro.');
     await pista('leonor16','La noche de Leonor','El sepulturero vio llegar a Doña Leonor al cementerio la noche del 30 a la una, como cada año, a rezar ante la tumba de su hijo. Se quedó dormido y no sabe cuándo se fue. El cementerio está encima de las rocas del faro: se baja en cinco minutos. Leonor no tiene coartada… y lo calló.')}},
