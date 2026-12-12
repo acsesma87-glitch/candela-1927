@@ -2804,11 +2804,13 @@ def polea20():
     b = '<rect width="800" height="500" fill="#0a0d16"/>'
     b += '<rect x="0" y="0" width="380" height="460" fill="#3a2c24"/>' + ''.join(f'<path d="M0 {y}H380" stroke="#2a2018" stroke-width="2"/>' for y in range(24, 460, 26))
     # la ventana de arriba, con el fuego ya dentro
-    b += '<rect x="60" y="40" width="290" height="160" fill="#c86a2a"/>' + humo20([(120, 80, 30), (220, 70, 36), (300, 90, 30)], .6) + llamas20(70, 200, 90, 50, 3)
-    b += '<rect x="60" y="40" width="290" height="160" fill="none" stroke="#1e140e" stroke-width="8"/><rect x="40" y="200" width="330" height="12" fill="#2a2018"/>'
+    # la ventana de arriba (a escala de la gente), con el fuego dentro, y el balcón de madera donde esperan
+    b += '<rect x="150" y="82" width="100" height="118" fill="#c86a2a"/>' + humo20([(180, 110, 18), (225, 100, 20)], .6) + llamas20(156, 200, 60, 40, 3)
+    b += '<rect x="150" y="82" width="100" height="118" fill="none" stroke="#1e140e" stroke-width="6"/><path d="M200 82v118M150 140h100" stroke="#1e140e" stroke-width="3"/>'
+    b += '<rect x="20" y="206" width="350" height="10" fill="#5a4026"/><rect x="20" y="216" width="350" height="6" fill="#3a2818"/>' + ''.join(f'<path d="M{x} 222 l-10 26" stroke="#3a2818" stroke-width="5"/>' for x in (60, 200, 340))
     # la planta baja ardiendo y la calle
-    b += '<rect x="110" y="300" width="160" height="110" fill="#ff7a20"/>' + llamas20(110, 410, 160, 90, 6) + llamas20(116, 302, 148, 80, 5)
-    b += humo20([(190, 280, 40), (230, 230, 34)], .55)
+    b += '<rect x="140" y="330" width="110" height="90" fill="#ff7a20"/>' + llamas20(140, 420, 110, 70, 5) + llamas20(146, 332, 98, 60, 4)
+    b += '<rect x="140" y="330" width="110" height="90" fill="none" stroke="#1e140e" stroke-width="5"/>' + humo20([(195, 300, 30), (220, 260, 26)], .55)
     b += '<rect y="455" width="800" height="45" fill="#1e1a16"/>' + ''.join(f'<path d="M{x} 462 q14 -6 28 0" stroke="#14100c" stroke-width="2" fill="none"/>' for x in range(0, 800, 34))
     b += '<g class="a-brillo"><circle cx="190" cy="360" r="300" fill="url(#warm)" opacity=".55"/></g>'
     # la viga y la polea
