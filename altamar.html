@@ -708,9 +708,7 @@ function handSpot(x,y){const sp=(SC.spots||[]).filter(s=>s.tool==='mano'&&(!s.wh
 async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check();salidas()}}
 // los botones para irse de un sitio (a casa o a otro lugar) no salen hasta haber encontrado todas las pistas de ese sitio.
 // Cada escena lo dice con salida:{btn:[textos de los botones], need:[pistas], when:()=>…(opcional: si no se cumple, no se esconde nada)}
-// Además de las pistas de la lista, hace falta haber mirado todo lo que se mira con la lupa o la linterna en ese sitio (lo que esté a la vista).
-function salidaFalta(){const o=SC.salida,f=o.need.filter(id=>!hasP(id)&&!found(id));
-  (SC.spots||[]).forEach(sp=>{if(sp.tool==='mano'||sp.tool==='pencil'||sp.once===false||sp.opcional)return;if(sp.when&&!sp.when())return;if(!found(sp.id))f.push(sp.id)});return f}
+function salidaFalta(){return SC.salida.need.filter(id=>!hasP(id))}
 function salidas(){if(!SC||!SC.salida)return;const o=SC.salida;if(o.when&&!o.when())return;const ok=!salidaFalta().length;
   [...document.querySelectorAll('#acts button')].forEach(b=>{if(o.btn.includes(b.textContent))b.style.display=ok?'':'none'})}
 new MutationObserver(()=>salidas()).observe(document.getElementById('acts'),{childList:true});
@@ -3136,11 +3134,12 @@ DAYS[18]=[
    salida18(120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
-{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
+{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18','veneno18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
  spots:[
   {id:'hojas18',tool:'lupa',x:450,y:92,w:640,h:70,act:async()=>{await bubble('«¿QUIÉN QUITÓ LA REJA? Don Julián Arrieta firmó el 2 de octubre la orden de quitar la reja de la máquina. Tres semanas después, el chaval de los Goñi, de dieciséis años, murió en ella. ¡QUE NO SE OLVIDE!»',7000)}},
   {id:'orden18',tool:'lupa',x:450,y:193,w:60,h:74,act:async()=>{await bubble('La orden de quitar la reja, firmada por Don Julián. No es una copia: es el original.',4000)}},
-  {id:'veneno18',tool:'lupa',x:132,y:204,w:110,h:40,act:async()=>{await bubble('Un bote de matarratas, medio vacío. Al lado, papel mordido. Y abajo, en el suelo, una ratonera.',4200)}},
+  {id:'veneno18',tool:'lupa',x:132,y:204,w:110,h:40,act:async()=>{await bubble('Un bote de matarratas, medio vacío. Al lado, papel mordido. Y abajo, en el suelo, una ratonera.',4200);
+    await pista('veneno18','El matarratas de la imprenta','En el sótano de la imprenta hay un bote de matarratas medio vacío, papel mordido y una ratonera. El matarratas que Clara firmó en la droguería estaba aquí.')}},
   {id:'clara18',tool:'mano',x:200,y:360,r:55,once:false,act:async()=>{const f=d18();
     if(f.clara){await talk('Clara Arrieta','Si se lo cuenta a Ibarra, cierran la imprenta. Y nadie se acordará del chaval.');endTalk();return}
     await talk('Candela','«A las doce, donde siempre. Trae los papeles. — C.» Usted es C.');
@@ -3447,7 +3446,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 259';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 260';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

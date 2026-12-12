@@ -109,11 +109,12 @@ DAYS[18]=[
    salida18(120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
-{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
+{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18','veneno18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
  spots:[
   {id:'hojas18',tool:'lupa',x:450,y:92,w:640,h:70,act:async()=>{await bubble('«¿QUIÉN QUITÓ LA REJA? Don Julián Arrieta firmó el 2 de octubre la orden de quitar la reja de la máquina. Tres semanas después, el chaval de los Goñi, de dieciséis años, murió en ella. ¡QUE NO SE OLVIDE!»',7000)}},
   {id:'orden18',tool:'lupa',x:450,y:193,w:60,h:74,act:async()=>{await bubble('La orden de quitar la reja, firmada por Don Julián. No es una copia: es el original.',4000)}},
-  {id:'veneno18',tool:'lupa',x:132,y:204,w:110,h:40,act:async()=>{await bubble('Un bote de matarratas, medio vacío. Al lado, papel mordido. Y abajo, en el suelo, una ratonera.',4200)}},
+  {id:'veneno18',tool:'lupa',x:132,y:204,w:110,h:40,act:async()=>{await bubble('Un bote de matarratas, medio vacío. Al lado, papel mordido. Y abajo, en el suelo, una ratonera.',4200);
+    await pista('veneno18','El matarratas de la imprenta','En el sótano de la imprenta hay un bote de matarratas medio vacío, papel mordido y una ratonera. El matarratas que Clara firmó en la droguería estaba aquí.')}},
   {id:'clara18',tool:'mano',x:200,y:360,r:55,once:false,act:async()=>{const f=d18();
     if(f.clara){await talk('Clara Arrieta','Si se lo cuenta a Ibarra, cierran la imprenta. Y nadie se acordará del chaval.');endTalk();return}
     await talk('Candela','«A las doce, donde siempre. Trae los papeles. — C.» Usted es C.');
