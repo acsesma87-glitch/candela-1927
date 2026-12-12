@@ -2387,6 +2387,11 @@ def andar18(nom, frag, hip, cx):
     c = f'<clipPath id="w18{nom}T"><rect x="-120" y="-320" width="240" height="{323+hip}"/></clipPath><clipPath id="w18{nom}L"><rect x="-120" y="{hip}" width="{120+cx}" height="{40-hip}"/></clipPath><clipPath id="w18{nom}R"><rect x="{cx}" y="{hip}" width="{120-cx}" height="{40-hip}"/></clipPath>'
     pierna = lambda k, cl: f'<g transform="translate({cx} {hip})"><g class="{cl}"><g transform="translate({-cx} {-hip})"><g clip-path="url(#w18{nom}{k})">{frag}</g></g></g></g>'
     return c + pierna('L', 'pB18') + pierna('R', 'pA18') + f'<g clip-path="url(#w18{nom}T)">{frag}</g>'
+def piernas18(nom, frag, hem):
+    """Nosotros: el cuerpo hasta el bajo del abrigo/vestido y las piernas dibujadas aparte (las mueve day18.js:
+    la del fondo un poco más clara para que se distingan; el pie de apoyo se queda clavado en el suelo)."""
+    c = f'<clipPath id="w18{nom}T"><rect x="-120" y="-320" width="240" height="{320+hem}"/></clipPath>'
+    return c + f'<path class="lgB18" stroke="#12141a" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="lgA18" stroke="#06070a" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#w18{nom}T)">{frag}</g>'
 MATEO_Q = PJ.NF(PJ.mateo_mira)
 def calle18():
     import random
@@ -2424,10 +2429,10 @@ def calle18():
     # Mateo y nosotros
     cer = '<g class="cerilla18" style="display:none"><path d="M6 -112 L18 -142" stroke="#06070a" stroke-width="9" stroke-linecap="round"/><circle cx="22" cy="-148" r="18" fill="url(#warm)"/><circle cx="22" cy="-148" r="2.8" fill="#ffe7a0"/></g>'
     mat = andar18('M', negro18(fig(MATEO_Q, 0, 0, .66)), -57, 1)
-    cand = andar18('C', negro18(fig(CAND_PSM, 0, 0, .6)), -40, -3)
-    ait = andar18('A', negro18(aitor_perfil(0, 0, .45)), -27, -1)
+    cand = piernas18('C', negro18(fig(CAND_PSM, 0, 0, .6)), -40)
+    ait = piernas18('A', negro18(aitor_perfil(0, 0, .45)), -27)
     m += f'<g class="mS18" style="transform:translate(420px,446px)"><g class="vuelta18">{mat}{cer}</g></g>'
-    m += f'<g class="nS18" style="transform:translate(120px,446px)"><g transform="translate(-40 0)">{ait}</g>{cand}</g>'
+    m += f'<g class="nS18" style="transform:translate(120px,446px)"><g class="pzA18" transform="translate(-40 0)">{ait}</g><g class="pzC18">{cand}</g></g>'
     # la luz de las farolas, por encima
     for fx in FAR18:
         m += f'<circle cx="{fx}" cy="200" r="160" fill="url(#warm)" opacity=".5"/>'

@@ -9,13 +9,23 @@ function boton18(){const f=d18();if(!(f.paco&&f.nota)||$('#btnSigue18'))return;c
 const M18={W:1900,far:[560,930,1240,1560],por:[760,1270,1450,1680],puerta:1780,cp:[120]};// si te pilla, se vuelve al principio
 const S18={run:false,walk:false,mx:420,nx:120,st:'anda',t:0,next:3,last:0,ps:0,pm:0,cam:0};
 const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)<34);
+// nuestras piernas: el pie de apoyo va hacia atrás a la misma velocidad a la que avanzamos (no patina);
+// el otro se levanta y pasa adelante. Cadera escondida bajo el abrigo/vestido; rodilla hacia delante.
+const PZ18={A:{H:-44,w:6.5,pie:7,ws:3.6},C:{H:-50,w:3.4,pie:6,ws:2.6}};
+function pierna18(z,p){const L=-z.H,S=L*.38,a=Math.hypot(L-z.ws/2,S/2)/2+.2;let fx,fy=0;
+  if(p<.5)fx=S/2-S*p*2;else{const q=(p-.5)*2;fx=-S/2+S*(1-Math.cos(Math.PI*q))/2;fy=-L*.12*Math.sin(Math.PI*q)}
+  fy-=z.ws/2;const dx=fx,dy=fy-z.H,d=Math.min(Math.hypot(dx,dy),2*a-.01),ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy),al=d/2,h=Math.sqrt(Math.max(0,a*a-al*al)),
+  kx=ux*al+uy*h,ky=z.H+uy*al-ux*h;
+  return `M0 ${z.H}L${kx.toFixed(1)} ${ky.toFixed(1)}L${fx.toFixed(1)} ${fy.toFixed(1)}M${(fx-1.5).toFixed(1)} ${fy.toFixed(1)}h${z.pie}`}
+function piernas18(anda){for(const k of ['A','C']){const z=PZ18[k],L=-z.H,D=L*.84;let pa,pb;
+  if(anda){const ph=((S18.nx%D)+D)%D/D;pa=pierna18(z,ph);pb=pierna18(z,(ph+.5)%1)}else{pa=pierna18(z,.5-.1);pb=pierna18(z,.1)}
+  allSel(`.pz${k}18 .lgA18`,e=>{e.setAttribute('d',pa);e.setAttribute('stroke-width',z.w)});allSel(`.pz${k}18 .lgB18`,e=>{e.setAttribute('d',pb);e.setAttribute('stroke-width',z.w)})}}
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
   allSel('.mundo18',e=>e.style.transform=`translate(${-S18.cam}px,0px)`);allSel('.fondo18',e=>e.style.transform=`translate(${-S18.cam*.35}px,0px)`);
   allSel('.mS18',e=>e.style.transform=`translate(${S18.mx}px,446px)`);
-  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0,an=S18.walk?-(6+Math.abs(Math.sin(S18.nx/26))*16):0;// nosotros: zancada abierta y piernas juntas, sin que se crucen (al cruzarse parecía un palo)
-  
+  const am=S18.st==='anda'?Math.sin(S18.mx/13)*20:0;
   allSel('.mS18 .pA18',e=>e.setAttribute('transform',`rotate(${am.toFixed(1)})`));allSel('.mS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-am).toFixed(1)})`));
-  allSel('.nS18 .pA18',e=>e.setAttribute('transform',`rotate(${an.toFixed(1)})`));allSel('.nS18 .pB18',e=>e.setAttribute('transform',`rotate(${(-an).toFixed(1)})`));
+  piernas18(S18.walk);
   allSel('.mS18 .vuelta18',e=>e.style.transform=S18.st==='mira'?'scale(-1,1)':'');
   allSel('.mS18 .cerilla18',e=>e.style.display=S18.st==='para'?'inline':'none');
   allSel('.nS18',e=>e.style.transform=`translate(${S18.nx}px,446px)`)}
