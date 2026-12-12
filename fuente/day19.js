@@ -30,6 +30,14 @@ async function abre19(){const f=d19();f.abierto=1;save();cabo19Pinta();AU.sfx('c
   goScene(5)}
 
 // Aitor va hasta el borde del pantalán, se arrodilla junto a la Gaviota y rasca el casco con la navaja
+function diario19(bajado){allSel('.diarioA19',g=>g.style.display=bajado?'none':'inline');allSel('.diarioB19',g=>g.style.display=bajado?'inline':'none')}
+// los dos saltan a la Gaviota: Aitor primero y luego Candela; el costado de la barca los tapa de la borda para abajo
+async function salta19(){const salto=async(sel,x0,x1,y1)=>{allSel(sel,g=>{g.style.transition='transform .3s ease-out';g.style.transform=`translate(${(x0+x1)/2}px,-56px)`});AU.sfx('paso',.4);await sleep(300);
+    allSel('.cascoF19',g=>g.style.display='inline');allSel(sel,g=>{g.style.transition='transform .3s ease-in';g.style.transform=`translate(${x1}px,${y1}px)`});await sleep(320);AU.sfx('golpe',.4)};
+  allSel('.ait19',g=>{g.style.transition='none';g.style.transform='translate(238px,0px)';g.style.display='inline'});allSel('.aitK19',g=>g.style.display='none');
+  await salto('.ait19',238,420,-8);await sleep(300);
+  allSel('.cand19',g=>{g.style.transition='transform 1.4s ease-in-out';g.style.transform='translate(150px,0px)'});for(let k=0;k<3;k++){AU.sfx('paso',.25);await sleep(470)}
+  await salto('.cand19',150,240,-6);await sleep(400)}
 async function rasca19(){allSel('.ait19',g=>{g.style.transition='transform 1.8s ease-in-out';g.style.transform='translate(238px,0px)'});
   for(let k=0;k<4;k++){AU.sfx('paso',.3);await sleep(450)}
   allSel('.ait19',g=>g.style.display='none');allSel('.aitK19',g=>g.style.display='inline');await sleep(500);
@@ -46,13 +54,14 @@ DAYS[19]=[
    narBtn('Ir al club náutico',async()=>{narPaso('El club náutico es una caseta de madera junto a la grada, con olor a brea y a barniz.');await sleep(4200);goScene(1)})}},
 
 // ===== El club náutico =====
-{svg:SVG.club19,salida:{btn:['Esperar a la noche'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
+{svg:SVG.club19,pre:()=>diario19(!!d19().fermin),salida:{btn:['Esperar a la noche'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
  ekiSpots:[
   {who:'Fermín, el conserje',x:690,y:350,act:async()=>{await bubble('Eki se mete debajo de la mesa del conserje. Fermín, sin dejar el periódico, le da una corteza de pan. Se nota que no es la primera vez.',4600);ekiLog('Fermín, el conserje del club','le da cortezas de pan (no es la primera vez).')}},
  ],
  spots:[
   {id:'fermin19',tool:'mano',x:690,y:350,r:60,once:false,act:async()=>{const f=d19();
     if(f.fermin){await talk('Fermín, el conserje','Yo aquí no veo nada, señorita. Abro, cierro y apunto. Lo que pase en el agua, pregúntele a Capitanía.');endTalk();return}
+    diario19(true);AU.sfx('papel');
     await talk('Fermín, el conserje','(Baja el periódico.) Buenos días. Si vienen por las regatas, la inscripción cierra el viernes.');
     await talk('Candela','Venimos por la Gaviota. ¿De quién es?');
     await talk('Fermín, el conserje','De nadie y de todos: es del club. La usan los socios que la piden. Bueno… los que la piden a quien tiene la llave.');
@@ -95,8 +104,9 @@ DAYS[19]=[
     await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();levanta19();
     await pista('casco19','La Gaviota era verde','Bajo la pintura blanca, la Gaviota es verde: era blanca y verde, como la barca que vio Anselmo la noche del 30 y como la raya de las rocas. La pintaron de blanco el 1 de diciembre, el día después.')}},
   {id:'subir19',tool:'mano',x:590,y:360,r:55,once:false,act:async()=>{if(!hasP('casco19')){await bubble('(Antes de subir, quiero ver bien esa barca por fuera.)',3200);return}
+    await salta19();
     if(d19().abierto){goScene(5);return}
-    if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Salta a la barca y te da la mano.) Mira: la tapa del banco de popa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
+    if(!d19().subio){d19().subio=1;save();await talk('Aitor','Mira: la tapa del banco de popa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},
  ],
  enter:async()=>{nar('El muelle chico, de noche. La Gaviota, en su amarre, blanquísima a la luz de la luna. En el mástil, el gancho vacío del farol.')}},
 

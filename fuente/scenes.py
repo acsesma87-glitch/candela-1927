@@ -2606,7 +2606,13 @@ def club19():
     # Fermín, el conserje, en su mesa
     b += '<rect x="560" y="352" width="190" height="12" fill="#5a3e24"/><path d="M576 364V440M734 364V440" stroke="#3a2614" stroke-width="7"/>'
     b += fig(FERMIN_S, 690, 446, 1.3/1.6, True, who='Fermín, el conserje')
-    b += '<rect x="600" y="336" width="36" height="16" fill="#efe6d0" transform="rotate(-8 618 344)"/>'
+    b += '<rect x="586" y="342" width="30" height="12" fill="#efe6d0" transform="rotate(-8 600 348)"/>'
+    # el periódico: abierto delante de la cara (leyendo) o ya bajado y doblado en la mesa
+    lin = ''.join(f'<path d="M{632+k%2*0} {300+k*7}h14" stroke="#9a948a" stroke-width="1.6"/>' for k in range(6))
+    b += ('<g class="diarioA19"><path d="M680 262 L622 270 L618 360 L676 362Z" fill="#e8e2d2"/><path d="M650 266 L648 361" stroke="#c8c0ae" stroke-width="1.5"/>'
+          '<rect x="626" y="276" width="20" height="14" fill="#8a847a" transform="skewY(-8)"/>' + lin + ''.join(f'<path d="M655 {290+k*7}h16" stroke="#9a948a" stroke-width="1.6"/>' for k in range(8)) +
+          '<circle cx="621" cy="318" r="4.5" fill="#c8a089"/><circle cx="678" cy="320" r="4.5" fill="#b38d77"/></g>')
+    b += '<g class="diarioB19" style="display:none"><path d="M612 352 L668 350 L676 342 L620 344Z" fill="#e8e2d2"/><path d="M622 347 L670 345" stroke="#9a948a" stroke-width="1.4"/></g>'
     # Candela y Aitor
     b += fig(CAND_PS, 340, 470, 1.3/1.6, who='Candela')
     b += aitor_quieto(262, 476, .64)
@@ -2653,11 +2659,12 @@ def muelle19():
     b += '<path d="M0 230 L120 200 L260 214 L380 190 L520 206 L660 196 L800 210 V260 H0Z" fill="#141a22"/>'  # el otro lado del puerto
     b += '<rect y="250" width="800" height="250" fill="#18242c"/>' + ''.join(f'<path d="M{-40+(k%2)*40} {270+k*22}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(10))
     # la Gaviota, recién pintada de blanco, abarloada al pantalán (la proa toca el final de las tablas)
-    g = '<g transform="translate(515 410)">'
-    g += '<path d="M-170 -60 L170 -60 Q190 -58 196 -46 L170 10 L-150 10 L-184 -46 Q-180 -60 -170 -60Z" fill="#f4f0e4"/>'
-    g += '<path d="M-184 -46 L196 -46" stroke="#cfc8b8" stroke-width="3"/><text x="40" y="-28" text-anchor="middle" font-family="Georgia" font-size="14" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
+    casco = '<path d="M-170 -60 L170 -60 Q190 -58 196 -46 L170 10 L-150 10 L-184 -46 Q-180 -60 -170 -60Z" fill="#f4f0e4"/>'
+    casco += '<path d="M-184 -46 L196 -46" stroke="#cfc8b8" stroke-width="3"/><text x="40" y="-28" text-anchor="middle" font-family="Georgia" font-size="14" letter-spacing="2" fill="#8a8780">GAVIOTA</text>'
+    g = '<g transform="translate(515 410)">' + casco
     g += '<path d="M0 -60 V-210" stroke="#2a2622" stroke-width="5"/><path d="M0 -196 h10 v6" stroke="#2a2622" stroke-width="2" fill="none"/>'
-    g += '<g class="rasp19" style="display:none"><path d="M-156 -38 l34 -2 l3 12 l-36 2z" fill="#3a7a4a"/><path d="M-154 -35 l30 -2 M-153 -31 l31 -2 M-152 -27 l31 -1" stroke="#2a5a3a" stroke-width="1"/><path d="M-159 -40 l42 -3 l4 17 l-44 3z" fill="none" stroke="#f4f0e4" stroke-width="2" stroke-dasharray="2 3"/></g>'
+    rasp = '<g class="rasp19" style="display:none"><path d="M-156 -38 l34 -2 l3 12 l-36 2z" fill="#3a7a4a"/><path d="M-154 -35 l30 -2 M-153 -31 l31 -2 M-152 -27 l31 -1" stroke="#2a5a3a" stroke-width="1"/><path d="M-159 -40 l42 -3 l4 17 l-44 3z" fill="none" stroke="#f4f0e4" stroke-width="2" stroke-dasharray="2 3"/></g>'
+    g += rasp
     g += '</g>'
     b += g
     b += '<rect y="404" width="800" height="96" fill="#18242c" opacity=".9"/>' + ''.join(f'<path d="M{(k%3)*30} {414+k*16}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for k in range(5))
@@ -2666,9 +2673,11 @@ def muelle19():
     b += '<path d="M0 400 L372 400 L372 418 L0 418Z" fill="#4a3a28"/>' + ''.join(f'<path d="M{x} 400v18" stroke="#2a1e14" stroke-width="2"/>' for x in range(0, 372, 22))
     b += '<path d="M0 418 L372 418 L362 500 L0 500Z" fill="#2a2018"/>' + ''.join(f'<rect x="{x}" y="418" width="10" height="82" fill="#1e1610"/>' for x in (40, 160, 290, 350))
     b += '<rect x="226" y="386" width="14" height="16" rx="4" fill="#2a2622"/>'
-    b += fig(CAND_PS, 150, 404, 1.3/1.6*.9, who='Candela')
+    b += '<g class="cand19">' + fig(CAND_PS, 150, 404, 1.3/1.6*.9, who='Candela') + '</g>'
     b += '<g class="ait19">' + aitor_quieto(80, 406, .64*.9) + '</g>'
     b += '<g class="aitK19" style="display:none">' + aitor_agachado(AIT19X, 406, .64*.9, BRAZO19) + '</g>'
+    # el costado de la barca otra vez, por delante: cuando subimos, nos tapa de la borda para abajo
+    b += '<g class="cascoF19" style="display:none"><g transform="translate(515 410)">' + casco + rasp + '</g><rect y="404" width="800" height="96" fill="#18242c" opacity=".9"/></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .35, [(515,360,340,180,.9),(150,330,200,180,.8)], [(660,70,200,'warm',.12,0)], tono=.1))
 AIT19X = 318
