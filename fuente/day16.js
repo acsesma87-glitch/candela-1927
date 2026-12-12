@@ -51,7 +51,7 @@ DAYS[16]=[
 {svg:SVG.oficina16,dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
  spots:[
   {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
-    await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Nadie ha hablado nunca de ese niño.')}},
+    await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Don Julián lo tenía colgado en su oficina, pero en el palacete nadie ha mencionado nunca a ese niño.')}},
   {id:'calendario16',tool:'lupa',x:345,y:110,w:110,h:110,act:async()=>{await bubble('Un calendario de mareas de diciembre. Un día marcado con un círculo rojo: el 6. Al pie: «○ zarpa la Esperanza». La barca de Don Julián.',5000)}},
   {id:'envios16',tool:'lupa',x:520,y:362,w:60,h:24,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
  ],
@@ -78,7 +78,7 @@ DAYS[16]=[
     if(f.juanito){await talk('Juanito','Ya le he dicho lo que vi. Y lo que no vi, porque me dormí, que uno ya tiene sus años.');endTalk();return}
     await talk('Juanito','(Levanta el farol.) ¿Quién anda ahí a estas horas? Ah, el sereno. Y compañía. Aquí los vivos vienen poco, hijo.');
     await talk('Candela','¿Viene alguien a la tumba pequeña?');
-    await talk('Juanito','Doña Leonor. Cada 30 de noviembre, de noche, desde hace veinte años. Con su vela y su rosario, delante del angelito. No falla nunca. Nadie lo sabe, ni su marido lo sabía. Ahora ya da igual.');
+    await talk('Juanito','Doña Leonor. Cada 30 de noviembre, de noche, desde hace veinte años. Con su vela y su rosario, delante del angelito. No falla nunca. Viene sola, sin decírselo a nadie: Don Julián no la acompañó ni una vez. Ahora ya da igual.');
     await talk('Candela','¿Y este año? ¿La noche del 30?');
     await talk('Juanito','También. La vi llegar a la una, con su vela, como siempre. (Se rasca la cabeza.) Lo que no sé es cuándo se fue. Me quedé traspuesto en la caseta y cuando abrí el ojo eran las cuatro y ya no estaba.');
     await talk('Aitor','(En voz baja.) Candela… el cementerio está encima de las rocas del faro. Por el acantilado se baja en cinco minutos.');endTalk();
@@ -94,7 +94,7 @@ DAYS[16]=[
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
  enter:async()=>{nar(`Aitor duerme por fin; ha sido una noche larga. Laika y Eki, junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===16).length}.<br>Julián pasaba tabaco a Francia en latas de bonito. Y el 30, sin cajas, había una «entrega de M.». Mateo cargaba esas cajas.`);
-   await sleep(5000);narAdd('Y Leonor. Veinte años rezando cada 30 de noviembre a un hijo del que nadie habla. Esa noche estaba a cinco minutos de las rocas, sola, y nadie sabe cuándo se fue.<br><br>¿Pena… o tapadera?');
+   await sleep(5000);narAdd('Y Leonor. Veinte años rezando sola, cada 30 de noviembre, a un hijo del que en el palacete nadie habla. Esa noche estaba a cinco minutos de las rocas, sola, y nadie sabe cuándo se fue.<br><br>¿Pena… o tapadera?');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 16 resuelto. Leonor, sin coartada.')})}},
 ];
 FACES['Juanito']=FACE_JUANITO;
