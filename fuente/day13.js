@@ -53,7 +53,7 @@ DAYS[13]=[
 // ===== El muelle chico =====
 {svg:SVG.muelleChico,
  ekiSpots:[
-  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso… y Olaso la aparta con la bota sin mirarla. Eki se queda a un metro, con las orejas hacia atrás.',4400);ekiLog('Olaso','la aparta con la bota.')}},
+  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso moviendo el rabo y le olfatea las botas. «Fuera, chucho», gruñe él… pero le rasca la cabeza sin mirarla. Eki se sienta a su lado, tan contenta.',4800);ekiLog('Olaso','la saluda: gruñe, pero le rasca la cabeza.')}},
  ],dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
  laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
  spots:[

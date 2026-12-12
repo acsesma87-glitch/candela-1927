@@ -2502,7 +2502,7 @@ DAYS[13]=[
 // ===== El muelle chico =====
 {svg:SVG.muelleChico,
  ekiSpots:[
-  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso… y Olaso la aparta con la bota sin mirarla. Eki se queda a un metro, con las orejas hacia atrás.',4400);ekiLog('Olaso','la aparta con la bota.')}},
+  {who:'Olaso',x:62,y:300,act:async()=>{await bubble('Eki se acerca a Olaso moviendo el rabo y le olfatea las botas. «Fuera, chucho», gruñe él… pero le rasca la cabeza sin mirarla. Eki se sienta a su lado, tan contenta.',4800);ekiLog('Olaso','la saluda: gruñe, pero le rasca la cabeza.')}},
  ],dark:0,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:390,perra:.85,cartel:'ALTAMAR<br>EL MUELLE CHICO',
  laika:()=>({x:560,act:async()=>{await bubble('Laika olfatea los cabos uno a uno y acaba sentándose, aburrida: todos huelen igual, a alquitrán recién puesto.',4600)}}),
  spots:[
@@ -3443,7 +3443,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 254';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 255';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

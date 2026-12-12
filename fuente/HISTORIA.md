@@ -6,6 +6,9 @@
 - Mateo, de 1:00 a 2:30 de la noche del 30 (día 18): se fue de la imprenta «a por una cosa» y volvió calado; no dice adónde («si digo dónde estuve, otro lo paga»). Hay que explicarlo más adelante (decidir qué hacía y a quién protege).
 - La nota de Anselmo se escribió con OTRA Underwood (la «a» cae torcida). Esa máquina es la del doctor Salazar (dispensario): revelarlo más adelante. Candela lleva la nota en el bolsillo desde el día 12.
 
+## Eki (MUY IMPORTANTE para el final)
+- Eki saluda a Olaso (día 13: gruñe pero le rasca) y a Mateo (día 2: panza arriba). Al doctor NUNCA se le acerca (días 5 y 17: «huele a éter»). Mantenerlo así en los días que faltan: sirve de pista en la acusación final.
+
 ## Plan de los días que faltan (aprobado el 12-XII)
 Idea de fondo: el doctor viste el chaquetón y la gorra de OLASO (se guardan en la Gaviota), así que todo testigo cree que era Olaso. El contrabando apunta a Olaso y Mateo (que sí lo hacen). Antes del 24, Olaso y Mateo tienen coartada; el doctor sigue sin ella. Nada de maletín ni pistas evidentes del doctor.
 - 18 (HECHO): Clara es C.; Mateo sin coartada de 1:00 a 2:30; Clara sola de 1:00 a 4:00; la máquina de la imprenta no es la de la nota.
