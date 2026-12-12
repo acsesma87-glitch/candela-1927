@@ -3453,8 +3453,9 @@ DAYS[20]=[
     AU.sfx('arrastre');allSel('.remo20',g=>g.style.display='none');allSel('.remoS20',g=>g.style.display='inline');await sleep(500);
     AU.sfx('golpe');AU.sfx('fuego');allSel('.puertaA20',g=>g.style.display='inline');await sleep(700);
     await talk('Aitor','(Saca el remo de un tirón y abre. Una bocanada de fuego le echa atrás.) ¡La escalera arde! ¡Por aquí no se puede!');
-    await talk('Candela','(Señala arriba.) ¡Aitor! ¡La polea de las redes!');endTalk()}},
-  {id:'polea20s',tool:'mano',x:478,y:330,r:60,once:false,act:async()=>{if(!d20().puerta){await bubble('(Primero, la puerta: a lo mejor se puede entrar.)',2800);return}
+    await talk('Candela','(Señala arriba.) ¡Aitor! ¡La polea de las redes!');endTalk();
+    narPaso('Corremos debajo de la polea.');await sleep(2200);goScene(2)}},
+  {id:'polea20s',tool:'mano',x:478,y:260,w:120,h:360,once:false,act:async()=>{if(!d20().puerta){await bubble('(Primero, la puerta: a lo mejor se puede entrar.)',2800);return}
     if(d20().rescate){await bubble('Ya están abajo, gracias a Dios.',2400);return}goScene(2)}},
  ],
  enter:async()=>{AU.sfx('fuego');nar('La calle del Puerto, iluminada como de día. La planta baja de los Goñi arde. Arriba, en la ventana, Patxi, Josefa y el crío… y el perro, ladrando. Los vecinos hacen cadena con cubos desde el muelle, pero no da abasto.')}},
@@ -3638,7 +3639,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 279';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 280';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

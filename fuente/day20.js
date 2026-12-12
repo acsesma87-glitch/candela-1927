@@ -73,8 +73,9 @@ DAYS[20]=[
     AU.sfx('arrastre');allSel('.remo20',g=>g.style.display='none');allSel('.remoS20',g=>g.style.display='inline');await sleep(500);
     AU.sfx('golpe');AU.sfx('fuego');allSel('.puertaA20',g=>g.style.display='inline');await sleep(700);
     await talk('Aitor','(Saca el remo de un tirón y abre. Una bocanada de fuego le echa atrás.) ¡La escalera arde! ¡Por aquí no se puede!');
-    await talk('Candela','(Señala arriba.) ¡Aitor! ¡La polea de las redes!');endTalk()}},
-  {id:'polea20s',tool:'mano',x:478,y:330,r:60,once:false,act:async()=>{if(!d20().puerta){await bubble('(Primero, la puerta: a lo mejor se puede entrar.)',2800);return}
+    await talk('Candela','(Señala arriba.) ¡Aitor! ¡La polea de las redes!');endTalk();
+    narPaso('Corremos debajo de la polea.');await sleep(2200);goScene(2)}},
+  {id:'polea20s',tool:'mano',x:478,y:260,w:120,h:360,once:false,act:async()=>{if(!d20().puerta){await bubble('(Primero, la puerta: a lo mejor se puede entrar.)',2800);return}
     if(d20().rescate){await bubble('Ya están abajo, gracias a Dios.',2400);return}goScene(2)}},
  ],
  enter:async()=>{AU.sfx('fuego');nar('La calle del Puerto, iluminada como de día. La planta baja de los Goñi arde. Arriba, en la ventana, Patxi, Josefa y el crío… y el perro, ladrando. Los vecinos hacen cadena con cubos desde el muelle, pero no da abasto.')}},
