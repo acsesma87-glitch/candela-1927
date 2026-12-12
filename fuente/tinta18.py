@@ -27,9 +27,9 @@ def _mota(a, cx, cy, r, rng, k):
     n = _ruido(rng, h, w, 1.2*HI)
     a[:] = np.maximum(a, ((d + .55*(n - .5)) < 1).astype(np.float32) * k)
 
-def glifo(ch, var, tara=None):
+def glifo(ch, var, tara=None, maq=''):
     s = S*HI; w, h = int(CW*s), int(CH*s)
-    rng = np.random.default_rng(zlib.crc32(f'{ch}{var}v2'.encode()))
+    rng = np.random.default_rng(zlib.crc32(f'{maq}{ch}{var}v2'.encode()))
     img = Image.new('L', (w, h), 0); d = ImageDraw.Draw(img)
     f = ImageFont.truetype(FUENTE, int(FS*s))
     d.text((-X0*s, -Y0*s), ch, fill=255, font=f, anchor='ls')
@@ -63,11 +63,11 @@ def _uri(im):
     b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 def ident(maq, ch, v):
-    t = tara(maq, ch); cod = 'u%04x' % ord(ch)
-    return f'g18{t or "_"}{cod}{v}' if t else f'g18{cod}{v}'
+    # cada máquina tiene sus propias letras (su tinta y sus motas sueltas son distintas)
+    return f'g18{maq[0]}u%04x{v}' % ord(ch)
 
 def defs():
-    """<defs> con cada letra una vez (las que no tienen tara se comparten entre máquinas)"""
+    """<defs> con las letras de las dos máquinas"""
     hechos, out = set(), ''
     for maq in ('nota', 'imp'):
         for ch in LETRAS:
@@ -75,7 +75,7 @@ def defs():
                 i = ident(maq, ch, v)
                 if i in hechos: continue
                 hechos.add(i)
-                out += f'<image id="{i}" width="{CW:.1f}" height="{CH:.1f}" href="{_uri(glifo(ch, v, tara(maq, ch)))}"/>'
+                out += f'<image id="{i}" width="{CW:.1f}" height="{CH:.1f}" href="{_uri(glifo(ch, v, tara(maq, ch), maq))}"/>'
     return out
 
 def var(i, ch, y): return (i*7 + int(y)*3 + ord(ch)) % VARS
@@ -99,6 +99,6 @@ if __name__ == '__main__':
         y = 16 + k*22
         for i, ch in enumerate(t):
             if ch == ' ': continue
-            g = glifo(ch, var(i, ch, y), tara(maq, ch))
+            g = glifo(ch, var(i, ch, y), tara(maq, ch), maq)
             lien.alpha_composite(g, (int((8 + i*ADV + X0)*S), int((y + Y0)*S)))
     lien.save('/tmp/tt/muestra.png')

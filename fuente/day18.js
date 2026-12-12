@@ -53,7 +53,7 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC!==DAYS[18][3]||!S18.run)r
 const TECLAS18=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'],tecla18XY=(r,i)=>[322+r*20+i*40,318+r*42];
 // letras entintadas: usan las imágenes de la máquina de la imprenta (definidas en el dibujo, ver fuente/tinta18.py)
 function tipo18JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=(i*7+Math.trunc(y)*3+c)%3,
-  t='eé'.includes(ch)?'e':'oó'.includes(ch)?'o':'',id='g18'+(t?t:'')+'u'+c.toString(16).padStart(4,'0')+v;
+  id='g18iu'+c.toString(16).padStart(4,'0')+v;
   s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
 function papel18(){const t=d18().txt||'';let h='';for(let l=0;l*36<t.length&&l<8;l++)h+=tipo18JS(t.slice(l*36,l*36+36),342,48+l*21);allSel('.tecleo',g=>g.innerHTML=h)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.maquina18||busy||tool!=='mano')return;if(!st.contains(e.target)&&e.target!==st)return;
