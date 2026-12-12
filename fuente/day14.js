@@ -73,7 +73,7 @@ DAYS[14]=[
     await pista('sobre14','El sobre de la caja fuerte','En la caja fuerte de Zubeldia hay un sobre lacrado con el sello de los Arrieta. Según el libro, Don Julián lo dejó en depósito la víspera de su muerte: «no entregar sino a quien él diga».')}},
   {id:'talonario14p',tool:'mano',x:478,y:358,r:28,once:false,act:async()=>{const f=d14();if(!f.hablo){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}
     if(f.zub){await bubble('(El talonario de Zubeldia. Lo de Íñigo ya está claro: matriz del 6 de noviembre.)',3400);return}goScene(4)}},
-  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble(d14().hablo?'(Zubeldia no me deja ni acercarme al libro hasta que acierte lo del talonario.)':'(Primero tendré que hablar con el prestamista.)',3400);return}if(!tieneEspejo14()){await bubble('(Antes de ponerme con el libro, quiero mirar bien lo que hay en estas estanterías.)',3400);return}goScene(2)}},
+  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble(d14().hablo?'(Zubeldia no me deja ni acercarme al libro hasta que acierte lo del talonario.)':'(Primero tendré que hablar con el prestamista.)',3400);return}if(!tieneEspejo14()){await bubble('(Todavía no.)',2200);return}goScene(2)}},
  ],
  enter:async()=>{espejoPinta14();nar('Casa Zubeldia: una tienda estrecha que huele a polvo y a aceite de reloj, llena de cosas que alguien quiso mucho y luego necesitó vender. Detrás del mostrador, un viejo con visera verde escribe en un libro gordo. Al fondo, una caja fuerte entreabierta.<br><br>Las perras se quedan atadas en la puerta.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
