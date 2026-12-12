@@ -705,7 +705,12 @@ function tapHand(x,y){const k=K(),h=$('#hand');h.style.left=x*k+'px';h.style.top
   const r=document.createElement('div');r.className='ring';r.style.left=x*k+'px';r.style.top=y*k+'px';st.appendChild(r);setTimeout(()=>r.remove(),650)}
 function handSpot(x,y){const sp=(SC.spots||[]).filter(s=>s.tool==='mano'&&(!s.when||s.when())).find(s=>Math.hypot(s.x-x,s.y-y)<(s.r||40));
   if(sp)run(sp.act)}
-async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check()}}
+async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check();salidas()}}
+// los botones para irse de un sitio (a casa o a otro lugar) no salen hasta haber encontrado todas las pistas de ese sitio.
+// Cada escena lo dice con salida:{btn:[textos de los botones], need:[pistas], when:()=>…(opcional: si no se cumple, no se esconde nada)}
+function salidas(){if(!SC||!SC.salida)return;const o=SC.salida;if(o.when&&!o.when())return;const ok=o.need.every(id=>hasP(id));
+  [...document.querySelectorAll('#acts button')].forEach(b=>{if(o.btn.includes(b.textContent))b.style.display=ok?'':'none'})}
+new MutationObserver(()=>salidas()).observe(document.getElementById('acts'),{childList:true});
 // --- linterna / lupa: la pista cuenta si se queda dentro de la luz o del cristal ---
 let dwell={},lastT=0;
 function loop(t){const dt=t-lastT;lastT=t;if(SC)lensDogs();
@@ -1084,7 +1089,7 @@ DAYS[2]=[
  enter:async()=>{persona('Doña Leonor','Dicen que el seguro de vida de Don Julián se subió hace apenas un mes.');nar('Aitor deja el periódico encima de la mesa sin decir nada. Ya sale en portada.<br><br><i>Léelo bien: la letra pequeña también cuenta.</i>');narBtn('Ir al muelle',async()=>{narPaso('Los estibadores se juntan en el muelle a mediodía. Si alguien sabe qué pasa en el puerto de noche, son ellos.');await sleep(5000);next()})}},
 
 // ===== El muelle =====
-{svg:SVG.muelle,perra:.9,laikaHome:75,ekiHome:170,dark:.06,cartel:'ALTAMAR<br>EL MUELLE',
+{svg:SVG.muelle,salida:{btn:['Volver a casa'],need:['mateoMiente','botas','guardia','nota0']},perra:.9,laikaHome:75,ekiHome:170,dark:.06,cartel:'ALTAMAR<br>EL MUELLE',
  ekiSpots:[
   {who:'Los estibadores',x:175,y:330,act:async()=>{await bubble('Eki va de estibador en estibador recogiendo caricias. Uno le da un trozo de pan duro.',3600);ekiLog('Los estibadores','saluda a todos, uno por uno.')}},
   {who:'Mateo',x:592,y:330,act:async()=>{await bubble('Eki se tira panza arriba a los pies de Mateo. El Rubio, muy serio, se agacha a rascarle la tripa.',3800);ekiLog('Mateo «el Rubio»','le encanta. Panza arriba y todo.')}},
@@ -1167,7 +1172,7 @@ DAYS[3]=[
    narBtn('Ir a El Ancla',async()=>{narPaso('Si Mateo no estuvo en El Ancla hasta el cierre, el tabernero lo sabrá. En Altamar, los taberneros lo saben todo.');await sleep(5000);goScene(1)})}},
 
 // ===== Taberna El Ancla =====
-{svg:SVG.taberna,dark:.08,cartel:'ALTAMAR<br>TABERNA EL ANCLA',
+{svg:SVG.taberna,salida:{btn:['Volver a casa'],need:['paco','sangreAncla','notaC']},dark:.08,cartel:'ALTAMAR<br>TABERNA EL ANCLA',
  ekiSpots:[
   {who:'Paco',x:400,y:240,act:async()=>{await bubble('Eki se pone de pie contra la barra. Paco le da un trozo de chorizo «porque es sábado».',4000);ekiLog('Paco, el tabernero','le cae genial (y le da chorizo).')}},
   {who:'Un marinero',x:110,y:360,act:async()=>{await bubble('Eki va a saludar al marinero de la barra. Él le hace un nudo con una cuerdita para que juegue.',4000);ekiLog('Los marineros de El Ancla','saluda a todos.')}},
@@ -1238,7 +1243,7 @@ FACES['Paco']=FACE_PACO;FACES['Un marinero']=FACE_EST;
 
 // ---------- Día 4 ----------
 const d4=()=>D(4).flags;
-function catch4(){const f=d4();if(f.pillada||!found('bloc')||!f.secreter||!found('poliza'))return;
+function catch4(){const f=d4();if(f.pillada||!found('bloc')||!f.secreter||!hasP('floristeria')||!found('poliza'))return;
   if(!found('cajaF')){if(!f.avisoCaja){f.avisoCaja=1;save();nar('Tengo lo del bloc, lo del secreter y la póliza. Pero algo de este despacho no me cuadra… Ese retrato tan torcido.')}return}
   run(pillada)}
 async function pillada(){const f=d4();f.pillada=1;save();await sleep(600);swapSvg(SVG.despachoL);anima('.luzL',[{opacity:0},{opacity:.25}],{duration:700});
@@ -1264,7 +1269,7 @@ DAYS[4]=[
    narBtn('Ir al palacete',async()=>{narPaso('El palacete de los Arrieta, en lo alto. Medio barrio hace cola para dar el pésame. Unos por respeto, otros por curiosidad.');await sleep(5000);goScene(1)})}},
 
 // ===== El salón (velatorio) =====
-{svg:SVG.salon,dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL PALACETE',
+{svg:SVG.salon,salida:{btn:['Volver a casa'],need:['tintaClara','poliza','cajaFuerte','bloc','floristeria'],when:()=>!d4().pillada},dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL PALACETE',
  spots:[
   {id:'leonor',tool:'mano',x:420,y:340,r:62,once:false,act:async()=>{const f=d4();
     if(!f.leonor1){await talk('Doña Leonor','(Sin mirarte.) El sereno tiene la desvergüenza de presentarse aquí. Y con compañía.');
@@ -1310,7 +1315,7 @@ DAYS[4]=[
    else nar(f.distr?'El salón sigue revuelto por lo de la bandeja. La puerta del despacho está a la izquierda.':'El salón huele a cera y a flores. Doña Leonor vigila.')}},
 
 // ===== El despacho =====
-{svg:SVG.despacho,dark:.3,tools:['mano','linterna','lupa'],
+{svg:SVG.despacho,salida:{btn:['Volver a casa'],need:['tintaClara','poliza','cajaFuerte','bloc','floristeria'],when:()=>!d4().pillada},dark:.3,tools:['mano','linterna','lupa'],
  spots:[
   {id:'blocVer',tool:'mano',x:295,y:310,r:45,once:false,act:async()=>{goScene(3)}},
   {id:'poliza',tool:'lupa',x:432,y:311,w:70,h:22,act:async()=>{await bubble('Una póliza de La Previsora: el seguro de vida de Don Julián, subido el 2 de noviembre a 200.000 pesetas. Beneficiaria: Leonor Arrieta.',5000);
@@ -1406,7 +1411,7 @@ DAYS[5]=[
    narBtn('Ir al palacete',async()=>{narPaso('A las once, la familia Arrieta sale detrás del coche fúnebre hacia el cementerio. Aitor y yo esperamos en la esquina hasta que se pierden de vista.');await sleep(5000);goScene(1)})}},
 
 // ===== La cocina del palacete =====
-{svg:SVG.cocinaP,dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COCINA DEL PALACETE',
+{svg:SVG.cocinaP,salida:{btn:['Ir al dispensario'],need:['frasquito']},dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COCINA DEL PALACETE',
  laika:()=>d5().cajas?null:(d5().cajas=1,save(),{x:175,t:'Laika olfatea las cajas de Conservas Arrieta y gruñe bajito. «Envases vacíos», dicen. Pues pesan.'}),
  ekiSpots:[
   {who:'Benigna',x:545,y:330,act:async()=>{await bubble('Eki va derecha hacia Benigna… y Benigna la espanta con la escoba: «¡Fuera de mi cocina!». Eki vuelve con las orejas gachas.',4600);
@@ -1448,7 +1453,7 @@ DAYS[5]=[
    else nar('La cocina del palacete. Benigna barre sin mirarme.')}},
 
 // ===== El dispensario del doctor =====
-{svg:SVG.dispensario,dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario,salida:{btn:['Volver a casa'],need:['impermeable','fichaMedica']},dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  ekiSpots:[
   {who:'Dr. Salazar',x:430,y:360,when:()=>!d5().solo||d5().vuelta,act:async()=>{await bubble('Eki da dos pasos hacia el doctor, olfatea el aire… y se vuelve. Aquí todo huele a éter.',4200);
     ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
@@ -1574,7 +1579,7 @@ DAYS[6]=[
    nar('La puerta de servicio se abre una rendija. Al otro lado no está Benigna: es Clara, la hija, con una vela. Aitor se queda fuera, vigilando la calle.')}},
 
 // ===== El despacho, de noche =====
-{svg:SVG.despachoN,dark:.3,tools:['mano','linterna','lupa'],
+{svg:SVG.despachoN,salida:{btn:['Volver a casa'],need:['bodaRetrato','horaReloj','tarjetaReloj','bibliaNina','lacre','resguardo','testamento']},dark:.3,tools:['mano','linterna','lupa'],
  ekiSpots:[
   {who:'Clara Arrieta',x:735,y:330,act:async()=>{await bubble('Eki se pega a las piernas de Clara. Clara, sin dejar de vigilar la puerta, le acaricia la cabeza.',4200);ekiLog('Clara Arrieta','le cae muy bien.')}},
  ],
@@ -1706,7 +1711,7 @@ DAYS[7]=[
    narBtn('Ir a la conservera',async()=>{narPaso('La conservera Arrieta huele a sardina, a aceite y a vapor. Dentro, una fila de mujeres con pañuelo llena latas sin levantar la vista.');await sleep(5000);goScene(1)})}},
 
 // ===== La conservera =====
-{svg:SVG.conservera,dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA CONSERVERA ARRIETA',
+{svg:SVG.conservera,salida:{btn:['A la nave'],need:['lola']},dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA CONSERVERA ARRIETA',
  ekiSpots:[
   {who:'Una obrera',x:210,y:360,act:async()=>{await bubble('Eki se planta delante de una obrera y pone su mejor cara. La mujer mira a los lados y le da una sardina por debajo de la mesa.',4600);ekiLog('Las obreras de la conservera','le dan sardinas a escondidas.')}},
   {who:'Doña Remedios',x:640,y:360,act:async()=>{await bubble('Eki va hacia Doña Remedios… «¡Ese chucho, fuera de mi fábrica!». Eki da media vuelta sin discutir.',4400);ekiLog('Doña Remedios','no la deja acercarse: «¡fuera de mi fábrica!».')}},
@@ -1743,7 +1748,7 @@ DAYS[7]=[
    narBtn('Volver con las obreras',()=>goScene(1));const b=document.createElement('button');b.className='go';b.textContent='Colocar las cajas como estaban';b.onclick=cajasReinicia;$('#acts').appendChild(b)}},
 
 // ===== La máquina =====
-{svg:SVG.maquina,dark:.2,tools:['mano','linterna','lupa'],
+{svg:SVG.maquina,salida:{btn:['Salir de la nave'],need:['reja','orden']},dark:.2,tools:['mano','linterna','lupa'],
  spots:[
   // la lupa solo reacciona sobre los agujeros de los tornillos de la reja
   ...[[214,84],[446,84],[214,316],[446,316]].map(([x,y],k)=>({id:'reja'+k,tool:'lupa',x,y,w:40,h:40,act:async()=>{if(hasP('reja'))return;markFound('reja');
@@ -1859,7 +1864,7 @@ DAYS[8]=[
    nar('La calle del Farol. Farolas rojas, un piano desafinado y señoritas fumando en los portales. En la puerta del Café Royal, un portero como un armario.')}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino,dark:.1,tools:['mano','linterna','lupa'],
+{svg:SVG.camerino,salida:{btn:['Volver a casa'],need:['cartaLola','noSuicidio','foto8','dibujo8']},dark:.1,tools:['mano','linterna','lupa'],
  ekiSpots:[
   {who:'Lola',x:340,y:330,act:async()=>{await bubble('Eki se acerca a Lola, olfatea sus zapatos de tacón y le apoya la cabeza en la rodilla. Lola, sorprendida, le rasca detrás de las orejas.',4600);ekiLog('Lola','le cae bien: se deja rascar detrás de las orejas.')}},
  ],
@@ -1955,7 +1960,7 @@ DAYS[9]=[
    narBtn('Ir al Casino',async()=>{narPaso('Por la noche, Aitor se pone la chaqueta buena, la de los entierros. «Al Casino no se entra con el capote de sereno», dice. A mí me presta un broche de su madre.');await sleep(5000);goScene(1)})}},
 
 // ===== El Casino =====
-{svg:SVG.casino,
+{svg:SVG.casino,salida:{btn:['Ir a El Ancla'],need:['deudas9','hora9']},
  ekiSpots:[
   {who:'El crupier',x:600,y:330,act:async()=>{await bubble('Eki se cuela entre las mesas hasta el crupier. Él, sin dejar de mover las fichas: «Aquí no se admiten perros». Y le guiña un ojo.',4400);ekiLog('El crupier','la deja estar (con un guiño).')}},
  ],dark:.06,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CASINO',
@@ -1999,7 +2004,7 @@ DAYS[9]=[
    narBtn('Dejar de mirar',()=>goScene(1))}},
 
 // ===== El Ancla: Paco vende un dato =====
-{svg:SVG.taberna,
+{svg:SVG.taberna,salida:{btn:['Volver a casa'],need:['pelea9']},
  ekiSpots:[
   {who:'Paco',x:560,y:240,act:async()=>{await bubble('Eki se planta delante de la barra. Paco suspira y le baja un trozo de chorizo: «Tú siempre a tu hora».',4000);ekiLog('Paco, el tabernero','le cae genial (y le da chorizo).')}},
  ],dark:.08,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>TABERNA EL ANCLA',
@@ -2081,7 +2086,7 @@ DAYS[10]=[
    narBtn('Ir a las caballerizas',async()=>{narPaso('Las Caballerizas Iriondo están en la cuesta, detrás del palacete. Huele a heno, a cuero y a estiércol. Laika tira de la correa como si conociera el sitio de toda la vida.');await sleep(5000);goScene(1)})}},
 
 // ===== Las caballerizas =====
-{svg:SVG.caballerizas,
+{svg:SVG.caballerizas,salida:{btn:['Volver a casa'],need:['ruta10','tomas10','libreta10','camisa10']},
  ekiSpots:[
   {who:'Tomás',x:520,y:350,act:async()=>{await bubble('Eki olfatea las botas de Tomás, que huelen a caballo, y le da un lametón en la mano. Tomás, por fin, se ríe.',4400);ekiLog('Tomás, el mozo de cuadras','le cae bien: huele a caballo.')}},
  ],perra:.66,ekiHome:310,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
@@ -2105,6 +2110,7 @@ DAYS[10]=[
       await talk('Candela','(Se ha cerrado en banda. Con esto no basta.)');endTalk();return}
     if(c===2){await talk('Tomás','¿Una ficha? Yo no juego, señorita. No tengo con qué.');endTalk();return}
     if(!hasP('ruta10')){await talk('Candela','(Todavía no he sacado nada en claro de esa libreta.)');endTalk();return}
+    if(!hasP('camisa10')){await talk('Candela','(Antes de apretarle, quiero mirar bien toda la cuadra.)');endTalk();return}
     await talk('Candela','Su libreta, Tomás. Trece kilómetros esa noche, quitando la misa de la señora. El coche salió.');
     await talk('Tomás','(Se sienta en una bala de paja. Se quita la boina.) …Sí. Salió.');
     await talk('Tomás','El señorito Íñigo me mandó recado. Le recogí en el Casino a la una. Venía con la ceja abierta y la camisa llena de sangre. Me hizo parar en la cuesta, me mandó para la cuadra a pie y cogió él las riendas.');
@@ -2275,7 +2281,7 @@ DAYS[11]=[
    narBtn('Ir al faro',async()=>{narPaso('El camino del faro sube entre rocas. De día y sin luz, el faro parece un dedo muerto apuntando al cielo. La puerta de abajo está entornada.');await sleep(5000);goScene(1)})}},
 
 // ===== La sala del faro =====
-{svg:SVG.faroSala,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, POR DENTRO',
+{svg:SVG.faroSala,salida:{btn:['Volver a casa'],need:['anselmo11','morse11','diario11']},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, POR DENTRO',
  laika:()=>({x:740,act:async()=>{await bubble('Laika se planta al pie de la escalera de caracol, olfatea el primer peldaño y gruñe bajito. Por ahí ha subido alguien que no huele a farero.',5000);d11().olfato=1;save()}}),
  spots:[
   {id:'anselmo11',tool:'mano',x:480,y:370,r:60,once:false,act:async()=>{const f=d11();
@@ -2360,7 +2366,7 @@ DAYS[12]=[
    narBtn('Ir al faro',async()=>{narPaso('Corremos por el camino del faro. En la puerta hay un guardia, y dentro, la voz de Ibarra.');await sleep(5000);goScene(1)})}},
 
 // ===== El faro, esa mañana =====
-{svg:SVG.faro12,
+{svg:SVG.faro12,salida:{btn:['Bajar a las rocas con la bajamar'],need:['lenera12','nota12','nudo12','pagina12']},
  ekiSpots:[
   {who:'Comisario Ibarra',x:190,y:380,act:async()=>{await bubble('Eki va hacia Ibarra moviendo el rabo. Ibarra da un paso atrás: «¡Quite ese chucho de mi escena!». Eki vuelve muy digna.',4400);ekiLog('Comisario Ibarra','no le gustan los perros: «¡Quite ese chucho!».')}},
  ],dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, AL ALBA',
@@ -2607,7 +2613,7 @@ DAYS[14]=[
    narBtn('Ir a El Monte',async()=>{narPaso('Subimos a El Monte por la carretera de la costa: los trece kilómetros del mapa de Tomás. Si Íñigo dice la verdad, el coche pasó por aquí aquella noche.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa de empeños =====
-{svg:SVG.tienda14,
+{svg:SVG.tienda14,salida:{btn:['Volver a casa'],need:['matriz14','resguardo14','olasoLib14','inigo14','sobre14']},
  ekiSpots:[
   {who:'Zubeldia',x:650,y:310,act:async()=>{await bubble('Eki estornuda tres veces con el polvo de la tienda. Zubeldia saca una galleta de un cajón: «Para la señorita».',4400);ekiLog('Zubeldia, el prestamista','le da una galleta.')}},
  ],pre:()=>{espejoPinta14();cajaPinta14()},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
@@ -2756,7 +2762,7 @@ DAYS[15]=[
    narBtn('Ir a la calle del Farol',async()=>{narPaso('La calle del Farol de día es otra: ropa tendida, críos jugando, y los faroles rojos apagados. En el número 7 vive la comadrona.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa del parto =====
-{svg:SVG.casaParto,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
+{svg:SVG.casaParto,salida:{btn:['Ir al camerino de Lola'],need:['cuco15','parto15']},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
  laika:()=>({x:120,act:async()=>{await bubble('Laika se queda en la puerta, muy formal, sin entrar. Sabe que aquí hay un bebé durmiendo.',4000)}}),
  spots:[
   {id:'engracia15',tool:'mano',x:540,y:330,r:60,once:false,act:async()=>{const f=d15();
@@ -2790,7 +2796,7 @@ DAYS[15]=[
    const a=$('#acts');[['Mirar la etiqueta',()=>run(etiqueta15)],['Dar cuerda',()=>run(darCuerda15)],['Colgar el reloj',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino15,
+{svg:SVG.camerino15,salida:{btn:['Volver a casa'],need:['lola15']},
  ekiSpots:[
   {who:'Lola',x:260,y:330,act:async()=>{await bubble('Eki va derecha a Lola y le apoya la cabeza en la rodilla, como la otra vez. Lola le rasca detrás de las orejas sin dejar de mirarse al espejo.',4600);ekiLog('Lola','le cae bien: se deja rascar detrás de las orejas.')}},
  ],pre:()=>lolaMira15(d15().lola?'cara':'espejo'),dark:.1,tools:['mano','linterna','lupa','laika','eki'],
@@ -2873,7 +2879,7 @@ DAYS[16]=[
    narBtn('Ir a la conservera',async()=>{narPaso('A las nueve, la conservera está a oscuras. Remedios nos abre la puerta lateral, nos da una vela y se va sin decir nada.');await sleep(5000);goScene(1)})}},
 
 // ===== La oficina de la conservera =====
-{svg:SVG.oficina16,dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
+{svg:SVG.oficina16,salida:{btn:['Ir al cementerio'],need:['lata16','rueda16','retrato16']},dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
  spots:[
   {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
     await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Don Julián lo tenía colgado en su oficina, pero en el palacete nadie ha mencionado nunca a ese niño.')}},
@@ -2895,7 +2901,7 @@ DAYS[16]=[
    const a=$('#acts');[['⟲ Girar',()=>gira16(-1)],['⟳ Girar',()=>gira16(1)],['Leer el libro con la rueda',()=>run(leerRueda16)],['Dejar la rueda',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== La cripta =====
-{svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
+{svg:SVG.cripta16,salida:{btn:['Volver a casa'],need:['tumba16','leonor16']},dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
  spots:[
   {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después. A sus pies, cera de vela, gruesa: alguien estuvo aquí mucho rato. Y no hace tanto.',8000);
     await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},
@@ -2943,7 +2949,7 @@ DAYS[17]=[
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
 
 // ===== El nicho, a la luz de la vela =====
-{svg:SVG.nicho17,dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
+{svg:SVG.nicho17,salida:{btn:['Dejarlo descansar'],need:['pinchazo17','unas17','antes17']},dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
  spots:[
   {id:'pinchazo17',tool:'linterna',x:154,y:368,w:44,h:56,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo de aguja. Y la herida de la frente, de la caída… está limpia, ni una gota de sangre. Igual que el arañazo de la mano.',5600);
     await pista('pinchazo17','El pinchazo y las heridas sin sangre','Detrás de la oreja izquierda de Julián, bajo el pelo, un pinchazo de aguja. Y las heridas de la caída, en la frente y en la mano, no sangraron: los muertos no sangran.');await cuerpo17()}},
@@ -2956,7 +2962,7 @@ DAYS[17]=[
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario17,
+{svg:SVG.dispensario17,salida:{btn:['Volver a casa'],need:['enfermo17','libro17']},
  ekiSpots:[
   {who:'Dr. Salazar',x:430,y:360,act:async()=>{await bubble('Eki da dos pasos hacia el doctor, olfatea el aire… y se vuelve a mis pies. Como la otra vez.',4200);ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
  ],dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
@@ -3125,7 +3131,7 @@ DAYS[18]=[
    salida18(d18().cp||120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
-{svg:SVG.imprenta18,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
+{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
  spots:[
   {id:'hojas18',tool:'lupa',x:450,y:92,w:640,h:70,act:async()=>{await bubble('«¿QUIÉN QUITÓ LA REJA? Don Julián Arrieta firmó el 2 de octubre la orden de quitar la reja de la máquina. Tres semanas después, el chaval de los Goñi, de dieciséis años, murió en ella. ¡QUE NO SE OLVIDE!»',7000)}},
   {id:'orden18',tool:'lupa',x:450,y:193,w:60,h:74,act:async()=>{await bubble('La orden de quitar la reja, firmada por Don Julián. No es una copia: es el original.',4000)}},
@@ -3230,7 +3236,7 @@ DAYS[19]=[
    narBtn('Ir al club náutico',async()=>{narPaso('El club náutico es una caseta de madera junto a la grada, con olor a brea y a barniz.');await sleep(4200);goScene(1)})}},
 
 // ===== El club náutico =====
-{svg:SVG.club19,dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
+{svg:SVG.club19,salida:{btn:['Salir a la grada'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
  ekiSpots:[
   {who:'Fermín, el conserje',x:690,y:350,act:async()=>{await bubble('Eki se mete debajo de la mesa del conserje. Fermín, sin dejar el periódico, le da una corteza de pan. Se nota que no es la primera vez.',4600);ekiLog('Fermín, el conserje del club','le da cortezas de pan (no es la primera vez).')}},
  ],
@@ -3288,7 +3294,7 @@ DAYS[19]=[
    [['Volver a colocarlas',()=>{d19().tab=null;save();tab19Pinta();AU.sfx('arrastre')}],['Bajar de la barca',()=>goScene(3)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El escondite =====
-{svg:SVG.escondite19,dark:0,tools:['mano','lupa'],
+{svg:SVG.escondite19,salida:{btn:['Dejarlo todo como estaba'],need:['hoja19','farol19','chaqueton19']},dark:0,tools:['mano','lupa'],
  spots:[
   {id:'tabaco19',tool:'lupa',x:225,y:330,w:240,h:50,act:async()=>{await bubble('Paquetes de picadura sin precinto de la Tabacalera. Tabaco de contrabando, como el de las latas de Julián.',4200)}},
   {id:'hoja19',tool:'lupa',x:210,y:172,w:150,h:110,act:async()=>{await bubble('Una hoja con fechas y puertos: Bayona, Biarritz… y «30-XI · entrega de M.». Las mismas entregas del libro de envíos de la conservera.',5200);
@@ -3435,7 +3441,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 252';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 253';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

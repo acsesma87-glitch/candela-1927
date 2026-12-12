@@ -63,7 +63,7 @@ DAYS[8]=[
    nar('La calle del Farol. Farolas rojas, un piano desafinado y señoritas fumando en los portales. En la puerta del Café Royal, un portero como un armario.')}},
 
 // ===== El camerino de Lola =====
-{svg:SVG.camerino,dark:.1,tools:['mano','linterna','lupa'],
+{svg:SVG.camerino,salida:{btn:['Volver a casa'],need:['cartaLola','noSuicidio','foto8','dibujo8']},dark:.1,tools:['mano','linterna','lupa'],
  ekiSpots:[
   {who:'Lola',x:340,y:330,act:async()=>{await bubble('Eki se acerca a Lola, olfatea sus zapatos de tacón y le apoya la cabeza en la rodilla. Lola, sorprendida, le rasca detrás de las orejas.',4600);ekiLog('Lola','le cae bien: se deja rascar detrás de las orejas.')}},
  ],

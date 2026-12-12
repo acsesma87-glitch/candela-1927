@@ -39,7 +39,7 @@ DAYS[19]=[
    narBtn('Ir al club náutico',async()=>{narPaso('El club náutico es una caseta de madera junto a la grada, con olor a brea y a barniz.');await sleep(4200);goScene(1)})}},
 
 // ===== El club náutico =====
-{svg:SVG.club19,dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
+{svg:SVG.club19,salida:{btn:['Salir a la grada'],need:['llave19','socios19','cabos19']},dark:.04,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>CLUB NÁUTICO',laikaHome:220,ekiHome:420,
  ekiSpots:[
   {who:'Fermín, el conserje',x:690,y:350,act:async()=>{await bubble('Eki se mete debajo de la mesa del conserje. Fermín, sin dejar el periódico, le da una corteza de pan. Se nota que no es la primera vez.',4600);ekiLog('Fermín, el conserje del club','le da cortezas de pan (no es la primera vez).')}},
  ],
@@ -97,7 +97,7 @@ DAYS[19]=[
    [['Volver a colocarlas',()=>{d19().tab=null;save();tab19Pinta();AU.sfx('arrastre')}],['Bajar de la barca',()=>goScene(3)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El escondite =====
-{svg:SVG.escondite19,dark:0,tools:['mano','lupa'],
+{svg:SVG.escondite19,salida:{btn:['Dejarlo todo como estaba'],need:['hoja19','farol19','chaqueton19']},dark:0,tools:['mano','lupa'],
  spots:[
   {id:'tabaco19',tool:'lupa',x:225,y:330,w:240,h:50,act:async()=>{await bubble('Paquetes de picadura sin precinto de la Tabacalera. Tabaco de contrabando, como el de las latas de Julián.',4200)}},
   {id:'hoja19',tool:'lupa',x:210,y:172,w:150,h:110,act:async()=>{await bubble('Una hoja con fechas y puertos: Bayona, Biarritz… y «30-XI · entrega de M.». Las mismas entregas del libro de envíos de la conservera.',5200);

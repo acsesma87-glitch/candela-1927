@@ -65,7 +65,7 @@ DAYS[6]=[
    nar('La puerta de servicio se abre una rendija. Al otro lado no está Benigna: es Clara, la hija, con una vela. Aitor se queda fuera, vigilando la calle.')}},
 
 // ===== El despacho, de noche =====
-{svg:SVG.despachoN,dark:.3,tools:['mano','linterna','lupa'],
+{svg:SVG.despachoN,salida:{btn:['Volver a casa'],need:['bodaRetrato','horaReloj','tarjetaReloj','bibliaNina','lacre','resguardo','testamento']},dark:.3,tools:['mano','linterna','lupa'],
  ekiSpots:[
   {who:'Clara Arrieta',x:735,y:330,act:async()=>{await bubble('Eki se pega a las piernas de Clara. Clara, sin dejar de vigilar la puerta, le acaricia la cabeza.',4200);ekiLog('Clara Arrieta','le cae muy bien.')}},
  ],

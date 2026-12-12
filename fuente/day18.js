@@ -109,7 +109,7 @@ DAYS[18]=[
    salida18(d18().cp||120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
-{svg:SVG.imprenta18,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
+{svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
  spots:[
   {id:'hojas18',tool:'lupa',x:450,y:92,w:640,h:70,act:async()=>{await bubble('«¿QUIÉN QUITÓ LA REJA? Don Julián Arrieta firmó el 2 de octubre la orden de quitar la reja de la máquina. Tres semanas después, el chaval de los Goñi, de dieciséis años, murió en ella. ¡QUE NO SE OLVIDE!»',7000)}},
   {id:'orden18',tool:'lupa',x:450,y:193,w:60,h:74,act:async()=>{await bubble('La orden de quitar la reja, firmada por Don Julián. No es una copia: es el original.',4000)}},

@@ -77,7 +77,7 @@ DAYS[11]=[
    narBtn('Ir al faro',async()=>{narPaso('El camino del faro sube entre rocas. De día y sin luz, el faro parece un dedo muerto apuntando al cielo. La puerta de abajo está entornada.');await sleep(5000);goScene(1)})}},
 
 // ===== La sala del faro =====
-{svg:SVG.faroSala,dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, POR DENTRO',
+{svg:SVG.faroSala,salida:{btn:['Volver a casa'],need:['anselmo11','morse11','diario11']},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL FARO, POR DENTRO',
  laika:()=>({x:740,act:async()=>{await bubble('Laika se planta al pie de la escalera de caracol, olfatea el primer peldaño y gruñe bajito. Por ahí ha subido alguien que no huele a farero.',5000);d11().olfato=1;save()}}),
  spots:[
   {id:'anselmo11',tool:'mano',x:480,y:370,r:60,once:false,act:async()=>{const f=d11();

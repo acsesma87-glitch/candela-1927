@@ -17,7 +17,7 @@ DAYS[17]=[
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
 
 // ===== El nicho, a la luz de la vela =====
-{svg:SVG.nicho17,dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
+{svg:SVG.nicho17,salida:{btn:['Dejarlo descansar'],need:['pinchazo17','unas17','antes17']},dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
  spots:[
   {id:'pinchazo17',tool:'linterna',x:154,y:368,w:44,h:56,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo de aguja. Y la herida de la frente, de la caída… está limpia, ni una gota de sangre. Igual que el arañazo de la mano.',5600);
     await pista('pinchazo17','El pinchazo y las heridas sin sangre','Detrás de la oreja izquierda de Julián, bajo el pelo, un pinchazo de aguja. Y las heridas de la caída, en la frente y en la mano, no sangraron: los muertos no sangran.');await cuerpo17()}},
@@ -30,7 +30,7 @@ DAYS[17]=[
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario17,
+{svg:SVG.dispensario17,salida:{btn:['Volver a casa'],need:['enfermo17','libro17']},
  ekiSpots:[
   {who:'Dr. Salazar',x:430,y:360,act:async()=>{await bubble('Eki da dos pasos hacia el doctor, olfatea el aire… y se vuelve a mis pies. Como la otra vez.',4200);ekiLog('Dr. Salazar','NO se acerca. Huele a éter (es médico).')}},
  ],dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',

@@ -44,7 +44,7 @@ DAYS[10]=[
    narBtn('Ir a las caballerizas',async()=>{narPaso('Las Caballerizas Iriondo están en la cuesta, detrás del palacete. Huele a heno, a cuero y a estiércol. Laika tira de la correa como si conociera el sitio de toda la vida.');await sleep(5000);goScene(1)})}},
 
 // ===== Las caballerizas =====
-{svg:SVG.caballerizas,
+{svg:SVG.caballerizas,salida:{btn:['Volver a casa'],need:['ruta10','tomas10','libreta10','camisa10']},
  ekiSpots:[
   {who:'Tomás',x:520,y:350,act:async()=>{await bubble('Eki olfatea las botas de Tomás, que huelen a caballo, y le da un lametón en la mano. Tomás, por fin, se ríe.',4400);ekiLog('Tomás, el mozo de cuadras','le cae bien: huele a caballo.')}},
  ],perra:.66,ekiHome:310,dark:.06,tools:['mano','linterna','lupa','laika','eki'],laikaHome:230,cartel:'ALTAMAR<br>CABALLERIZAS IRIONDO',
@@ -68,6 +68,7 @@ DAYS[10]=[
       await talk('Candela','(Se ha cerrado en banda. Con esto no basta.)');endTalk();return}
     if(c===2){await talk('Tomás','¿Una ficha? Yo no juego, señorita. No tengo con qué.');endTalk();return}
     if(!hasP('ruta10')){await talk('Candela','(Todavía no he sacado nada en claro de esa libreta.)');endTalk();return}
+    if(!hasP('camisa10')){await talk('Candela','(Antes de apretarle, quiero mirar bien toda la cuadra.)');endTalk();return}
     await talk('Candela','Su libreta, Tomás. Trece kilómetros esa noche, quitando la misa de la señora. El coche salió.');
     await talk('Tomás','(Se sienta en una bala de paja. Se quita la boina.) …Sí. Salió.');
     await talk('Tomás','El señorito Íñigo me mandó recado. Le recogí en el Casino a la una. Venía con la ceja abierta y la camisa llena de sangre. Me hizo parar en la cuesta, me mandó para la cuadra a pie y cogió él las riendas.');

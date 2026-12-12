@@ -660,7 +660,12 @@ function tapHand(x,y){const k=K(),h=$('#hand');h.style.left=x*k+'px';h.style.top
   const r=document.createElement('div');r.className='ring';r.style.left=x*k+'px';r.style.top=y*k+'px';st.appendChild(r);setTimeout(()=>r.remove(),650)}
 function handSpot(x,y){const sp=(SC.spots||[]).filter(s=>s.tool==='mano'&&(!s.when||s.when())).find(s=>Math.hypot(s.x-x,s.y-y)<(s.r||40));
   if(sp)run(sp.act)}
-async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check()}}
+async function run(fn){if(busy)return;busy=true;try{await fn()}finally{busy=false;marks();toolsUI();SC&&SC.check&&SC.check();salidas()}}
+// los botones para irse de un sitio (a casa o a otro lugar) no salen hasta haber encontrado todas las pistas de ese sitio.
+// Cada escena lo dice con salida:{btn:[textos de los botones], need:[pistas], when:()=>…(opcional: si no se cumple, no se esconde nada)}
+function salidas(){if(!SC||!SC.salida)return;const o=SC.salida;if(o.when&&!o.when())return;const ok=o.need.every(id=>hasP(id));
+  [...document.querySelectorAll('#acts button')].forEach(b=>{if(o.btn.includes(b.textContent))b.style.display=ok?'':'none'})}
+new MutationObserver(()=>salidas()).observe(document.getElementById('acts'),{childList:true});
 // --- linterna / lupa: la pista cuenta si se queda dentro de la luz o del cristal ---
 let dwell={},lastT=0;
 function loop(t){const dt=t-lastT;lastT=t;if(SC)lensDogs();
@@ -789,7 +794,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 252';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 253';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

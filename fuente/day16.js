@@ -48,7 +48,7 @@ DAYS[16]=[
    narBtn('Ir a la conservera',async()=>{narPaso('A las nueve, la conservera está a oscuras. Remedios nos abre la puerta lateral, nos da una vela y se va sin decir nada.');await sleep(5000);goScene(1)})}},
 
 // ===== La oficina de la conservera =====
-{svg:SVG.oficina16,dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
+{svg:SVG.oficina16,salida:{btn:['Ir al cementerio'],need:['lata16','rueda16','retrato16']},dark:.1,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA OFICINA DE LA CONSERVERA',
  spots:[
   {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
     await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Don Julián lo tenía colgado en su oficina, pero en el palacete nadie ha mencionado nunca a ese niño.')}},
@@ -70,7 +70,7 @@ DAYS[16]=[
    const a=$('#acts');[['⟲ Girar',()=>gira16(-1)],['⟳ Girar',()=>gira16(1)],['Leer el libro con la rueda',()=>run(leerRueda16)],['Dejar la rueda',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== La cripta =====
-{svg:SVG.cripta16,dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
+{svg:SVG.cripta16,salida:{btn:['Volver a casa'],need:['tumba16','leonor16']},dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL CAMPOSANTO DEL ACANTILADO',
  spots:[
   {id:'tumba16',tool:'lupa',x:360,y:440,w:64,h:52,act:async()=>{await bubble('«Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida.» El hijo de Leonor y Julián. Murió un 30 de noviembre. Como su padre, veinte años después. A sus pies, cera de vela, gruesa: alguien estuvo aquí mucho rato. Y no hace tanto.',8000);
     await pista('tumba16','La tumba del bebé','En el camposanto del acantilado hay una tumba pequeña: «Ignacio Arrieta Echeverría. 30-XI-1907. Un día de vida». El hijo de Leonor y Julián murió un 30 de noviembre.')}},

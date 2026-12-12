@@ -39,7 +39,7 @@ DAYS[7]=[
    narBtn('Ir a la conservera',async()=>{narPaso('La conservera Arrieta huele a sardina, a aceite y a vapor. Dentro, una fila de mujeres con pañuelo llena latas sin levantar la vista.');await sleep(5000);goScene(1)})}},
 
 // ===== La conservera =====
-{svg:SVG.conservera,dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA CONSERVERA ARRIETA',
+{svg:SVG.conservera,salida:{btn:['A la nave'],need:['lola']},dark:.03,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA CONSERVERA ARRIETA',
  ekiSpots:[
   {who:'Una obrera',x:210,y:360,act:async()=>{await bubble('Eki se planta delante de una obrera y pone su mejor cara. La mujer mira a los lados y le da una sardina por debajo de la mesa.',4600);ekiLog('Las obreras de la conservera','le dan sardinas a escondidas.')}},
   {who:'Doña Remedios',x:640,y:360,act:async()=>{await bubble('Eki va hacia Doña Remedios… «¡Ese chucho, fuera de mi fábrica!». Eki da media vuelta sin discutir.',4400);ekiLog('Doña Remedios','no la deja acercarse: «¡fuera de mi fábrica!».')}},
@@ -76,7 +76,7 @@ DAYS[7]=[
    narBtn('Volver con las obreras',()=>goScene(1));const b=document.createElement('button');b.className='go';b.textContent='Colocar las cajas como estaban';b.onclick=cajasReinicia;$('#acts').appendChild(b)}},
 
 // ===== La máquina =====
-{svg:SVG.maquina,dark:.2,tools:['mano','linterna','lupa'],
+{svg:SVG.maquina,salida:{btn:['Salir de la nave'],need:['reja','orden']},dark:.2,tools:['mano','linterna','lupa'],
  spots:[
   // la lupa solo reacciona sobre los agujeros de los tornillos de la reja
   ...[[214,84],[446,84],[214,316],[446,316]].map(([x,y],k)=>({id:'reja'+k,tool:'lupa',x,y,w:40,h:40,act:async()=>{if(hasP('reja'))return;markFound('reja');
