@@ -33,7 +33,7 @@ DAYS[19]=[
 // ===== Periódico =====
 {svg:SVG.periodico19,dark:0,tools:['mano','linterna','lupa'],cartel:'LUNES<br>19 DE DICIEMBRE DE 1927',
  spots:[
-  {id:'p19barcas',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Varadas «por orden de Capitanía». La Gaviota también, seguro. Y con prisa.',4000)}},
+  {id:'p19barcas',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Varadas «por orden de Capitanía» para repintarlas. La Gaviota también, seguro. Y con prisa.',4000)}},
   {id:'p19ecos',tool:'lupa',x:600,y:420,w:300,h:80,act:async()=>{await bubble('Olaso, muy temprano en el club, dando órdenes. Qué casualidad.',3600)}},
  ],
  enter:async()=>{nar('Lunes. Ibarra da por cerrado lo de Anselmo: «el farero se quitó la vida». Y el periódico dice que han sacado del agua las barcas del club.<br><br><i>La Gaviota no es de nadie, según Olaso. Algo será de alguien.</i>');
@@ -52,10 +52,10 @@ DAYS[19]=[
     await talk('Fermín, el conserje','De nadie y de todos: es del club. La usan los socios que la piden. Bueno… los que la piden a quien tiene la llave.');
     await talk('Candela','¿Y quién tiene la llave?');
     await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
-    await talk('Fermín, el conserje','Y el sábado vino él mismo a mandarla sacar del agua. Que le pintaran el fondo. Con una prisa…');endTalk();
+    await talk('Fermín, el conserje','Y el sábado vino él mismo a mandarla sacar del agua. Que la pintaran. Con una prisa…');endTalk();
     f.fermin=1;save();
-    persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarle el fondo, con prisa.');
-    await pista('llave19','La llave de la Gaviota','La Gaviota no es de ningún particular: es del club náutico y la usan los socios. Pero la llave la tiene Olaso en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarle el fondo.')}},
+    persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarla, con prisa.');
+    await pista('llave19','La llave de la Gaviota','La Gaviota no es de ningún particular: es del club náutico y la usan los socios. Pero la llave la tiene Olaso en Capitanía desde hace un año. El sábado mandó sacarla del agua y pintarla.')}},
   {id:'llaves19',tool:'lupa',x:155,y:175,w:170,h:130,act:async()=>{await bubble('El tablero de llaves del club. Todas en su gancho… menos la de la Gaviota. En su sitio, una etiqueta: «EN CAPITANÍA».',4600)}},
   {id:'registro19p',tool:'mano',x:460,y:300,r:44,once:false,act:async()=>{goScene(2)}},
  ],
@@ -69,10 +69,10 @@ DAYS[19]=[
  spots:[
   {id:'socios19',tool:'lupa',x:232,y:250,w:320,h:320,act:async()=>{await bubble('Los socios del club: Olaso, Don Julián (con su cruz), Íñigo, el doctor Salazar, Iriondo el de las cuadras, Ugalde el impresor, Zurutuza el de las pinturas, el notario Echániz, Patxi Goñi (sin cuota este año) y un tal Amézaga.',7000);
     await pista('socios19','Los socios del club','Pueden usar la Gaviota los socios del club: Olaso, Don Julián, Íñigo Arrieta, el doctor Salazar, Iriondo, Ugalde, Zurutuza, el notario Echániz, Patxi Goñi y Amézaga. Pero tienen que pedirle la llave a Olaso.')}},
-  {id:'cabos19',tool:'lupa',x:568,y:190,w:300,h:220,act:async()=>{await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 17 de diciembre: «pintura de fondo, verde; varar la Gaviota, orden del Cap. Olaso».',7000);
+  {id:'cabos19',tool:'lupa',x:568,y:190,w:300,h:220,act:async()=>{await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 17 de diciembre: «pintura blanca; varar la Gaviota, orden del Cap. Olaso».',7000);
     await talk('Candela','(Baja la voz.) Olaso nos dijo que el club había cambiado los cabos de los socios «el sábado». Aquí no consta ningún cabo desde abril.');
     await talk('Aitor','Mintió. Y el mismo sábado manda pintar la barca.');endTalk();
-    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 17 de diciembre mandó varar la Gaviota y pintarle el fondo de verde.')}},
+    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 17 de diciembre mandó varar la Gaviota y pintarla de blanco.')}},
  ],
  enter:async()=>{nar('El registro del club: a la izquierda, los socios y sus cuotas; a la derecha, los gastos.');narBtn('Dejar el registro',()=>goScene(1))}},
 
@@ -82,8 +82,8 @@ DAYS[19]=[
  spots:[
   {id:'casco19',tool:'lupa',x:415,y:350,w:300,h:50,act:async()=>{await bubble('Por encima, la Gaviota es blanca. Por debajo de la línea del agua… verde. En el agua no se ve. En seco, es blanca y verde: como la raya de pintura de las rocas del faro.',6000);
     await pista('casco19','El casco de la Gaviota','La Gaviota es blanca por encima y verde por debajo de la línea de flotación: en el agua parece blanca, pero es blanca y verde, como la raya de pintura de las rocas del faro.')}},
-  {id:'roce19',tool:'lupa',x:545,y:320,w:60,h:40,act:async()=>{await bubble('En la proa, una rozadura larga, de roca… a medio tapar con un brochazo de pintura verde todavía fresca.',4600);
-    await pista('roce19','La rozadura de la proa','La proa de la Gaviota tiene una rozadura de roca, y alguien ha empezado a taparla con pintura verde fresca. Pintar el fondo «con prisa» era para esto.')}},
+  {id:'roce19',tool:'lupa',x:545,y:320,w:60,h:40,act:async()=>{await bubble('En la proa, una rozadura larga, de roca… a medio tapar con un brochazo de pintura blanca todavía fresca.',4600);
+    await pista('roce19','La rozadura de la proa','La proa de la Gaviota tiene una rozadura de roca, y alguien ha empezado a taparla con pintura blanca fresca. Pintarla «con prisa» era para esto.')}},
   {id:'subir19',tool:'mano',x:415,y:300,r:60,once:false,act:async()=>{if(!(hasP('casco19')&&hasP('roce19'))){await bubble('(Antes de subir, quiero ver bien el casco por fuera.)',3200);return}
     if(d19().abierto){goScene(5);return}
     if(!d19().subio){d19().subio=1;save();await talk('Aitor','(Le da la mano para subir. Señala el banco de popa.) Mira: esa tapa está trincada con un cabo liado entre las cabillas. Si lo cortamos, quien lo ató sabrá que alguien ha estado aquí.');endTalk()}goScene(4)}},

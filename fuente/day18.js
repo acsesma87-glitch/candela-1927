@@ -6,7 +6,7 @@ function boton18(){const f=d18();if(!(f.paco&&f.nota)||$('#btnSigue18'))return;c
 // --- seguir a Mateo por la calle de la Ribera: la calle avanza con nosotros.
 // Mateo anda; a veces se para a encender un pitillo… y mira atrás. Si nos ve movernos, o quietos bajo una farola (fuera de un portal), nos pilla.
 // Si nos acercamos demasiado, nos oye; si nos quedamos atrás, lo perdemos.
-const M18={W:1900,far:[560,930,1240,1560],por:[760,1270,1450,1680],puerta:1780,cp:[120,1000]};
+const M18={W:1900,far:[560,930,1240,1560],por:[760,1270,1450,1680],puerta:1780,cp:[120]};// si te pilla, se vuelve al principio
 const S18={run:false,walk:false,mx:420,nx:120,st:'anda',t:0,next:3,last:0,ps:0,pm:0,cam:0};
 const luz18=x=>M18.far.some(f=>Math.abs(x-f)<75)&&!M18.por.some(p=>Math.abs(x-p)<34);
 function sigue18Pinta(){S18.cam=Math.max(0,Math.min(M18.W-800,S18.nx-230));
@@ -106,7 +106,7 @@ DAYS[18]=[
 // ===== La calle de la Ribera: seguir a Mateo =====
 {svg:SVG.calle18,dark:0,tools:['mano'],cartel:'ALTAMAR<br>LA CALLE DE LA RIBERA',
  enter:async()=>{nar('La calle de la Ribera, de noche. Mateo va unas casas por delante, con las manos en los bolsillos. Aitor tapa su farol con la gabardina. Si nos ve, adiós.<br><br><i>Mantén el dedo en la escena para andar. Suéltalo para pararte.</i>');
-   salida18(d18().cp||120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
+   salida18(120);S18.run=true;S18.last=performance.now();requestAnimationFrame(sigue18)}},
 
 // ===== La imprenta =====
 {svg:SVG.imprenta18,salida:{btn:['Volver a casa'],need:['clara18','mateo18','maquina18']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL SÓTANO DE LA IMPRENTA UGALDE',
