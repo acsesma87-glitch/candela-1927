@@ -2837,7 +2837,7 @@ SVG['polea20'] = polea20()
 def despues20():  # la misma calle al amanecer, ya apagado el fuego (más de cerca)
     b = calle20(False, 1.7)
     b += '<rect x="151" y="266" width="98" height="174" fill="#0a0808"/>'  # la puerta, abierta y negra
-    b += '<g><path d="M60 470 L210 460" stroke="#8a6a3a" stroke-width="9" stroke-linecap="round"/><path d="M204 450 l40 -3 l3 22 l-40 3z" fill="#8a6a3a"/><text x="226" y="464" text-anchor="middle" font-family="Georgia" font-size="6" fill="#3a2410" transform="rotate(-4 226 462)">C.N.A.</text></g>'
+    b += '<g><path d="M-60 476 L100 466" stroke="#8a6a3a" stroke-width="9" stroke-linecap="round"/><path d="M94 456 l40 -3 l3 22 l-40 3z" fill="#8a6a3a"/><text x="116" y="470" text-anchor="middle" font-family="Georgia" font-size="6" fill="#3a2410" transform="rotate(-4 116 468)">C.N.A.</text></g>'
     b += '<rect x="40" y="404" width="26" height="34" rx="3" fill="#7a6a4a"/><rect x="46" y="398" width="12" height="7" fill="#5a4a2a"/><path d="M44 414h18" stroke="#5a4a2a" stroke-width="2"/>'  # la lata de petróleo
     b += '<circle cx="266" cy="444" r="3.4" fill="#c9a24a"/><circle cx="266" cy="444" r="1.3" fill="#8a6a2a"/>'  # el botón, en el barro del umbral
     b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="4" fill="#2a3036" opacity=".8"/>' for x, y, r in ((300, 470, 40), (520, 480, 60), (160, 486, 30)))

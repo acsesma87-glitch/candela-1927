@@ -121,7 +121,7 @@ DAYS[20]=[
   {id:'patxi20',tool:'mano',x:318,y:400,r:40,once:false,act:async()=>{await talk('Patxi Goñi','(Tose.) Me levanté a por agua y ya estaba la escalera ardiendo… (Tose otra vez.) Al que haya sido, señorita, que no se libre.');endTalk()}},
   {id:'nino20',tool:'mano',x:506,y:420,r:26,once:false,act:async()=>{await bubble('Joxe no suelta al perro. Está tiznado de pies a cabeza y no dice nada.',3400)}},
   {id:'doctor20',tool:'mano',x:376,y:400,r:36,when:()=>!!d20().doctor,once:false,act:async()=>{await talk('Dr. Salazar','(Cierra el maletín.) Señorita, váyase a dormir un poco, que lleva usted una cara… Ya me quedo yo con ellas.');endTalk()}},
-  {id:'remo20',tool:'lupa',x:150,y:462,w:190,h:40,act:async()=>{await bubble('El remo con el que atrancaron la puerta. En la pala, marcado a fuego: «C.N.A.». Club Náutico de Altamar. Como los de la Gaviota.',5000);
+  {id:'remo20',tool:'lupa',x:50,y:468,w:170,h:36,act:async()=>{await bubble('El remo con el que atrancaron la puerta. En la pala, marcado a fuego: «C.N.A.». Club Náutico de Altamar. Como los de la Gaviota.',5000);
     await talk('Aitor','Un remo del club… ¿Quién se pasea de noche por el muelle con un remo al hombro sin que nadie se fije?');
     await talk('Candela','Quien viene en barca.');endTalk();
     await pista('remo20','La puerta atrancada','Atrancaron la puerta de los Goñi por fuera con un remo del Club Náutico de Altamar («C.N.A.» en la pala), como los de la Gaviota. Y junto a la pared, una lata de petróleo de faro vacía.')}},
