@@ -2849,3 +2849,62 @@ def despues20():  # la misma calle al amanecer, ya apagado el fuego (más de cer
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .12, [(400, 300, 400, 300, 1)], tono=.05))
 SVG['despues20'] = despues20()
+
+# ======================= DÍA 21: el sobre de Don Julián =======================
+SVG['periodico21'] = diario('Miércoles, 21 de diciembre de 1927', 'ARDE LA CASA DE LOS GOÑI EN LA CALLE DEL PUERTO',
+  'La familia, salvada por la polea', G_VENTANA,
+  ['De madrugada ardió la casa de los Goñi,','la familia del muchacho que murió en','octubre en la máquina de la conservera.','Los vecinos los bajaron con la polea de','las redes. La puerta estaba atrancada.'],
+  'La conservera, sin dueño', G_FABRICA,
+  ['La conservera Arrieta sigue parada y','sus vagones, quietos en la vía muerta','desde la muerte de Don Julián. Nadie','sabe aún quién se hará cargo de ella','ni cuándo volverá a moverse la carga.'],
+  [('CASINO DE ALTAMAR', ['Gran baile de Nochebuena.','Orquesta y cotillón.']),
+   ('FERRETERÍA OLAZÁBAL', ['Cubos, cuerdas y poleas.','Precios de fábrica.'])],
+  'ECOS DEL PUERTO',
+  ['El capitán del puerto, Don Ernesto Olaso,','no ha pisado Capitanía en todo el día.','En el muelle se oye que la Guardia','Civil anda preguntando por barcas.'],
+  'Mar rizada. Pleamar a las 3:20.')
+
+# --- la vía muerta de la conservera, vista desde lo alto de la grúa: los vagones y la locomotora los pinta day21.js ---
+def via21():
+    b = '<rect width="800" height="500" fill="#4e463c"/>' + ''.join(f'<circle cx="{(k*137)%800}" cy="{(k*71)%500}" r="{1+k%3}" fill="#5e564a"/>' for k in range(160))
+    def via(path):
+        return (f'<path d="{path}" stroke="#3a3026" stroke-width="30" fill="none" stroke-dasharray="6 9"/>'
+                f'<path d="{path}" stroke="#8a8a84" stroke-width="2.5" fill="none" transform="translate(0 -9)"/><path d="{path}" stroke="#8a8a84" stroke-width="2.5" fill="none" transform="translate(0 9)"/>')
+    b += via('M10 250 H340')
+    b += via('M330 250 C360 250 360 130 400 130 H770') + via('M330 250 H590') + via('M330 250 C360 250 360 370 400 370 H680')
+    # topes al final de cada vía
+    for x, y in ((768, 130), (588, 250), (678, 370)):
+        b += f'<rect x="{x-6}" y="{y-20}" width="12" height="40" fill="#6a2a20"/><rect x="{x-12}" y="{y-22}" width="6" height="44" fill="#3a2a20"/>'
+    # la aguja
+    b += '<rect x="318" y="270" width="26" height="12" fill="#2a2420"/><path d="M331 276 l-10 -22" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/>'
+    # el muelle de carga con su grúa, al fondo de la vía 3
+    b += '<rect x="540" y="398" width="200" height="80" fill="#6a5a46"/><rect x="560" y="410" width="60" height="68" fill="#3a2e22"/><text x="660" y="450" text-anchor="middle" font-family="Georgia" font-size="13" fill="#e8dcc0" letter-spacing="2">ALMACÉN</text>'
+    b += '<rect x="606" y="330" width="18" height="18" fill="#2a2420"/><path d="M615 339 L615 300 L700 300" stroke="#2a2420" stroke-width="8" fill="none"/><circle cx="615" cy="339" r="5" fill="#c9a24a"/>'
+    b += '<text x="615" y="292" text-anchor="middle" font-family="Georgia" font-size="11" fill="#e8dcc0">GRÚA</text>'
+    # rótulos de las vías
+    for t, x, y in (('VÍA 1', 470, 100), ('VÍA 2', 470, 222), ('VÍA 3', 470, 405), ('VÍA DE MANIOBRAS', 150, 222)):
+        b += f'<text x="{x}" y="{y}" font-family="Georgia" font-size="12" fill="#d8ccb0" letter-spacing="2">{t}</text>'
+    # la pizarra del guardagujas
+    b += '<g transform="rotate(-2 160 400)"><rect x="24" y="320" width="270" height="160" fill="#5a3e24"/><rect x="32" y="328" width="254" height="144" fill="#1e2a24"/>'
+    for k, l in enumerate(['Estado de la vía · 30-XI', 'Vía 1: vacío · carbón · latas · sal', 'Vía 2: —', 'Vía 3: madera · cajas']):
+        b += f'<text x="44" y="{356+k*30}" font-family="Georgia" font-style="italic" font-size="{14 if k else 13}" fill="#e8e4d8" opacity=".9">{l}</text>'
+    b += '</g>'
+    b += '<g class="via21"></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)" opacity=".6"/>'
+    return wrap(b)
+SVG['via21'] = via21()
+
+def detencion21():  # de noche, a la puerta de Capitanía: se llevan a Olaso y a Mateo
+    b = '<rect width="800" height="500" fill="#0a0d16"/>' + ''.join(f'<circle cx="{(k*97)%800}" cy="{(k*53)%160}" r="1" fill="#c8ccd8" opacity=".5"/>' for k in range(30))
+    b += '<rect x="80" y="110" width="420" height="330" fill="#2a2a30"/><rect x="250" y="300" width="80" height="140" fill="#ffd28a"/><rect x="250" y="300" width="80" height="140" fill="url(#warm)" opacity=".5"/>'
+    b += '<rect x="200" y="160" width="180" height="34" fill="#1a1a1e"/><text x="290" y="184" text-anchor="middle" font-family="Georgia" font-size="16" fill="#c9a24a" letter-spacing="3">CAPITANÍA</text>'
+    b += ''.join(f'<rect x="{x}" y="230" width="44" height="54" fill="#141418"/>' for x in (120, 420))
+    b += '<rect x="520" y="300" width="280" height="140" fill="#101a24"/>' + ''.join(f'<path d="M520 {y}q35 -4 70 0t70 0t70 0t70 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for y in range(316, 440, 18))
+    b += '<rect y="440" width="800" height="60" fill="#1e1a16"/>'
+    b += '<rect x="600" y="200" width="6" height="240" fill="#08090b"/><rect x="594" y="190" width="18" height="16" fill="#ffd28a"/><circle cx="603" cy="200" r="90" fill="url(#warm)" opacity=".6"/>'
+    # los guardias con Olaso, Ibarra mirando, Mateo esposado
+    b += fig(GUARDIA, 220, 452, .6, who='El guardia civil') + fig(PJ.NF(PJ.olaso_pie), 300, 452, .64, who='Olaso')
+    b += fig(PJ.NF(lambda L: PJ.mateo_perfil(L)), 380, 452, .64, who='Mateo «el Rubio»')
+    b += fig(IBARRA, 520, 456, .66, True, who='Comisario Ibarra')
+    b += fig(CAND_PS, 640, 466, .66, True, who='Candela') + aitor_vuelto(716, 470, .5)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .3, [(290, 360, 260, 200, 1), (603, 330, 160, 160, .8)], [(290, 370, 200, 'warm', .4, 0)], tono=.1))
+SVG['detencion21'] = detencion21()

@@ -10,7 +10,8 @@ const CORCHO={
   ['m','Sabía lo del testamento nuevo: el rastro de lacre llevaba a su dormitorio.',()=>cP('lacre')],
   ['o','La noche del 30 salió de casa: un ramo blanco a las 23:00 y botines con barro.',()=>cP('floristeria')],
   ['c','Dice que esa noche no salió de casa: «estuve dormida».',()=>cL('Doña Leonor','estuve dormida')],
-  ['c','Al enseñarle el recibo: «es asunto mío y de Dios».',()=>cL('Doña Leonor','asunto mío')]]},
+  ['c','Al enseñarle el recibo: «es asunto mío y de Dios».',()=>cL('Doña Leonor','asunto mío')],
+  ['c','Con la muerte disfrazada de suicidio, el seguro no le pagaba nada.',()=>cP('descarte21')]]},
  'Íñigo Arrieta':{f:FACE_INIGO,n:[
   ['m','El testamento nuevo lo deja sin nada.',()=>cP('testamento')],
   ['m','Empeñó un reloj de oro del abuelo en El Monte.',()=>cP('resguardo')],
@@ -24,7 +25,8 @@ const CORCHO={
   ['o','El 28 de noviembre firmó por un frasco de matarratas: «C. Arrieta».',()=>cP('matarratas')],
   ['o','Tiene los dedos manchados de tinta azul.',()=>cP('tintaClara')],
   ['o','La noche del 30, sola en el sótano de la imprenta de 1:00 a 4:00. Nadie la vio.',()=>cP('clara18')],
-  ['c','Es «C.»: imprime hojas contra su padre; dice que el matarratas era para las ratas.',()=>cP('clara18')]]},
+  ['c','Es «C.»: imprime hojas contra su padre; dice que el matarratas era para las ratas.',()=>cP('clara18')],
+  ['c','La orden de la reja se la había devuelto su propio padre el 29.',()=>cP('descarte21')]]},
  'Mateo «el Rubio»':{f:FACE_MATEO,n:[
   ['m','Amenazó a Don Julián en público por el chaval muerto en la conservera.',()=>cL('Mateo «el Rubio»','Amenazó')],
   ['m','En la asamblea: «Arrieta tuvo lo que se merecía».',()=>cL('Mateo «el Rubio»','merecía')],
@@ -33,7 +35,8 @@ const CORCHO={
   ['c','Dice que estuvo en El Ancla hasta el cierre.',()=>cL('Mateo «el Rubio»','hasta el cierre')],
   ['c','Paco: se fue de El Ancla a medianoche «por un asunto».',()=>cP('paco')],
   ['c','Estuvo en la imprenta con Clara de 0:00 a 1:00.',()=>cP('clara18')],
-  ['o','De 1:00 a las 2:30 se fue «a por una cosa». No dice adónde.',()=>cP('mateo18')]]},
+  ['o','De 1:00 a las 2:30 se fue «a por una cosa». No dice adónde.',()=>cP('mateo18')],
+  ['m','Sale en el libro del contrabando (carga las latas), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')]]},
  'Lola':{f:FACE_LOLA,n:[
   ['m','Don Julián le escribió para despedirse: «esta noche se acaba todo».',()=>cP('cartaLola')],
   ['m','Tienen una hija, Julia, de ocho años.',()=>cP('dibujo8')],
@@ -54,7 +57,8 @@ const CORCHO={
  'Don Fermín Olaso':{f:CARA_X,n:[
   ['m','Presiona para que el caso se cierre «de una vez» como un accidente.',()=>cL('Don Fermín Olaso','Presiona')],
   ['o','Josefa Goñi vio la noche del 30 a un hombre con chaquetón y gorra bajar un bulto de la barca del farol verde en las rocas: cree que era él.',()=>cP('testigo20')],
-  ['o','En el umbral de los Goñi, después del fuego, un botón dorado con un ancla, como los de su chaquetón.',()=>cP('boton20')]]},
+  ['o','En el umbral de los Goñi, después del fuego, un botón dorado con un ancla, como los de su chaquetón.',()=>cP('boton20')],
+  ['m','Sale en el libro del contrabando (pone la Gaviota), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')]]},
  'Benigna':{f:FACE_BENIGNA,n:[
   ['o','Es el ama de llaves del palacete.',()=>cL('Benigna','ama de llaves')],
   ['c','De la nota anónima: «Yo no he visto nada». Pero se quedó quieta un segundo.',()=>cL('Benigna','no he visto nada')]]},

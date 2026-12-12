@@ -140,7 +140,9 @@ DAYS[20]=[
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
  enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Aitor no ha querido salir de ronda.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===20).length}.<br>Josefa Goñi vio la noche del 30 la barca del farol verde en las rocas y a un hombre con chaquetón y gorra arrastrando un bulto. Él la vio a ella. Ayer preguntamos por la Gaviota en el club… y esta madrugada alguien atrancó su puerta con un remo del club y prendió fuego a la casa. En el umbral, un botón con un ancla.`);
-   await sleep(5200);narAdd('Todo apunta a Olaso. Otra vez.<br><br>Llaman a la puerta. Es Txomin, con un papel doblado: «De parte de Zubeldia, el de El Monte. Que dice que Don Julián dejó dicho que el sobre se lo diera a quien viniera preguntando por la Gaviota. Que pasen mañana».');
+   await sleep(5200);narAdd('Todo apunta a Olaso. Otra vez.<br><br>No puedo dormir. Saco del bolsillo la ficha roja del Casino, la que Julián apretaba en la mano, y la miro al trasluz del quinqué. En el canto tiene una muesca. Y rayado con una punta, muy pequeño: «Z. 29».');
+   await pista('muesca20','La muesca de la ficha','La ficha del Casino que Julián apretaba en la mano tiene una muesca en el canto y, rayado, «Z. 29». ¿Z. de Zubeldia? El 29 de noviembre Julián le dejó un sobre lacrado.');
+
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 20 resuelto. Alguien quiere callar a los testigos.')})}},
 ];
 FACES['Josefa Goñi']=FACE_JOSEFA;FACES['Patxi Goñi']=FACE_PATXI;FACES['Un vecino']=FACE_VECINO;
