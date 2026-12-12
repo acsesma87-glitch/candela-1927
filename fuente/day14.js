@@ -64,11 +64,11 @@ DAYS[14]=[
       await talk('Zubeldia','(Cierra la caja fuerte.) Eso no está empeñado, señorita: está en depósito. Me lo trajo Don Julián en persona la víspera, que en paz descanse. Y no se entrega más que a quien él dijo. Ni a usted, ni a Ibarra, ni al obispo.');endTalk();
       persona('Zubeldia','El prestamista de El Monte. Escribe su libro al revés. Guarda en depósito un sobre lacrado que le dejó Don Julián la víspera de morir, y solo lo entregará a quien él dijo.');return}
     await talk('Zubeldia','¿Algo más? Que el negocio no se atiende solo.');endTalk()}},
-  {id:'espejito14',tool:'mano',x:90,y:368,r:26,act:async()=>{objeto({id:'espejito',i:'🪞',t:'Espejito de mano',d:'De la casa de empeños de Zubeldia. «Llévelo, señorita, que está empeñado desde la guerra de Cuba.»'});espejoPinta14();
+  {id:'espejito14',tool:'mano',x:88,y:352,r:26,act:async()=>{objeto({id:'espejito',i:'🪞',t:'Espejito de mano',d:'De la casa de empeños de Zubeldia. «Llévelo, señorita, que está empeñado desde la guerra de Cuba.»'});espejoPinta14();
     await bubble('Un espejito de mano, con el marco de latón. Me lo guardo en la gabardina; Zubeldia ni levanta la vista.',4200)}},
   {id:'sobre14',tool:'lupa',x:712,y:251,w:50,h:36,when:()=>!d14().cajaCerrada,act:async()=>{await bubble('En la caja fuerte, un sobre lacrado. El sello del lacre… es el de los Arrieta, el mismo del testamento de la caja de Don Julián.',5200);
     await pista('sobre14','El sobre de la caja fuerte','En la caja fuerte de Zubeldia hay un sobre lacrado con el sello de los Arrieta. Según el libro, Don Julián lo dejó en depósito la víspera de su muerte: «no entregar sino a quien él diga».')}},
-  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}goScene(2)}},
+  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}if(!tieneEspejo14()){await bubble('(Antes de ponerme con el libro, quiero mirar bien lo que hay en estas estanterías.)',3400);return}goScene(2)}},
  ],
  enter:async()=>{espejoPinta14();nar('Casa Zubeldia: una tienda estrecha que huele a polvo y a aceite de reloj, llena de cosas que alguien quiso mucho y luego necesitó vender. Detrás del mostrador, un viejo con visera verde escribe en un libro gordo. Al fondo, una caja fuerte entreabierta.<br><br>Las perras se quedan atadas en la puerta.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';

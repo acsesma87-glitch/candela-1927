@@ -2034,7 +2034,7 @@ def tienda14():
     b += ''.join(f'<rect x="{x}" y="{296-h}" width="22" height="{h}" rx="3" fill="{c}" opacity=".8"/>' for x, h, c in ((40,40,'#5a7a6a'),(70,30,'#8a6a4a'),(100,46,'#4a5a7a'),(240,36,'#7a4a3a'),(280,28,'#6a6a4a')))
     # el reloj de bolsillo (para Aitor) y el espejito de mano
     b += '<rect x="200" y="350" width="60" height="30" fill="#5a3a20"/>'
-    b += '<g class="espejoEst"><g transform="translate(90 362)"><ellipse rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/><rect x="-3" y="20" width="6" height="12" fill="#8a6a3a"/></g></g>'
+    b += '<g class="espejoEst"><ellipse cx="96" cy="380" rx="14" ry="2.5" fill="#000" opacity=".45"/><g transform="translate(92 380) rotate(-9)"><rect x="-3" y="-12" width="6" height="12" fill="#8a6a3a"/><ellipse cy="-32" rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/></g></g>'
     # la caja fuerte, entreabierta, con el sobre lacrado
     b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/>'
     b += '<g class="cajaAb"><path d="M660 152 L620 140 V312 L660 300Z" fill="#3a3e40"/><circle cx="634" cy="226" r="8" fill="#8a8a8a"/></g>'
