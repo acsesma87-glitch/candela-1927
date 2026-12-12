@@ -86,6 +86,7 @@ DAYS[6]=[
   {id:'papelAbrigo',tool:'linterna',x:617,y:418,w:40,h:34,when:()=>d6().susto,act:async()=>{await bubble('Con la linterna se ve un papel asomando del bolsillo del abrigo de Íñigo.',3800)}},
   {id:'resguardo',tool:'mano',x:617,y:418,r:40,once:false,when:()=>d6().susto&&found('papelAbrigo'),act:async()=>{
     await docShow('<div style="font-size:15px;line-height:1.7"><b style="color:#8a2a20">CASA DE EMPEÑOS EL MONTE</b><br>Resguardo n.º 1187 · Reserva total<br>Objeto: <i>reloj de bolsillo de oro, con…</i><br><span style="opacity:.55">[falta la esquina: la fecha y la hora, arrancadas]</span></div>');
+    objeto({id:'resguardoI',i:'🎫',t:'El resguardo de Íñigo',d:'Del bolsillo de su abrigo: casa de empeños El Monte, n.º 1187, un reloj de bolsillo de oro. Le falta la esquina de la fecha y la hora.'});
     if(hasP('resguardo'))return;
     await talk('Clara Arrieta','¿El Monte? ¿Mi hermano empeña cosas? … Ese reloj era de mi abuelo.');endTalk();
     await pista('resguardo','El resguardo de Íñigo','En el bolsillo de Íñigo, un resguardo de la casa de empeños El Monte: un reloj de bolsillo de oro. Le han arrancado la esquina de la fecha y la hora.');

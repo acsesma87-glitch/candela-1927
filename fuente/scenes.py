@@ -2043,6 +2043,7 @@ def tienda14():
     # Zubeldia, sentado detrás del mostrador
     b += fig(PJ.zubeldia(1), 650, 450, 1.25, True, who='Zubeldia')
     b += '<rect x="400" y="372" width="400" height="60" fill="#4a3018"/><rect x="396" y="364" width="404" height="12" fill="#6a4426"/><path d="M420 384 h360 M420 420 h360" stroke="#3a2412" stroke-width="3"/>'
+    b += '<g transform="translate(478 366)"><rect x="-24" y="-6" width="48" height="8" fill="#2a1a0c"/><rect x="-22" y="-9" width="44" height="5" fill="#e6dcc2"/>' + ''.join(f'<path d="M{-18+k*6} -9v5" stroke="#a89a7a" stroke-width=".7"/>' for k in range(7)) + '</g>'  # el talonario, en el mostrador
     b += '<g transform="translate(574 358)"><path d="M-26 6 L0 -2 L26 6 L26 9 L0 3 L-26 9Z" fill="#e2d8bc"/></g><path d="M610 364 v-16 h4 v16" fill="#2a2a2a"/>'
     b += '<g transform="translate(760 364)"><path d="M-8 0 h16 l-3 -11 h-10z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
     b += fig(CAND_PSM, 450, 488, 1.3/1.6, who='Candela')
@@ -2520,3 +2521,51 @@ def maquina18():
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .3, [(420,250,420,320,1)], [(480,-20,380,'warm',.3,0)], tono=.05))
 SVG['maquina18'] = maquina18()
+
+# ======================= DÍA 14: EL TALONARIO DE ZUBELDIA =======================
+# 12 matrices con el número borrado por la gotera; solo una encaja con el resguardo de Íñigo en las cuatro cosas:
+# la forma de la rotura, el rayado, el medio sello (color y altura) y la mancha de café que cruza el corte.
+PERF14 = {'P0': [0, 4, -2, 5, -3, 2, -4, 3, 0], 'P1': [0, 4, -2, 5, 2, 2, -4, 3, 0], 'P2': [0, 4, -2, 5, -3, 2, 0, 3, 0],
+          'P3': [0, -3, 3, -2, 4, -4, 2, -1, 0], 'P4': [0, 2, 5, -1, -4, 0, 4, -3, 0], 'P5': [0, -2, -5, 2, 4, -1, -3, 4, 0]}
+VIOL14, AZUL14 = '#5a3a8a', '#2a4a8a'
+MAT14 = [  # (perfil, desplazamiento del rayado, color del sello, altura del sello, mancha)
+    ('P1', 0, VIOL14, 48, True), ('P0', 4, VIOL14, 48, True), ('P0', 0, AZUL14, 48, True), ('P0', 0, VIOL14, 60, True),
+    ('P0', 0, VIOL14, 48, False), ('P2', 0, VIOL14, 48, True), ('P3', 4, AZUL14, 48, True), ('P0', 0, VIOL14, 48, True),
+    ('P0', -3, VIOL14, 48, False), ('P4', 0, VIOL14, 36, True), ('P1', 0, AZUL14, 48, False), ('P5', 4, VIOL14, 60, True)]
+SOL14 = 7
+def mat14_xy(i): return (46 + (i % 4)*128, 62 + (i // 4)*134)
+def borde14(perf, x0, y0, sentido):  # puntos del borde roto (de arriba abajo)
+    return [(x0 + o, y0 + k*12) for k, o in enumerate(PERF14[perf])]
+def talonario14():
+    b = '<rect width="800" height="500" fill="#2a1c12"/>' + ''.join(f'<path d="M0 {y}q400 8 800 0" stroke="#22160e" stroke-width="2" fill="none"/>' for y in range(0, 500, 22))
+    b += '<rect x="24" y="36" width="548" height="436" rx="6" fill="#3a2614"/><rect x="32" y="44" width="532" height="420" fill="#d8ccb0"/><path d="M32 44h532v420H32z" fill="#000" opacity=".06"/>'
+    b += '<path d="M32 44v420" stroke="#8a6a3a" stroke-width="4"/>'
+    for i, (perf, dl, col, sy, mancha) in enumerate(MAT14):
+        x0, y0 = mat14_xy(i)
+        pts = borde14(perf, x0 + 100, y0, 1)
+        poly = f'M{x0} {y0} L' + ' L'.join(f'{x} {y}' for x, y in pts) + f' L{x0} {y0+96} Z'
+        cid = f'mt14c{i}'
+        b += f'<clipPath id="{cid}"><path d="{poly}"/></clipPath>'
+        g = f'<path d="{poly}" fill="#efe6d0"/>'
+        g += ''.join(f'<path d="M{x0} {y0+yy+dl}h112" stroke="#9aa6b8" stroke-width="1"/>' for yy in (26, 44, 62, 80))
+        g += f'<circle cx="{x0+100}" cy="{y0+sy}" r="12" fill="none" stroke="{col}" stroke-width="2.4"/><circle cx="{x0+100}" cy="{y0+sy}" r="7" fill="none" stroke="{col}" stroke-width="1.2"/>'
+        if mancha: g += f'<ellipse cx="{x0+100}" cy="{y0+86}" rx="9" ry="5.5" fill="#7a4a22" opacity=".55"/>'
+        g += f'<text x="{x0+8}" y="{y0+16}" font-family="Georgia" font-size="9" fill="#3a2a1a">Nº</text><rect x="{x0+24}" y="{y0+6}" width="34" height="13" fill="#9aa6b8" opacity=".55"/><ellipse cx="{x0+40}" cy="{y0+12}" rx="22" ry="9" fill="#6a7a8a" opacity=".25"/>'
+        g += ''.join(f'<path d="M{x0+8} {y0+yy-4+dl} q10 -4 20 0 t20 0 t20 0" stroke="#4a3a2a" stroke-width="1" fill="none" opacity=".5"/>' for yy in (44, 62))
+        b += f'<g clip-path="url(#{cid})">{g}</g>'
+        b += '<path d="M' + ' L'.join(f'{x} {y}' for x, y in pts) + '" stroke="#6a5a40" stroke-width="1" fill="none"/>'
+        b += f'<path d="M{x0} {y0}h4v96h-4z" fill="#b8ac90"/>' + ''.join(f'<circle cx="{x0+2}" cy="{y0+6+k*10}" r="1.1" fill="#8a7a62"/>' for k in range(10))
+    # el resguardo de Íñigo (su borde izquierdo es el roto); se mueve junto a la matriz que se elija
+    pts = [(o, k*12) for k, o in enumerate(PERF14['P0'])]
+    poly = 'M' + ' L'.join(f'{x} {y}' for x, y in pts) + ' L120 96 L120 0 Z'
+    r = f'<clipPath id="rsg14c"><path d="{poly}"/></clipPath><path d="{poly}" fill="#000" opacity=".35" transform="translate(3 3)"/><g clip-path="url(#rsg14c)"><path d="{poly}" fill="#f2ead8"/>'
+    r += ''.join(f'<path d="M-10 {yy}h132" stroke="#9aa6b8" stroke-width="1"/>' for yy in (26, 44, 62, 80))
+    r += f'<circle cx="0" cy="48" r="12" fill="none" stroke="{VIOL14}" stroke-width="2.4"/><circle cx="0" cy="48" r="7" fill="none" stroke="{VIOL14}" stroke-width="1.2"/><ellipse cx="0" cy="86" rx="9" ry="5.5" fill="#7a4a22" opacity=".55"/>'
+    r += '<text x="16" y="16" font-family="Georgia" font-size="8.5" font-weight="bold" fill="#8a2a20">EL MONTE</text><text x="16" y="38" font-family="Georgia" font-size="7.5" fill="#2a1d10">Nº 1187</text>'
+    r += '<text x="16" y="57" font-family="Georgia" font-size="7" font-style="italic" fill="#2a1d10">reloj de bolsillo</text><text x="16" y="75" font-family="Georgia" font-size="7" font-style="italic" fill="#2a1d10">de oro, con…</text>'
+    r += '<path d="M88 0 L120 0 L120 34 Q104 30 96 18 Q92 8 88 0Z" fill="#2a1c12"/></g>'
+    r += '<path d="M' + ' L'.join(f'{x} {y}' for x, y in pts) + '" stroke="#6a5a40" stroke-width="1" fill="none"/>'  # la esquina arrancada (fecha y hora)
+    b += f'<g class="resg14" style="transform:translate(640px,200px)">{r}</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .25, [(300,250,420,330,1),(700,250,160,160,.9)], [(400,-40,420,'warm',.25,0)], tono=.05))
+SVG['talonario14'] = talonario14()

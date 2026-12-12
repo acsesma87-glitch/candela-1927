@@ -1,3 +1,4 @@
+const SOL14=7,mat14XY=i=>[46+(i%4)*128,62+Math.floor(i/4)*134];
 // ---------- Día 14: la casa de empeños ----------
 const d14=()=>D(14).flags;
 const tieneEspejo14=()=>!!S.objetos.find(o=>o.id==='espejito');
@@ -46,13 +47,15 @@ DAYS[14]=[
  laika:()=>({x:400,act:async()=>{await bubble('Laika, atada en la puerta, le ladra muy seria al loro disecado. El loro no se inmuta.',4000)}}),
  spots:[
   {id:'zubeldia14',tool:'mano',x:650,y:310,r:60,once:false,act:async()=>{const f=d14();
-    if(!f.zub){f.zub=1;save();
+    if(!f.hablo){f.hablo=1;save();
       await talk('Zubeldia','(Sin levantar la vista del libro.) Buenos días. Si vienen a empeñar, pongan la prenda en el mostrador. Si vienen a preguntar, la puerta está donde la dejaron.');
       await talk('Candela','Queremos saber si un cliente vino la noche del 30 de noviembre.');
       await talk('Zubeldia','Aquí no se pregunta quién empeña qué, señorita. Esa es toda la gracia de la casa.');
       await talk('Aitor','(Desde las estanterías.) ¡Mira, Candela! ¡Un reloj automático de doble precarga de cuerda! Es un básico. Además, es suizo.');
-      await talk('Candela','¿Y si lo miro yo misma en el libro?');
-      await talk('Zubeldia','(Se ríe y le da la vuelta al libro.) Mire, mire lo que quiera. Total, no lo va a entender.');endTalk();return}
+      await talk('Candela','(Saca el resguardo que se guardó del abrigo de Íñigo.) Íñigo Arrieta es cliente suyo. Aquí está su resguardo.');
+      await talk('Zubeldia','(Lo mira por encima de las gafas.) Un resguardo sin la esquina de la fecha. Cualquiera arranca una esquina, señorita, y cualquiera imprime un papel. (Deja un talonario gordo en el mostrador.)');
+      await talk('Zubeldia','Ahí están las matrices. La gotera del invierno pasado les borró los números, pero el papel no miente. Dígame de cuál se arrancó ese resguardo y le enseño lo que quiera. Si no, la puerta.');endTalk();return}
+    if(!f.zub){await talk('Zubeldia','El talonario está en el mostrador, señorita. Usted dirá de qué matriz salió ese papel.');endTalk();return}
     if(hasP('resguardo14')&&!f.confirma){f.confirma=1;save();
       await talk('Candela','Aquí lo pone: el 30, a las dos y diez, I. Arrieta. Un collar de perlas y unos pendientes.');
       await talk('Zubeldia','(Se le cae la pluma. Mira el espejito, luego a mí.) Vaya. Pocos lo leen. (Suspira.) Sí: el joven Arrieta. Las dos y diez, lo apunté yo mismo. Llovía a mares y venía sin paraguas, con el coche de su padre en la puerta. Las joyas de la abuela, me dijo. Que no se enterara su madre.');endTalk();
@@ -68,7 +71,9 @@ DAYS[14]=[
     await bubble('Un espejito de mano, con el marco de latón. Me lo guardo en la gabardina; Zubeldia ni levanta la vista.',4200)}},
   {id:'sobre14',tool:'lupa',x:712,y:251,w:50,h:36,when:()=>!d14().cajaCerrada,act:async()=>{await bubble('En la caja fuerte, un sobre lacrado. El sello del lacre… es el de los Arrieta, el mismo del testamento de la caja de Don Julián.',5200);
     await pista('sobre14','El sobre de la caja fuerte','En la caja fuerte de Zubeldia hay un sobre lacrado con el sello de los Arrieta. Según el libro, Don Julián lo dejó en depósito la víspera de su muerte: «no entregar sino a quien él diga».')}},
-  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}if(!tieneEspejo14()){await bubble('(Antes de ponerme con el libro, quiero mirar bien lo que hay en estas estanterías.)',3400);return}goScene(2)}},
+  {id:'talonario14p',tool:'mano',x:478,y:358,r:28,once:false,act:async()=>{const f=d14();if(!f.hablo){await bubble('(Primero tendré que hablar con el prestamista.)',3000);return}
+    if(f.zub){await bubble('(El talonario de Zubeldia. Lo de Íñigo ya está claro: matriz del 6 de noviembre.)',3400);return}goScene(4)}},
+  {id:'libro14p',tool:'mano',x:574,y:362,r:30,once:false,act:async()=>{if(!d14().zub){await bubble(d14().hablo?'(Zubeldia no me deja ni acercarme al libro hasta que acierte lo del talonario.)':'(Primero tendré que hablar con el prestamista.)',3400);return}if(!tieneEspejo14()){await bubble('(Antes de ponerme con el libro, quiero mirar bien lo que hay en estas estanterías.)',3400);return}goScene(2)}},
  ],
  enter:async()=>{espejoPinta14();nar('Casa Zubeldia: una tienda estrecha que huele a polvo y a aceite de reloj, llena de cosas que alguien quiso mucho y luego necesitó vender. Detrás del mostrador, un viejo con visera verde escribe en un libro gordo. Al fondo, una caja fuerte entreabierta.<br><br>Las perras se quedan atadas en la puerta.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
@@ -90,5 +95,24 @@ DAYS[14]=[
  enter:async()=>{nar(`Aitor ha salido de ronda. Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===14).length}.<br>Íñigo, fuera: a las dos y diez estaba en El Monte, empeñando las perlas de su abuela.`);
    await sleep(5000);narAdd('Quedan una barca blanca sin farol, un capitán del puerto que empeña y va armado, un estibador que sabe hacer nudos… y un sobre con el sello de Don Julián que alguien dejó a buen recaudo la víspera de morir.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 14 resuelto. Íñigo, descartado.')})}},
+
+// ===== El talonario de Zubeldia =====
+{svg:SVG.talonario14,pre:()=>resg14(),dark:0,tools:['mano','lupa'],
+ spots:Array.from({length:12},(_,i)=>{const[x,y]=mat14XY(i);return{id:'mat14_'+i,tool:'mano',x:x+50,y:y+48,w:100,h:96,once:false,act:async()=>{d14().mat=i;save();resg14();AU.sfx('papel')}}}),
+ enter:async()=>{resg14();objeto({id:'resguardoI',i:'🎫',t:'El resguardo de Íñigo',d:'Del bolsillo de su abrigo: casa de empeños El Monte, n.º 1187, un reloj de bolsillo de oro. Le falta la esquina de la fecha y la hora.'});
+   nar('El talonario de Zubeldia: doce matrices, con los números borrados por la gotera. Y en mi mano, el resguardo de Íñigo.<br><br><i>Toca una matriz para arrimarle el resguardo.</i>');
+   const a=$('#acts');a.innerHTML='';
+   [['Es esta matriz',()=>run(matriz14)],['Dejar el talonario',()=>goScene(1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 ];
 FACES['Zubeldia']=FACE_ZUBELDIA;
+// --- el talonario: arrimar el resguardo a una matriz y decir si encaja ---
+function resg14(){const m=d14().mat;const[x,y]=m==null?[640,200]:(([a,b])=>[a+103,b])(mat14XY(m));allSel('.resg14',g=>g.style.transform=`translate(${x}px,${y}px)`)}
+async function matriz14(){const f=d14();
+  if(f.mat==null){await bubble('(Primero tendré que arrimar el resguardo a alguna matriz.)',3000);return}
+  if(f.mat!==SOL14){f.fallos14=(f.fallos14||0)+1;save();await bubble(['«No, señorita.» Zubeldia ni levanta la vista.','«Tampoco.» Zubeldia sigue escribiendo.','«Mire mejor. El papel no miente.»'][(f.fallos14-1)%3],3000);return}
+  f.zub=1;save();AU.sfx('clic');
+  await talk('Candela','Esta. La rotura encaja diente por diente, el rayado sigue de un papel al otro, el sello morado se cierra… y la mancha de café también.');
+  await talk('Zubeldia','(Se levanta, mira la matriz y el resguardo juntos con la lupa. Tarda.) Mil ciento ochenta y siete. Seis de noviembre, un reloj de bolsillo de oro: el del abuelo Arrieta. Buen ojo, señorita.');
+  await talk('Zubeldia','(Le da la vuelta a su libro gordo.) Mire, mire lo que quiera. Total, no lo va a entender.');endTalk();
+  await pista('matriz14','La matriz del resguardo','El resguardo de Íñigo encaja con una matriz del talonario de Zubeldia: el 6 de noviembre empeñó allí el reloj de oro de su abuelo. Zubeldia me deja mirar su libro.');
+  narBtn('Volver a la tienda',()=>goScene(1))}
