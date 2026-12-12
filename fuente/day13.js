@@ -6,8 +6,8 @@ async function barca13(i){const[n,col,hilo,nuevo]=BARCAS13[i];
   if(f.vistas.length<6||hasP('barcas13')){bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`);return}
   await bubble(`La «${n}»: casco ${col}. Su cabo lleva un hilo ${hilo} trenzado${nuevo?'. Y está nuevo, sin una mancha de sal':''}${n==='Gaviota'?'. Y sigue sin farol: solo el gancho, como el día de los estibadores':''}.`,4400);
   await barcasFin13()}
-// el botón de volver a casa solo sale cuando ya se ha hablado con Íñigo y se ha jugado la partida con Olaso
-function casa13(){if(!(hasP('inigo13')&&hasP('duenos13'))||$('#btnCasa13'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnCasa13';b.className='go';b.textContent='Volver a casa';
+// el botón de volver a casa solo sale cuando ya se ha hablado con Íñigo, se ha jugado la partida con Olaso y se ha visto su pistola
+function casa13(){if(!(hasP('inigo13')&&hasP('duenos13')&&hasP('pistola13'))||$('#btnCasa13'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnCasa13';b.className='go';b.textContent='Volver a casa';
   b.onclick=()=>run(async()=>{narPaso('Salimos al aire frío. Desde el puerto llega el chapoteo de las barcas contra el muelle.');await sleep(4500);goScene(3)});a.appendChild(b)}
 async function barcasFin13(){if(hasP('barcas13'))return;{await sleep(400);
     await bubble('Blancas y verdes, con hilo rojo en el cabo: solo dos. La «Itsaso» y la «Esperanza». La «Gaviota» también lleva hilo rojo y el cabo nuevo… pero es blanca entera. Y no tiene farol.',6400);
