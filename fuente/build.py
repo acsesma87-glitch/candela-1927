@@ -70,7 +70,7 @@ faces = {
   'FACE_JUANITO': face((-18, -152, 46, 46), PJ.sepulturero(1)),
   'FACE_FERMIN': face((-18, -152, 46, 46), PJ.sentado('#4a4a3a', True)(1)),
   'FACE_JOSEFA': face((-20, -152, 48, 48), PJ.josefa(1)),
-  'FACE_AMONA': face((-14, -136, 48, 48), PJ.amona(1)),
+  'FACE_PATXI': face((-19, -156, 48, 48), PJ.patxi(1)),
   'FACE_VECINO': face((-20, -154, 48, 48), PJ.depie('#2a2a30')(1)),
   'FACE_EST': face((-32, -234, 64, 64), scenes.ESTIBADOR.replace('COL2','#34404a').replace('COL','#3a4652')),
 }

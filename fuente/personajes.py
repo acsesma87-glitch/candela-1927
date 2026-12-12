@@ -469,3 +469,36 @@ def amona_manta(L):  # sentada en una caja de pescado, envuelta en una manta, to
     s+='<path d="M-6 -88 Q-8 -112 8 -112 Q22 -112 22 -100 Q12 -106 2 -102 Q-2 -94 -6 -86Z" fill="#d8d4cc"/>'
     s+=P('M-14 -86 Q-12 -114 8 -114 Q24 -112 22 -96 Q10 -108 -2 -100 Q-8 -92 -14 -82Z','#6a6a5a',L)  # la manta por la cabeza
     return s
+def patxi(L):  # el padre: de perfil, txapela, camisa y pantalón de faena, ancho de espaldas
+    s='<ellipse cx="2" rx="28" ry="5" fill="#000" opacity=".55"/>'
+    s+='<path d="M-6 -2 V-56 M8 -2 V-56" stroke="#2a2a30" stroke-width="10" stroke-linecap="round"/><path d="M-12 -2h12M2 -2h14" stroke="#0a0806" stroke-width="5" stroke-linecap="round"/>'
+    s+=P('M-16 -54 L-14 -108 Q2 -118 16 -108 L18 -54Z','#d8d0bc',L)+'<path d="M-15 -60h34" stroke="#3a2a1e" stroke-width="4"/>'
+    s+=S('M8 -102 Q22 -86 26 -66','#d8d0bc',10,L)+f'<circle cx="27" cy="-64" r="5.5" fill="{SK}"/>'
+    s+=f'<rect x="-1" y="-122" width="10" height="11" fill="#b38d77"/><circle cx="5" cy="-132" r="13" fill="{SK}"/><path d="M5 -145 A13 13 0 0 0 5 -119Z" fill="#000" opacity=".38"/>'
+    s+=f'<path d="M17 -134 l4 4 -4 1" fill="{SK}"/><circle cx="11" cy="-135" r="1.4" fill="#111"/><path d="M6 -124 q6 2 12 -1" stroke="#3a2a20" stroke-width="3" fill="none"/>'
+    s+='<ellipse cx="4" cy="-143" rx="17" ry="5.5" fill="#141418"/><circle cx="4" cy="-149" r="2" fill="#141418"/>'
+    return s
+def patxi_manta(L):  # sentado en una caja de pescado, con una manta por los hombros, tosiendo
+    s='<ellipse cx="2" rx="30" ry="5" fill="#000" opacity=".55"/><rect x="-24" y="-26" width="48" height="26" fill="#5a4630"/><path d="M-24 -13h48" stroke="#3a2c1e" stroke-width="2"/>'
+    s+='<path d="M8 -28 L30 -28 L32 -2" stroke="#2a2a30" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M28 -2h12" stroke="#0a0806" stroke-width="5" stroke-linecap="round"/>'
+    s+=P('M-20 -24 Q-24 -60 -12 -90 Q6 -100 18 -88 Q28 -58 24 -24Z','#6a6a5a',L)+'<path d="M-16 -52 L22 -56 M-18 -38 L24 -42" stroke="#4a4a3e" stroke-width="2"/>'
+    s+=f'<circle cx="20" cy="-60" r="5" fill="{SK}"/>'
+    s+=f'<circle cx="6" cy="-104" r="12" fill="{SK}"/><path d="M6 -116 A12 12 0 0 0 6 -92Z" fill="#000" opacity=".38"/><circle cx="12" cy="-106" r="1.3" fill="#111"/><path d="M14 -98 q3 0 5 1" stroke="#6a4a3a" stroke-width="1.4" fill="none"/>'
+    s+='<ellipse cx="5" cy="-114" rx="16" ry="5" fill="#141418"/><circle cx="5" cy="-120" r="2" fill="#141418"/>'
+    return s
+def nino(L):  # el crío (unos ocho años): camisón, pelo corto, descalzo
+    s='<ellipse cx="2" rx="16" ry="4" fill="#000" opacity=".55"/>'
+    s+='<path d="M-4 0 V-14 M4 0 V-14" stroke="#c8a089" stroke-width="3.4"/>'
+    s+=P('M-10 -12 L-8 -54 Q1 -60 9 -54 L11 -12Z','#e0dace',L)
+    s+=S('M5 -50 Q14 -40 16 -30','#e0dace',6,L)+f'<circle cx="16" cy="-28" r="3.5" fill="{SK}"/>'
+    s+=f'<circle cx="2" cy="-68" r="10" fill="{SK}"/><path d="M2 -78 A10 10 0 0 0 2 -58Z" fill="#000" opacity=".35"/><circle cx="7" cy="-70" r="1.1" fill="#111"/><path d="M11 -70 l3 3 -3 1" fill="{SK}"/>'
+    s+='<path d="M-8 -66 Q-9 -80 3 -79 Q12 -79 12 -72 Q5 -75 -2 -72 Q-6 -70 -8 -64Z" fill="#2a1a14"/>'
+    return s
+def perro(L):  # perrillo de la casa, de perfil mirando a la derecha: blanco con manchas canela
+    s='<ellipse cx="0" rx="20" ry="3.5" fill="#000" opacity=".5"/>'
+    s+='<path d="M-12 0 V-12 M-6 0 V-12 M8 0 V-12 M13 0 V-12" stroke="#e8e0d0" stroke-width="3.4" stroke-linecap="round"/>'
+    s+='<path d="M-16 -10 Q-18 -24 -4 -24 L12 -24 Q18 -24 18 -12 Q16 -8 10 -9 L-10 -9 Q-16 -8 -16 -10Z" fill="#e8e0d0"/><ellipse cx="0" cy="-19" rx="7" ry="5" fill="#b87a3a"/>'
+    s+='<path d="M-15 -20 Q-24 -28 -22 -34" stroke="#e8e0d0" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    s+='<circle cx="17" cy="-28" r="7" fill="#e8e0d0"/><path d="M21 -27 l7 2 l-6 3z" fill="#e8e0d0"/><circle cx="28" cy="-25" r="1.4" fill="#111"/><circle cx="19" cy="-30" r="1.2" fill="#111"/>'
+    s+='<path d="M12 -33 q-3 6 0 9 q4 -2 3 -9z" fill="#b87a3a"/>'
+    return s
