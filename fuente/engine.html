@@ -327,8 +327,12 @@ const AU=(()=>{
   let ctx=null,master,musB,sfxB,NB=null,cur=null,curName=null,want=null,ducked=false,on=true,lastG=0;
   try{on=localStorage.getItem('altamar-sonido')!=='0'}catch(e){}
   const hz=n=>440*Math.pow(2,(n-69)/12),R=(a,b)=>a+Math.random()*(b-a);
+  // iPad: si Safari se duerme o pierde el audio (bloqueo, otra app, una llamada), el sonido se queda «interrumpido».
+  // Al siguiente toque se reanuda; y si no vuelve, se rehace el audio entero y la música sigue donde iba.
+  let rehacer=false;
   function init(){
-    if(ctx){if(ctx.state!=='running')ctx.resume().catch(()=>{});return}
+    if(ctx&&rehacer){rehacer=false;const w=curName||want;try{ctx.close()}catch(e){}ctx=null;cur=null;curName=null;for(const k in BUF)delete BUF[k];want=w}
+    if(ctx){if(ctx.state!=='running'){const c=ctx;c.resume().catch(()=>{});setTimeout(()=>{if(ctx===c&&c.state!=='running')rehacer=true},400)}return}
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
     ctx=new AC();master=ctx.createGain();master.gain.value=on?1:0;const lim=ctx.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=6;lim.attack.value=.005;lim.release.value=.2;master.connect(lim);lim.connect(ctx.destination);
@@ -336,6 +340,8 @@ const AU=(()=>{
     NB=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     if(want)start(want)}
   ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,init,{passive:true}));
+  const despierta=()=>{if(document.visibilityState==='visible'&&ctx&&ctx.state!=='running'){ctx.resume().catch(()=>{})}};
+  document.addEventListener('visibilitychange',despierta);window.addEventListener('pageshow',despierta);window.addEventListener('focus',despierta);
   // ---------- piezas básicas ----------
   function env(g,t,a,peak,hold,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.linearRampToValueAtTime(0,t+a+hold+rel)}
   function osc(type,f,t,dur,out,det){const o=ctx.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;o.connect(out);o.start(t);o.stop(t+dur+.05);return o}
@@ -783,7 +789,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 243';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 244';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
