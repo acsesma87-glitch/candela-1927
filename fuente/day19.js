@@ -63,17 +63,16 @@ DAYS[19]=[
    b.onclick=()=>run(async()=>{if(!(hasP('llave19')&&hasP('socios19')&&hasP('cabos19'))){await bubble('(Todavía no. Quiero saber de quién es esa barca… y qué dicen las cuentas del club.)',3800);return}
      narPaso('Esperamos a que se haga de noche y a que el conserje cierre. Luego bajamos al muelle chico, donde amarra la Gaviota.');await sleep(4600);goScene(3)});a.appendChild(b)}},
 
-// ===== El registro del club =====
-{svg:SVG.registro19,dark:0,tools:['mano','lupa'],
- spots:[
-  {id:'socios19',tool:'lupa',x:232,y:250,w:320,h:320,act:async()=>{await bubble('Los socios del club: Olaso, Don Julián (con su cruz), Íñigo, el doctor Salazar, Iriondo el de las cuadras, Ugalde el impresor, Zurutuza el de las pinturas, el notario Echániz, Patxi Goñi (sin cuota este año) y un tal Amézaga.',7000);
-    await pista('socios19','Los socios del club','Pueden usar la Gaviota los socios del club: Olaso, Don Julián, Íñigo Arrieta, el doctor Salazar, Iriondo, Ugalde, Zurutuza, el notario Echániz, Patxi Goñi y Amézaga. Pero tienen que pedirle la llave a Olaso.')}},
-  {id:'cabos19',tool:'lupa',x:568,y:190,w:300,h:220,act:async()=>{await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 1 de diciembre, el día después de la muerte de Julián: «pintura blanca, Gaviota, una mano entera, orden del Cap. Olaso».',7000);
+// ===== El registro del club (basta con abrirlo) =====
+{svg:SVG.registro19,dark:0,tools:['mano'],
+ enter:async()=>{nar('El registro del club: a la izquierda, los socios y sus cuotas; a la derecha, los gastos.');
+   if(!hasP('socios19')){await sleep(700);await bubble('Los socios del club: Olaso, Don Julián (con su cruz), Íñigo, el doctor Salazar, Iriondo el de las cuadras, Ugalde el impresor, Zurutuza el de las pinturas, el notario Echániz, Patxi Goñi (sin cuota este año) y un tal Amézaga.',7000);
+    await pista('socios19','Los socios del club','Pueden usar la Gaviota los socios del club: Olaso, Don Julián, Íñigo Arrieta, el doctor Salazar, Iriondo, Ugalde, Zurutuza, el notario Echániz, Patxi Goñi y Amézaga. Pero tienen que pedirle la llave a Olaso.')}
+   if(!hasP('cabos19')){await bubble('Los gastos del club. Cabos alquitranados con hilo rojo para la Gaviota… el 14 de abril. Desde entonces, ningún cabo más. Y el 1 de diciembre, el día después de la muerte de Julián: «pintura blanca, Gaviota, una mano entera, orden del Cap. Olaso».',7000);
     await talk('Candela','(Baja la voz.) Olaso nos dijo que el club había cambiado los cabos de los socios «el sábado». Aquí no consta ningún cabo desde abril.');
     await talk('Aitor','Mintió. Y el día después del crimen manda pintar la barca entera. (Se rasca la barba.) Una barca no se pinta en diciembre, Candela. Se pinta en primavera.');endTalk();
-    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 1 de diciembre, el día después del crimen, mandó pintar la Gaviota entera de blanco.')}},
- ],
- enter:async()=>{nar('El registro del club: a la izquierda, los socios y sus cuotas; a la derecha, los gastos.');narBtn('Dejar el registro',()=>goScene(1))}},
+    await pista('cabos19','Olaso mintió','Según las cuentas del club, no se ha comprado ningún cabo desde abril: Olaso mintió con lo de que «el club cambió los cabos el sábado». Y el 1 de diciembre, el día después del crimen, mandó pintar la Gaviota entera de blanco.')}
+   narBtn('Dejar el registro',()=>goScene(1))}},
 
 // ===== El muelle chico, de noche =====
 {svg:SVG.muelle19,pre:()=>{if(d19().rasp)allSel('.rasp19',g=>g.style.display='inline')},dark:0,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>EL MUELLE CHICO, DE NOCHE',laikaHome:40,ekiHome:250,
