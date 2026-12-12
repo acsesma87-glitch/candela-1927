@@ -52,6 +52,15 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.via21||busy||to
 const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso tabaco a Francia en las latas de la conservera. Yo pago; otros ponen la barca y cargan.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. A Clara le devolví ayer la orden de la reja: que la publique, que me lo merezco. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
 const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>12-XI · Bayona · O. 400 · R. 60<br>26-XI · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
 
+// --- la detención: los sacan por la puerta, Olaso forcejea y, al irnos, se los llevan calle abajo
+const anda21=(sel,dx,ms)=>allSel(sel,g=>{g.style.transition=`transform ${ms}ms linear`;g.style.transform=`translate(${dx}px,0px)`;
+  g.animate([{translate:'0 0'},{translate:'0 -3px'},{translate:'0 0'}],{duration:420,iterations:Math.ceil(ms/420)})});
+function det21Pre(){const f=d21();if(f.det){allSel('.grupoO21,.mateoG21',g=>{g.style.opacity=1})}else allSel('.grupoO21,.mateoG21',g=>{g.style.opacity=0;g.style.transform='translate(30px,-4px)'})}
+async function det21Salen(){AU.sfx('cerradura');allSel('.grupoO21',g=>{g.style.transition='opacity .5s, transform 1.4s ease-out';g.style.opacity=1;g.style.transform='translate(0px,0px)'});AU.sfx('paso');await sleep(900);
+  allSel('.mateoG21',g=>{g.style.transition='opacity .5s, transform 1.4s ease-out';g.style.opacity=1;g.style.transform='translate(0px,0px)'});AU.sfx('paso');await sleep(1500)}
+function det21Tiron(){AU.sfx('arrastre');allSel('.olasoT21',g=>g.animate([{transform:'translateX(0)'},{transform:'translateX(16px)'},{transform:'translateX(-6px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:650,easing:'ease-out'}))}
+async function det21Llevan(){anda21('.grupoO21',-420,3200);await sleep(500);anda21('.mateoG21',-480,3400);for(let k=0;k<6;k++){AU.sfx('paso',.3);await sleep(520)}
+  allSel('.ibarraG21',g=>{g.style.transition='transform 1.6s ease-in-out';g.style.transform='translate(36px,0px)'});await sleep(1700)}
 DAYS[21]=[
 // ===== Periódico =====
 {svg:SVG.periodico21,dark:0,tools:['mano','linterna','lupa'],cartel:'MIÉRCOLES<br>21 DE DICIEMBRE DE 1927',
@@ -107,18 +116,19 @@ DAYS[21]=[
    narBtn('Llevar el libro a Ibarra',async()=>{narPaso('Ibarra lee el libro en su despacho sin decir nada. Luego coge el sombrero. «Esto sí lo entiende un juez», dice. Esa misma noche…');await sleep(4800);goScene(4)})}},
 
 // ===== Esa noche, en Capitanía =====
-{svg:SVG.detencion21,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>CAPITANÍA, ESA NOCHE',
+{svg:SVG.detencion21,pre:det21Pre,dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>CAPITANÍA, ESA NOCHE',
  spots:[
-  {id:'olaso21',tool:'mano',x:300,y:360,r:44,once:false,act:async()=>{await talk('Olaso','(Forcejea con el guardia.) ¡El tabaco, sí! ¡La barca, sí! ¡Pero yo a Julián no le toqué un pelo!');endTalk()}},
-  {id:'mateo21',tool:'mano',x:380,y:360,r:40,once:false,act:async()=>{await talk('Mateo «el Rubio»','(Sin levantar la cabeza.) Dígale a Clara que no se preocupe por mí. Y que siga imprimiendo.');endTalk()}},
+  {id:'olaso21',tool:'mano',x:300,y:360,r:44,once:false,when:()=>!d21().idos,act:async()=>{det21Tiron();await talk('Olaso','(Forcejea con el guardia.) ¡El tabaco, sí! ¡La barca, sí! ¡Pero yo a Julián no le toqué un pelo!');endTalk()}},
+  {id:'mateo21',tool:'mano',x:380,y:360,r:40,once:false,when:()=>!d21().idos,act:async()=>{await talk('Mateo «el Rubio»','(Sin levantar la cabeza.) Dígale a Clara que no se preocupe por mí. Y que siga imprimiendo.');endTalk()}},
   {id:'ibarra21',tool:'mano',x:520,y:360,r:44,once:false,act:async()=>{await talk('Comisario Ibarra','Contrabandistas que se pelean por el dinero, señorita. Julián quería hablar y estos dos no le dejaron. Caso cerrado. Y esta vez de verdad.');endTalk()}},
  ],
  enter:async()=>{const f=d21();nar('A la puerta de Capitanía, dos guardias civiles sacan a Olaso. Mateo ya está fuera, esposado. Ibarra lo mira todo con las manos en los bolsillos.');
-   if(!f.det){f.det=1;save();await sleep(1500);
-     await talk('Olaso','(A gritos, mientras se lo llevan.) ¡Contrabando, sí! ¡Yo no he matado a nadie! ¡Esa noche yo estaba…! (Se calla de golpe.)');
+   if(!f.det){await det21Salen();f.det=1;save();await sleep(400);det21Tiron();
+     await talk('Olaso','(A gritos, forcejeando con el guardia.) ¡Contrabando, sí! ¡Yo no he matado a nadie! ¡Esa noche yo estaba…! (Se calla de golpe.)');
      await talk('Aitor','(En voz baja.) ¿Estaba dónde?');endTalk()}
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{narPaso('Volvemos a casa por el muelle. En la Gaviota, a oscuras, no hay nadie.');await sleep(3600);goScene(5)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!d21().idos){d21().idos=1;save();await det21Llevan();await bubble('Ibarra se queda solo bajo la farola, encendiendo un cigarro.',3000)}
+     narPaso('Volvemos a casa por el muelle. En la Gaviota, a oscuras, no hay nadie.');await sleep(3600);goScene(5)});a.appendChild(b)}},
 
 // ===== Esa noche, en casa =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',

@@ -2897,13 +2897,13 @@ def detencion21():  # de noche, a la puerta de Capitanía: se llevan a Olaso y a
     b += '<rect x="80" y="110" width="420" height="330" fill="#2a2a30"/><rect x="250" y="300" width="80" height="140" fill="#ffd28a"/><rect x="250" y="300" width="80" height="140" fill="url(#warm)" opacity=".5"/>'
     b += '<rect x="200" y="160" width="180" height="34" fill="#1a1a1e"/><text x="290" y="184" text-anchor="middle" font-family="Georgia" font-size="16" fill="#c9a24a" letter-spacing="3">CAPITANÍA</text>'
     b += ''.join(f'<rect x="{x}" y="230" width="44" height="54" fill="#141418"/>' for x in (120, 420))
-    b += '<rect x="520" y="300" width="280" height="140" fill="#101a24"/>' + ''.join(f'<path d="M520 {y}q35 -4 70 0t70 0t70 0t70 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/>' for y in range(316, 440, 18))
+    b += '<rect x="520" y="300" width="280" height="140" fill="#101a24"/><clipPath id="agua21"><rect x="520" y="300" width="280" height="140"/></clipPath><g clip-path="url(#agua21)"><g class="a-agua">' + ''.join(f'<path d="M{440-(k%2)*40} {y}q35 -4 70 0t70 0t70 0t70 0t70 0t70 0" stroke="#2a3a44" stroke-width="1.4" fill="none"/><path d="M{560+(k*53)%200} {y+4}h14" stroke="#ffd28a" stroke-width="1.2" opacity=".35"/>' for k, y in enumerate(range(316, 440, 18))) + '</g></g>'
     b += '<rect y="440" width="800" height="60" fill="#1e1a16"/>'
-    b += '<rect x="600" y="200" width="6" height="240" fill="#08090b"/><rect x="594" y="190" width="18" height="16" fill="#ffd28a"/><circle cx="603" cy="200" r="90" fill="url(#warm)" opacity=".6"/>'
+    b += '<rect x="600" y="200" width="6" height="240" fill="#08090b"/><rect x="594" y="190" width="18" height="16" fill="#ffd28a"/><g class="a-fuego2" style="animation-duration:2.6s"><circle cx="603" cy="200" r="90" fill="url(#warm)" opacity=".6"/></g>'
     # los guardias con Olaso, Ibarra mirando, Mateo esposado
-    b += fig(GUARDIA, 220, 452, .6, who='El guardia civil') + fig(PJ.NF(PJ.olaso_pie), 300, 452, .64, who='Olaso')
-    b += fig(PJ.NF(lambda L: PJ.mateo_perfil(L)), 380, 452, .64, who='Mateo «el Rubio»')
-    b += fig(IBARRA, 520, 456, .66, True, who='Comisario Ibarra')
+    b += '<g class="grupoO21">' + fig(GUARDIA, 220, 452, .6, who='El guardia civil') + '<g class="olasoT21">' + fig(PJ.NF(PJ.olaso_pie), 300, 452, .64, who='Olaso') + '</g></g>'
+    b += '<g class="mateoG21">' + fig(PJ.NF(lambda L: PJ.mateo_perfil(L)), 380, 452, .64, who='Mateo «el Rubio»') + '</g>'
+    b += '<g class="ibarraG21">' + fig(IBARRA, 520, 456, .66, True, who='Comisario Ibarra') + '</g>'
     b += fig(CAND_PS, 640, 466, .66, True, who='Candela') + aitor_vuelto(716, 470, .5)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .3, [(290, 360, 260, 200, 1), (603, 330, 160, 160, .8)], [(290, 370, 200, 'warm', .4, 0)], tono=.1))
