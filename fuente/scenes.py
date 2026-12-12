@@ -2778,10 +2778,10 @@ def fuego20():
     b += fig(PATXI, 320, 304, .4, who='Patxi Goñi') + fig(JOSEFA, 346, 300, .42, who='Josefa Goñi') + fig(NINO, 368, 284, .5, who='El crío')
     b += '</g>'
     # la polea con sus dos cestas (una a la altura de la ventana, otra en la calle)
-    b += '<path d="M456 95 H500" stroke="#a8946a" stroke-width="2"/><path d="M456 104 V218 M500 104 V378" stroke="#a8946a" stroke-width="2"/>'
+    b += '<path d="M456 95 H500" stroke="#a8946a" stroke-width="2"/><path d="M456 104 V211 M500 104 V371" stroke="#a8946a" stroke-width="2"/>'
     b += ''.join(f'<circle cx="{x}" cy="104" r="9" fill="#2a2018" stroke="#6a5a44" stroke-width="3"/>' for x in (456, 500))
     for cx, y in ((456, 244), (500, 404)):
-        b += f'<path d="M{cx-18} {y+6} Q{cx} {y-16} {cx+18} {y+6}" stroke="#a8946a" stroke-width="2" fill="none"/><path d="M{cx-20} {y+6} h40 l-4 28 h-32z" fill="#8a6a3a"/>' + ''.join(f'<path d="M{cx-18} {y+12+k*7}h36" stroke="#5a4426" stroke-width="2"/>' for k in range(3))
+        b += f'<circle cx="{cx}" cy="{y-30}" r="3" fill="none" stroke="#a8946a" stroke-width="1.6"/><path d="M{cx-17} {y} L{cx} {y-28} L{cx+17} {y}" stroke="#a8946a" stroke-width="1.6" fill="none"/><path d="M{cx-19} {y-2} h38 l3 5 h-38z" fill="#9a7a4a"/><rect x="{cx-16}" y="{y+3}" width="38" height="4" fill="#5a4426"/>'
     # la puerta, abierta y ardiendo (al quitar el remo)
     b += ('<g class="puertaA20" style="display:none"><rect x="212" y="338" width="58" height="102" fill="#ff7a20"/>' + llamas20(212, 440, 58, 80, 4) + llamas20(214, 340, 54, 46, 3) +
           '<path d="M212 338 L196 332 L196 446 L212 440Z" fill="#2a1a10"/><path d="M204 335v108" stroke="#1a100a" stroke-width="2"/>' +
@@ -2799,7 +2799,7 @@ def fuego20():
 SVG['fuego20'] = fuego20()
 
 # --- el puzle de la polea: la fachada de cerca, la ventana arriba y la calle abajo; las cestas y la gente las mueve day20.js ---
-P20 = {'padre': (PATXI, .3), 'madre': (JOSEFA, .3), 'nino': (NINO, .3), 'perro': (PERRO, .34)}
+P20 = {'padre': (PATXI, .57), 'madre': (JOSEFA, .57), 'nino': (NINO, .57), 'perro': (PERRO, .62)}
 def polea20():
     b = '<rect width="800" height="500" fill="#0a0d16"/>'
     b += '<rect x="0" y="0" width="380" height="460" fill="#3a2c24"/>' + ''.join(f'<path d="M0 {y}H380" stroke="#2a2018" stroke-width="2"/>' for y in range(24, 460, 26))
@@ -2812,12 +2812,12 @@ def polea20():
     b += '<rect y="455" width="800" height="45" fill="#1e1a16"/>' + ''.join(f'<path d="M{x} 462 q14 -6 28 0" stroke="#14100c" stroke-width="2" fill="none"/>' for x in range(0, 800, 34))
     b += '<g class="a-brillo"><circle cx="190" cy="360" r="300" fill="url(#warm)" opacity=".55"/></g>'
     # la viga y la polea
-    b += '<rect x="330" y="10" width="250" height="14" fill="#4a3424"/><path d="M400 24 H520" stroke="#a8946a" stroke-width="2.4"/>'
-    b += ''.join(f'<path d="M{x} 24 v10" stroke="#3a2a1a" stroke-width="5"/><circle cx="{x}" cy="38" r="14" fill="#2a2018" stroke="#8a7454" stroke-width="4"/><circle cx="{x}" cy="38" r="4" fill="#8a7454"/>' for x in (400, 520))
+    b += '<rect x="330" y="4" width="290" height="14" fill="#4a3424"/><path d="M403 18 H543" stroke="#a8946a" stroke-width="2.4"/>'
+    b += ''.join(f'<path d="M{x} 18 v8" stroke="#3a2a1a" stroke-width="5"/><circle cx="{x}" cy="32" r="12" fill="#2a2018" stroke="#8a7454" stroke-width="4"/><circle cx="{x}" cy="32" r="3.5" fill="#8a7454"/>' for x in (403, 543))
     # lo que se mueve: cestas, cuerdas, gente y cosas (lo pinta day20.js)
     b += '<g class="polea20"></g>'
     # Aitor, abajo, sujetando la cuerda
-    b += aitor_vuelto(650, 470, .6)
+    b += aitor_vuelto(700, 470, .6)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     extra = ''.join(f'<g id="p20{k}">{fig(g, 0, 0, s)}</g>' for k, (g, s) in P20.items())
     return wrap(conluz(b, .2, [(190, 250, 320, 300, 1), (560, 250, 260, 300, .7)], [(190, 330, 260, 'warm', .4, 0)], tono=.08), extra)

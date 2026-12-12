@@ -1,28 +1,31 @@
 // ---------- Día 20: fuego en casa de los Goñi ----------
 const d20=()=>D(20).flags;
 
-// --- el puzle de la polea (como el de Los Justicieros): dos cestas colgadas de una cuerda que pasa por dos poleas.
-// En cuanto la cesta de arriba pesa más que la de abajo, baja sola por su peso (y la otra sube). Si pesa demasiado más, se estrella:
+// --- el puzle de la polea (como el de Los Justicieros): dos plataformas colgadas de una cuerda que pasa por dos poleas.
+// En cuanto la plataforma de arriba pesa más que la de abajo, baja sola por su peso (y la otra sube). Si pesa demasiado más, se estrella:
 // Aitor frena la cuerda y lo último que se ha metido vuelve a su sitio. No se dice ningún peso: hay que probar.
 // Arriba, en la ventana: el padre, la madre, el crío y el perro. Hay que bajarlos a todos.
-const P20={kg:{padre:90,madre:55,nino:30,perro:15},x:{padre:84,madre:142,nino:198,perro:248},cx:{L:400,R:520},yT:212,yB:455,max:15,cabe:3,todos:['padre','madre','nino','perro']};
+const P20={kg:{padre:90,madre:55,nino:30,perro:15},x:{padre:76,madre:150,nino:222,perro:290},cx:{L:403,R:543},yT:212,yB:455,max:15,cabe:2,todos:['padre','madre','nino','perro']};
 let pol20Anim=null;
 function pol20(){const f=d20();if(!f.pol||!f.pol.p.padre)f.pol={p:{padre:'T',madre:'T',nino:'T',perro:'T'},top:'L'};return f.pol}
 function pol20Peso(donde){const s=pol20();return Object.keys(s.p).filter(k=>s.p[k]===donde).reduce((a,k)=>a+P20.kg[k],0)}
 function pol20Y(t){const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return[P20.yT+(P20.yB-P20.yT)*e,P20.yB-(P20.yB-P20.yT)*e]}
+// en la plataforma: el que más pesa, detrás; el otro, delante y un poco a la derecha
+function pol20En(c,donde,y){const s=pol20(),dentro=Object.keys(s.p).filter(k=>s.p[k]===donde).sort((a,b)=>P20.kg[b]-P20.kg[a]),x=P20.cx[c];
+  return dentro.map((k,i)=>[k,dentro.length===1?x:x-12+i*30,y-4+i*7])}
 function pol20Pinta(t=0,choque=0){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
   if(choque){yTop=P20.yT+choque*70;yBot=P20.yB-choque*70}
   const cTop=s.top,cBot=s.top==='L'?'R':'L',Y={[cTop]:yTop,[cBot]:yBot};let h='';
-  // cuerdas rectas, de cada polea a su cesta
-  ['L','R'].forEach(c=>{h+=`<path d="M${P20.cx[c]} 52 V${Y[c]-62}" stroke="#a8946a" stroke-width="2.4"/>`});
   const item=(k,x,y)=>{h+=`<use href="#p20${k}" x="${x}" y="${y}"/>`};
   Object.keys(s.p).forEach(k=>{if(s.p[k]==='T')item(k,P20.x[k],P20.yT-2);else if(s.p[k]==='B')item(k,P20.x[k],P20.yB-6)});
-  ['L','R'].forEach(c=>{const y=Y[c],x=P20.cx[c],dentro=Object.keys(s.p).filter(k=>s.p[k]===(c===cTop?'cT':'cB'));
-    dentro.forEach((k,i)=>item(k,x+(dentro.length-1)*-14+i*28,y-10));
-    h+=`<path d="M${x-36} ${y-34} L${x} ${y-62} L${x+36} ${y-34}" stroke="#a8946a" stroke-width="2.4" fill="none"/>`;
-    h+=`<path d="M${x-42} ${y-36} h84 l-6 36 h-72z" fill="#8a6a3a"/>`+[0,1,2,3].map(j=>`<path d="M${x-40+j} ${y-28+j*8}h${80-2*j}" stroke="#5a4426" stroke-width="2.4"/>`).join('')});
+  ['L','R'].forEach(c=>{const y=Y[c],x=P20.cx[c],ry=y-168,cuerda='stroke="#a8946a" stroke-width="2.2" fill="none"';
+    h+=`<path d="M${x} 44 V${ry}" ${cuerda}/><circle cx="${x}" cy="${ry+4}" r="5" fill="none" stroke="#6a5a44" stroke-width="2.4"/>`;
+    h+=`<path d="M${x-48} ${y-6} L${x} ${ry+8} L${x+48} ${y-6}" ${cuerda}/>`;// cuerdas de las esquinas de atrás
+    h+=`<path d="M${x-52} ${y-8} H${x+50} L${x+58} ${y+4} H${x-44}Z" fill="#9a7a4a"/><path d="M${x-44} ${y+4} H${x+58} V${y+12} H${x-44}Z" fill="#5a4426"/>`+[-30,-6,18,42].map(d=>`<path d="M${x+d} ${y-8} l4 12" stroke="#6a5030" stroke-width="1.4"/>`).join('');
+    pol20En(c,c===cTop?'cT':'cB',y).forEach(([k,px,py])=>item(k,px,py));
+    h+=`<path d="M${x-42} ${y+2} L${x} ${ry+8} L${x+56} ${y+2}" ${cuerda} opacity=".8"/>`});// cuerdas de las esquinas de delante
   allSel('.polea20',g=>g.innerHTML=h)}
-// ¿se mueve? se mira cada vez que se mete o se saca algo de una cesta
+// ¿se mueve? se mira cada vez que se mete o se saca algo de una plataforma
 async function pol20Mira(k,antes){const s=pol20(),wd=pol20Peso('cT'),wu=pol20Peso('cB');if(wd<=wu)return;
   if(wd-wu>P20.max){pol20Anim=1;AU.sfx('arrastre');const t0=performance.now();
     await new Promise(r=>{const f=n=>{const t=Math.min(1,(n-t0)/260);pol20Pinta(0,Math.sin(Math.PI*t)*.9);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
@@ -34,12 +37,12 @@ async function pol20Mira(k,antes){const s=pol20(),wd=pol20Peso('cT'),wu=pol20Pes
   pol20Anim=null;save();pol20Pinta();AU.sfx('golpe',.4);
   if(P20.todos.every(q=>s.p[q]==='B'))await baja20()}
 async function pol20Toca(x,y){const s=pol20();if(pol20Anim)return;
-  let best=null;const mira=(k,px,py)=>{const d=Math.hypot(px-x,(py-30)-y);if(d<44&&(!best||d<best[0]))best=[d,k]};
-  const cTop=s.top,Y={[cTop]:P20.yT,[cTop==='L'?'R':'L']:P20.yB};
-  Object.keys(s.p).forEach(k=>{const w=s.p[k];if(w==='T')mira(k,P20.x[k],P20.yT);else if(w==='B')mira(k,P20.x[k],P20.yB);
-    else{const c=w==='cT'?cTop:(cTop==='L'?'R':'L'),dentro=Object.keys(s.p).filter(q=>s.p[q]===w),i=dentro.indexOf(k);mira(k,P20.cx[c]+(dentro.length-1)*-14+i*28,Y[c]-10)}});
+  let best=null;const mira=(k,px,py)=>{const d=Math.hypot(px-x,(py-(k==='perro'?20:60))-y);if(d<(k==='perro'?36:58)&&(!best||d<best[0]))best=[d,k]};
+  const cTop=s.top,cBot=cTop==='L'?'R':'L';
+  Object.keys(s.p).forEach(k=>{const w=s.p[k];if(w==='T')mira(k,P20.x[k],P20.yT);else if(w==='B')mira(k,P20.x[k],P20.yB)});
+  pol20En(cTop,'cT',P20.yT).concat(pol20En(cBot,'cB',P20.yB)).forEach(([k,px,py])=>mira(k,px,py));
   if(!best)return;const k=best[1],w=s.p[k];
-  if(w==='T'||w==='B'){const c=w==='T'?'cT':'cB';if(Object.values(s.p).filter(v=>v===c).length>=P20.cabe){bubble('(En la cesta no cabe nadie más.)',2200);return}s.p[k]=c}
+  if(w==='T'||w==='B'){const c=w==='T'?'cT':'cB';if(Object.values(s.p).filter(v=>v===c).length>=P20.cabe){bubble('(En la plataforma no cabe nadie más.)',2200);return}s.p[k]=c}
   else s.p[k]=w==='cT'?'T':'B';
   AU.sfx('tic');save();pol20Pinta();await pol20Mira(k,w)}
 async function baja20(){const f=d20();if(f.rescate)return;f.rescate=1;save();
@@ -47,7 +50,7 @@ async function baja20(){const f=d20();if(f.rescate)return;f.rescate=1;save();
   await talk('Josefa Goñi','(Abraza al crío, temblando.) Gracias… gracias. Si no llegan ustedes…');endTalk();
   narPaso('Los vecinos siguen con los cubos hasta que amanece. Al final, el fuego se apaga solo: ya no le queda nada que quemar.');await sleep(4600);goScene(3)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.polea20||busy||tool!=='mano'||d20().rescate)return;if(!st.contains(e.target)&&e.target!==st)return;
-  const[x,y]=rel(e);if(x>620)return;run(()=>pol20Toca(x,y))},true);
+  const[x,y]=rel(e);if(x>640)return;run(()=>pol20Toca(x,y))},true);
 
 DAYS[20]=[
 // ===== De madrugada, en casa =====
@@ -79,7 +82,7 @@ DAYS[20]=[
 // ===== La polea (puzle) =====
 {svg:SVG.polea20,pre:()=>pol20Pinta(),dark:0,tools:['mano'],
  enter:async()=>{pol20Pinta();AU.sfx('fuego');
-   nar('Dos cestas cuelgan de una cuerda que pasa por dos poleas: cuando una baja, la otra sube. En cuanto la de arriba pesa más que la de abajo, baja sola.<br><br>Pero si pesa demasiado más, se estrella contra el suelo.<br><br><i>Toca a alguien para meterlo en la cesta o sacarlo. Hay que bajarlos a todos.</i>');
+   nar('Dos plataformas cuelgan de una cuerda que pasa por dos poleas: cuando una baja, la otra sube. En cuanto la de arriba pesa más que la de abajo, baja sola.<br><br>Pero si pesa demasiado más, se estrella contra el suelo.<br><br><i>Toca a alguien para subirlo a la plataforma o bajarlo. Hay que bajarlos a todos.</i>');
    const a=$('#acts');a.innerHTML='';
    [['Volver a empezar',()=>{if(pol20Anim)return;d20().pol=null;save();pol20Pinta();AU.sfx('arrastre')}]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
