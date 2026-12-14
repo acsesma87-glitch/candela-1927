@@ -36,7 +36,8 @@ const CORCHO={
   ['c','Estuvo en la imprenta con Clara de 0:00 a 1:00.',()=>cP('clara18')],
   ['o','De 1:00 a las 2:30 se fue «a por una cosa». No dice adónde.',()=>cP('mateo18')],
   ['m','Sale en el libro del contrabando (carga las latas), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')],
-  ['c','Cuando atacaron a Lola, igual que a Julián, estaba en el calabozo.',()=>cP('mismo22')]]},
+  ['c','Cuando atacaron a Lola, igual que a Julián, estaba en el calabozo.',()=>cP('mismo22')],
+  ['c','La noche del 30, de 1:00 a 2:30, estaba en la cueva de la Punta con Olaso y el carabinero.',()=>cP('carabinero23')]]},
  'Lola':{f:FACE_LOLA,n:[
   ['m','Don Julián le escribió para despedirse: «esta noche se acaba todo».',()=>cP('cartaLola')],
   ['m','Tienen una hija, Julia, de ocho años.',()=>cP('dibujo8')],
@@ -47,7 +48,10 @@ const CORCHO={
   ['m','«Julián estaba hundido.» Le daba tónicos para el estómago y los nervios.',()=>cL('Dr. Salazar','hundido')],
   ['o','Tenía los bajos del pantalón mojados de mar: «bajé a las rocas».',()=>cP('bajos')],
   ['o','El frasquito escondido en la despensa es de su dispensario.',()=>cP('frasquito')],
-  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')]]},
+  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')],
+  ['c','El pescador herido que dijo haber curado antes del parto no existe: esa noche no salió ni una trainera.',()=>cP('cofradia23')],
+  ['o','La nota falsa de Anselmo se escribió con la Underwood de su dispensario.',()=>cP('underwood23')],
+  ['o','En su dispensario hay éter: el olor dulzón del pañuelo de Lola y de la ampolla de las rocas.',()=>cP('eter23')]]},
  'Aitor':{f:FACE_AITOR,n:[
   ['o','Tiene la llave de la verja del faro, y el candado estaba abierto.',()=>cP('verja')],
   ['c','Hacía la ronda: a la 1:10 oyó una barca ir hacia el faro sin luces.',()=>cP('ronda')]]},
@@ -60,7 +64,8 @@ const CORCHO={
   ['o','En el umbral de los Goñi, después del fuego, un botón dorado con un ancla, como los de su chaquetón.',()=>cP('boton20')],
   ['m','Sale en el libro del contrabando (pone la Gaviota), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')],
   ['c','Cuando atacaron a Lola, igual que a Julián, estaba en el calabozo.',()=>cP('mismo22')],
-  ['c','Su Underwood escribe las «a» limpias: la nota falsa de Anselmo no salió de Capitanía.',()=>cP('underwood22')]]},
+  ['c','Su Underwood escribe las «a» limpias: la nota falsa de Anselmo no salió de Capitanía.',()=>cP('underwood22')],
+  ['c','La noche del 30, de 1:00 a 2:30, estaba en la cueva de la Punta con el carabinero.',()=>cP('carabinero23')]]},
  'Benigna':{f:FACE_BENIGNA,n:[
   ['o','Es el ama de llaves del palacete.',()=>cL('Benigna','ama de llaves')],
   ['c','De la nota anónima: «Yo no he visto nada». Pero se quedó quieta un segundo.',()=>cL('Benigna','no he visto nada')]]},

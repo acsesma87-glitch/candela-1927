@@ -3005,3 +3005,82 @@ def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Ca
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(b)
 SVG['ficha20'] = ficha20()
+
+# ======================= DÍA 23: caen las coartadas =======================
+SVG['periodico23'] = diario('Viernes, 23 de diciembre de 1927', 'LOLA, LA DEL CAFÉ ROYAL, FUERA DE PELIGRO',
+  'Un susto en la calle del Farol', G_VELA,
+  ['Lola, la artista del Café Royal, fue','atacada de madrugada en su camerino.','El comisario Ibarra habla de «un','cliente celoso» y asegura que el caso','del farero sigue cerrado.'],
+  'Bajamares de Navidad', G_OLAS,
+  ['Estos días la mar baja como pocas','veces en el año. A la Punta se llega','andando por las rocas, dicen los','viejos, si uno sabe dónde pisar y','no se entretiene con la marea.'],
+  [('COFRADÍA DE PESCADORES', ['Misa por los ahogados del año.','Sábado, a las ocho.']),
+   ('EL ANCLA', ['Sidra, txakoli y sardinas.','Abierto hasta el cierre.'])],
+  'ECOS DEL PUERTO',
+  ['En El Ancla, Koldo, el de la guardia','de amarras, bebe más de la cuenta','desde que se llevaron a Olaso. Dicen','que duerme mal. Dicen…'],
+  'Bajamar a las 13:40.')
+
+KOLDO = PJ.NF(lambda L: PJ.estibador(L).replace('COL2', '#3a3024').replace('COL', '#4a3e30'))
+def ancla23():
+    t = SVG['taberna']
+    k = fig(KOLDO, 600, 470, .95, True, who='Koldo')
+    return t.replace('<rect width="800" height="500" fill="url(#vig)"', k + '<rect width="800" height="500" fill="url(#vig)"', 1) if '<rect width="800" height="500" fill="url(#vig)"' in t else t.replace('</svg>', k + '</svg>')
+SVG['ancla23'] = ancla23()
+
+# --- la Punta con la bajamar: rocas de distintas alturas; la marea sube y baja con cada paso (lo pinta day23.js) ---
+PUNTA23 = {'cols': 7, 'rows': 4, 'x0': 130, 'y0': 170, 'dx': 88, 'dy': 82}
+def punta23():
+    b = '<rect width="800" height="500" fill="#9aa8a8"/><rect width="800" height="120" fill="#c8ccc4"/>'
+    b += '<path d="M0 90 Q200 70 380 84 T800 76 V120 H0Z" fill="#7a8a8a"/>'  # el otro lado de la bahía
+    # el acantilado de la Punta, a la derecha, con la boca de la cueva
+    b += '<path d="M690 60 Q740 40 800 50 V500 H760 Q740 420 750 360 Q730 320 740 290 Q712 200 690 60Z" fill="#4a4640"/><path d="M730 240 Q760 214 790 244 L790 310 Q760 300 734 312Z" fill="#141210"/>'
+    b += '<text x="760" y="232" text-anchor="middle" font-family="Georgia" font-size="11" fill="#e8e2d0" letter-spacing="2">CUEVA</text>'
+    # la orilla de la izquierda (de donde salimos)
+    b += '<path d="M0 120 H90 Q120 240 96 330 Q80 420 110 500 H0Z" fill="#8a7a5a"/>' + ''.join(f'<circle cx="{(k*37)%90}" cy="{140+(k*53)%340}" r="{2+k%3}" fill="#6a5a3a"/>' for k in range(30))
+    # el agua (sube y baja: day23.js mueve su opacidad y la espuma)
+    b += '<g class="agua23"></g>'
+    b += '<g class="rocas23"></g>'
+    b += '<g>' + aitor_quieto(50, 330, .26) + '</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)" opacity=".5"/>'
+    return wrap(b, '<g id="cand23">' + fig(CAND_PS, 0, 0, .3, who='Candela') + '</g>')
+SVG['punta23'] = punta23()
+
+def cueva23():
+    b = '<rect width="800" height="500" fill="#0e0c0a"/><path d="M0 0 H800 V60 Q600 20 400 40 Q200 20 0 70Z" fill="#1e1a16"/><path d="M0 500 V430 Q200 410 400 420 Q600 410 800 440 V500Z" fill="#2a2420"/>'
+    b += '<path d="M640 60 Q760 120 780 260 Q790 380 700 430 L800 430 V0 H620Z" fill="#26221e"/>'
+    b += '<ellipse cx="90" cy="240" rx="70" ry="120" fill="#8aa0a8" opacity=".35"/>'  # la boca, con la luz de fuera
+    # cajas vacías y redes: lo que queda del alijo
+    for x, y, t in ((420, 380, 'ENVASES VACÍOS'), (500, 392, 'CONSERVAS ARRIETA'), (460, 330, '')):
+        b += f'<rect x="{x}" y="{y}" width="90" height="46" fill="#6a5030" stroke="#3a2a1a" stroke-width="2"/><path d="M{x} {y+16}h90M{x} {y+32}h90" stroke="#4a3820" stroke-width="2"/>'
+        if t: b += f'<text x="{x+45}" y="{y+28}" text-anchor="middle" font-family="Georgia" font-size="7.5" fill="#e8dcc0">{t}</text>'
+    b += '<path d="M600 300 q60 40 100 120" stroke="#5a5040" stroke-width="3" fill="none" stroke-dasharray="6 4"/>'
+    # el farol del carabinero y su caseta de tablas
+    b += '<rect x="230" y="250" width="140" height="180" fill="#3a3024"/><rect x="250" y="290" width="50" height="40" fill="#ffd28a" opacity=".85"/>'
+    b += '<g class="a-brillo"><circle cx="290" cy="380" r="200" fill="url(#warm)" opacity=".55"/></g>'
+    b += fig(GUARDIA, 330, 440, .66, True, who='El carabinero')
+    b += fig(CAND_PS, 560, 452, .62, True, who='Candela') + aitor_vuelto(640, 456, .48)
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .25, [(290, 360, 260, 220, 1), (90, 240, 120, 160, .8)], [(290, 380, 200, 'warm', .4, 0)], tono=.1))
+SVG['cueva23'] = cueva23()
+
+def cofradia23():
+    b = '<rect width="800" height="500" fill="#2a2420"/><rect width="800" height="330" fill="#3a332c"/>'
+    b += '<rect x="80" y="60" width="200" height="120" fill="#d8ccb0"/><text x="180" y="90" text-anchor="middle" font-family="Georgia" font-size="13" fill="#3a2a1a" letter-spacing="2">COFRADÍA</text><text x="180" y="108" text-anchor="middle" font-family="Georgia" font-size="10" fill="#3a2a1a">DE PESCADORES · ALTAMAR</text><path d="M110 150 q70 -30 140 0" stroke="#5a7488" stroke-width="4" fill="none"/>'
+    b += ''.join(f'<path d="M{x} 60 V200" stroke="#2a2420" stroke-width="2"/>' for x in ())
+    b += '<rect x="560" y="70" width="160" height="110" fill="#8aa0b0"/><path d="M560 70h160v110h-160z M640 70v110" stroke="#1e1a16" stroke-width="6" fill="none"/>'
+    b += '<path d="M330 330 h240 l-20 -10 h-200z" fill="#4a3424"/><rect x="420" y="330" width="60" height="120" fill="#3a2818"/>'  # el atril
+    # el libro de la cofradía, abierto en el atril
+    b += '<path d="M340 324 L450 330 L560 324 L556 250 L450 256 L344 250Z" fill="#ece4d0" stroke="#a89a7a"/><path d="M450 256 V330" stroke="#a89a7a"/>'
+    for k, l in enumerate(['29-XI · Mar de fondo.', 'No sale nadie.', '30-XI · Niebla cerrada.', 'No sale ni una trainera.', 'Sin heridos. Sin novedad.']):
+        b += f'<text x="{360 if k<3 else 456}" y="{272+ (k if k<3 else k-3)*16}" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">{l}</text>' if False else ''
+    b += '<text x="352" y="272" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">29-XI · Mar de fondo.</text><text x="352" y="288" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">No sale nadie.</text>'
+    b += '<text x="458" y="272" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">30-XI · Niebla cerrada.</text><text x="458" y="288" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">No sale ni una trainera.</text><text x="458" y="304" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">Sin heridos.</text>'
+    b += fig(PJ.NF(PJ.depie('#2a2e36', True)), 640, 460, .7, True, who='El secretario de la cofradía')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(450, 290, 220, 160, 1), (640, 130, 160, 120, .8)], [(450, 260, 200, 'warm', .3, 0)], tono=.08))
+SVG['cofradia23'] = cofradia23()
+
+def dispensario23():  # el dispensario sin el doctor; en el mostrador, su Underwood
+    d = dispensario(False)
+    tm = ('<g transform="translate(430 440)"><path d="M-56 0 L-50 -30 H50 L56 0Z" fill="#1c1c1e"/><rect x="-64" y="-44" width="128" height="16" rx="7" fill="#141416"/>'
+          '<rect x="-66" y="-120" width="132" height="80" fill="#f2ecdc"/><g class="papel23"></g><defs>' + tinta18.defs(('nota',)) + '</defs></g>')
+    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', tm + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
+SVG['dispensario23'] = dispensario23()
