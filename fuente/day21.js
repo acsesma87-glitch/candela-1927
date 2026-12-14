@@ -112,7 +112,11 @@ DAYS[21]=[
  enter:async()=>{nar('La tienda de Zubeldia, con su loro disecado y su caja fuerte.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la vía de la conservera';
    b.onclick=()=>run(async()=>{if(!hasP('carta21')){await bubble('(Antes, el sobre.)',2400);return}
-     narPaso('La vía muerta de la conservera, de noche. El vagón de la sal tiene la portezuela corrida. Aitor baja los doce sacos al muelle, junto a la báscula, sin hacer ruido.');await sleep(5200);goScene(2)});a.appendChild(b)}},
+     await talk('Aitor','¿Vamos ya a la conservera?');
+     await talk('Candela','¿A plena luz, con toda la conservera trabajando? Esta noche, cuando cierren.');endTalk();
+     narPaso('Esperamos en casa a que anochezca. Laika y Eki no entienden por qué no nos sentamos.');await sleep(4200);
+     narAdd('A las once, la conservera está a oscuras. Entramos por detrás, por donde llega la vía, saltando la tapia. El guarda hace la ronda con un farol: lo vemos alejarse hacia los almacenes.');await sleep(5800);
+     narAdd('El vagón de la sal está en la vía muerta, junto al muelle de carga y su báscula. Aitor descorre la portezuela y baja los doce sacos, uno a uno, sin hacer ruido.');await sleep(5400);goScene(2)});a.appendChild(b)}},
 
 // ===== La báscula (puzle) =====
 {svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:0,tools:['mano'],

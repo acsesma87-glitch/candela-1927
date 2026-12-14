@@ -3667,7 +3667,11 @@ DAYS[21]=[
  enter:async()=>{nar('La tienda de Zubeldia, con su loro disecado y su caja fuerte.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la vía de la conservera';
    b.onclick=()=>run(async()=>{if(!hasP('carta21')){await bubble('(Antes, el sobre.)',2400);return}
-     narPaso('La vía muerta de la conservera, de noche. El vagón de la sal tiene la portezuela corrida. Aitor baja los doce sacos al muelle, junto a la báscula, sin hacer ruido.');await sleep(5200);goScene(2)});a.appendChild(b)}},
+     await talk('Aitor','¿Vamos ya a la conservera?');
+     await talk('Candela','¿A plena luz, con toda la conservera trabajando? Esta noche, cuando cierren.');endTalk();
+     narPaso('Esperamos en casa a que anochezca. Laika y Eki no entienden por qué no nos sentamos.');await sleep(4200);
+     narAdd('A las once, la conservera está a oscuras. Entramos por detrás, por donde llega la vía, saltando la tapia. El guarda hace la ronda con un farol: lo vemos alejarse hacia los almacenes.');await sleep(5800);
+     narAdd('El vagón de la sal está en la vía muerta, junto al muelle de carga y su báscula. Aitor descorre la portezuela y baja los doce sacos, uno a uno, sin hacer ruido.');await sleep(5400);goScene(2)});a.appendChild(b)}},
 
 // ===== La báscula (puzle) =====
 {svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:0,tools:['mano'],
@@ -4091,7 +4095,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 306';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 307';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
