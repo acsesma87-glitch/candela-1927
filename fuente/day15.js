@@ -70,7 +70,7 @@ DAYS[15]=[
    narBtn('Ir a la calle del Farol',async()=>{narPaso('La calle del Farol de día es otra: ropa tendida, críos jugando, y los faroles rojos apagados. En el número 7 vive la comadrona.');await sleep(5000);goScene(1)})}},
 
 // ===== La casa del parto =====
-{svg:SVG.casaParto,salida:{btn:['Ir al camerino de Lola'],need:['cuco15','parto15']},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
+{svg:SVG.casaParto,salida:{btn:['Ir al camerino de Lola'],need:['cuco15','parto15']},pre:()=>{if(d15().cuco)allSel('.pendCuco15',g=>g.classList.add('a-pendulo'))},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
  laika:()=>({x:120,act:async()=>{await bubble('Laika se queda en la puerta, muy formal, sin entrar. Sabe que aquí hay un bebé durmiendo.',4000)}}),
  spots:[
   {id:'engracia15',tool:'mano',x:540,y:330,r:60,once:false,act:async()=>{const f=d15();

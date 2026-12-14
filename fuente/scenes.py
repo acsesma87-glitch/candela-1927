@@ -2110,7 +2110,7 @@ def casa_parto():
           '<rect x="-38" y="0" width="76" height="86" fill="#5a3a20"/><rect x="-10" y="-22" width="20" height="16" fill="#2a1a0c"/>'
           '<circle cy="44" r="24" fill="#e8dcc0" stroke="#3a2412" stroke-width="3"/><path d="M0 44 v-16 M0 44 l11 4" stroke="#1a1a1a" stroke-width="2.4"/>'
           '<path d="M-30 86 l-6 20 h72 l-6 -20" fill="#4a2e18"/><path d="M-14 106 V230 M14 106 V200" stroke="#8a7a5a" stroke-width="1.6"/>'
-          '<path d="M-20 230 q6 -26 12 0 q-6 16 -12 0z M8 200 q6 -26 12 0 q-6 16 -12 0z" fill="#6a4a24"/><path d="M0 106 V180" stroke="#8a6a3a" stroke-width="2"/><circle cy="186" r="9" fill="#a8823e"/></g>')
+          '<path d="M-20 230 q6 -26 12 0 q-6 16 -12 0z M8 200 q6 -26 12 0 q-6 16 -12 0z" fill="#6a4a24"/><g class="pendCuco15" style="transform-origin:0px 106px"><path d="M0 106 V180" stroke="#8a6a3a" stroke-width="2"/><circle cy="186" r="9" fill="#a8823e"/></g></g>')
     # la cama con la madre y el niño
     b += '<rect x="420" y="330" width="330" height="80" fill="#4a3220"/><rect x="410" y="290" width="14" height="120" fill="#3a2414"/><rect x="740" y="300" width="14" height="110" fill="#3a2414"/>'
     b += '<path d="M430 340 Q520 300 640 318 Q720 322 740 340 V372 H430Z" fill="#d8d0c0"/><path d="M470 330 Q560 304 660 320" stroke="#c0b8a8" stroke-width="3" fill="none"/>'
