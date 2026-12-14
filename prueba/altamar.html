@@ -2775,6 +2775,10 @@ DAYS[15]=[
 // ===== La casa del parto =====
 {svg:SVG.casaParto,salida:{btn:['Ir al camerino de Lola'],need:['cuco15','parto15']},pre:()=>{if(d15().cuco)allSel('.pendCuco15',g=>g.classList.add('a-pendulo'))},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
  laika:()=>({x:120,act:async()=>{await bubble('Laika se queda en la puerta, muy formal, sin entrar. Sabe que aquí hay un bebé durmiendo.',4000)}}),
+ ekiSpots:[
+  {who:'Doña Engracia',x:540,y:330,act:async()=>{await bubble('Eki se sienta a los pies de Doña Engracia, que le da un cantito de pan sin dejar de doblar pañales.',4200);ekiLog('Doña Engracia','le da pan a escondidas: buena gente.')}},
+  {who:'La madre',x:470,y:320,act:async()=>{await bubble('Eki se acerca a la cama muy despacito, olfatea la mantita del crío y se tumba al lado, a vigilar.',4200);ekiLog('La madre','se tumba junto a la cama, a cuidar del crío.')}},
+ ],
  spots:[
   {id:'engracia15',tool:'mano',x:540,y:330,r:60,once:false,act:async()=>{const f=d15();
     if(!f.eng){f.eng=1;save();
@@ -4113,7 +4117,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 309';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 310';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

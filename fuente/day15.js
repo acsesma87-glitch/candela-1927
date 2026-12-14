@@ -72,6 +72,10 @@ DAYS[15]=[
 // ===== La casa del parto =====
 {svg:SVG.casaParto,salida:{btn:['Ir al camerino de Lola'],need:['cuco15','parto15']},pre:()=>{if(d15().cuco)allSel('.pendCuco15',g=>g.classList.add('a-pendulo'))},dark:.05,tools:['mano','linterna','lupa','laika','eki'],cartel:'ALTAMAR<br>LA CASA DEL PARTO',
  laika:()=>({x:120,act:async()=>{await bubble('Laika se queda en la puerta, muy formal, sin entrar. Sabe que aquí hay un bebé durmiendo.',4000)}}),
+ ekiSpots:[
+  {who:'Doña Engracia',x:540,y:330,act:async()=>{await bubble('Eki se sienta a los pies de Doña Engracia, que le da un cantito de pan sin dejar de doblar pañales.',4200);ekiLog('Doña Engracia','le da pan a escondidas: buena gente.')}},
+  {who:'La madre',x:470,y:320,act:async()=>{await bubble('Eki se acerca a la cama muy despacito, olfatea la mantita del crío y se tumba al lado, a vigilar.',4200);ekiLog('La madre','se tumba junto a la cama, a cuidar del crío.')}},
+ ],
  spots:[
   {id:'engracia15',tool:'mano',x:540,y:330,r:60,once:false,act:async()=>{const f=d15();
     if(!f.eng){f.eng=1;save();
