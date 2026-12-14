@@ -2978,7 +2978,8 @@ def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Ca
     b += '<g class="a-brillo"><circle cx="640" cy="230" r="260" fill="url(#warm)" opacity=".7"/></g>'
     b += '<path d="M600 420 h80 l-10 -30 h-60z" fill="#6a5030"/><path d="M618 390 q-14 -40 22 -60 q36 20 22 60z" fill="#e8d8b0" opacity=".25" stroke="#c8b890" stroke-width="2"/>'
     b += '<path class="a-parpadeo" d="M640 372 q-9 -16 0 -34 q9 18 0 34z" fill="#ffd070"/><path d="M640 370 q-4 -8 0 -16 q4 8 0 16z" fill="#fff4c8"/>'
-    # la mano abierta, palma arriba (como las de Julián en el nicho, pero viva): dedos, pliegues y uñas
+    # la mano IZQUIERDA abierta, palma arriba (la derecha sujeta la lupa): se dibuja y se refleja
+    b += '<g transform="translate(800 0) scale(-1 1)">'
     piel, borde = '#dcb498', '#8a6a5a'
     b += f'<path d="M352 500 Q348 456 336 424 Q326 384 338 336 Q356 306 400 304 Q444 306 458 338 Q468 384 456 424 Q446 456 444 500Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/>'
     for x, top, w, ang in ((350, 222, 18, -13), (376, 190, 20, -5), (403, 180, 21, 2), (430, 200, 19, 10)):
@@ -2986,6 +2987,7 @@ def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Ca
         b += f'<path d="M{x-w/2+4} {top+(318-top)*.38:.0f} q{w/2-4} 4 {w-8} 0 M{x-w/2+4} {top+(318-top)*.7:.0f} q{w/2-4} 4 {w-8} 0" stroke="#b8907a" stroke-width="1.3" fill="none"/></g>'
     b += f'<path d="M452 402 Q480 382 500 350 Q508 338 518 342 Q526 350 516 364 Q496 400 462 428Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/><path d="M484 374 q9 -4 14 -13" stroke="#b8907a" stroke-width="1.3" fill="none"/>'  # el pulgar
     b += '<path d="M348 404 Q390 420 440 396 M362 366 Q402 380 446 352" stroke="#b8907a" stroke-width="1.4" fill="none"/>'  # las líneas de la palma
+    b += '</g>'
     # la ficha, tumbada en la palma: la cara con la «C» y, delante, el canto con la muesca y lo rayado (muy pequeño: hace falta la lupa)
     cx, cy, rx, ry = 400, 356, 62, 34
     b += f'<ellipse cx="{cx}" cy="{cy+12}" rx="{rx}" ry="{ry}" fill="#000" opacity=".25"/>'
