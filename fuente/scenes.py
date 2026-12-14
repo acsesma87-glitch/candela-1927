@@ -2998,8 +2998,10 @@ def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Ca
     b += ''.join(f'<path d="M{cx+rx*math.cos(a):.1f} {cy+ry*math.sin(a):.1f} L{cx+rx*.72*math.cos(a):.1f} {cy+ry*.72*math.sin(a):.1f}" stroke="#f2ece0" stroke-width="6"/>' for a in [k*math.pi/4 for k in range(8)])
     b += f'<ellipse cx="{cx}" cy="{cy}" rx="{rx*.6}" ry="{ry*.6}" fill="none" stroke="#f2ece0" stroke-width="2"/><text x="{cx}" y="{cy+9}" text-anchor="middle" font-family="Georgia" font-size="28" font-weight="bold" fill="#f2ece0" transform="scale(1 1)">C</text>'
     # la muesca, en el canto de delante a la derecha, y «Z. 29» rayado al lado
-    b += f'<path d="M{cx+46} {cy+31} l7 -2 l1 12 l-7 2z" fill="#1e0408"/>'
-    b += f'<text x="{cx+14}" y="{cy+48}" font-family="Georgia" font-size="5.5" fill="#e8c8b8" opacity=".8" letter-spacing=".5" transform="rotate(-8 {cx+14} {cy+48})">Z. 29</text>'
+    tn = .62; nx, ny = cx+rx*math.cos(tn), cy+ry*math.sin(tn)
+    b += f'<path d="M{nx-3:.1f} {ny-1:.1f} L{nx+3:.1f} {ny-2.5:.1f} L{nx+3:.1f} {ny+9:.1f} L{nx-3:.1f} {ny+10.5:.1f}Z" fill="#1e0408"/>'  # la muesca, en el canto
+    tz = 1.05; zx, zy = cx+rx*math.cos(tz), cy+ry*math.sin(tz)
+    b += f'<text x="{zx:.1f}" y="{zy+8.5:.1f}" text-anchor="middle" font-family="Georgia" font-size="6" fill="#ecd0c0" opacity=".85" letter-spacing=".4" transform="rotate(-12 {zx:.1f} {zy+8:.1f})">Z. 29</text>'  # rayado en el canto
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(b)
 SVG['ficha20'] = ficha20()
