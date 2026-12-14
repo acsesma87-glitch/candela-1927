@@ -2036,7 +2036,7 @@ def tienda14():
     b += '<rect x="200" y="350" width="60" height="30" fill="#5a3a20"/>'
     b += '<g class="espejoEst"><ellipse cx="96" cy="380" rx="14" ry="2.5" fill="#000" opacity=".45"/><g transform="translate(92 380) rotate(-9)"><rect x="-3" y="-12" width="6" height="12" fill="#8a6a3a"/><ellipse cy="-32" rx="16" ry="20" fill="#a8b8bc" stroke="#8a6a3a" stroke-width="4"/></g></g>'
     # la caja fuerte, entreabierta, con el sobre lacrado
-    b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/>'
+    b += '<rect x="660" y="150" width="120" height="150" rx="6" fill="#2a2e30"/><rect x="672" y="162" width="96" height="126" fill="#121416"/><g class="sobreCaja"><rect x="690" y="236" width="44" height="30" fill="#e2d6b8"/><circle cx="712" cy="251" r="6" fill="#a01a14"/></g>'
     b += '<g class="cajaAb"><path d="M660 152 L620 140 V312 L660 300Z" fill="#3a3e40"/><circle cx="634" cy="226" r="8" fill="#8a8a8a"/></g>'
     # la puerta cerrada (se ve cuando Zubeldia cierra la caja)
     b += '<g class="cajaCe" style="display:none"><rect x="666" y="156" width="108" height="138" rx="4" fill="#3a3e40"/><circle cx="720" cy="225" r="16" fill="#5a5e60"/><circle cx="720" cy="225" r="10" fill="#8a8a8a"/><path d="M720 225 l7 -5" stroke="#2a2a2a" stroke-width="2.5"/><rect x="748" y="210" width="10" height="30" rx="3" fill="#6a6e70"/></g>'
@@ -2046,8 +2046,10 @@ def tienda14():
     b += '<g transform="translate(478 366)"><rect x="-24" y="-6" width="48" height="8" fill="#2a1a0c"/><rect x="-22" y="-9" width="44" height="5" fill="#e6dcc2"/>' + ''.join(f'<path d="M{-18+k*6} -9v5" stroke="#a89a7a" stroke-width=".7"/>' for k in range(7)) + '</g>'  # el talonario, en el mostrador
     b += '<g transform="translate(574 358)"><path d="M-26 6 L0 -2 L26 6 L26 9 L0 3 L-26 9Z" fill="#e2d8bc"/></g><path d="M610 364 v-16 h4 v16" fill="#2a2a2a"/>'
     b += '<g transform="translate(760 364)"><path d="M-8 0 h16 l-3 -11 h-10z" fill="#8a6a3a"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
+    # (día 21) Aitor detrás de Candela, sin el reloj, leyendo por encima de su hombro
+    b += '<g class="aitC21" style="display:none">' + aitor_quieto(372, 482, .64) + '</g>'
     b += fig(CAND_PSM, 450, 488, 1.3/1.6, who='Candela')
-    b += f'<g transform="translate({2*230} 0) scale(-1 1)">{aitor_reloj(230, 494, .62)}</g>'
+    b += f'<g class="aitR14"><g transform="translate({2*230} 0) scale(-1 1)">{aitor_reloj(230, 494, .62)}</g></g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .45, [(520,300,300,200,1),(160,240,200,220,.8),(720,240,100,100,.6)], [(560,200,260,'warm',.35,0),(760,340,80,'warm',.3,0)], tono=.12))
 SVG['tienda14'] = tienda14()

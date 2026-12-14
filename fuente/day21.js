@@ -72,7 +72,7 @@ DAYS[21]=[
    narBtn('Ir a El Monte',async()=>{narPaso('El Monte abre tarde. Zubeldia ya está detrás del mostrador, con sus manguitos y sus quevedos.');await sleep(4200);goScene(1)})}},
 
 // ===== El Monte =====
-{svg:SVG.tienda14,pre:()=>{espejoPinta14();allSel('.cajaAb',g=>g.style.display='');allSel('.cajaCe',g=>g.style.display='none')},dark:.05,tools:['mano','linterna','lupa'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
+{svg:SVG.tienda14,pre:()=>{espejoPinta14();allSel('.cajaAb',g=>g.style.display='');allSel('.cajaCe',g=>g.style.display='none');allSel('.aitR14',g=>g.style.display='none');allSel('.aitC21',g=>g.style.display='');allSel('.sobreCaja',g=>g.style.display=d21().sobre?'none':'')},dark:.05,tools:['mano','linterna','lupa'],cartel:'EL MONTE<br>CASA ZUBELDIA, PRÉSTAMOS',
  spots:[
   {id:'zubeldia21',tool:'mano',x:650,y:310,r:60,once:false,act:async()=>{const f=d21();
     if(f.sobre){await talk('Zubeldia','Yo ya he cumplido con Don Julián, señorita. Ahora cumpla usted.');endTalk();return}
@@ -80,6 +80,7 @@ DAYS[21]=[
     await talk('Zubeldia','(Se ajusta los quevedos. La mira mucho rato.) La muesca la hice yo, con esta lima. (Levanta la vista.) ¿De dónde la ha sacado?');
     await talk('Candela','De la mano de Don Julián. La apretaba cuando lo encontraron en las rocas.');
     await talk('Zubeldia','(Calla un momento.) El 29 me dejó un sobre y esta ficha. Me dijo: «El sobre, solo a quien traiga la ficha. Ni a mi mujer, ni a mis hijos, ni al comisario». Una ficha del Casino no la mira nadie dos veces, dijo.');
+    allSel('.sobreCaja',g=>g.style.display='none');AU.sfx('papel');
     await talk('Zubeldia','(Abre la caja fuerte y deja el sobre lacrado en el mostrador.) Pensé que se la llevaría a la tumba. Ya veo que no.');endTalk();
     f.sobre=1;save();AU.sfx('papel');objeto({id:'sobre21',t:'El sobre de Don Julián',d:'Lacrado con el sello de los Arrieta. Zubeldia lo guardaba para quien trajera la ficha del Casino.'});
     await docShow(CARTA21);
