@@ -2895,6 +2895,34 @@ def via21():
     return wrap(b)
 SVG['via21'] = via21()
 
+# --- día 21: la báscula del muelle de la conservera, de noche. Sacos y balanza los pinta day21.js ---
+def bascula21():
+    b = '<rect width="800" height="500" fill="#0c0f18"/>'
+    # pared del almacén y el muelle de carga (tablones)
+    b += '<rect x="0" y="0" width="800" height="330" fill="#2c2620"/>' + ''.join(f'<path d="M{x} 0V330" stroke="#221d18" stroke-width="3"/>' for x in range(0, 800, 46))
+    b += '<rect x="0" y="330" width="800" height="170" fill="#4a3a2a"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#3a2c1e" stroke-width="2"/>' for y in range(346, 500, 22))
+    b += ''.join(f'<path d="M{(k*97)%800} {346+(k%7)*22}v22" stroke="#3a2c1e" stroke-width="2"/>' for k in range(30))
+    b += '<rect x="0" y="326" width="800" height="8" fill="#5e4a34"/>'
+    # el vagón de la sal, con la portezuela corrida
+    b += '<rect x="520" y="40" width="282" height="270" fill="#4a2a1e"/>' + ''.join(f'<path d="M{x} 40V310" stroke="#3a2016" stroke-width="2"/>' for x in range(530, 800, 18))
+    b += '<rect x="520" y="34" width="282" height="10" fill="#2a1a12"/><rect x="520" y="306" width="282" height="12" fill="#1e140e"/>'
+    b += '<rect x="600" y="80" width="130" height="226" fill="#120c08"/>'
+    b += ''.join(f'<path d="M600 {y}H730" stroke="#1e140e" stroke-width="2"/>' for y in range(110, 306, 28)) + '<path d="M600 80 L620 96 V306" stroke="#1a100a" stroke-width="3" fill="none"/>'
+    b += '<rect x="732" y="76" width="70" height="234" fill="#5a3424" stroke="#2a1a12" stroke-width="3"/><path d="M732 72H802" stroke="#1a1a1a" stroke-width="5"/>'
+    b += '<rect x="742" y="150" width="50" height="26" fill="#e8dcc0"/><text x="767" y="168" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2a1d10">SAL</text>'
+    b += '<text x="560" y="64" font-family="Georgia" font-size="11" fill="#c8b48a" letter-spacing="2">CONSERVAS ARRIETA</text>'
+    # el farol colgado
+    b += '<path d="M470 0V40" stroke="#1a1a1a" stroke-width="2"/><path d="M470 40 l-14 10 h28z" fill="#1e1a16"/><rect x="458" y="50" width="24" height="30" fill="#ffcf6a" opacity=".9"/><path d="M466 58 q4 -8 8 0 q0 10 -4 12 q-4 -2 -4 -12z" fill="#fff4c8"/><path d="M458 50v30M482 50v30M470 50v30" stroke="#1e1a16" stroke-width="2.5"/><rect x="454" y="80" width="32" height="6" rx="2" fill="#1e1a16"/><circle cx="470" cy="40" r="4" fill="none" stroke="#1e1a16" stroke-width="2"/>'
+    # el pie de la báscula (la cruz y los platos los pinta day21.js)
+    b += '<rect x="292" y="120" width="16" height="205" fill="#8a6a2a"/><rect x="296" y="120" width="4" height="205" fill="#c9a24a" opacity=".6"/>'
+    b += '<path d="M240 340 Q300 312 360 340Z" fill="#6a4e1e"/><rect x="236" y="336" width="128" height="10" rx="3" fill="#5a4018"/>'
+    b += '<path d="M300 92 l-9 20 h18z" fill="#c9a24a"/>'
+    b += '<g class="basc21"></g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .25, [(470, 90, 420, 330, 1), (300, 250, 300, 260, .7)], [(470, 60, 240, 'warm', .5, 0)], tono=.08))
+SVG['bascula21'] = bascula21()
+
+
 def detencion21():  # de noche, a la puerta de Capitanía: se llevan a Olaso y a Mateo
     b = '<rect width="800" height="500" fill="#0a0d16"/>' + ''.join(f'<circle cx="{(k*97)%800}" cy="{(k*53)%160}" r="1" fill="#c8ccd8" opacity=".5"/>' for k in range(30))
     b += '<rect x="80" y="110" width="420" height="330" fill="#2a2a30"/><rect x="250" y="300" width="80" height="140" fill="#ffd28a"/><rect x="250" y="300" width="80" height="140" fill="url(#warm)" opacity=".5"/>'

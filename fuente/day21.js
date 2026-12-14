@@ -1,55 +1,72 @@
 // ---------- Día 21: el sobre de Don Julián ----------
 const d21=()=>D(21).flags;
 
-// --- la vía muerta de la conservera: hay que llevar el vagón de la sal al fondo de la vía 3, bajo la grúa,
-// y dejar todo lo demás como dice la pizarra del guardagujas (para que mañana nadie note nada).
-// La locomotora está en la vía de maniobras, que solo tiene sitio para ella y dos vagones.
-// Tocar un vagón de una vía: la locomotora lo engancha y se lo lleva con todos los que tenga delante.
-// Tocar un vagón del tren: se marca desde ahí hasta el final; luego, tocar una vía: los deja ahí (sin marcar, los deja todos).
-const V21={cap:[4,2,3],tren:2,y:[130,250,370],x0:435,paso:90,txL:165,
-  ini:[['vacio','carbon','latas','sal'],[],['madera','cajas']],meta:[['vacio','carbon','latas'],[],['madera','cajas','sal']],
-  nom:{vacio:'VACÍO',carbon:'CARBÓN',latas:'LATAS',sal:'SAL',madera:'MADERA',cajas:'CAJAS'}};
-let via21Sel=null;
-function via21(){const f=d21();if(!f.via)f.via={t:[],v:V21.ini.map(a=>a.slice())};return f.via}
-function via21Pos(i,j){const s=via21(),L=s.v[i];return[V21.x0+(V21.cap[i]-L.length+j)*V21.paso,V21.y[i]]}// los vagones, arrimados al tope
-function via21Vagon(k,x,y,marca){const col={vacio:'#6a5a46',carbon:'#1a1a1c',latas:'#8a8a84',sal:'#efeae0',madera:'#8a5a2a',cajas:'#b89a62'}[k];
-  let h=`<g transform="translate(${x} ${y})"><rect x="-41" y="-21" width="82" height="42" rx="3" fill="#3a2a1e"/><rect x="-37" y="-17" width="74" height="34" fill="${k==='vacio'?'#2a2018':col}"/>`;
-  if(k==='carbon')h+=[...Array(9)].map((_,i)=>`<circle cx="${-28+(i%5)*14}" cy="${-8+Math.floor(i/5)*14}" r="5" fill="#2e2e32"/>`).join('');
-  if(k==='latas')h+=[...Array(10)].map((_,i)=>`<circle cx="${-29+(i%5)*14.5}" cy="${-7+Math.floor(i/5)*14}" r="5.5" fill="#b8b8b0" stroke="#6a6a64"/>`).join('');
-  if(k==='madera')h+=[-9,0,9].map(d=>`<rect x="-34" y="${d-3.5}" width="68" height="7" rx="3.5" fill="#a87440" stroke="#6a4420"/>`).join('');
-  if(k==='cajas')h+=[-24,0,24].map(d=>`<rect x="${d-10}" y="-12" width="20" height="24" fill="#c8aa70" stroke="#7a5a2a"/>`).join('');
-  if(k==='sal')h+='<path d="M-30 6 Q-10 -12 10 2 Q22 -8 30 6" fill="#fff" opacity=".7"/>';
-  h+=`<rect x="-28" y="-9" width="56" height="18" rx="2" fill="#efe6d0" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#2a1d10">${V21.nom[k]}</text>`;
-  if(marca)h+='<rect x="-45" y="-25" width="90" height="50" rx="5" fill="none" stroke="#ffd060" stroke-width="4"/>';
-  return h+'</g>'}
-function via21Pinta(){const s=via21();let h='';
-  s.v.forEach((L,i)=>L.forEach((k,j)=>{const[x,y]=via21Pos(i,j);h+=via21Vagon(k,x,y,false)}));
-  // la locomotora (mirando a la aguja) y los vagones que lleva enganchados
-  h+='<g transform="translate(75 250)"><rect x="-38" y="-19" width="76" height="38" rx="4" fill="#1e2a24"/><rect x="-38" y="-19" width="26" height="38" fill="#2a3a32"/><circle cx="22" cy="0" r="10" fill="#141c18"/><circle cx="22" cy="0" r="4" fill="#3a3a3a"/><path d="M38 -10 v20" stroke="#c9a24a" stroke-width="3"/></g>';
-  s.t.forEach((k,j)=>{h+=`<path d="M${V21.txL+j*V21.paso-49} 250 h8" stroke="#2a2a2a" stroke-width="4"/>`+via21Vagon(k,V21.txL+j*V21.paso,250,via21Sel!=null&&j>=via21Sel)});
-  allSel('.via21',g=>g.innerHTML=h)}
-async function via21Toca(x,y){const s=via21();
-  // ¿un vagón del tren?
-  for(let j=0;j<s.t.length;j++){if(Math.abs(x-(V21.txL+j*V21.paso))<44&&Math.abs(y-250)<24){via21Sel=via21Sel===j?null:j;AU.sfx('tic');via21Pinta();return}}
-  // ¿un vagón de una vía?: engancharlo con los que tiene delante
-  for(let i=0;i<3;i++)for(let j=0;j<s.v[i].length;j++){const[px,py]=via21Pos(i,j);if(Math.abs(x-px)<44&&Math.abs(y-py)<24){
-    if(via21Sel!=null){await bubble('(Primero, deja los vagones marcados en una vía libre: toca un trozo de vía vacío.)',3000);return}
-    if(s.t.length+j+1>V21.tren){await bubble(`(En la vía de maniobras solo caben la locomotora y dos vagones. ${j+1>1?'Para llegar a ese hay que sacar los que tiene delante, y son demasiados.':'Ya lleva dos.'})`,3800);return}
-    s.t=s.t.concat(s.v[i].slice(0,j+1));s.v[i]=s.v[i].slice(j+1);AU.sfx('golpe',.35);save();via21Pinta();await sleep(250);return}}
-  // ¿un trozo de vía?: dejar ahí los vagones marcados (o todos)
-  let via=-1;if(x>380){V21.y.forEach((vy,i)=>{if(Math.abs(y-vy)<34&&x<(i===0?780:i===1?600:690))via=i})}else if(x>320&&x<=380){via=y<200?0:y>300?2:1}
-  if(via<0||!s.t.length)return;
-  const desde=via21Sel==null?0:via21Sel,mv=s.t.slice(desde);
-  if(s.v[via].length+mv.length>V21.cap[via]){await bubble('(En esa vía no caben tantos.)',2400);return}
-  s.v[via]=mv.concat(s.v[via]);s.t=s.t.slice(0,desde);via21Sel=null;AU.sfx('arrastre');save();via21Pinta();
-  if(!s.t.length&&JSON.stringify(s.v)===JSON.stringify(V21.meta))await abreVagon21()}
-async function abreVagon21(){const f=d21();if(f.vagon)return;f.vagon=1;save();await sleep(500);AU.sfx('cerradura');
-  await bubble('El vagón de la sal, bajo la grúa. Y los demás, tal como dice la pizarra. Aitor baja de la locomotora y descorre la portezuela.',4600);
-  goScene(3)}
-document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.via21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
-  const[x,y]=rel(e);run(()=>via21Toca(x,y))},true);
+// --- la báscula: doce sacos de sal; en uno está el libro y no se sabe si pesa más o menos.
+// Tres pesadas y abrir un solo saco. El saco bueno no está decidido: la balanza responde siempre
+// lo que deja más sacos posibles, así que solo se acierta razonando, no por suerte.
+const B21={px:300,py:112,L:140,cuelga:112};
+let bas21A=0;
+function bas21(){const f=d21();if(!f.bas)f.bas={pos:Array(12).fill(0),pes:[],cand:bas21Todos(),abrir:0};return f.bas}
+function bas21Todos(){const c=[];for(let i=0;i<12;i++){c.push([i,1]);c.push([i,-1])}return c}
+function bas21Saco(x,y,n,k){return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-19 0 Q-24 -20 -15 -37 L15 -37 Q24 -20 19 0 Z" fill="#c8b48a" stroke="#7a6440" stroke-width="2"/>`+
+  `<path d="M-15 -37 Q0 -32 15 -37 L8 -44 Q0 -40 -8 -44 Z" fill="#b09a6c" stroke="#7a6440" stroke-width="1.5"/><path d="M-6 -46 l-5 -6 M0 -46 v-7 M6 -46 l5 -6" stroke="#8a7450" stroke-width="2"/>`+
+  `<text x="0" y="-27" text-anchor="middle" font-family="Georgia" font-size="6.5" fill="#6a5434" letter-spacing="1">SAL</text>`+
+  `<text x="0" y="-8" text-anchor="middle" font-family="Georgia" font-size="16" font-weight="bold" fill="#2a1d10">${n}</text></g>`}
+function bas21Suelo(i){return[62+(i%6)*72,i<6?404:474]}
+function bas21Plato(p,j){const a=bas21A*Math.PI/180,sg=p===1?-1:1,ex=B21.px+sg*B21.L*Math.cos(a),ey=B21.py+sg*B21.L*Math.sin(a)+B21.cuelga;
+  return[ex+((j%3)-1)*32,ey-4-Math.floor(j/3)*31]}
+function bas21Pinta(){const s=bas21(),a=bas21A*Math.PI/180;let h='';
+  // la cruz y los platos
+  h+=`<g transform="rotate(${bas21A} ${B21.px} ${B21.py})"><rect x="${B21.px-B21.L-6}" y="${B21.py-5}" width="${2*B21.L+12}" height="10" rx="4" fill="#b8902e" stroke="#6a4e1e" stroke-width="2"/><circle cx="${B21.px}" cy="${B21.py}" r="9" fill="#d8b24a" stroke="#6a4e1e" stroke-width="2"/></g>`;
+  h+=`<path d="M${B21.px} ${B21.py} l0 -46" stroke="#c9a24a" stroke-width="3" transform="rotate(${bas21A} ${B21.px} ${B21.py})"/>`;
+  [1,2].forEach(p=>{const sg=p===1?-1:1,ex=B21.px+sg*B21.L*Math.cos(a),ey=B21.py+sg*B21.L*Math.sin(a),py=ey+B21.cuelga;
+    h+=`<path d="M${ex} ${ey} L${ex-58} ${py} M${ex} ${ey} L${ex+58} ${py} M${ex} ${ey} L${ex} ${py}" stroke="#8a6a2a" stroke-width="1.6"/>`;
+    h+=`<ellipse cx="${ex}" cy="${py+3}" rx="66" ry="9" fill="#a8822a" stroke="#6a4e1e" stroke-width="2"/>`;
+    s.pos.map((q,i)=>[q,i]).filter(([q])=>q===p).forEach(([,i],j)=>{const[x,y]=bas21Plato(p,j);h+=bas21Saco(x,y,i+1,.74)})});
+  s.pos.forEach((q,i)=>{const[x,y]=bas21Suelo(i);h+=q===0?bas21Saco(x,y,i+1,1):`<ellipse cx="${x}" cy="${y-2}" rx="18" ry="4" fill="#3a2c1e"/>`});
+  // la hoja de las pesadas
+  h+='<g transform="rotate(-2 660 410)"><rect x="530" y="336" width="260" height="150" fill="#ece2c8"/><text x="546" y="360" font-family="Georgia" font-size="14" font-weight="bold" fill="#5a2a1a">Pesadas</text>'+
+    `<text x="774" y="360" text-anchor="end" font-family="Georgia" font-size="12" fill="#5a2a1a">quedan ${3-s.pes.length}</text>`;
+  s.pes.forEach((w,k)=>{const r=w.r===0?'iguales':w.r>0?'baja la izq.':'baja la dcha.';
+    h+=`<text x="546" y="${388+k*32}" font-family="Georgia" font-style="italic" font-size="12.5" fill="#2a1d10">${k+1}ª · ${w.l.join(' ')} | ${w.d.join(' ')}</text><text x="774" y="${388+k*32}" text-anchor="end" font-family="Georgia" font-size="12" fill="#8a2a20">${r}</text>`});
+  h+='</g>';
+  if(s.abrir)h+='<text x="250" y="370" text-anchor="middle" font-family="Georgia" font-size="15" font-style="italic" fill="#ffd27a">¿Cuál abro?</text>';
+  allSel('.basc21',g=>g.innerHTML=h)}
+function bas21Gira(fin){return new Promise(r=>{const a0=bas21A,t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;bas21A=a0+(fin-a0)*e;bas21Pinta();k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+function bas21Donde(x,y){const s=bas21();
+  for(let i=0;i<12;i++){const q=s.pos[i];if(q!==0)continue;const[px,py]=bas21Suelo(i);if(Math.abs(x-px)<26&&y>py-52&&y<py+6)return i}
+  for(const p of[1,2]){const en=s.pos.map((q,i)=>[q,i]).filter(([q])=>q===p);for(let j=0;j<en.length;j++){const[px,py]=bas21Plato(p,j);if(Math.abs(x-px)<17&&y>py-38&&y<py+4)return en[j][1]}}
+  return -1}
+async function bas21Toca(x,y){const s=bas21(),i=bas21Donde(x,y);if(i<0)return;
+  if(s.abrir){await bas21Abre(i);return}
+  const n=p=>s.pos.filter(q=>q===p).length;let q=s.pos[i];
+  do{q=(q+1)%3}while(q!==0&&n(q)>=6);
+  s.pos[i]=q;AU.sfx('arrastre',.5);save();if(bas21A)await bas21Gira(0);else bas21Pinta()}
+async function bas21Pesa(){const s=bas21();
+  if(s.pes.length>=3){await bubble('(Ya no da tiempo a otra pesada: el guarda está al llegar. Hay que abrir un saco.)',3600);return}
+  const l=[],d=[];s.pos.forEach((q,i)=>{if(q===1)l.push(i);if(q===2)d.push(i)});
+  if(!l.length&&!d.length){await bubble('(Primero, sacos en los platos. Toca un saco para pasarlo al plato de la izquierda; otra vez, al de la derecha; otra, al suelo.)',4600);return}
+  if(l.length!==d.length){await bubble('(Con más sacos en un plato que en otro, siempre bajará el que lleva más. Así no se sabe nada: el mismo número en cada plato.)',4400);return}
+  // la balanza contesta lo que deja más sacos posibles
+  const g={'1':[],'0':[],'-1':[]};s.cand.forEach(c=>{const v=l.includes(c[0])?c[1]:d.includes(c[0])?-c[1]:0;g[v].push(c)});
+  let mx=Math.max(...Object.values(g).map(a=>a.length));const ops=Object.keys(g).filter(k=>g[k].length===mx);const r=+ops[Math.floor(Math.random()*ops.length)];
+  s.cand=g[r];s.pes.push({l:l.map(i=>i+1),d:d.map(i=>i+1),r});save();AU.sfx('clic');
+  await bas21Gira(r===0?0:-9*r);AU.sfx('golpe',.25);
+  await bubble(r===0?'La balanza se queda quieta. Iguales.':r>0?'Baja el plato de la izquierda.':'Baja el plato de la derecha.',2400);
+  if(s.pes.length>=3)await bubble('(Se oyen pasos al fondo del muelle. Ya no hay tiempo para otra pesada.)',3200)}
+async function bas21Abre(i){const s=bas21();s.abrir=0;save();AU.sfx('papel');
+  if(s.cand.every(c=>c[0]===i)){const pesa=s.cand[0][1]>0;
+    await bubble(`Descoso el saco ${i+1}. ${pesa?'Pesa más: la sal está prensada alrededor de':'Le falta sal: Julián la sacó para meter'} un paquete envuelto en hule.`,4400);
+    d21().vagon=1;save();goScene(3);return}
+  await bubble(`Descoso el saco ${i+1}… Solo sal.`,2600);shake();AU.sfx('paso');
+  await bubble('Pasos en la grava. El guarda. Nos escondemos detrás del vagón hasta que se aleja, con el corazón en la boca.',4400);
+  await talk('Aitor','(Muy bajo.) He vuelto a coser el saco. Otra vez, y esta vez pensando: no podemos abrir a ciegas.');endTalk();
+  d21().bas=null;save();bas21A=0;bas21Pinta()}
+document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.bascula21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
+  const[x,y]=rel(e);run(()=>bas21Toca(x,y))},true);
 
-const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género con Francia, de ida y de vuelta, en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
+const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género con Francia, de ida y de vuelta, en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal, cosido dentro de uno de los sacos.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
 const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>5-XI · tabaco · Bayona · O. 400 · R. 60<br>12-XI · café · Biarritz · O. 400 · R. 60<br>19-XI · entrega de M. · San Juan de Luz · O. 400 · R. 60<br>26-XI · tabaco · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
 
 // --- la detención: los sacan por la puerta, Olaso forcejea y, al irnos, se los llevan calle abajo
@@ -89,26 +106,27 @@ DAYS[21]=[
     await talk('Aitor','Así que a Leonor no le convenía nada que pareciera que se había tirado.');
     await talk('Candela','Los que tenían miedo a ese libro son los que salen en él.');endTalk();
     persona('Doña Leonor','Julián le dejaba todo arreglado. Con la muerte disfrazada de suicidio, el seguro no le pagaba.');
-    await pista('carta21','La carta de Julián','En el sobre de Zubeldia, una carta de Julián del 29: estaba enfermo y quería dejar el contrabando; el 1 de diciembre iba a llevar a la Guardia Civil el libro de cuentas («lo que se ha pagado, a quién y cuándo») y ya había avisado a los que estaban metidos. El libro está en el vagón de la sal de la vía de la conservera.');
+    await pista('carta21','La carta de Julián','En el sobre de Zubeldia, una carta de Julián del 29: estaba enfermo y quería dejar el contrabando; el 1 de diciembre iba a llevar a la Guardia Civil el libro de cuentas («lo que se ha pagado, a quién y cuándo») y ya había avisado a los que estaban metidos. El libro está cosido dentro de uno de los sacos del vagón de la sal, en la vía de la conservera.');
     await pista('descarte21','A Leonor no le convenía','A Julián lo mataron disfrazándolo de suicidio, y con un suicidio el seguro no paga: Doña Leonor, la beneficiaria, no cobraba nada.')}},
  ],
  enter:async()=>{nar('La tienda de Zubeldia, con su loro disecado y su caja fuerte.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la vía de la conservera';
    b.onclick=()=>run(async()=>{if(!hasP('carta21')){await bubble('(Antes, el sobre.)',2400);return}
-     narPaso('La vía muerta de la conservera, detrás de los almacenes. Los vagones llevan tres semanas quietos. Aitor se sube a la locomotora de maniobras; yo subo a lo alto de la grúa, desde donde se ve toda la vía.');await sleep(5200);goScene(2)});a.appendChild(b)}},
+     narPaso('La vía muerta de la conservera, de noche. El vagón de la sal tiene la portezuela corrida. Aitor baja los doce sacos al muelle, junto a la báscula, sin hacer ruido.');await sleep(5200);goScene(2)});a.appendChild(b)}},
 
-// ===== La vía muerta (puzle) =====
-{svg:SVG.via21,pre:()=>{via21Sel=null;via21Pinta()},dark:0,tools:['mano'],
- enter:async()=>{via21Sel=null;via21Pinta();
-   nar('El vagón de la sal está al fondo de la vía 1, detrás de otros tres, y solo se puede abrir bajo la grúa, al fondo de la vía 3.<br><br>Pero el guardagujas apunta en su pizarra cómo deja cada vagón: si mañana algo no cuadra, sabrá que alguien ha estado aquí.<br><br>En la vía de maniobras solo caben la locomotora y dos vagones.<br><br><i>Toca un vagón para engancharlo (se lleva también los que tiene delante). Toca un vagón del tren para marcar desde dónde soltar, y luego un trozo de vía libre para dejarlos.</i>');
+// ===== La báscula (puzle) =====
+{svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:0,tools:['mano'],
+ enter:async()=>{bas21A=0;bas21Pinta();
+   nar('Doce sacos iguales, cosidos y con el plomo de la conservera. En uno está el libro. Si Julián le sacó sal para que cupiera, pesará menos; si no, pesará más. No sé cuál de las dos.<br><br>Descoser un saco hace ruido y el guarda pasa enseguida: solo da tiempo a pesar tres veces y a abrir uno.<br><br><i>Toca un saco para pasarlo al plato de la izquierda; otra vez, al de la derecha; otra, al suelo.</i>');
    const a=$('#acts');a.innerHTML='';
-   [['Dejar la vía como estaba',()=>{if(busy)return;d21().via=null;via21Sel=null;save();via21Pinta();AU.sfx('arrastre')}]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
+   [['Pesar',()=>run(bas21Pesa)],['Abrir un saco',()=>run(async()=>{const s=bas21();s.abrir=1;save();bas21Pinta();await bubble('(Toca el saco que quieres abrir.)',2400)})],
+    ['Bajar los sacos',()=>run(async()=>{const s=bas21();s.pos=Array(12).fill(0);s.abrir=0;save();AU.sfx('arrastre');await bas21Gira(0)})]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
-// ===== Dentro del vagón: el libro =====
-{svg:SVG.via21,pre:()=>via21Pinta(),dark:.1,tools:['mano'],
- enter:async()=>{nar('Debajo de los sacos de sal, envuelto en hule, un libro de cuentas.');await sleep(1200);
+// ===== El libro =====
+{svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:.1,tools:['mano'],
+ enter:async()=>{nar('Dentro del hule, un libro de cuentas.');await sleep(1200);
    await docShow(LIBRO21);
-   await talk('Aitor','«O.» y «R.». Olaso pone la barca y el Rubio carga. Con fechas y pesetas.');
+   await talk('Aitor','(Vuelve a coser el saco y lo sube al vagón con los demás.) «O.» y «R.». Olaso pone la barca y el Rubio carga. Con fechas y pesetas.');
    await talk('Candela','Esto no es un rumor de taberna. Esto lo entiende hasta Ibarra.');endTalk();
    persona('Olaso','En el libro de cuentas de Julián: «O.», pone la barca (la Gaviota) y cobra 400 pesetas por entrega. Julián iba a entregar el libro a la Guardia Civil el 1 de diciembre.');
    persona('Mateo «el Rubio»','En el libro de cuentas de Julián: «R.», carga las latas y cobra 60 pesetas por entrega.');
