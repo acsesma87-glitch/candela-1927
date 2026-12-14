@@ -3396,7 +3396,7 @@ function pol20Peso(donde){const s=pol20();return Object.keys(s.p).filter(k=>s.p[
 function pol20Y(t){const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return[P20.yT+(P20.yB-P20.yT)*e,P20.yB-(P20.yB-P20.yT)*e]}
 // en la plataforma: el que más pesa, detrás; el otro, delante y un poco a la derecha
 function pol20En(c,donde,y){const s=pol20(),dentro=Object.keys(s.p).filter(k=>s.p[k]===donde).sort((a,b)=>P20.kg[b]-P20.kg[a]),x=P20.cx[c];
-  const n=dentro.length;return dentro.map((k,i)=>[k,n===1?x:x-(n-1)*14+i*28,y-4+i*6])}
+  const n=dentro.length;return dentro.map((k,i)=>[k,n===1?x:x-(n-1)*13+i*26,y-6+i*4])}
 function pol20Pinta(t=0,choque=0,muertos=null){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
   if(choque){yTop=P20.yT+choque*70;yBot=P20.yB-choque*70}
   const cTop=s.top,cBot=s.top==='L'?'R':'L',Y={[cTop]:yTop,[cBot]:yBot};let h='';
@@ -3934,7 +3934,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 300';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 301';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

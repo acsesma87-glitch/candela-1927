@@ -12,7 +12,7 @@ function pol20Peso(donde){const s=pol20();return Object.keys(s.p).filter(k=>s.p[
 function pol20Y(t){const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return[P20.yT+(P20.yB-P20.yT)*e,P20.yB-(P20.yB-P20.yT)*e]}
 // en la plataforma: el que más pesa, detrás; el otro, delante y un poco a la derecha
 function pol20En(c,donde,y){const s=pol20(),dentro=Object.keys(s.p).filter(k=>s.p[k]===donde).sort((a,b)=>P20.kg[b]-P20.kg[a]),x=P20.cx[c];
-  const n=dentro.length;return dentro.map((k,i)=>[k,n===1?x:x-(n-1)*14+i*28,y-4+i*6])}
+  const n=dentro.length;return dentro.map((k,i)=>[k,n===1?x:x-(n-1)*13+i*26,y-6+i*4])}
 function pol20Pinta(t=0,choque=0,muertos=null){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
   if(choque){yTop=P20.yT+choque*70;yBot=P20.yB-choque*70}
   const cTop=s.top,cBot=s.top==='L'?'R':'L',Y={[cTop]:yTop,[cBot]:yBot};let h='';
