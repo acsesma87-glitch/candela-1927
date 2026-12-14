@@ -2922,6 +2922,35 @@ def bascula21():
     return wrap(conluz(b, .25, [(470, 90, 420, 330, 1), (300, 250, 300, 260, .7)], [(470, 60, 240, 'warm', .5, 0)], tono=.08))
 SVG['bascula21'] = bascula21()
 
+# --- día 21: la tapia de atrás de la conservera, por donde entra la vía; el guarda, lejos, con su farol ---
+def tapia21():
+    b = '<rect width="800" height="500" fill="#0a0d18"/>' + ''.join(f'<circle cx="{(k*173)%800}" cy="{(k*59)%170}" r="{.6+k%2*.6}" fill="#cfd6ea" opacity=".5"/>' for k in range(40))
+    b += '<circle cx="660" cy="70" r="22" fill="#e8e4d0" opacity=".85"/>'
+    # los almacenes, al fondo, con la chimenea
+    b += '<path d="M0 250 V170 h160 l40 -30 l40 30 h120 V250Z" fill="#161a24"/><rect x="420" y="110" width="22" height="140" fill="#161a24"/><path d="M380 250 V160 h300 V250Z" fill="#1a1e28"/>'
+    b += '<text x="530" y="200" text-anchor="middle" font-family="Georgia" font-size="16" fill="#3a4050" letter-spacing="4">CONSERVAS ARRIETA</text>'
+    # el guarda, lejos, con el farol, de espaldas, yéndose hacia los almacenes
+    b += '<g class="guarda21" transform="translate(600 262)"><ellipse cy="2" rx="10" ry="2" fill="#000" opacity=".5"/><path d="M-6 0 l2 -20 h8 l2 20z" fill="#2a2e3a"/><rect x="-7" y="-40" width="14" height="22" rx="3" fill="#323646"/><circle cy="-45" r="5" fill="#323646"/><path d="M-8 -48 h16 v-3 h-16z" fill="#2a2e3a"/>'
+    b += '<path d="M7 -28 l4 8" stroke="#0c0e14" stroke-width="2"/><rect x="8" y="-22" width="6" height="8" fill="#ffcf6a"/></g>'
+    b += '<g class="a-brillo"><circle cx="611" cy="244" r="40" fill="url(#warm)" opacity=".5"/></g>'
+    # el suelo y la vía que entra por el portón
+    b += '<rect y="250" width="800" height="250" fill="#1c1a18"/>'
+    # la tapia, de ladrillo, con el portón de la vía cerrado con cadena
+    b += '<rect x="0" y="290" width="800" height="120" fill="#3a2a22"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#2a1e18" stroke-width="2"/>' for y in range(302, 410, 14))
+    b += ''.join(f'<path d="M{x+(0 if (y//14)%2 else 20)} {y}v14" stroke="#2a1e18" stroke-width="2"/>' for y in range(290, 410, 14) for x in range(0, 800, 40))
+    b += '<rect x="0" y="284" width="800" height="8" fill="#4a3a30"/>'
+    b += '<rect x="330" y="292" width="140" height="118" fill="#1a1612"/>' + ''.join(f'<path d="M{x} 292V410" stroke="#3a3a3a" stroke-width="5"/>' for x in range(340, 470, 16)) + '<path d="M330 330H470M330 380H470" stroke="#3a3a3a" stroke-width="5"/>'
+    b += '<path d="M392 350 q8 12 16 0" stroke="#8a8a84" stroke-width="3" fill="none"/><rect x="394" y="356" width="12" height="12" rx="2" fill="#6a6a64"/>'
+    # unas cajas viejas arrimadas a la tapia: por ahí se sube
+    b += '<rect x="560" y="370" width="80" height="60" fill="#4a3624" stroke="#2a1e14" stroke-width="3"/><rect x="580" y="330" width="56" height="42" fill="#5a4230" stroke="#2a1e14" stroke-width="3"/><path d="M560 400h80M580 350h56" stroke="#2a1e14" stroke-width="2"/>'
+    b += '<rect y="410" width="800" height="90" fill="#2a2620"/>' + ''.join(f'<ellipse cx="{(k*131)%800}" cy="{430+(k*17)%60}" rx="{8+k%5*3}" ry="2" fill="#3a342c"/>' for k in range(24))
+    b += ''.join(f'<rect x="{400-(60+(y-410)*.9)}" y="{y}" width="{2*(60+(y-410)*.9)}" height="{6+(y-410)/12:.1f}" fill="#4a3a2a"/>' for y in (418, 440, 466))
+    b += '<path d="M352 410 L300 500 M448 410 L500 500" stroke="#9a9a92" stroke-width="5"/>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .15, [(611, 244, 160, 120, .8), (660, 70, 300, 200, .4)], [(611, 244, 80, 'warm', .4, 0)], tono=.1))
+SVG['tapia21'] = tapia21()
+
+
 
 def detencion21():  # de noche, a la puerta de Capitanía: se llevan a Olaso y a Mateo
     b = '<rect width="800" height="500" fill="#0a0d16"/>' + ''.join(f'<circle cx="{(k*97)%800}" cy="{(k*53)%160}" r="1" fill="#c8ccd8" opacity=".5"/>' for k in range(30))

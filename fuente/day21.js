@@ -1,18 +1,18 @@
 // ---------- Día 21: el sobre de Don Julián ----------
 const d21=()=>D(21).flags;
 
-// --- la báscula: doce sacos de sal; en uno está el libro y no se sabe si pesa más o menos.
-// Tres pesadas y abrir un solo saco. El saco bueno no está decidido: la balanza responde siempre
+// --- la báscula: nueve sacos de sal; en uno está el libro y ese pesa más.
+// Dos pesadas y abrir un solo saco. El saco bueno no está decidido: la balanza responde siempre
 // lo que deja más sacos posibles, así que solo se acierta razonando, no por suerte.
 const B21={px:300,py:112,L:140,cuelga:112};
 let bas21A=0;
-function bas21(){const f=d21();if(!f.bas)f.bas={pos:Array(12).fill(0),pes:[],cand:bas21Todos(),abrir:0};return f.bas}
-function bas21Todos(){const c=[];for(let i=0;i<12;i++){c.push([i,1]);c.push([i,-1])}return c}
+function bas21(){const f=d21();if(!f.bas)f.bas={pos:Array(9).fill(0),pes:[],cand:bas21Todos(),abrir:0};return f.bas}
+function bas21Todos(){const c=[];for(let i=0;i<9;i++)c.push([i,1]);return c}
 function bas21Saco(x,y,n,k){return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-19 0 Q-24 -20 -15 -37 L15 -37 Q24 -20 19 0 Z" fill="#c8b48a" stroke="#7a6440" stroke-width="2"/>`+
   `<path d="M-15 -37 Q0 -32 15 -37 L8 -44 Q0 -40 -8 -44 Z" fill="#b09a6c" stroke="#7a6440" stroke-width="1.5"/><path d="M-6 -46 l-5 -6 M0 -46 v-7 M6 -46 l5 -6" stroke="#8a7450" stroke-width="2"/>`+
   `<text x="0" y="-27" text-anchor="middle" font-family="Georgia" font-size="6.5" fill="#6a5434" letter-spacing="1">SAL</text>`+
   `<text x="0" y="-8" text-anchor="middle" font-family="Georgia" font-size="16" font-weight="bold" fill="#2a1d10">${n}</text></g>`}
-function bas21Suelo(i){return[62+(i%6)*72,i<6?404:474]}
+function bas21Suelo(i){return i<5?[70+i*92,404]:[116+(i-5)*92,474]}
 function bas21Plato(p,j){const a=bas21A*Math.PI/180,sg=p===1?-1:1,ex=B21.px+sg*B21.L*Math.cos(a),ey=B21.py+sg*B21.L*Math.sin(a)+B21.cuelga;
   return[ex+((j%3)-1)*32,ey-4-Math.floor(j/3)*31]}
 function bas21Pinta(){const s=bas21(),a=bas21A*Math.PI/180;let h='';
@@ -26,7 +26,7 @@ function bas21Pinta(){const s=bas21(),a=bas21A*Math.PI/180;let h='';
   s.pos.forEach((q,i)=>{const[x,y]=bas21Suelo(i);h+=q===0?bas21Saco(x,y,i+1,1):`<ellipse cx="${x}" cy="${y-2}" rx="18" ry="4" fill="#3a2c1e"/>`});
   // la hoja de las pesadas
   h+='<g transform="rotate(-2 660 410)"><rect x="530" y="336" width="260" height="150" fill="#ece2c8"/><text x="546" y="360" font-family="Georgia" font-size="14" font-weight="bold" fill="#5a2a1a">Pesadas</text>'+
-    `<text x="774" y="360" text-anchor="end" font-family="Georgia" font-size="12" fill="#5a2a1a">quedan ${3-s.pes.length}</text>`;
+    `<text x="774" y="360" text-anchor="end" font-family="Georgia" font-size="12" fill="#5a2a1a">quedan ${2-s.pes.length}</text>`;
   s.pes.forEach((w,k)=>{const r=w.r===0?'iguales':w.r>0?'baja la izq.':'baja la dcha.';
     h+=`<text x="546" y="${388+k*32}" font-family="Georgia" font-style="italic" font-size="12.5" fill="#2a1d10">${k+1}ª · ${w.l.join(' ')} | ${w.d.join(' ')}</text><text x="774" y="${388+k*32}" text-anchor="end" font-family="Georgia" font-size="12" fill="#8a2a20">${r}</text>`});
   h+='</g>';
@@ -35,7 +35,7 @@ function bas21Pinta(){const s=bas21(),a=bas21A*Math.PI/180;let h='';
 function bas21Gira(fin){return new Promise(r=>{const a0=bas21A,t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;bas21A=a0+(fin-a0)*e;bas21Pinta();k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
 function bas21Donde(x,y){const s=bas21();
-  for(let i=0;i<12;i++){const q=s.pos[i];if(q!==0)continue;const[px,py]=bas21Suelo(i);if(Math.abs(x-px)<26&&y>py-52&&y<py+6)return i}
+  for(let i=0;i<9;i++){const q=s.pos[i];if(q!==0)continue;const[px,py]=bas21Suelo(i);if(Math.abs(x-px)<26&&y>py-52&&y<py+6)return i}
   for(const p of[1,2]){const en=s.pos.map((q,i)=>[q,i]).filter(([q])=>q===p);for(let j=0;j<en.length;j++){const[px,py]=bas21Plato(p,j);if(Math.abs(x-px)<17&&y>py-38&&y<py+4)return en[j][1]}}
   return -1}
 async function bas21Toca(x,y){const s=bas21(),i=bas21Donde(x,y);if(i<0)return;
@@ -44,7 +44,7 @@ async function bas21Toca(x,y){const s=bas21(),i=bas21Donde(x,y);if(i<0)return;
   do{q=(q+1)%3}while(q!==0&&n(q)>=6);
   s.pos[i]=q;AU.sfx('arrastre',.5);save();if(bas21A)await bas21Gira(0);else bas21Pinta()}
 async function bas21Pesa(){const s=bas21();
-  if(s.pes.length>=3){await bubble('(Ya no da tiempo a otra pesada: el guarda está al llegar. Hay que abrir un saco.)',3600);return}
+  if(s.pes.length>=2){await bubble('(Ya no da tiempo a otra pesada: el guarda está al llegar. Hay que abrir un saco.)',3600);return}
   const l=[],d=[];s.pos.forEach((q,i)=>{if(q===1)l.push(i);if(q===2)d.push(i)});
   if(!l.length&&!d.length){await bubble('(Primero, sacos en los platos. Toca un saco para pasarlo al plato de la izquierda; otra vez, al de la derecha; otra, al suelo.)',4600);return}
   if(l.length!==d.length){await bubble('(Con más sacos en un plato que en otro, siempre bajará el que lleva más. Así no se sabe nada: el mismo número en cada plato.)',4400);return}
@@ -54,14 +54,17 @@ async function bas21Pesa(){const s=bas21();
   s.cand=g[r];s.pes.push({l:l.map(i=>i+1),d:d.map(i=>i+1),r});save();AU.sfx('clic');
   await bas21Gira(r===0?0:-9*r);AU.sfx('golpe',.25);
   await bubble(r===0?'La balanza se queda quieta. Iguales.':r>0?'Baja el plato de la izquierda.':'Baja el plato de la derecha.',2400);
-  if(s.pes.length>=3)await bubble('(Se oyen pasos al fondo del muelle. Ya no hay tiempo para otra pesada.)',3200)}
+  if(s.pes.length>=2)await bubble('(Se oyen pasos al fondo del muelle. Ya no hay tiempo para otra pesada.)',3200)}
 async function bas21Abre(i){const s=bas21();s.abrir=0;save();AU.sfx('papel');
-  if(s.cand.every(c=>c[0]===i)){const pesa=s.cand[0][1]>0;
-    await bubble(`Descoso el saco ${i+1}. ${pesa?'Pesa más: la sal está prensada alrededor de':'Le falta sal: Julián la sacó para meter'} un paquete envuelto en hule.`,4400);
+  if(s.cand.every(c=>c[0]===i)){
+    await bubble(`Descoso el saco ${i+1}. Entre la sal, un paquete envuelto en hule.`,4000);
     d21().vagon=1;save();goScene(3);return}
   await bubble(`Descoso el saco ${i+1}… Solo sal.`,2600);shake();AU.sfx('paso');
   await bubble('Pasos en la grava. El guarda. Nos escondemos detrás del vagón hasta que se aleja, con el corazón en la boca.',4400);
-  await talk('Aitor','(Muy bajo.) He vuelto a coser el saco. Otra vez, y esta vez pensando: no podemos abrir a ciegas.');endTalk();
+  const f21=d21();f21.fallos=(f21.fallos||0)+1;
+  await talk('Aitor','(Muy bajo.) He vuelto a coser el saco. Otra vez, y esta vez pensando: no podemos abrir a ciegas.');
+  if(f21.fallos>=2)await talk('Aitor','Oye… ¿y si no subimos todos los sacos a la balanza? Los que se quedan en el suelo también dicen algo.');
+  endTalk();
   d21().bas=null;save();bas21A=0;bas21Pinta()}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.bascula21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);run(()=>bas21Toca(x,y))},true);
@@ -114,17 +117,15 @@ DAYS[21]=[
    b.onclick=()=>run(async()=>{if(!hasP('carta21')){await bubble('(Antes, el sobre.)',2400);return}
      await talk('Aitor','¿Vamos ya a la conservera?');
      await talk('Candela','¿A plena luz, con toda la conservera trabajando? Esta noche, cuando cierren.');endTalk();
-     narPaso('Esperamos en casa a que anochezca. Laika y Eki no entienden por qué no nos sentamos.');await sleep(4200);
-     narAdd('A las once, la conservera está a oscuras. Entramos por detrás, por donde llega la vía, saltando la tapia. El guarda hace la ronda con un farol: lo vemos alejarse hacia los almacenes.');await sleep(5800);
-     narAdd('El vagón de la sal está en la vía muerta, junto al muelle de carga y su báscula. Aitor descorre la portezuela y baja los doce sacos, uno a uno, sin hacer ruido.');await sleep(5400);goScene(2)});a.appendChild(b)}},
+     narPaso('Volvemos a casa a esperar a que anochezca.');await sleep(3000);goScene(6)});a.appendChild(b)}},
 
 // ===== La báscula (puzle) =====
 {svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:0,tools:['mano'],
  enter:async()=>{bas21A=0;bas21Pinta();
-   nar('Doce sacos iguales, cosidos y con el plomo de la conservera. En uno está el libro. Si Julián le sacó sal para que cupiera, pesará menos; si no, pesará más. No sé cuál de las dos.<br><br>Descoser un saco hace ruido y el guarda pasa enseguida: solo da tiempo a pesar tres veces y a abrir uno.<br><br><i>Toca un saco para pasarlo al plato de la izquierda; otra vez, al de la derecha; otra, al suelo.</i>');
+   nar('Nueve sacos iguales, cosidos y con el plomo de la conservera. En uno está el libro, y el libro pesa: ese saco pesará algo más que los otros.<br><br>Descoser un saco hace ruido y el guarda vuelve enseguida: solo da tiempo a pesar dos veces y a abrir uno.<br><br><i>Toca un saco para pasarlo al plato de la izquierda; otra vez, al de la derecha; otra, al suelo.</i>');
    const a=$('#acts');a.innerHTML='';
    [['Pesar',()=>run(bas21Pesa)],['Abrir un saco',()=>run(async()=>{const s=bas21();s.abrir=1;save();bas21Pinta();await bubble('(Toca el saco que quieres abrir.)',2400)})],
-    ['Bajar los sacos',()=>run(async()=>{const s=bas21();s.pos=Array(12).fill(0);s.abrir=0;save();AU.sfx('arrastre');await bas21Gira(0)})]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
+    ['Bajar los sacos',()=>run(async()=>{const s=bas21();s.pos=Array(9).fill(0);s.abrir=0;save();AU.sfx('arrastre');await bas21Gira(0)})]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
 
 // ===== El libro =====
 {svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:.1,tools:['mano'],
@@ -157,4 +158,21 @@ DAYS[21]=[
  enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===21).length}.<br>Julián iba a entregar el libro del contrabando el 1 de diciembre, y el 30 lo mataron. Olaso y Mateo salen en el libro y ya están en el calabozo. Leonor no ganaba nada con un suicidio.`);
    await sleep(5200);narAdd('Ibarra da el caso por cerrado.<br><br>Pero Olaso, cuando se lo llevaban, empezó a decir dónde estaba esa noche… y se calló.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 21 resuelto. Olaso y Mateo, detenidos.')})}},
+
+// ===== En casa, esperando a que anochezca =====
+{svg:SVG.noche,dark:.3,tools:['mano','linterna','lupa'],laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA TARDE',
+ enter:async()=>{nar('En casa, esperando a que anochezca. Leo la carta de Julián otra vez. «Cosido dentro de uno de los sacos.»<br><br>Laika y Eki no entienden por qué no nos sentamos.');
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la conservera';
+   b.onclick=()=>run(async()=>{narPaso('A las once, con la conservera ya a oscuras, salimos por la calle de atrás, sin farol.');await sleep(3600);goScene(7)});a.appendChild(b)}},
+
+// ===== La tapia de la conservera =====
+{svg:SVG.tapia21,dark:0,tools:['mano','linterna','lupa'],cartel:'LA CONSERVERA<br>LA TAPIA DE LA VÍA',
+ spots:[
+  {id:'guarda21',tool:'lupa',x:612,y:240,w:50,h:50,once:false,act:async()=>{d21().guarda=1;save();await bubble('El guarda, con su farol, se aleja hacia los almacenes. Tarda un buen rato en dar la vuelta entera.',4000)}},
+  {id:'porton21',tool:'mano',x:400,y:350,w:140,h:110,once:false,act:async()=>{AU.sfx('cerradura');await bubble('El portón de la vía, con cadena y candado. Por aquí no.',2800)}},
+  {id:'cajas21',tool:'mano',x:600,y:375,w:90,h:100,once:false,act:async()=>{if(!d21().guarda){await bubble('(Antes de saltar, ver dónde anda el guarda.)',2800);return}
+    AU.sfx('paso');await bubble('Aitor sube a las cajas, me da la mano y saltamos la tapia. Al otro lado, la vía muerta.',4000);
+    narPaso('El vagón de la sal está al fondo de la vía muerta, junto al muelle de carga y su báscula. Aitor descorre la portezuela y baja los nueve sacos, uno a uno, sin hacer ruido.');await sleep(5400);goScene(2)}},
+ ],
+ enter:async()=>{nar('La tapia de atrás de la conservera, por donde entra la vía. El portón está cerrado con cadena. Arrimadas a la tapia, unas cajas viejas.<br><br>Al fondo, entre los almacenes, se mueve un farol.')}},
 ];
