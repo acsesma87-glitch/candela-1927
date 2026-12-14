@@ -2980,14 +2980,14 @@ def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Ca
     b += '<path class="a-parpadeo" d="M640 372 q-9 -16 0 -34 q9 18 0 34z" fill="#ffd070"/><path d="M640 370 q-4 -8 0 -16 q4 8 0 16z" fill="#fff4c8"/>'
     # la mano abierta, palma arriba (como las de Julián en el nicho, pero viva): dedos, pliegues y uñas
     piel, borde = '#dcb498', '#8a6a5a'
-    b += f'<path d="M330 500 Q326 452 312 420 Q300 380 316 330 Q340 300 400 298 Q462 300 478 334 Q490 380 474 420 Q462 452 458 500Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/>'
-    for x, top, w, ang in ((328, 220, 24, -14), (362, 188, 27, -5), (400, 178, 28, 2), (440, 198, 26, 10)):
+    b += f'<path d="M352 500 Q348 456 336 424 Q326 384 338 336 Q356 306 400 304 Q444 306 458 338 Q468 384 456 424 Q446 456 444 500Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/>'
+    for x, top, w, ang in ((350, 222, 18, -13), (376, 190, 20, -5), (403, 180, 21, 2), (430, 200, 19, 10)):
         b += f'<g transform="rotate({ang} {x} 330)"><path d="M{x-w/2} 330 L{x-w/2+1} {top+12} Q{x} {top-6} {x+w/2-1} {top+12} L{x+w/2} 330Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/>'
         b += f'<path d="M{x-w/2+4} {top+(318-top)*.38:.0f} q{w/2-4} 4 {w-8} 0 M{x-w/2+4} {top+(318-top)*.7:.0f} q{w/2-4} 4 {w-8} 0" stroke="#b8907a" stroke-width="1.3" fill="none"/></g>'
-    b += f'<path d="M470 400 Q500 380 520 346 Q530 330 542 336 Q552 344 540 362 Q520 400 482 428Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/><path d="M506 372 q10 -4 16 -14" stroke="#b8907a" stroke-width="1.3" fill="none"/>'  # el pulgar
-    b += '<path d="M330 400 Q380 420 440 392 M350 360 Q400 376 456 346" stroke="#b8907a" stroke-width="1.4" fill="none"/>'  # las líneas de la palma
+    b += f'<path d="M452 402 Q480 382 500 350 Q508 338 518 342 Q526 350 516 364 Q496 400 462 428Z" fill="{piel}" stroke="{borde}" stroke-width="1.6"/><path d="M484 374 q9 -4 14 -13" stroke="#b8907a" stroke-width="1.3" fill="none"/>'  # el pulgar
+    b += '<path d="M348 404 Q390 420 440 396 M362 366 Q402 380 446 352" stroke="#b8907a" stroke-width="1.4" fill="none"/>'  # las líneas de la palma
     # la ficha, tumbada en la palma: la cara con la «C» y, delante, el canto con la muesca y lo rayado (muy pequeño: hace falta la lupa)
-    cx, cy, rx, ry = 398, 352, 74, 40
+    cx, cy, rx, ry = 400, 356, 62, 34
     b += f'<ellipse cx="{cx}" cy="{cy+12}" rx="{rx}" ry="{ry}" fill="#000" opacity=".25"/>'
     b += f'<path d="M{cx-rx} {cy} A{rx} {ry} 0 0 0 {cx+rx} {cy} V{cy+12} A{rx} {ry} 0 0 1 {cx-rx} {cy+12}Z" fill="#6a0c14"/>'  # el canto
     b += ''.join(f'<path d="M{cx+rx*math.cos(a):.1f} {cy+ry*math.sin(a):.1f} v12" stroke="#e8dcd0" stroke-width="5"/>' for a in [math.pi*(k+.5)/6 for k in range(6)])

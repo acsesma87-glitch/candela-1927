@@ -146,10 +146,10 @@ DAYS[20]=[
 // ===== La ficha, al trasluz del quinqué =====
 {svg:SVG.ficha20,dark:0,tools:['lupa'],
  spots:[
-  {id:'muesca20',tool:'lupa',x:430,y:392,w:90,h:40,act:async()=>{AU.sfx('clic');await bubble('En el canto, una muesca hecha con lima. Y al lado, rayado con una punta, muy pequeño: «Z. 29».',4400);
+  {id:'muesca20',tool:'lupa',x:432,y:392,w:80,h:40,act:async()=>{AU.sfx('clic');await bubble('En el canto, una muesca hecha con lima. Y al lado, rayado con una punta, muy pequeño: «Z. 29».',4400);
     await pista('muesca20','La muesca de la ficha','La ficha del Casino que Julián apretaba en la mano tiene una muesca en el canto y, rayado, «Z. 29». ¿Z. de Zubeldia? El 29 de noviembre Julián le dejó un sobre lacrado.');
     narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 20 resuelto. Alguien quiere callar a los testigos.')})}},
-  {id:'caraC20',tool:'lupa',x:398,y:350,w:110,h:60,act:async()=>{await bubble('La «C» del Casino de Altamar. Nada más. Le doy la vuelta, despacio, contra la luz…',3400)}},
+  {id:'caraC20',tool:'lupa',x:400,y:354,w:100,h:50,act:async()=>{await bubble('La «C» del Casino de Altamar. Nada más. Le doy la vuelta, despacio, contra la luz…',3400)}},
  ],
  enter:async()=>{nar('La ficha roja, en la palma de mi mano, delante de la llama del quinqué.<br><br><i>Mírala bien con la lupa.</i>')}},
 ];
