@@ -36,9 +36,10 @@ Idea de fondo: el doctor viste el chaquetón y la gorra de OLASO (se guardan en 
 - 2:15 la Gaviota vuelve al muelle chico (nota de Anselmo).
 - ~3:00 el doctor, en el parto de la calle del Farol (su coartada; la señora Puri, 3:00).
 
-## La morfina y el doctor (revelarlo el día 24, en la acusación)
-- La morfina era del doctor: desde hacía meses usaba la ruta de Julián para mandar a Francia morfina del dispensario, en las latas, junto al tabaco. «M.» en los libros = morfina. «30-XI · entrega de M.» era una de esas entregas (quedó pendiente).
-- Julián no la quería en su barco: el tabaco le parecía un pecado pequeño; la morfina, no. Por eso decide dejarlo todo y llevar el libro a la Guardia Civil el 1-XII. En su carta no la nombra: el doctor era su amigo, le llevaba la morfina para sus dolores, y no quiso delatarlo por escrito (la carta calla, no miente).
-- Móvil del doctor: si el libro llegaba a la Guardia Civil, «entrega de M.» llevaba hasta su dispensario. Lo mató la noche antes, sabiendo que Olaso y Mateo estarían en la Punta con el alijo y la Gaviota sola en el muelle chico.
-- El «robo» de las cuatro cajas (sale en el periódico del sábado 17, mucho después del crimen) es su tapadera: en su inventario faltaba la morfina que llevaba meses saliendo en las latas. Lo simula la noche del viernes 16, la misma noche en que Candela y Aitor entran en la oficina de la conservera (Doña Remedios les abre) y descifran el libro de envíos con la «entrega de M.». En Altamar todo se sabe: en cuanto el doctor se entera de que alguien anda con los libros de Julián, fuerza su propia ventana para justificar el hueco. (La exhumación es el sábado 17 de madrugada, después; el doctor no sabe nada de ella.) En la acusación: «Las cajas no me las robó nadie: hacía meses que salían en las latas de Julián».
-- Hasta el 24 nadie dice en voz alta que «M.» es morfina. El día 23 cae su coartada y aparece su Underwood con la «a» mellada; el 24 Candela pregunta «¿Qué era "M.", doctor?» y él confiesa.
+## La verdad, simple (no añadir más)
+1. Julián pasaba tabaco en sus latas: él pagaba, Olaso ponía la Gaviota y Mateo cargaba. El doctor aprovechaba el mismo camino para su morfina: esa es la «M.».
+2. Julián, enfermo, quería dejarlo y el 1 de diciembre iba a llevar el libro a la Guardia Civil. Eso hundía al doctor.
+3. La noche del 30, mientras Olaso y Mateo recibían la entrega en la Punta, el doctor cogió la Gaviota con el chaquetón y la gorra de la barca, mató a Julián y lo dejó en las rocas. Lo vieron Anselmo, Lola y Josefa (el farol verde).
+4. Firmó «suicidio, hacia las tres»: la hora de su coartada del parto.
+5. Después mató a Anselmo y quemó la casa de los Goñi, porque le habían visto.
+(Ya no hay robo de morfina en el día 17. La carta del día 21 no habla de la reja; Clara sigue de sospechosa hasta el final.)

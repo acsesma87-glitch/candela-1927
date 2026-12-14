@@ -49,7 +49,7 @@ async function abreVagon21(){const f=d21();if(f.vagon)return;f.vagon=1;save();aw
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.via21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);run(()=>via21Toca(x,y))},true);
 
-const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso tabaco a Francia en las latas de la conservera. Yo pago; otros ponen la barca y cargan.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. A Clara le devolví ayer la orden de la reja: que la publique, que me lo merezco. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
+const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso tabaco a Francia en las latas de la conservera. Yo pago; otros ponen la barca y cargan.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
 const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>12-XI · Bayona · O. 400 · R. 60<br>26-XI · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
 
 // --- la detención: los sacan por la puerta, Olaso forcejea y, al irnos, se los llevan calle abajo
@@ -85,13 +85,12 @@ DAYS[21]=[
     f.sobre=1;save();AU.sfx('papel');objeto({id:'sobre21',t:'El sobre de Don Julián',d:'Lacrado con el sello de los Arrieta. Zubeldia lo guardaba para quien trajera la ficha del Casino.'});
     await docShow(CARTA21);
     await talk('Aitor','(Lee por encima de tu hombro.) El 1 de diciembre lo iba a entregar todo… y el 30 por la noche aparece muerto en las rocas.');
-    await talk('Candela','Y alguien se tomó la molestia de que pareciera un suicidio. Ninguna póliza paga a un suicida, Aitor: con un suicidio, Leonor y Clara no cobran nada.');
-    await talk('Aitor','Así que al que lo mató no le importaba la herencia. Y Clara ya tenía sus papeles: se los dio él.');
+    await talk('Candela','Y alguien se tomó la molestia de que pareciera un suicidio. Ninguna póliza paga a un suicida, Aitor: con un suicidio, Leonor no cobra nada.');
+    await talk('Aitor','Así que a Leonor no le convenía nada que pareciera que se había tirado.');
     await talk('Candela','Los que tenían miedo a ese libro son los que salen en él.');endTalk();
     persona('Doña Leonor','Julián le dejaba todo arreglado. Con la muerte disfrazada de suicidio, el seguro no le pagaba.');
-    persona('Clara Arrieta','La orden de la reja se la había devuelto su propio padre el 29, para que la publicara.');
     await pista('carta21','La carta de Julián','En el sobre de Zubeldia, una carta de Julián del 29: estaba enfermo y quería dejar el contrabando; el 1 de diciembre iba a llevar a la Guardia Civil el libro de cuentas («lo que se ha pagado, a quién y cuándo») y ya había avisado a los que estaban metidos. El libro está en el vagón de la sal de la vía de la conservera.');
-    await pista('descarte21','Ni Leonor ni Clara','A Julián lo mataron disfrazándolo de suicidio, y con un suicidio el seguro no paga: a Leonor y a Clara no les convenía. Y Clara ya tenía la orden de la reja: se la había devuelto su padre el 29.')}},
+    await pista('descarte21','A Leonor no le convenía','A Julián lo mataron disfrazándolo de suicidio, y con un suicidio el seguro no paga: Doña Leonor, la beneficiaria, no cobraba nada.')}},
  ],
  enter:async()=>{nar('La tienda de Zubeldia, con su loro disecado y su caja fuerte.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la vía de la conservera';
@@ -133,7 +132,7 @@ DAYS[21]=[
 
 // ===== Esa noche, en casa =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===21).length}.<br>Julián iba a entregar el libro del contrabando el 1 de diciembre, y el 30 lo mataron. Olaso y Mateo salen en el libro y ya están en el calabozo. Leonor y Clara no ganaban nada con un suicidio.`);
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===21).length}.<br>Julián iba a entregar el libro del contrabando el 1 de diciembre, y el 30 lo mataron. Olaso y Mateo salen en el libro y ya están en el calabozo. Leonor no ganaba nada con un suicidio.`);
    await sleep(5200);narAdd('Ibarra da el caso por cerrado.<br><br>Pero Olaso, cuando se lo llevaban, empezó a decir dónde estaba esa noche… y se calló.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 21 resuelto. Olaso y Mateo, detenidos.')})}},
 ];

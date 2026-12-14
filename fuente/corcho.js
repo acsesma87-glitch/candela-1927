@@ -25,8 +25,7 @@ const CORCHO={
   ['o','El 28 de noviembre firmó por un frasco de matarratas: «C. Arrieta».',()=>cP('matarratas')],
   ['o','Tiene los dedos manchados de tinta azul.',()=>cP('tintaClara')],
   ['o','La noche del 30, sola en el sótano de la imprenta de 1:00 a 4:00. Nadie la vio.',()=>cP('clara18')],
-  ['c','Es «C.»: imprime hojas contra su padre; dice que el matarratas era para las ratas.',()=>cP('clara18')],
-  ['c','La orden de la reja se la había devuelto su propio padre el 29.',()=>cP('descarte21')]]},
+  ['c','Es «C.»: imprime hojas contra su padre; dice que el matarratas era para las ratas.',()=>cP('clara18')],]},
  'Mateo «el Rubio»':{f:FACE_MATEO,n:[
   ['m','Amenazó a Don Julián en público por el chaval muerto en la conservera.',()=>cL('Mateo «el Rubio»','Amenazó')],
   ['m','En la asamblea: «Arrieta tuvo lo que se merecía».',()=>cL('Mateo «el Rubio»','merecía')],

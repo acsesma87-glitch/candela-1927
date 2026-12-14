@@ -2275,9 +2275,9 @@ SVG['cripta16'] = cripta16()
 # ======================= DÍA 17: LO QUE NO DIJO EL MUERTO =======================
 G_VENTANA = f'<g fill="none" stroke="{ink}" stroke-width="5"><rect x="90" y="16" width="80" height="80"/><path d="M130 16 V96 M90 56 H170"/><path d="M96 24 l20 22 M150 70 l14 18" stroke-width="3"/></g>'
 G_AMPOLLA = f'<g fill="none" stroke="{ink}" stroke-width="5"><path d="M118 92 V40 Q118 26 130 26 Q142 26 142 40 V92 Z"/><path d="M124 26 V12 h12 V26"/><path d="M118 62 h24" stroke-width="3"/></g>'
-SVG['periodico17'] = diario('Sábado, 17 de diciembre de 1927', 'ROBO EN EL DISPENSARIO DEL PUERTO',
-  'Forzaron una ventana', G_VENTANA,
-  ['Unos desconocidos entraron la semana','pasada en el dispensario del doctor','Salazar y se llevaron medicinas. El','doctor no le dio importancia: «Siempre','hay quien busca consuelo en un frasco».'],
+SVG['periodico17'] = diario('Sábado, 17 de diciembre de 1927', 'EL PUERTO, PARADO POR EL MAR DE FONDO',
+  'Altamar prepara la Nochebuena', G_VELA,
+  ['Las vecinas de la calle del Puerto','ya cuelgan guirnaldas y el Casino','anuncia su gran baile. La huelga del','muelle, sin embargo, deja este año','muchas mesas con poco que poner.'],
   'Mar de fondo en la bocana', G_OLAS,
   ['Las olas rompieron ayer contra el','espigón y ninguna barca salió a faenar.','Los pescadores remiendan redes en el','muelle y miran al cielo. Para el lunes','se espera que amaine.'],
   [('DR. R. SALAZAR', ['Dispensario del puerto.','Consulta de 9 a 13.']),

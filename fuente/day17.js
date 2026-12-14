@@ -28,15 +28,15 @@ async function interroga17(){const f=d17();f.paso=f.paso||0;
   f.enfermo=1;save();
   await talk('Dr. Salazar','(Se sienta despacio. Se quita las gafas.) …Está bien. Sí. El 29, una. El 30, dos. Me las pidió él: el dolor no le dejaba ni respirar.');
   await talk('Dr. Salazar','Tenía un tumor. Le quedaban meses, y no quería que su familia lo supiera. Arranqué la hoja porque un médico que le da morfina a un amigo para que aguante… no queda bien en ningún registro. (Baja la voz.) Usted haría lo mismo.');endTalk();
-  persona('Dr. Salazar','Acaba confesando que Julián tenía un tumor y que le daba morfina para el dolor, en secreto: una ampolla el 29 y dos el 30. Arrancó la hoja del 30 del registro «porque no queda bien». Le robaron cuatro cajas de morfina.');
+  persona('Dr. Salazar','Acaba confesando que Julián tenía un tumor y que le daba morfina para el dolor, en secreto: una ampolla el 29 y dos el 30. Arrancó la hoja del 30 del registro «porque no queda bien».');
   persona('Don Julián Arrieta','Según el doctor, estaba muy enfermo (un tumor) y tomaba morfina para el dolor. La noche del 30 recibió dos ampollas.');
-  await pista('enfermo17','Julián estaba enfermo','El doctor Salazar acaba confesando que Julián tenía un tumor y le quedaban meses: le daba morfina para el dolor, en secreto. Una ampolla el 29 y dos el 30. Arrancó la hoja del registro «porque no queda bien». Y dice que a él le robaron cuatro cajas de morfina.')}
+  await pista('enfermo17','Julián estaba enfermo','El doctor Salazar acaba confesando que Julián tenía un tumor y le quedaban meses: le daba morfina para el dolor, en secreto. Una ampolla el 29 y dos el 30. Arrancó la hoja del registro «porque no queda bien».')}
 
 DAYS[17]=[
 // ===== Periódico =====
 {svg:SVG.periodico17,dark:0,tools:['mano','linterna','lupa'],cartel:'SÁBADO<br>17 DE DICIEMBRE DE 1927',
  spots:[
-  {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Un robo en el dispensario del doctor Salazar. Y él no le da importancia…',4000)}},
+  {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Guirnaldas y bailes de Nochebuena. En el muelle, con la huelga, pocas ganas de fiesta.',4000)}},
  ],
  enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer Juanito me lo dijo: a Julián lo amortajó él, y no le cuadraba. «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
@@ -62,8 +62,7 @@ DAYS[17]=[
  spots:[
   {id:'salazar17',tool:'mano',x:430,y:360,r:70,once:false,act:async()=>{const f=d17();
     if(!f.doc){f.doc=1;save();
-      await talk('Dr. Salazar','(Se seca las manos con calma.) Señorita. Qué madrugadora. ¿Viene por el robo? Medio Altamar ha venido a preguntar.');
-      await talk('Dr. Salazar','(Señala la ventana con la cabeza.) Forzaron el cierre y se llevaron cuatro cajas de morfina. Ya se lo dije a Ibarra. Contrabandistas: en los muelles se vende a precio de oro.');
+      await talk('Dr. Salazar','(Se seca las manos con calma.) Señorita. Qué madrugadora. ¿Le duele algo, o viene a hacerme preguntas otra vez?');
       await talk('Candela','¿Lleva usted un registro de la morfina?');
       await talk('Dr. Salazar','Por supuesto, señorita. Ahí lo tiene, en el mostrador. Ya verá que está todo en orden.');endTalk();return}
     if(hasP('libro17')&&!f.enfermo){await interroga17();return}
