@@ -502,3 +502,23 @@ def perro(L):  # perrillo de la casa, de perfil mirando a la derecha: blanco con
     s+='<circle cx="17" cy="-28" r="7" fill="#e8e0d0"/><path d="M21 -27 l7 2 l-6 3z" fill="#e8e0d0"/><circle cx="28" cy="-25" r="1.4" fill="#111"/><circle cx="19" cy="-30" r="1.2" fill="#111"/>'
     s+='<path d="M12 -33 q-3 6 0 9 q4 -2 3 -9z" fill="#b87a3a"/>'
     return s
+
+# ---------- Día 22: Lola, atacada en su camerino ----------
+def lola_tumbada(L):  # sin sentido en el diván, boca arriba: la cabeza a la izquierda, en el cojín; un brazo cuelga
+    s='<path d="M-66 -22 Q-60 -32 -40 -30 L40 -26 Q58 -24 60 -14 L58 -4 L-62 -6 Q-70 -12 -66 -22Z" fill="#6a1418"/>'  # el vestido
+    s+='<path d="M40 -26 l3 7 3 -7 3 7 3 -7 3 7" stroke="#8a2020" stroke-width="1.4" fill="none"/>'
+    s+='<path d="M58 -16 h30 M58 -9 h30" stroke="#c8a089" stroke-width="3.4"/><path d="M88 -19 v6 M88 -12 v6" stroke="#3a0e0e" stroke-width="3"/>'
+    s+='<path d="M-44 -14 Q-46 4 -52 22" stroke="#c8a089" stroke-width="4.6" fill="none" stroke-linecap="round"/>'  # el brazo que cuelga
+    s+='<path d="M-70 -26 Q-66 -32 -58 -30 Q-54 -24 -58 -18Z" fill="#e8dcd0"/>'
+    s+='<circle cx="-80" cy="-24" r="11" fill="#e0b89a"/><path d="M-82 -32 q2 3 0 6" stroke="#3a2420" stroke-width="1.2" fill="none"/><path d="M-72 -26 q1 3 -1 5" stroke="#b01818" stroke-width="1.8" fill="none"/>'
+    s+='<path d="M-88 -14 Q-96 -26 -90 -34 Q-82 -40 -74 -34 Q-82 -30 -84 -22 Q-86 -16 -88 -14Z" fill="#0c0808"/><path d="M-92 -34 q-6 -12 -16 -12 q6 6 8 14z" fill="#c8505a"/>'
+    return s
+def lola_sentada(L):  # ya despierta, sentada en el diván, con la mano en la nuca
+    s='<path d="M30 -40 L32 -2 M38 -40 L40 -2" stroke="#c8a089" stroke-width="3.5"/><path d="M28 -2h8M36 -2h8" stroke="#3a0e0e" stroke-width="3"/>'
+    s+='<path d="M-14 -36 Q-14 -48 0 -48 L36 -46 Q44 -44 42 -34 Q40 -26 34 -28 L-10 -28 Q-16 -30 -14 -36Z" fill="#6a1418"/>'
+    s+=P('M-14 -40 L-12 -96 Q0 -104 14 -96 L16 -40Z','#6a1418',L)
+    s+=S('M12 -92 Q24 -104 14 -118','#c8a089',5,L)+S('M-12 -92 Q-18 -70 -6 -56','#c8a089',5,L)
+    s+='<path d="M-18 -96 Q0 -88 18 -96 Q24 -88 16 -84 Q0 -80 -16 -84 Q-24 -88 -18 -96Z" fill="#e8dcd0" opacity=".95"/>'
+    s+=head(0,-116,12,L)+'<path d="M-7 -117 q3 -1 6 0 M1 -117 q3 -1 6 0" stroke="#3a2420" stroke-width="1.3" fill="none"/><path d="M-3 -109 Q0 -110 3 -109" stroke="#b01818" stroke-width="2.2" fill="none"/>'
+    s+='<path d="M-14 -114 Q-16 -132 0 -132 Q16 -132 14 -114 L14 -106 Q12 -102 9 -106 L9 -120 Q0 -124 -9 -120 L-9 -106 Q-12 -102 -14 -106Z" fill="#0c0808"/>'
+    return s

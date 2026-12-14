@@ -2910,3 +2910,63 @@ def detencion21():  # de noche, a la puerta de Capitanía: se llevan a Olaso y a
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .3, [(290, 360, 260, 200, 1), (603, 330, 160, 160, .8)], [(290, 370, 200, 'warm', .4, 0)], tono=.1))
 SVG['detencion21'] = detencion21()
+
+# ======================= DÍA 22: intentan matar a Lola =======================
+SVG['periodico22'] = diario('Jueves, 22 de diciembre de 1927', 'DETENIDOS EL CAPITÁN DEL PUERTO Y EL CAPATAZ DEL MUELLE',
+  'Contrabando de tabaco', G_ESPOSAS,
+  ['La Guardia Civil detuvo anoche al','capitán Olaso y a Mateo «el Rubio»','por contrabando. El comisario Ibarra','da por resuelta la muerte de Don','Julián: «Se pelearon por el dinero».'],
+  'Regatas suspendidas', G_BARCA,
+  ['Sin capitán del puerto que dé la','salida, el Club Náutico suspende sus','regatas de Navidad. La Gaviota, la','barca del club, queda amarrada','hasta nueva orden.'],
+  [('CAFÉ ROYAL', ['Esta noche no canta Lola.','Se ruega disculpen.']),
+   ('DR. R. SALAZAR', ['Dispensario del puerto.','Urgencias a cualquier hora.'])],
+  'ECOS DEL PUERTO',
+  ['En Capitanía, Ibarra ha mandado','registrar hasta los cajones. Dicen','que en el muelle hay quien respira','tranquilo… y quien no tanto.'],
+  'Niebla al amanecer. Pleamar a las 4:10.')
+
+LOLA_T = PJ.NF(PJ.lola_tumbada); LOLA_S = PJ.NF(PJ.lola_sentada)
+def camerino22():
+    c = camerino()
+    frente = fig(LOLA, 190, 480, 1.45, who='Lola')
+    assert frente in c
+    b = ''
+    # el diván, con Lola sin sentido (y, luego, sentada)
+    b += '<path d="M20 330 Q14 300 40 300 Q60 300 60 330 L60 370 H20Z" fill="#5a2030"/>'  # el respaldo del diván, a la cabecera
+    b += '<path d="M20 370 L330 370 Q346 372 344 392 L340 412 H20Z" fill="#5a2030"/><rect x="20" y="408" width="324" height="26" rx="6" fill="#4a1a26"/><path d="M34 434 v22 M330 434 v22" stroke="#2a1014" stroke-width="8"/>'
+    b += '<ellipse cx="56" cy="360" rx="28" ry="12" fill="#c8a0a8"/>'  # el cojín
+    b += '<g class="lolaT22">' + fig(LOLA_T, 190, 378, 1.0, who='Lola') + '</g>'
+    b += '<g class="lolaS22" style="display:none">' + fig(LOLA_S, 110, 444, 1.1, who='Lola') + '</g>'
+    # el pañuelo en el suelo
+    b += '<path d="M300 458 q14 -10 30 -2 q8 8 -4 12 q-14 6 -26 -2z" fill="#f2ece0"/><path d="M306 456 q10 -4 18 0" stroke="#d8cfc0" stroke-width="1.4" fill="none"/>'
+    # el doctor (llega luego), arrodillado junto al diván
+    b += '<g class="doc22" style="display:none">' + fig(SALAZAR, 390, 472, 1.0, who='Dr. Salazar') + '</g>'
+    c = c.replace(frente, b)
+    # el ventanuco del callejón, abierto, con barro en el alféizar y una pisada debajo
+    v = ('<rect x="512" y="64" width="78" height="150" fill="#16202a"/><path d="M512 64 h78 v150 h-78z" fill="none" stroke="#3a2420" stroke-width="6"/>'
+         '<path d="M590 64 L626 76 V204 L590 214Z" fill="#4a2a24" stroke="#2a1416" stroke-width="2"/>'
+         '<path class="a-olas" d="M520 70 q-10 60 6 140" stroke="#e8dcd0" stroke-width="10" fill="none" opacity=".35"/>'
+         '<rect x="506" y="212" width="90" height="10" fill="#3a2420"/><path d="M520 212 q8 -6 16 0 q6 -4 12 0" fill="#4a3a26"/><path d="M552 214 q6 -4 12 0" fill="#4a3a26"/>'
+         '<path d="M548 446 q-12 -2 -12 8 q0 10 14 8 q10 -1 8 -9 q-1 -6 -10 -7z" fill="#3a2e20" opacity=".8"/>' + ''.join(f'<circle cx="{540+(k%3)*6}" cy="{450+(k//3)*5}" r="1.4" fill="#1a140c"/>' for k in range(6)))
+    c = c.replace('<rect y="430" width="800" height="70" fill="#1e0e10"/>', '<rect y="430" width="800" height="70" fill="#1e0e10"/>' + v, 1) if '<rect y="430" width="800" height="70" fill="#1e0e10"/>' in c else c
+    return c
+SVG['camerino22'] = camerino22()
+
+def capitania22():
+    b = '<rect width="800" height="500" fill="#2a2a2e"/><rect width="800" height="340" fill="#34343a"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#2c2c32" stroke-width="2"/>' for y in range(40, 340, 40))
+    # la ventana al puerto y un mapa de la bahía
+    b += '<rect x="560" y="50" width="190" height="150" fill="#8aa0b0"/><rect x="560" y="140" width="190" height="60" fill="#5a7488"/><path d="M600 140 v-40 M700 140 v-60" stroke="#2a2a2e" stroke-width="3"/><path d="M560 50h190v150h-190z M655 50v150 M560 125h190" stroke="#1e1e22" stroke-width="6" fill="none"/>'
+    b += '<rect x="60" y="60" width="200" height="140" fill="#d8ccb0"/><path d="M80 170 q40 -60 90 -40 q40 14 70 -10" stroke="#5a7488" stroke-width="4" fill="none"/><text x="160" y="84" text-anchor="middle" font-family="Georgia" font-size="12" fill="#3a2a1a" letter-spacing="2">BAHÍA DE ALTAMAR</text>'
+    # cajones abiertos del registro
+    b += '<rect x="30" y="250" width="150" height="190" fill="#4a3424"/>' + ''.join(f'<rect x="38" y="{262+k*44}" width="134" height="34" fill="#3a2818"/><circle cx="105" cy="{279+k*44}" r="3" fill="#c9a24a"/>' for k in range(4)) + '<rect x="30" y="300" width="160" height="30" fill="#5a4030"/><path d="M40 300 h120" stroke="#e8dcc0" stroke-width="6"/>'
+    # la mesa de Olaso con la Underwood
+    b += '<rect x="250" y="330" width="420" height="22" fill="#5a3a20"/><rect x="270" y="352" width="18" height="120" fill="#3a2414"/><rect x="632" y="352" width="18" height="120" fill="#3a2414"/>'
+    b += ('<g transform="translate(420 330)"><path d="M-70 0 L-62 -38 H62 L70 0Z" fill="#1c1c1e"/><rect x="-80" y="-56" width="160" height="20" rx="8" fill="#141416"/>'
+          '<rect x="-66" y="-152" width="132" height="100" fill="#f2ecdc"/><g class="papel22"></g>'
+          + ''.join(f'<circle cx="{-54+c*12+r*4}" cy="{-24+r*9}" r="4.4" fill="#2a2a2c" stroke="#5a5a5e"/>' for r in range(3) for c in range(9)) + '</g>')
+    # la nota de Anselmo, del expediente, al lado
+    b += '<g transform="rotate(4 585 290)"><rect x="515" y="240" width="140" height="78" fill="#ece4d2"/>' + tinta18.usa('nota', 'No puedo vivir', 522, 264) + tinta18.usa('nota', 'con esta culpa.', 522, 282) + tinta18.usa('nota', 'Yo empujé a', 522, 300) + '</g>'
+    b += '<text x="585" y="345" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c8bca0">la nota de Anselmo</text>'
+    # Ibarra, registrando
+    b += fig(IBARRA, 230, 470, .7, True, who='Comisario Ibarra')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .2, [(420, 260, 260, 200, 1), (650, 130, 160, 120, .8)], [(420, 230, 220, 'warm', .3, 0)], tono=.08), tinta18.defs(('nota', 'olaso')))
+SVG['capitania22'] = capitania22()

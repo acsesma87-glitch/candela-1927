@@ -66,10 +66,10 @@ def ident(maq, ch, v):
     # cada máquina tiene sus propias letras (su tinta y sus motas sueltas son distintas)
     return f'g18{maq[0]}u%04x{v}' % ord(ch)
 
-def defs():
-    """<defs> con las letras de las dos máquinas"""
+def defs(maqs=('nota', 'imp')):
+    """<defs> con las letras de las máquinas pedidas ('nota', 'imp' o 'olaso', la de Capitanía, día 22)"""
     hechos, out = set(), ''
-    for maq in ('nota', 'imp'):
+    for maq in maqs:
         for ch in LETRAS:
             for v in range(VARS):
                 i = ident(maq, ch, v)
