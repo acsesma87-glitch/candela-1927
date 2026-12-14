@@ -62,6 +62,16 @@ async function baja20(){const f=d20();if(f.rescate)return;f.rescate=1;save();
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.polea20||busy||tool!=='mano'||d20().rescate)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);if(x>640)return;run(()=>pol20Toca(x,y))},true);
 
+// --- ¿qué será «Z. 29»? ---
+const Z20=['El número de una mesa del Casino: la mesa Z, la 29.','Zubeldia, el de El Monte. El 29 de noviembre Julián le dejó un sobre.','Una casilla de la ruleta: el 29, en la columna Z.','Un cuarto del Hotel Zurriola: la habitación 29.'];
+const Z20mal=['¿Mesa Z? En el Casino las mesas van con número, de la 1 a la 12. No hay ninguna Z.','','La ruleta no tiene columna Z, Candela: rojo, negro y treinta y seis números.','¿Hotel Zurriola? En Altamar no hay más hotel que la fonda de Doña Puri.'];
+async function pensar20(){const k=await choose('Candela','«Z. 29»… ¿Qué querrá decir?',Z20);
+  if(k!==1){await talk('Aitor',Z20mal[k]);await talk('Candela','(No. Lo pienso otra vez.)');endTalk();
+    if(!document.querySelector('#acts .go'))narBtn('Pensar en «Z. 29»',()=>run(pensar20));return}
+  await talk('Candela','Zubeldia. En su libro, el que leí con el espejito: «29-XI · depósito · D. J. Arrieta · sobre lacrado · no entregar sino a quien él diga».');
+  await talk('Aitor','(Se incorpora en la cama.) …Y la ficha la tenías tú desde el primer día.');endTalk();
+  await pista('muesca20','La muesca de la ficha','La ficha del Casino que Julián apretaba en la mano tiene una muesca en el canto y, rayado, «Z. 29». Z. de Zubeldia: el 29 de noviembre Julián le dejó en depósito un sobre lacrado, «no entregar sino a quien él diga».');
+  narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 20 resuelto. Alguien quiere callar a los testigos.')})}
 DAYS[20]=[
 // ===== De madrugada, en casa =====
 {svg:SVG.casa20,dark:.3,tools:[],laikaHome:300,ekiHome:380,cartel:'MARTES<br>20 DE DICIEMBRE DE 1927<br><small>DE MADRUGADA</small>',
@@ -152,8 +162,7 @@ DAYS[20]=[
 {svg:SVG.ficha20,dark:0,tools:['lupa'],
  spots:[
   {id:'muesca20',tool:'lupa',x:444,y:384,w:60,h:34,act:async()=>{AU.sfx('clic');await bubble('En el canto, una muesca hecha con lima. Y al lado, rayado con una punta, muy pequeño: «Z. 29».',4400);
-    await pista('muesca20','La muesca de la ficha','La ficha del Casino que Julián apretaba en la mano tiene una muesca en el canto y, rayado, «Z. 29». ¿Z. de Zubeldia? El 29 de noviembre Julián le dejó un sobre lacrado.');
-    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 20 resuelto. Alguien quiere callar a los testigos.')})}},
+    d20().muescaVista=1;save();await pensar20()}},
   {id:'caraC20',tool:'lupa',x:400,y:354,w:100,h:50,act:async()=>{await bubble('La «C» del Casino de Altamar. Nada más. Le doy la vuelta, despacio, contra la luz…',3400)}},
  ],
  enter:async()=>{nar('La ficha roja, en la palma de mi mano, delante de la llama del quinqué.<br><br><i>Mírala bien con la lupa.</i>')}},
