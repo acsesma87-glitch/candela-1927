@@ -3304,7 +3304,7 @@ DAYS[19]=[
     await talk('Candela','Venimos por la Gaviota. ¿De quién es?');
     await talk('Fermín, el conserje','De nadie y de todos: es del club. La usan los socios que la piden. Bueno… los que la piden a quien tiene la llave.');
     await talk('Candela','¿Y quién tiene la llave?');
-    await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
+    await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto Olaso, el capitán del puerto, se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
     await talk('Fermín, el conserje','Y el sábado vino él mismo a mandarla sacar del agua. Que la pintaran. Con una prisa…');endTalk();
     f.fermin=1;save();
     persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El 1 de diciembre, el día después del crimen, mandó pintarla entera de blanco.');
@@ -3921,7 +3921,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 292';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 293';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

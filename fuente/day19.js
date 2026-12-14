@@ -66,7 +66,7 @@ DAYS[19]=[
     await talk('Candela','Venimos por la Gaviota. ¿De quién es?');
     await talk('Fermín, el conserje','De nadie y de todos: es del club. La usan los socios que la piden. Bueno… los que la piden a quien tiene la llave.');
     await talk('Candela','¿Y quién tiene la llave?');
-    await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
+    await talk('Fermín, el conserje','(Señala el tablero.) Capitanía. Don Ernesto Olaso, el capitán del puerto, se la llevó hace un año, «por si hay que moverla en un temporal». Desde entonces, si quiere la Gaviota, se la pide a él.');
     await talk('Fermín, el conserje','Y el sábado vino él mismo a mandarla sacar del agua. Que la pintaran. Con una prisa…');endTalk();
     f.fermin=1;save();
     persona('Olaso','Guarda la llave de la Gaviota (la barca del club) en Capitanía desde hace un año. El 1 de diciembre, el día después del crimen, mandó pintarla entera de blanco.');
