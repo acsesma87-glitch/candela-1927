@@ -3604,8 +3604,8 @@ async function abreVagon21(){const f=d21();if(f.vagon)return;f.vagon=1;save();aw
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.via21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);run(()=>via21Toca(x,y))},true);
 
-const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género a Francia en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
-const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>12-XI · Bayona · O. 400 · R. 60<br>26-XI · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
+const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género con Francia, de ida y de vuelta, en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
+const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>5-XI · tabaco · Bayona · O. 400 · R. 60<br>12-XI · café · Biarritz · O. 400 · R. 60<br>19-XI · entrega de M. · San Juan de Luz · O. 400 · R. 60<br>26-XI · tabaco · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
 
 // --- la detención: los sacan por la puerta, Olaso forcejea y, al irnos, se los llevan calle abajo
 const anda21=(sel,dx,ms)=>allSel(sel,g=>{g.style.transition=`transform ${ms}ms linear`;g.style.transform=`translate(${dx}px,0px)`;
@@ -3667,7 +3667,7 @@ DAYS[21]=[
    await talk('Candela','Esto no es un rumor de taberna. Esto lo entiende hasta Ibarra.');endTalk();
    persona('Olaso','En el libro de cuentas de Julián: «O.», pone la barca (la Gaviota) y cobra 400 pesetas por entrega. Julián iba a entregar el libro a la Guardia Civil el 1 de diciembre.');
    persona('Mateo «el Rubio»','En el libro de cuentas de Julián: «R.», carga las latas y cobra 60 pesetas por entrega.');
-   await pista('libro21','El libro de cuentas','En el vagón de la sal, el libro de cuentas del contrabando: «O.» (el capitán Olaso, que pone la Gaviota) y «R.» (Mateo, que carga las latas), con cada entrega y lo que cobraban. La del 30-XI, «entrega de M.», quedó pendiente. Al margen: «Se acabó. El 1, a San Sebastián».');
+   await pista('libro21','El libro de cuentas','En el vagón de la sal, el libro de cuentas del contrabando: «O.» (el capitán Olaso, que pone la Gaviota) y «R.» (Mateo, que carga las latas), con cada entrega y lo que cobraban: tabaco, café… y, aparte, un cliente que firma «M.», que no es Mateo (Mateo es «R.»). La del 30-XI, «entrega de M.», quedó pendiente. Al margen: «Se acabó. El 1, a San Sebastián».');
    narBtn('Llevar el libro a Ibarra',async()=>{narPaso('Ibarra lee el libro en su despacho sin decir nada. Luego coge el sombrero. «Esto sí lo entiende un juez», dice. Esa misma noche…');await sleep(4800);goScene(4)})}},
 
 // ===== Esa noche, en Capitanía =====
@@ -3916,43 +3916,24 @@ DAYS[23]=[
  ],
  enter:async()=>{nar('La cueva de la Punta. Huele a algas y a petróleo de farol. Al fondo, una caseta de tablas con luz: el puesto del carabinero.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver por las rocas';
-   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. Y alguien más contó una historia esa noche: el doctor y su pescador herido. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
 
 // ===== La cofradía de pescadores =====
-{svg:SVG.cofradia23,salida:{btn:['Ir al dispensario'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
+{svg:SVG.cofradia23,salida:{btn:['Volver a casa'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
  spots:[
   {id:'secretario23',tool:'mano',x:640,y:380,r:50,once:false,act:async()=>{await talk('El secretario de la cofradía','Aquí se apunta todo, señorita: quién sale, quién vuelve y quién se hace daño. Por el seguro de la cofradía. Mírelo usted misma, que está abierto.');endTalk()}},
   {id:'cofradia23',tool:'lupa',x:450,y:288,w:220,h:80,act:async()=>{await bubble('«30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos.»',3800);
-    await talk('Aitor','El doctor le dijo a la comadrona que llegaba calado porque había curado en el muelle a un pescador que se abrió la mano con un anzuelo.');
-    await talk('Candela','Esa noche no salió nadie, y nadie se hizo daño. Ese pescador no existe, Aitor.');endTalk();
-    persona('Dr. Salazar','El «pescador herido con un anzuelo» que curó antes del parto no existe: la noche del 30 no salió ni una trainera y no hubo heridos (libro de la cofradía).');
-    await pista('cofradia23','El pescador que no existe','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». El pescador herido que dijo haber curado el doctor antes del parto no existe. Llegó calado y oliendo a puerto por otra cosa.')}},
+    await talk('Candela','Esa noche no salió nadie, y nadie se hizo daño.');endTalk();
+    await pista('cofradia23','El libro de la cofradía','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». Esa noche nadie del puerto salió a faenar ni se hizo daño.')}},
  ],
  enter:async()=>{nar('La cofradía de pescadores, junto a la lonja. En el atril, el libro grande, abierto.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir al dispensario';
-   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('En la puerta del dispensario, un cartel: «Vuelvo a las seis. Dr. R. Salazar». La puerta no tiene echada la llave.');await sleep(4600);goScene(5)});a.appendChild(b)}},
-
-// ===== El dispensario, sin el doctor =====
-{svg:SVG.dispensario23,pre:()=>papel23(),salida:{btn:['Volver a casa'],need:['underwood23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
- spots:[
-  {id:'maquina23',tool:'mano',x:430,y:420,r:50,once:false,act:async()=>{const f=d23();if(f.escrito){await bubble('Ya está escrita. Ahora, a mirarla bien.',2200);return}
-    f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel23();await bubble('Escribo la frase de la nota de Anselmo en la Underwood del doctor.',3200)}},
-  {id:'papel23l',tool:'lupa',x:430,y:360,w:130,h:80,when:()=>!!d23().escrito,act:async()=>{await bubble('Todas las «a», con la misma motita pegada arriba a la derecha. Igual que en la nota de Anselmo.',4200);
-    await talk('Aitor','(Muy bajo.) Es esta. La nota del farero salió de aquí.');
-    await talk('Candela','El as de guía: el doctor es socio del club. El farol verde: Koldo vio salir la Gaviota y no remaba Olaso. Y su pescador herido no existe.');endTalk();
-    persona('Dr. Salazar','La nota falsa de Anselmo se escribió con la Underwood de su dispensario: la misma «a» mellada.');
-    await pista('underwood23','La Underwood del dispensario','La Underwood del dispensario del doctor Salazar escribe todas las «a» con la misma motita pegada arriba a la derecha: la nota falsa de Anselmo («No puedo vivir con esta culpa…») salió de esta máquina.')}},
-  {id:'armario23',tool:'lupa',x:125,y:250,w:170,h:300,act:async()=>{await bubble('En el armario de cristal, entre los tarros, un frasco ámbar: «Éter sulfúrico». Huele dulzón, mareante. Como el pañuelo de Lola. Como la ampolla de las rocas.',5000);
-    await pista('eter23','El éter del dispensario','En el armario del dispensario, un frasco de éter sulfúrico: el mismo olor dulzón del pañuelo de Lola y de la ampolla rota de las rocas del faro.')}},
- ],
- enter:async()=>{nar('El dispensario, vacío. La lámpara se balancea un poco con la corriente de la puerta. En el mostrador, bajo una funda, una máquina de escribir.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('underwood23')){await bubble('(La máquina. Antes de irme, la máquina.)',2600);return}narPaso('Salimos antes de las seis. Por la calle del Puerto, de lejos, vemos al doctor volver con su maletín. Nos saluda con el sombrero.');await sleep(4600);goScene(6)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Volvemos a casa por la calle del Puerto. Ya anochece.');await sleep(3600);goScene(5)});a.appendChild(b)}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. El pescador herido no existe. Y la nota de Anselmo salió de la máquina del dispensario.`);
-   await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana se lo digo a la cara.');
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Entonces, ¿quién?`);
+   await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana tengo que decirlo yo.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 23 resuelto. Mañana, Nochebuena.')})}},
 ];
 FACES['Koldo']=FACE_EST;FACES['El carabinero']=FACE_GUARDIA;FACES['El secretario de la cofradía']=FACE_VECINO;
@@ -3981,7 +3962,7 @@ const RESUMEN={
 21:'De madrugada ardió la casa de los Goñi, la del chaval de la máquina. Alguien atrancó la puerta por fuera con un remo del club náutico y prendió fuego con petróleo. Bajamos a toda la familia con la polea de las redes: Patxi, Josefa, el crío y hasta el perro.<br><br>Josefa vio la noche del 30, casi a las dos, llegar a las rocas la barca del farol verde y a un hombre con chaquetón y gorra de marino arrastrando un bulto. Él miró a su ventana. Ella cree que era Olaso. En el umbral, un botón dorado con un ancla.<br><br>Y de noche, al trasluz, la ficha del Casino que Julián apretaba en la mano: una muesca en el canto y «Z. 29». Zubeldia guarda un sobre de Julián del 29.',
 22:'La ficha del Casino era la contraseña de Zubeldia: le dio el sobre de Julián. Julián estaba enfermo, quería dejar el contrabando y el 1 de diciembre iba a llevar el libro de cuentas a la Guardia Civil. El 30 lo mataron. Con un suicidio el seguro no paga: Leonor no ganaba nada.<br><br>En el vagón de la sal, el libro: «O.», Olaso, pone la Gaviota; «R.», Mateo, carga las latas. Ibarra los ha detenido a los dos y da el caso por cerrado. Pero Olaso, cuando se lo llevaban, empezó a decir dónde estaba esa noche y se calló.',
 23:'De madrugada atacaron a Lola en su camerino: entró por el ventanuco, la durmió con un pañuelo dulzón y le pinchó detrás de la oreja, como a Julián. La salvó el portero, que llamó a las cinco. No vio a nadie. Ella también estaba en las rocas la noche del 30: es testigo, como Anselmo y como Josefa.<br><br>Es el mismo asesino, y no pueden ser Olaso ni Mateo: estaban en el calabozo. Y la Underwood de Olaso escribe las «a» limpias: la nota falsa de Anselmo salió de otra máquina. El asesino sigue suelto.',
-24:'Koldo, el de la guardia de amarras, vio salir la Gaviota la noche del 30 hacia la una y media, con el farol encendido, y volver a las dos y cuarto. El que remaba no era Olaso. Olaso y Mateo estaban en la cueva de la Punta con el carabinero, de la una a las dos y media, recibiendo la lancha francesa.<br><br>En el libro de la cofradía: esa noche no salió ni una trainera y no hubo heridos. El pescador del anzuelo que dijo haber curado el doctor no existe. Y en su dispensario, su Underwood escribe la «a» mellada: la nota falsa de Anselmo salió de allí. En el armario, éter: el olor del pañuelo de Lola.<br><br>Hoy es Nochebuena.',
+24:'Koldo, el de la guardia de amarras, vio salir la Gaviota la noche del 30 hacia la una y media, con el farol encendido, y volver a las dos y cuarto. El que remaba no era Olaso. Olaso y Mateo estaban en la cueva de la Punta con el carabinero, de la una a las dos y media, recibiendo la lancha francesa.<br><br>En el libro de la cofradía: esa noche no salió ni una trainera y no hubo heridos.<br><br>Hoy es Nochebuena.',
 };
 function resumenHTML(d){return `<div style="text-align:left;font-size:17px;line-height:1.65"><b style="color:#8a2a20;font-size:19px">Lo que sé hasta ahora</b><br><span style="opacity:.6;font-size:14px">Día ${d} · ${d} de diciembre</span><br><br>${RESUMEN[d]}</div>`}
 
@@ -4035,10 +4016,7 @@ const CORCHO={
   ['m','«Julián estaba hundido.» Le daba tónicos para el estómago y los nervios.',()=>cL('Dr. Salazar','hundido')],
   ['o','Tenía los bajos del pantalón mojados de mar: «bajé a las rocas».',()=>cP('bajos')],
   ['o','El frasquito escondido en la despensa es de su dispensario.',()=>cP('frasquito')],
-  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')],
-  ['c','El pescador herido que dijo haber curado antes del parto no existe: esa noche no salió ni una trainera.',()=>cP('cofradia23')],
-  ['o','La nota falsa de Anselmo se escribió con la Underwood de su dispensario.',()=>cP('underwood23')],
-  ['o','En su dispensario hay éter: el olor dulzón del pañuelo de Lola y de la ampolla de las rocas.',()=>cP('eter23')]]},
+  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')]]},
  'Aitor':{f:FACE_AITOR,n:[
   ['o','Tiene la llave de la verja del faro, y el candado estaba abierto.',()=>cP('verja')],
   ['c','Hacía la ronda: a la 1:10 oyó una barca ir hacia el faro sin luces.',()=>cP('ronda')]]},
@@ -4095,7 +4073,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 304';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 305';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

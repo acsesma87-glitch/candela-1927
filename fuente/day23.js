@@ -103,43 +103,24 @@ DAYS[23]=[
  ],
  enter:async()=>{nar('La cueva de la Punta. Huele a algas y a petróleo de farol. Al fondo, una caseta de tablas con luz: el puesto del carabinero.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver por las rocas';
-   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. Y alguien más contó una historia esa noche: el doctor y su pescador herido. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
 
 // ===== La cofradía de pescadores =====
-{svg:SVG.cofradia23,salida:{btn:['Ir al dispensario'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
+{svg:SVG.cofradia23,salida:{btn:['Volver a casa'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
  spots:[
   {id:'secretario23',tool:'mano',x:640,y:380,r:50,once:false,act:async()=>{await talk('El secretario de la cofradía','Aquí se apunta todo, señorita: quién sale, quién vuelve y quién se hace daño. Por el seguro de la cofradía. Mírelo usted misma, que está abierto.');endTalk()}},
   {id:'cofradia23',tool:'lupa',x:450,y:288,w:220,h:80,act:async()=>{await bubble('«30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos.»',3800);
-    await talk('Aitor','El doctor le dijo a la comadrona que llegaba calado porque había curado en el muelle a un pescador que se abrió la mano con un anzuelo.');
-    await talk('Candela','Esa noche no salió nadie, y nadie se hizo daño. Ese pescador no existe, Aitor.');endTalk();
-    persona('Dr. Salazar','El «pescador herido con un anzuelo» que curó antes del parto no existe: la noche del 30 no salió ni una trainera y no hubo heridos (libro de la cofradía).');
-    await pista('cofradia23','El pescador que no existe','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». El pescador herido que dijo haber curado el doctor antes del parto no existe. Llegó calado y oliendo a puerto por otra cosa.')}},
+    await talk('Candela','Esa noche no salió nadie, y nadie se hizo daño.');endTalk();
+    await pista('cofradia23','El libro de la cofradía','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». Esa noche nadie del puerto salió a faenar ni se hizo daño.')}},
  ],
  enter:async()=>{nar('La cofradía de pescadores, junto a la lonja. En el atril, el libro grande, abierto.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir al dispensario';
-   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('En la puerta del dispensario, un cartel: «Vuelvo a las seis. Dr. R. Salazar». La puerta no tiene echada la llave.');await sleep(4600);goScene(5)});a.appendChild(b)}},
-
-// ===== El dispensario, sin el doctor =====
-{svg:SVG.dispensario23,pre:()=>papel23(),salida:{btn:['Volver a casa'],need:['underwood23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
- spots:[
-  {id:'maquina23',tool:'mano',x:430,y:420,r:50,once:false,act:async()=>{const f=d23();if(f.escrito){await bubble('Ya está escrita. Ahora, a mirarla bien.',2200);return}
-    f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel23();await bubble('Escribo la frase de la nota de Anselmo en la Underwood del doctor.',3200)}},
-  {id:'papel23l',tool:'lupa',x:430,y:360,w:130,h:80,when:()=>!!d23().escrito,act:async()=>{await bubble('Todas las «a», con la misma motita pegada arriba a la derecha. Igual que en la nota de Anselmo.',4200);
-    await talk('Aitor','(Muy bajo.) Es esta. La nota del farero salió de aquí.');
-    await talk('Candela','El as de guía: el doctor es socio del club. El farol verde: Koldo vio salir la Gaviota y no remaba Olaso. Y su pescador herido no existe.');endTalk();
-    persona('Dr. Salazar','La nota falsa de Anselmo se escribió con la Underwood de su dispensario: la misma «a» mellada.');
-    await pista('underwood23','La Underwood del dispensario','La Underwood del dispensario del doctor Salazar escribe todas las «a» con la misma motita pegada arriba a la derecha: la nota falsa de Anselmo («No puedo vivir con esta culpa…») salió de esta máquina.')}},
-  {id:'armario23',tool:'lupa',x:125,y:250,w:170,h:300,act:async()=>{await bubble('En el armario de cristal, entre los tarros, un frasco ámbar: «Éter sulfúrico». Huele dulzón, mareante. Como el pañuelo de Lola. Como la ampolla de las rocas.',5000);
-    await pista('eter23','El éter del dispensario','En el armario del dispensario, un frasco de éter sulfúrico: el mismo olor dulzón del pañuelo de Lola y de la ampolla rota de las rocas del faro.')}},
- ],
- enter:async()=>{nar('El dispensario, vacío. La lámpara se balancea un poco con la corriente de la puerta. En el mostrador, bajo una funda, una máquina de escribir.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('underwood23')){await bubble('(La máquina. Antes de irme, la máquina.)',2600);return}narPaso('Salimos antes de las seis. Por la calle del Puerto, de lejos, vemos al doctor volver con su maletín. Nos saluda con el sombrero.');await sleep(4600);goScene(6)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Volvemos a casa por la calle del Puerto. Ya anochece.');await sleep(3600);goScene(5)});a.appendChild(b)}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. El pescador herido no existe. Y la nota de Anselmo salió de la máquina del dispensario.`);
-   await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana se lo digo a la cara.');
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Entonces, ¿quién?`);
+   await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana tengo que decirlo yo.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 23 resuelto. Mañana, Nochebuena.')})}},
 ];
 FACES['Koldo']=FACE_EST;FACES['El carabinero']=FACE_GUARDIA;FACES['El secretario de la cofradía']=FACE_VECINO;

@@ -48,10 +48,7 @@ const CORCHO={
   ['m','«Julián estaba hundido.» Le daba tónicos para el estómago y los nervios.',()=>cL('Dr. Salazar','hundido')],
   ['o','Tenía los bajos del pantalón mojados de mar: «bajé a las rocas».',()=>cP('bajos')],
   ['o','El frasquito escondido en la despensa es de su dispensario.',()=>cP('frasquito')],
-  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')],
-  ['c','El pescador herido que dijo haber curado antes del parto no existe: esa noche no salió ni una trainera.',()=>cP('cofradia23')],
-  ['o','La nota falsa de Anselmo se escribió con la Underwood de su dispensario.',()=>cP('underwood23')],
-  ['o','En su dispensario hay éter: el olor dulzón del pañuelo de Lola y de la ampolla de las rocas.',()=>cP('eter23')]]},
+  ['c','Su impermeable estaba empapado: dice que lo llamaron a una urgencia en una trainera.',()=>cL('Dr. Salazar','trainera')]]},
  'Aitor':{f:FACE_AITOR,n:[
   ['o','Tiene la llave de la verja del faro, y el candado estaba abierto.',()=>cP('verja')],
   ['c','Hacía la ronda: a la 1:10 oyó una barca ir hacia el faro sin luces.',()=>cP('ronda')]]},

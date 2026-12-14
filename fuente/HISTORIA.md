@@ -36,6 +36,15 @@ Idea de fondo: el doctor viste el chaquetón y la gorra de OLASO (se guardan en 
 - 2:15 la Gaviota vuelve al muelle chico (nota de Anselmo).
 - ~3:00 el doctor, en el parto de la calle del Farol (su coartada; la señora Puri, 3:00).
 
+## La morfina (decidido el 14-XII)
+- El doctor COMPRA morfina en Francia (barata, sin registro) y la VENDE aquí bajo cuerda a morfinómanos con dinero (Casino, San Sebastián). Usa la ruta de Julián como un cliente más: «M.». La lancha francesa trae sus «cajitas pequeñas» a la Punta. El 30-XI, la «entrega de M.» era su morfina.
+- Mata porque si el libro llega a la Guardia Civil sale «M.»: perdería el título e iría a la cárcel.
+- Carta del 21: «paso género con Francia, de ida y de vuelta… unas veces una cosa y otras otra, y para gente distinta». Libro del 21: tabaco, café y «entrega de M.» (19-XI y 30-XI) como cliente aparte (Mateo es «R.»).
+
+## Día 24 tipo Cluedo (decidido el 14-XII)
+- El 23 NO señala al doctor: la cofradía solo dice «no salió ni una trainera, sin heridos» (Candela debe conectarlo sola con la «urgencia en una trainera» del doctor) y se quitó la visita al dispensario (Underwood y éter).
+- Sospechosos el 24: Clara, Leonor, Íñigo, Lola, el doctor (Olaso y Mateo con coartada). Si acierta, la Underwood del dispensario con la «a» mellada es el remate delante de Ibarra.
+
 ## La verdad, simple (no añadir más)
 1. Julián pasaba tabaco en sus latas: él pagaba, Olaso ponía la Gaviota y Mateo cargaba. El doctor aprovechaba el mismo camino para su morfina: esa es la «M.».
 2. Julián, enfermo, quería dejarlo y el 1 de diciembre iba a llevar el libro a la Guardia Civil. Eso hundía al doctor.
@@ -44,4 +53,4 @@ Idea de fondo: el doctor viste el chaquetón y la gorra de OLASO (se guardan en 
 5. Después mató a Anselmo y quemó la casa de los Goñi, porque le habían visto.
 (Ya no hay robo de morfina en el día 17. La carta del día 21 no habla de la reja; Clara sigue de sospechosa hasta el final.)
 
-- 23 (HECHO) · Periódico: Lola fuera de peligro; bajamares de Navidad («a la Punta se llega por las rocas»). El Ancla: Koldo (guardia de amarras 1–3) vio salir la Gaviota ~1:30 con farol y volver 2:15; Olaso le paga por no ver; el que remaba no era Olaso («como un señorito, con el chaquetón grande»); Olaso y Mateo se fueron a pie a la Punta a la una. Puzle de la marea en la Punta (rocas de altura 1–4, ciclo de marea 0-1-2-3-2-1 por paso; 18 pasos mínimo, hay que esperar en rocas altas y retroceder). Cueva: el carabinero confiesa la coartada de Olaso y Mateo (1:00–2:30; «cajitas pequeñas, no tabaco»). Cofradía: 30-XI niebla, no sale ninguna trainera, sin heridos → el pescador herido del doctor no existe. Dispensario (el doctor fuera): su Underwood tiene la «a» mellada → la nota de Anselmo salió de ahí; frasco de éter.
+- 23 (HECHO) · Periódico: Lola fuera de peligro; bajamares de Navidad («a la Punta se llega por las rocas»). El Ancla: Koldo (guardia de amarras 1–3) vio salir la Gaviota ~1:30 con farol y volver 2:15; Olaso le paga por no ver; el que remaba no era Olaso («como un señorito, con el chaquetón grande»); Olaso y Mateo se fueron a pie a la Punta a la una. Puzle de la marea en la Punta (rocas de altura 1–4, ciclo de marea 0-1-2-3-2-1 por paso; 18 pasos mínimo, hay que esperar en rocas altas y retroceder). Cueva: el carabinero confiesa la coartada de Olaso y Mateo (1:00–2:30; «cajitas pequeñas, no tabaco»). Cofradía: 30-XI niebla, no sale ninguna trainera, sin heridos (sin decir nada del doctor). Sin dispensario: queda para el 24.
