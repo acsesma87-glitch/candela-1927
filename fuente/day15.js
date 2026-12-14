@@ -85,7 +85,7 @@ DAYS[15]=[
       persona('Dr. Salazar','La noche del 30 atendió un parto en la calle del Farol: llegó a las tres en punto según el cuco de la comadrona, calado, y la escalera entera lo vio.');
       await pista('parto15','El parto de las tres','Doña Engracia, la comadrona, confirma que el doctor Salazar llegó al parto de la calle del Farol a las tres en punto, según su reloj de cuco, con los vecinos de testigos. Venía calado..');return}
     await talk('Doña Engracia',f.cuco?'¡Y canta! Ay, hijo, la tortilla es suya cuando quiera.':'Si me arregla el cuco, la tortilla es suya.');endTalk()}},
-  {id:'cuco15p',tool:'mano',x:330,y:150,r:60,once:false,act:async()=>{if(!d15().eng){await bubble('(Primero hablaré con la comadrona.)',2600);return}goScene(2)}},
+  {id:'cuco15p',tool:'mano',x:330,y:150,r:60,once:false,act:async()=>{if(!d15().eng){await bubble('(Primero hablaré con la comadrona.)',2600);return}if(d15().cuco){AU.sfx('clic');await bubble('El cuco, colgado en su sitio. Tic, tac.',2600);return}goScene(2)}},
   {id:'madre15',tool:'mano',x:470,y:320,r:40,once:false,act:async()=>{await talk('La madre','(Medio dormida, con el niño en brazos.) El doctor… qué manos tenía. Y qué frías. Venía helado de la calle.');endTalk()}},
  ],
  enter:async()=>{const f=d15();nar(f.cuco?'El cuco vuelve a cantar. Doña Engracia ya está batiendo los huevos de la tortilla.':'Un cuarto humilde y caliente. La madre dormita con el recién nacido; Doña Engracia dobla pañales junto a la cama. En la pared, un reloj de cuco parado.<br><br>Las perras se quedan en la puerta.');
