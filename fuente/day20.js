@@ -5,14 +5,14 @@ const d20=()=>D(20).flags;
 // En cuanto la plataforma de arriba pesa más que la de abajo, baja sola por su peso (y la otra sube). Si pesa demasiado más, se estrella:
 // Aitor frena la cuerda y lo último que se ha metido vuelve a su sitio. No se dice ningún peso: hay que probar.
 // Arriba, en la ventana: el padre, la madre, el crío y el perro. Hay que bajarlos a todos.
-const P20={kg:{padre:90,madre:55,nino:30,perro:15},x:{padre:76,madre:150,nino:222,perro:290},cx:{L:403,R:543},yT:212,yB:455,max:15,cabe:2,todos:['padre','madre','nino','perro']};
+const P20={kg:{padre:110,madre:55,nino:30,perro:15},x:{padre:76,madre:150,nino:222,perro:290},cx:{L:403,R:543},yT:212,yB:455,max:15,cabe:3,todos:['padre','madre','nino','perro']};
 let pol20Anim=null;
 function pol20(){const f=d20();if(!f.pol||!f.pol.p.padre)f.pol={p:{padre:'T',madre:'T',nino:'T',perro:'T'},top:'L'};return f.pol}
 function pol20Peso(donde){const s=pol20();return Object.keys(s.p).filter(k=>s.p[k]===donde).reduce((a,k)=>a+P20.kg[k],0)}
 function pol20Y(t){const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return[P20.yT+(P20.yB-P20.yT)*e,P20.yB-(P20.yB-P20.yT)*e]}
 // en la plataforma: el que más pesa, detrás; el otro, delante y un poco a la derecha
 function pol20En(c,donde,y){const s=pol20(),dentro=Object.keys(s.p).filter(k=>s.p[k]===donde).sort((a,b)=>P20.kg[b]-P20.kg[a]),x=P20.cx[c];
-  return dentro.map((k,i)=>[k,dentro.length===1?x:x-12+i*30,y-4+i*7])}
+  const n=dentro.length;return dentro.map((k,i)=>[k,n===1?x:x-(n-1)*14+i*28,y-4+i*6])}
 function pol20Pinta(t=0,choque=0,muertos=null){const s=pol20(),[yA,yB0]=pol20Y(t);let yTop=yA,yBot=yB0;
   if(choque){yTop=P20.yT+choque*70;yBot=P20.yB-choque*70}
   const cTop=s.top,cBot=s.top==='L'?'R':'L',Y={[cTop]:yTop,[cBot]:yBot};let h='';
@@ -115,7 +115,12 @@ DAYS[20]=[
     persona('Josefa Goñi','La madre de los Goñi. La noche del 30, casi a las dos, vio desde su ventana llegar a las rocas una barca a remo con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto. Encendió el quinqué y el hombre miró hacia su ventana. Cree que era Olaso. No dijo nada por miedo.');
     persona('Olaso','Josefa Goñi cree que el hombre de la barca del farol verde que arrastró un bulto a las rocas la noche del 30 era él.');
     await pista('testigo20','La testigo de la ventana','Josefa Goñi vio la noche del 30, casi a las dos, llegar a las rocas una barca a remo con farol verde y a un hombre con chaquetón y gorra de marino arrastrar un bulto pesado. Encendió el quinqué y el hombre miró a su ventana. Cree que era Olaso. Veinte días después, alguien les atranca la puerta y prende fuego a la casa.');
-    if(!f.doctor){f.doctor=1;save();await sleep(600);allSel('.doc20',g=>g.style.display='inline');AU.sfx('paso');
+    if(!f.doctor){f.doctor=1;save();await sleep(600);
+      // el doctor entra por la izquierda andando y se arrodilla junto a Patxi
+      allSel('.docW20',g=>{g.style.transition='none';g.style.transform='translate(-460px,0px)';g.style.display='inline'});await sleep(50);
+      allSel('.docW20',g=>{g.style.transition='transform 2.6s linear';g.style.transform='translate(0px,0px)';g.animate([{translate:'0 0'},{translate:'0 -3px'},{translate:'0 0'}],{duration:430,iterations:6})});
+      for(let k=0;k<5;k++){AU.sfx('paso',.3);await sleep(520)}
+      allSel('.docW20',g=>g.style.display='none');allSel('.doc20',g=>g.style.display='inline');
       await talk('Dr. Salazar','(Llega con el maletín, sin aliento, y se arrodilla junto a Patxi.) Me han avisado los de la cadena. A ver, Patxi, respire despacio… así.');
       await talk('Dr. Salazar','Humo, nada más. Aire limpio, leche caliente y que no hable mucho. (Le da unas palmaditas.) Es usted de hierro, Patxi.');endTalk()}}},
   {id:'patxi20',tool:'mano',x:318,y:400,r:40,once:false,act:async()=>{await talk('Patxi Goñi','(Tose.) Me levanté a por agua y ya estaba la escalera ardiendo… (Tose otra vez.) Al que haya sido, señorita, que no se libre.');endTalk()}},

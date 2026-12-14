@@ -2847,6 +2847,7 @@ def despues20():  # la misma calle al amanecer, ya apagado el fuego (más de cer
     b += fig(PATXI_M, 318, 464, .7, who='Patxi Goñi') + fig(JOSEFA, 470, 468, .68, who='Josefa Goñi') + fig(NINO, 506, 470, .82, who='El crío') + fig(PERRO, 540, 472, .6, who='El perro')
     # el doctor, arrodillado junto a la abuela (aparece luego)
     b += '<g class="doc20" style="display:none">' + fig(PJ.NF(PJ.salazar_k), 376, 468, .62, who='Dr. Salazar') + '</g>'
+    b += '<g class="docW20" style="display:none">' + fig(PJ.NF(PJ.salazar), 376, 468, .6, who='Dr. Salazar') + '</g>'  # el doctor llegando, de pie
     b += fig(CAND_PS, 676, 472, .66, True, who='Candela') + aitor_vuelto(604, 474, .51)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .12, [(400, 300, 400, 300, 1)], tono=.05))
