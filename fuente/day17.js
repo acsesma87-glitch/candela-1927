@@ -89,7 +89,7 @@ DAYS[17]=[
      for(;;){const c=await choose(null,null,['Se la puso él, para acabar antes','Se la pusieron para matarle','Fue el doctor, por error']);
        if(c===1){await talk('Aitor','Detrás de la oreja, bajo el pelo, donde nadie mira. Uno no se pincha ahí solo. Y luego lo tiraron a las rocas para que pareciera una caída. Eso no es un error ni una pena: es un plan.');break}
        await talk('Aitor',c===0?'¿Y luego se tiró él solo a las rocas, ya muerto? No, Candela.':'¿Y el doctor lo tira luego a las rocas? Si fuera un error, habría avisado.');await talk('Aitor','Piénsalo otra vez.')}
-     await talk('Aitor','Y en el libro de envíos de Julián, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
+     await talk('Aitor','Y en el libro de envíos de la conservera, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
      await talk('Candela','¿De Mateo? Él cargaba las cajas de Julián. Y le amenazó. Y el nudo…');
      await talk('Aitor','(Se queda callado.) Puede. O puede que M. no sea quien pensamos.');endTalk();
      f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. ¿Y la «entrega de M.» de la noche del 30? ¿M. de Mateo, el que cargaba las cajas de Julián? Puede… o puede que no.')}

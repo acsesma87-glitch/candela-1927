@@ -2850,7 +2850,14 @@ const d16=()=>D(16).flags;
 // --- las latas de muestra: llenas (sordas), dos vacías (huecas enteras) y una con doble fondo (sorda arriba, hueca abajo) ---
 const LATA_VACIAS=[3,9],LATA_DOBLE=6;
 const lataXY=i=>[58+(i%4)*48,152+Math.floor(i/4)*66];
-function lataSuena(i,abajo){if(i===LATA_DOBLE)return abajo?'hueco':'sordo';return LATA_VACIAS.includes(i)?'hueco':'sordo'}
+// cada 3 latas abiertas sin acierto, Aitor las recoloca revueltas: la lata que hay en cada sitio cambia
+const lataId=i=>{const p=d16().perm;return p?p[i]:i};
+function lataSuena(i,abajo){i=lataId(i);if(i===LATA_DOBLE)return abajo?'hueco':'sordo';return LATA_VACIAS.includes(i)?'hueco':'sordo'}
+function revuelve16(){const f=d16(),p=[...Array(12).keys()];for(let k=11;k>0;k--){const j=Math.floor(Math.random()*(k+1));[p[k],p[j]]=[p[j],p[k]]}f.perm=p;f.ultima=null;save()}
+async function fallaLata16(){const f=d16();f.abiertas=(f.abiertas||0)+1;save();if(f.abiertas%3)return;
+  await talk('Aitor','Como sigamos abriendo latas, Remedios nos manda a la cárcel a nosotros. (Recoloca las que quedan en la estantería, todas revueltas.) Ya está. Y ahora ya no sé cuál es cuál.');
+  await talk('Candela','(Así no. Hay que escuchar las latas, no abrirlas a lo loco.)');endTalk();
+  AU.sfx('arrastre');revuelve16();$('#btnLata16')?.remove()}
 function golpe16(x,y,txt){const k=K(),d=document.createElement('div');d.textContent=txt;d.style.cssText=`position:absolute;left:${x*k}px;top:${y*k}px;transform:translate(-50%,-100%);font-family:Georgia;font-style:italic;font-size:${Math.max(12,14*k)}px;color:#f3ead4;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;z-index:7;transition:opacity .6s,transform .6s`;st.appendChild(d);
   requestAnimationFrame(()=>{d.style.transform='translate(-50%,-160%)'});setTimeout(()=>{d.style.opacity=0},700);setTimeout(()=>d.remove(),1400)}
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.oficina16||busy||tool!=='mano'||d16().lata)return;if(!st.contains(e.target)&&e.target!==st)return;
@@ -2858,12 +2865,12 @@ document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.oficina16||busy
     const abajo=y>ly+19,son=lataSuena(i,abajo);AU.sfx(son==='hueco'?'clinc':'toc');golpe16(lx+15,ly-4,son==='hueco'?'tonc… hueco':'toc… sordo');d16().ultima=i;save();botonLata16();return}}},true);
 // el botón de abrir aparece solo después del primer golpe
 function botonLata16(){if($('#btnLata16'))return;const a=$('#acts'),b=document.createElement('button');b.id='btnLata16';b.className='go';b.textContent='Abrir la última lata golpeada';b.onclick=()=>run(abrirLata16);a.insertBefore(b,a.firstChild)}
-async function abrirLata16(){const f=d16(),i=f.ultima;if(i==null){await bubble('(Primero tendré que dar unos golpecitos a las latas. Arriba y abajo.)',3600);return}
-  if(LATA_VACIAS.includes(i)){await talk('Aitor','(La abre con la navaja.) Vacía. Del todo: arriba y abajo. Remedios me va a cobrar la lata.');endTalk();return}
-  if(i!==LATA_DOBLE){await talk('Aitor','(La abre.) Bonito del Norte. Del bueno. (Se lo come con los dedos.) Por la causa.');endTalk();return}
+async function abrirLata16(){const f=d16(),i=f.ultima==null?null:lataId(f.ultima);if(i==null){await bubble('(Primero tendré que dar unos golpecitos a las latas. Arriba y abajo.)',3600);return}
+  if(LATA_VACIAS.includes(i)){await talk('Aitor','(La abre con la navaja.) Vacía. Del todo: arriba y abajo. Remedios me va a cobrar la lata.');endTalk();await fallaLata16();return}
+  if(i!==LATA_DOBLE){await talk('Aitor','(La abre.) Bonito del Norte. Del bueno. (Se lo come con los dedos.) Por la causa.');endTalk();await fallaLata16();return}
   f.lata=1;save();AU.sfx('cerradura');
   await talk('Aitor','(Abre la lata. Arriba, bonito en aceite. Hurga con la navaja… y el fondo se levanta.) ¡Doble fondo!');
-  await talk('Candela','Picadura de tabaco… y esto. (Una rueda de latón, con dos discos y unos símbolos.) Los mismos del libro de envíos.');endTalk();
+  await talk('Candela','Picadura de tabaco… y esto. (Una rueda de latón, con dos discos y unos símbolos.) Los mismos del libro de envíos de la oficina.');endTalk();
   objeto({id:'rueda16',i:'⚙️',t:'Rueda de cifrado',d:'De latón, escondida en el doble fondo de una lata de muestra de la conservera. Dos discos: destinos y símbolos.'});
   await pista('lata16','La lata de doble fondo','En las latas de muestra de la conservera Arrieta: una con doble fondo. Arriba, bonito; debajo, picadura de tabaco y una rueda de cifrado de latón con los símbolos del libro de envíos. Julián sacaba contrabando en sus propias latas.');
   narBtn('Usar la rueda con el libro de envíos',()=>goScene(2))}
@@ -2891,7 +2898,7 @@ DAYS[16]=[
   {id:'p16envios',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('«Los envíos a Francia, suspendidos.» ¿Envíos de qué? El libro de la conservera, con sus símbolos… sigue en mi libreta sin descifrar.',5000)}},
   {id:'p16cem',tool:'lupa',x:539,y:250,w:280,h:110,act:async()=>{await bubble('El cementerio se asoma a las rocas del faro. No lo sabía.',3200)}},
  ],
- enter:async()=>{nar('Viernes. Niebla espesa. Aitor ha hablado con Doña Remedios: esta noche, cuando se vayan las obreras, nos deja entrar en la oficina de la conservera.<br><br><i>El libro de envíos, con sus estrellas y sus rombos. Algo escondía Julián.</i>');
+ enter:async()=>{nar('Viernes. Niebla espesa. Aitor ha hablado con Doña Remedios: esta noche, cuando se vayan las obreras, nos deja entrar en la oficina de la conservera.<br><br><i>El libro de envíos de la oficina, con sus estrellas y sus rombos. Algo escondía Julián.</i>');
    narBtn('Ir a la conservera',async()=>{narPaso('A las nueve, la conservera está a oscuras. Remedios nos abre la puerta lateral, nos da una vela y se va sin decir nada.');await sleep(5000);goScene(1)})}},
 
 // ===== La oficina de la conservera =====
@@ -2900,7 +2907,7 @@ DAYS[16]=[
   {id:'retrato16',tool:'lupa',x:480,y:110,w:80,h:100,act:async()=>{await bubble('Un retrato antiguo: Doña Leonor, joven, casi sonriendo, con un bebé en brazos. Abajo, una fecha: «30-XI-1907». El 30 de noviembre.',5200);
     await pista('retrato16','El retrato de Leonor','En la oficina de la conservera, un retrato de Doña Leonor de joven con un bebé en brazos. Fecha: «30-XI-1907». Don Julián lo tenía colgado en su oficina, pero en el palacete nadie ha mencionado nunca a ese niño.')}},
   {id:'calendario16',tool:'lupa',x:345,y:110,w:110,h:110,act:async()=>{await bubble('Un calendario de mareas de diciembre. Un día marcado con un círculo rojo: el 6. Al pie: «○ zarpa la Esperanza». La barca de Don Julián.',5000)}},
-  {id:'envios16',tool:'lupa',x:520,y:362,w:60,h:24,act:async()=>{await bubble('El libro de envíos, con sus estrellas y sus rombos. Sin la clave, no hay manera.',3600)}},
+  {id:'envios16',tool:'lupa',x:520,y:362,w:60,h:24,act:async()=>{await bubble('El libro de envíos de la conservera, el de la oficina, a la vista de cualquiera: fechas, cajas… y los destinos en estrellas y rombos. Sin la clave, no hay manera.',4600)}},
  ],
  enter:async()=>{const f=d16();
    nar(f.rueda?'La oficina, a la luz de la vela. Ya sé lo que decía el libro.':f.lata?'La rueda de cifrado, en mi gabardina.':'La oficina de Doña Remedios. En la estantería, doce latas de muestra de «Bonito del Norte», todas iguales.<br><br><i>Dales golpecitos con la mano, arriba y abajo, y escucha.</i>');
@@ -3039,7 +3046,7 @@ DAYS[17]=[
      for(;;){const c=await choose(null,null,['Se la puso él, para acabar antes','Se la pusieron para matarle','Fue el doctor, por error']);
        if(c===1){await talk('Aitor','Detrás de la oreja, bajo el pelo, donde nadie mira. Uno no se pincha ahí solo. Y luego lo tiraron a las rocas para que pareciera una caída. Eso no es un error ni una pena: es un plan.');break}
        await talk('Aitor',c===0?'¿Y luego se tiró él solo a las rocas, ya muerto? No, Candela.':'¿Y el doctor lo tira luego a las rocas? Si fuera un error, habría avisado.');await talk('Aitor','Piénsalo otra vez.')}
-     await talk('Aitor','Y en el libro de envíos de Julián, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
+     await talk('Aitor','Y en el libro de envíos de la conservera, la noche del 30: «entrega de M.». ¿M. de qué… o de quién?');
      await talk('Candela','¿De Mateo? Él cargaba las cajas de Julián. Y le amenazó. Y el nudo…');
      await talk('Aitor','(Se queda callado.) Puede. O puede que M. no sea quien pensamos.');endTalk();
      f.cabos=1;save();await pista('cabos17','Atando cabos con Aitor','A Julián lo mataron con una inyección detrás de la oreja y lo tiraron a las rocas para que pareciera una caída: un plan. ¿Y la «entrega de M.» de la noche del 30? ¿M. de Mateo, el que cargaba las cajas de Julián? Puede… o puede que no.')}
@@ -3629,7 +3636,7 @@ async function bas21Abre(i){const s=bas21();s.abrir=0;save();AU.sfx('papel');
 document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.bascula21||busy||tool!=='mano'||d21().vagon)return;if(!st.contains(e.target)&&e.target!==st)return;
   const[x,y]=rel(e);run(()=>bas21Toca(x,y))},true);
 
-const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género con Francia, de ida y de vuelta, en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián el libro de cuentas: lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal, cosido dentro de uno de los sacos.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
+const CARTA21='<div style="text-align:left;font-size:15px;line-height:1.75;font-family:Georgia,serif;font-style:italic"><b style="font-style:normal;color:#8a2a20">Altamar, 29 de noviembre de 1927</b><br>A quien traiga mi ficha:<br><br>Si está leyendo esto, es que no llegué.<br><br>Me muero. El doctor me da unos meses, y no quiero irme con esto encima. Desde hace dos años paso género con Francia, de ida y de vuelta, en las latas de la conservera: unas veces una cosa y otras otra, y para gente distinta. Yo pago; otros ponen la barca y cargan. Qué se pasa, para quién y cuándo, todo está apuntado.<br><br>El día 1 de diciembre pensaba llevar a la Guardia Civil de San Sebastián mi libro de cuentas. No el libro de envíos de la oficina, que sin la rueda no dice nada: el mío, el de verdad, con lo que se ha pagado, a quién y cuándo. A los que están metidos ya les he dicho que lo dejo. No les ha gustado.<br><br>El libro está en la vía de la conservera, en el vagón de la sal, cosido dentro de uno de los sacos.<br><br>A Leonor y a Clara les dejo todo arreglado. Y que a los Goñi no les falte de nada.<br><br><span style="font-style:normal">Julián Arrieta</span></div>';
 const LIBRO21='<div style="text-align:left;font-size:14px;line-height:1.7;font-family:Georgia,serif"><b style="color:#8a2a20">Cuentas · 1926–1927</b><br><i>O.: Cap. Olaso (pone la barca, la Gaviota) · R.: Mateo, el Rubio (carga las latas)</i><br><br>…<br>5-XI · tabaco · Bayona · O. 400 · R. 60<br>12-XI · café · Biarritz · O. 400 · R. 60<br>19-XI · entrega de M. · San Juan de Luz · O. 400 · R. 60<br>26-XI · tabaco · Biarritz · O. 400 · R. 60<br>30-XI · entrega de M. · O. 400 · R. 60 · <u>pendiente</u><br><br><i>Al margen, con la letra de Julián: «Se acabó. El 1, a San Sebastián».</i></div>';
 
 // --- la detención: los sacan por la puerta, Olaso forcejea y, al irnos, se los llevan calle abajo
@@ -3689,7 +3696,7 @@ DAYS[21]=[
 
 // ===== El libro =====
 {svg:SVG.bascula21,pre:()=>{bas21A=0;bas21Pinta()},dark:.1,tools:['mano'],
- enter:async()=>{nar('Dentro del hule, un libro de cuentas.');await sleep(1200);
+ enter:async()=>{nar('Dentro del hule, un libro pequeño de tapas negras, con la letra de Julián. No es el libro de envíos de la oficina: es su libro de cuentas, el de verdad.');await sleep(1200);
    await docShow(LIBRO21);
    await talk('Aitor','(Vuelve a coser el saco y lo sube al vagón con los demás.) «O.» y «R.». Olaso pone la barca y el Rubio carga. Con fechas y pesetas.');
    await talk('Candela','Esto no es un rumor de taberna. Esto lo entiende hasta Ibarra.');endTalk();
@@ -4329,7 +4336,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 312';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 313';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
