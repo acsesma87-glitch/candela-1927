@@ -3009,24 +3009,26 @@ def camerino22():
 SVG['camerino22'] = camerino22()
 
 def capitania22():
-    b = '<rect width="800" height="500" fill="#2a2a2e"/><rect width="800" height="340" fill="#34343a"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#2c2c32" stroke-width="2"/>' for y in range(40, 340, 40))
+    # la mesa de Olaso en primer plano (cerca de la cámara); Ibarra, al fondo, junto al archivador, a su escala
+    b = '<rect width="800" height="500" fill="#2a2a2e"/><rect width="800" height="360" fill="#34343a"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#2c2c32" stroke-width="2"/>' for y in range(40, 360, 40))
+    b += '<rect y="356" width="800" height="144" fill="#262224"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#1e1a1c" stroke-width="2"/>' for y in range(372, 500, 20))
     # la ventana al puerto y un mapa de la bahía
-    b += '<rect x="560" y="50" width="190" height="150" fill="#8aa0b0"/><rect x="560" y="140" width="190" height="60" fill="#5a7488"/><path d="M600 140 v-40 M700 140 v-60" stroke="#2a2a2e" stroke-width="3"/><path d="M560 50h190v150h-190z M655 50v150 M560 125h190" stroke="#1e1e22" stroke-width="6" fill="none"/>'
-    b += '<rect x="60" y="60" width="200" height="140" fill="#d8ccb0"/><path d="M80 170 q40 -60 90 -40 q40 14 70 -10" stroke="#5a7488" stroke-width="4" fill="none"/><text x="160" y="84" text-anchor="middle" font-family="Georgia" font-size="12" fill="#3a2a1a" letter-spacing="2">BAHÍA DE ALTAMAR</text>'
-    # cajones abiertos del registro
-    b += '<rect x="30" y="250" width="150" height="190" fill="#4a3424"/>' + ''.join(f'<rect x="38" y="{262+k*44}" width="134" height="34" fill="#3a2818"/><circle cx="105" cy="{279+k*44}" r="3" fill="#c9a24a"/>' for k in range(4)) + '<rect x="30" y="300" width="160" height="30" fill="#5a4030"/><path d="M40 300 h120" stroke="#e8dcc0" stroke-width="6"/>'
-    # la mesa de Olaso con la Underwood
-    b += '<rect x="250" y="330" width="420" height="22" fill="#5a3a20"/><rect x="270" y="352" width="18" height="120" fill="#3a2414"/><rect x="632" y="352" width="18" height="120" fill="#3a2414"/>'
-    b += ('<g transform="translate(420 330)"><path d="M-70 0 L-62 -38 H62 L70 0Z" fill="#1c1c1e"/><rect x="-80" y="-56" width="160" height="20" rx="8" fill="#141416"/>'
+    b += '<rect x="580" y="60" width="150" height="120" fill="#8aa0b0"/><rect x="580" y="132" width="150" height="48" fill="#5a7488"/><path d="M610 132 v-30 M690 132 v-46" stroke="#2a2a2e" stroke-width="3"/><path d="M580 60h150v120h-150z M655 60v120 M580 120h150" stroke="#1e1e22" stroke-width="5" fill="none"/>'
+    b += '<rect x="280" y="70" width="150" height="104" fill="#d8ccb0"/><path d="M295 150 q30 -44 66 -30 q30 10 52 -8" stroke="#5a7488" stroke-width="3" fill="none"/><text x="355" y="90" text-anchor="middle" font-family="Georgia" font-size="10" fill="#3a2a1a" letter-spacing="2">BAHÍA DE ALTAMAR</text>'
+    # el archivador del registro, contra la pared, con un cajón abierto
+    b += '<rect x="40" y="236" width="104" height="124" fill="#4a3424"/>' + ''.join(f'<rect x="46" y="{244+k*29}" width="92" height="23" fill="#3a2818"/><circle cx="92" cy="{255+k*29}" r="2.4" fill="#c9a24a"/>' for k in range(4)) + '<rect x="40" y="270" width="112" height="20" fill="#5a4030"/><path d="M48 270 h84" stroke="#e8dcc0" stroke-width="4"/>'
+    # Ibarra, al fondo, registrando, a escala con el archivador
+    b += fig(IBARRA, 205, 382, .8, True, who='Comisario Ibarra')
+    # la mesa de Olaso, en primer plano, con la Underwood
+    b += '<path d="M236 330 H740 L760 374 H216Z" fill="#6a4628"/><path d="M216 374 H760 V500 H216Z" fill="#4a2e18"/><path d="M216 374 H760" stroke="#2a1a0e" stroke-width="4"/><path d="M236 420 H740 M236 466 H740" stroke="#3a2412" stroke-width="3"/><circle cx="488" cy="398" r="5" fill="#c9a24a"/><circle cx="488" cy="444" r="5" fill="#c9a24a"/>'
+    b += ('<g transform="translate(430 366)"><path d="M-70 0 L-62 -38 H62 L70 0Z" fill="#1c1c1e"/><rect x="-80" y="-56" width="160" height="20" rx="8" fill="#141416"/>'
           '<rect x="-66" y="-152" width="132" height="100" fill="#f2ecdc"/><g class="papel22"></g>'
           + ''.join(f'<circle cx="{-54+c*12+r*4}" cy="{-24+r*9}" r="4.4" fill="#2a2a2c" stroke="#5a5a5e"/>' for r in range(3) for c in range(9)) + '</g>')
-    # la nota de Anselmo, del expediente, al lado
-    b += '<g transform="rotate(4 585 290)"><rect x="515" y="240" width="140" height="78" fill="#ece4d2"/>' + tinta18.usa('nota', 'No puedo vivir', 522, 264) + tinta18.usa('nota', 'con esta culpa.', 522, 282) + tinta18.usa('nota', 'Yo empujé a', 522, 300) + '</g>'
-    b += '<text x="585" y="345" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c8bca0">la nota de Anselmo</text>'
-    # Ibarra, registrando
-    b += fig(IBARRA, 230, 470, .7, True, who='Comisario Ibarra')
+    # la nota de Anselmo, del expediente, encima de la mesa
+    b += '<g transform="rotate(4 615 320)"><rect x="545" y="276" width="140" height="78" fill="#ece4d2"/>' + tinta18.usa('nota', 'No puedo vivir', 552, 300) + tinta18.usa('nota', 'con esta culpa.', 552, 318) + tinta18.usa('nota', 'Yo empujé a', 552, 336) + '</g>'
+    b += '<text x="615" y="398" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c8bca0">la nota de Anselmo</text>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .2, [(420, 260, 260, 200, 1), (650, 130, 160, 120, .8)], [(420, 230, 220, 'warm', .3, 0)], tono=.08), tinta18.defs(('nota', 'olaso')))
+    return wrap(conluz(b, .2, [(430, 290, 280, 200, 1), (655, 120, 140, 100, .8), (205, 300, 120, 140, .6)], [(430, 270, 220, 'warm', .3, 0)], tono=.08), tinta18.defs(('nota', 'olaso')))
 SVG['capitania22'] = capitania22()
 
 def ficha20():  # primer plano: la mano de Candela, abierta, con la ficha del Casino en la palma, al trasluz del quinqué

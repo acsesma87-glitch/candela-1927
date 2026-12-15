@@ -90,21 +90,21 @@ DAYS[22]=[
 // ===== Capitanía =====
 {svg:SVG.capitania22,pre:()=>papel22(),salida:{btn:['Volver a casa'],need:['underwood22']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>CAPITANÍA',
  spots:[
-  {id:'ibarra22',tool:'mano',x:230,y:380,r:60,once:false,act:async()=>{const f=d22();
+  {id:'ibarra22',tool:'mano',x:205,y:300,r:55,once:false,act:async()=>{const f=d22();
     if(!f.ibarra){f.ibarra=1;save();
       await talk('Comisario Ibarra','(Cerrando un cajón de golpe.) ¿Usted otra vez? Lo de la cupletista es otra cosa, señorita: un cliente celoso. Esta ciudad está llena.');
       await talk('Candela','El mismo pinchazo que Julián, comisario. Y sus dos detenidos, en su calabozo. Déjeme probar la máquina de Olaso.');
       await talk('Comisario Ibarra','(Resopla.) Pruebe. Y luego se va. Que tengo mucho que registrar.');endTalk();return}
     await talk('Comisario Ibarra','Pruebe lo que quiera, pero no me desordene más los cajones.');endTalk()}},
-  {id:'maquina22',tool:'mano',x:420,y:300,r:70,once:false,act:async()=>{const f=d22();
+  {id:'maquina22',tool:'mano',x:430,y:336,r:70,once:false,act:async()=>{const f=d22();
     if(!f.ibarra){await bubble('(Mejor pedirle permiso a Ibarra antes de tocar nada.)',2600);return}
     if(f.escrito){await bubble('Ya está escrita. Ahora, a comparar.',2200);return}
     f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel22();
     await bubble('Escribo la misma frase de la nota de Anselmo en la Underwood de Olaso.',3200)}},
-  {id:'papel22l',tool:'lupa',x:420,y:230,w:120,h:110,when:()=>!!d22().escrito,act:async()=>{await bubble('Las «a» de la máquina de Olaso salen limpias. Sin la motita de arriba a la derecha que llevan todas las de la nota.',4200);
+  {id:'papel22l',tool:'lupa',x:430,y:266,w:120,h:110,when:()=>!!d22().escrito,act:async()=>{await bubble('Las «a» de la máquina de Olaso salen limpias. Sin la motita de arriba a la derecha que llevan todas las de la nota.',4200);
     await talk('Aitor','(Mirando por encima de tu hombro.) Misma marca, otra máquina. La nota de Anselmo no salió de aquí.');endTalk();
     await pista('underwood22','La Underwood de Capitanía','La Underwood de Olaso, en Capitanía, escribe las «a» limpias, sin la motita de la nota de Anselmo. La nota falsa no salió de aquí. En Altamar hay otra Underwood.')}},
-  {id:'nota22l',tool:'lupa',x:585,y:280,w:140,h:80,act:async()=>{await bubble('La nota de Anselmo, del expediente de Ibarra. Todas sus «a» con la misma motita pegada arriba a la derecha.',3800)}},
+  {id:'nota22l',tool:'lupa',x:615,y:316,w:140,h:80,act:async()=>{await bubble('La nota de Anselmo, del expediente de Ibarra. Todas sus «a» con la misma motita pegada arriba a la derecha.',3800)}},
  ],
  enter:async()=>{nar('Capitanía, patas arriba. Ibarra abre cajones y lee papeles con cara de fastidio. Sobre la mesa de Olaso, una Underwood.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
