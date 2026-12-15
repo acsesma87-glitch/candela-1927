@@ -28,13 +28,18 @@ async function abrirLata16(){const f=d16(),i=f.ultima==null?null:lataId(f.ultima
   await pista('lata16','La lata de doble fondo','En las latas de muestra de la conservera Arrieta: una con doble fondo. Arriba, bonito; debajo, picadura de tabaco y una rueda de cifrado de latón con los símbolos del libro de envíos. Julián sacaba contrabando en sus propias latas.');
   narBtn('Usar la rueda con el libro de envíos',()=>goScene(2))}
 // --- la rueda de cifrado: se gira el disco de dentro; el número bajo la flecha roja es el día que zarpa la Esperanza ---
-const RUEDA_EXT=['BILBAO','LEKEITIO','GETARIA','BAYONA','SAN JUAN','BIARRITZ','ENTREGA DE M.','PASAIA'],RUEDA_INT=['✶◆✶','◆◆✶','✶✶◆','◆✶◆','✶✶✶','◆◆◆','✶◆◆','◆✶✶'];
+const RUEDA_EXT=['EN PUERTO','DEVUELTO','GETARIA','BAYONA','SAN JUAN','BIARRITZ','ENTREGA DE M.','PASAIA'],RUEDA_INT=['✶◆✶','◆◆✶','✶✶◆','◆✶◆','✶✶✶','◆◆◆','✶◆◆','◆✶✶'];
 function ruedaPinta16(){const r=d16().giro||0;allSel('.disco16',g=>g.style.transform=`rotate(${r*45}deg)`)}
 function gira16(n){const f=d16();f.giro=((f.giro||0)+n+8)%8;save();AU.sfx('clic');ruedaPinta16()}
 const lee16=s=>{const r=d16().giro||0;return RUEDA_EXT[(RUEDA_INT.indexOf(s)+r)%8]};
 async function leerRueda16(){const r=d16().giro||0,l=['✶◆✶','◆◆✶','✶✶◆','◆✶◆'].map(lee16);
   await bubble(`12-XI: ${l[0]}. 19-XI: ${l[1]}. 26-XI: ${l[2]}. 30-XI, sin cajas: ${l[3]}.`,5200);
-  if(r!==3){await talk('Candela','(Frunce el ceño.) No… El 30 no salieron cajas. ¿Cómo van a ir a '+l[3].toLowerCase().replace(/^./,c=>c.toUpperCase())+'? La rueda no está bien puesta.');endTalk();return}
+  if(r!==3){const f=d16();f.malas=(f.malas||0)+1;save();
+    await talk('Candela','(Frunce el ceño.) No… Así no tiene sentido. La rueda no está bien puesta. Tiene que haber una forma de saber dónde va el disco.');
+    if(f.malas%2===0){await talk('Aitor','(Mira la vela, ya muy gastada.) Candela, se nos acaba la vela. Y Remedios dijo que a las once, fuera. (Sin querer, golpea la mesa y el disco gira solo.) …Vaya.');
+      AU.sfx('clic');f.giro=[1,2,4,5,6,7][Math.floor(Math.random()*6)];save();ruedaPinta16();
+      await talk('Candela','(Así no. Probar a ciegas no sirve. ¿Qué dice el centro de la rueda?)')}
+    endTalk();return}
   const f=d16();f.rueda=1;save();
   await talk('Candela','Bayona, San Juan de Luz, Biarritz… Francia. Tabaco en las latas de bonito, a Francia. Y el 30, sin cajas: «Entrega de M.».');
   await talk('Aitor','¿M.? (Se rasca la barba.) M. de Mateo. El Rubio llevaba años cargando esas cajas en el muelle. Y amenazó a Don Julián delante de medio puerto.');
