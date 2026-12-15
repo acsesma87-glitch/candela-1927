@@ -90,6 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dlg .say{font-family:'Special Elite',monospace;font-size:15px;line-height:1.4}
 .dlg .more{position:absolute;right:10px;bottom:4px;font-size:12px;color:var(--dim);animation:spk 1.4s infinite}
 .dlg .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.dlg .opts:has(button:nth-child(8)){display:grid;grid-template-columns:1fr 1fr}
 .dlg .opts button{text-align:left;background:#1d1915;color:var(--paper);border:1px solid #4a3e30;border-radius:4px;padding:8px 10px;font-size:14px}
 .dlg .opts button.ev{background:#3a2a1c;border-color:var(--brass);color:#f3dc9a}
 .shade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .3s;pointer-events:none;z-index:7}
@@ -476,7 +477,7 @@ const AU=(()=>{
 // qué música suena en cada pantalla (las de puzle o de detalle siguen con la de antes, más baja)
 // Música de cada escena (grabaciones de dominio público / CC, en prueba/musica). Las escenas que no están aquí
 // (puzles, primeros planos, el despacho) siguen con la música anterior, más baja.
-const MUSICA={ancla23:'taberna',punta23:'muelle',cueva23:'faro',cofradia23:'muelle',dispensario23:'noche',camerino22:'faro',capitania22:'muelle',bascula21:'noche',tapia21:'noche',detencion21:'noche',casa20:'noche',fuego20:'noche',polea20:'noche',despues20:'muelle',club19:'muelle',registro19:'muelle',muelle19:'noche',cabo19:'muelle',escondite19:'muelle',calle18:'noche',imprenta18:'faro',topo:'estacion',cocina:'casa',portal:'faro',faro:'faro',faroL:'faro',trato:'faro',noche:'noche',muelle:'muelle',taberna:'taberna',salon:'velatorio',salonC:'velatorio',salonCa:'velatorio',cocinaP:'velatorio',dispensario:'muelle',dispensarioV:'muelle',cocinaN:'noche',despachoN:'noche',calle:'noche',cocinaMesa:'casa',conservera:'muelle',calleFarol:'estacion',camerino:'faro',casino:'taberna',espejo:'taberna',caballerizas:'muelle',caballerizasI:'muelle',faroSala:'faro',faroSalaC:'faro',linterna11:'faro',diario11:'faro',noche11:'noche',faro12:'faro',lenera12:'faro',diario12:'faro',rocas12:'faro',muelleChico:'muelle',reservado13:'taberna',tienda14:'casa',libro14:'casa',casaParto:'casa',cuco15:'casa',talonario14:'casa',camerino15:'faro',oficina16:'casa',rueda16:'casa',cripta16:'faro',nicho17:'faro',libro17:'casa'};
+const MUSICA={comisaria24:'casa',salon24:'velatorio',dispensario24:'noche',cocina24:'casa',ancla23:'taberna',punta23:'muelle',cueva23:'faro',cofradia23:'muelle',dispensario23:'noche',camerino22:'faro',capitania22:'muelle',bascula21:'noche',tapia21:'noche',detencion21:'noche',casa20:'noche',fuego20:'noche',polea20:'noche',despues20:'muelle',club19:'muelle',registro19:'muelle',muelle19:'noche',cabo19:'muelle',escondite19:'muelle',calle18:'noche',imprenta18:'faro',topo:'estacion',cocina:'casa',portal:'faro',faro:'faro',faroL:'faro',trato:'faro',noche:'noche',muelle:'muelle',taberna:'taberna',salon:'velatorio',salonC:'velatorio',salonCa:'velatorio',cocinaP:'velatorio',dispensario:'muelle',dispensarioV:'muelle',cocinaN:'noche',despachoN:'noche',calle:'noche',cocinaMesa:'casa',conservera:'muelle',calleFarol:'estacion',camerino:'faro',casino:'taberna',espejo:'taberna',caballerizas:'muelle',caballerizasI:'muelle',faroSala:'faro',faroSalaC:'faro',linterna11:'faro',diario11:'faro',noche11:'noche',faro12:'faro',lenera12:'faro',diario12:'faro',rocas12:'faro',muelleChico:'muelle',reservado13:'taberna',tienda14:'casa',libro14:'casa',casaParto:'casa',cuco15:'casa',talonario14:'casa',camerino15:'faro',oficina16:'casa',rueda16:'casa',cripta16:'faro',nicho17:'faro',libro17:'casa'};
 Object.keys(SVG).filter(k=>k.startsWith('periodico')).forEach(k=>MUSICA[k]='periodico');
 const svgKey=svg=>Object.keys(SVG).find(k=>SVG[k]===svg);
 function musicaEscena(sc){const k=svgKey(sc.svg);if(k&&k.startsWith('periodico'))AU.sfx('papel');if(k&&MUSICA[k]){AU.duck(false);AU.music(MUSICA[k]);return}
@@ -604,7 +605,7 @@ function capasHerramienta(){if(tool==='linterna')capa('lit');else if(CAPA.lit){l
   if(tool==='lupa')capa('lens');else if(CAPA.lens){lens.innerHTML='';lensSvg=null;CAPA.lens=0}}
 function loadScene(sc){
   SC=sc;base.innerHTML=sc.svg;capasFuera();applyDrags();
-  dark.style.opacity=sc.dark||0;toolsUI();ekiStop();pickClose();st.classList.remove('dogs');LK.getAnimations().forEach(x=>x.cancel());EK.getAnimations().forEach(x=>x.cancel());LK.classList.remove('on','lie','run','sniff');EK.classList.remove('on','lie','run','happy');st.querySelectorAll('.spark').forEach(e=>e.remove());placed=false;px=400;py=250;setTool('mano',1);sizeStage();laikaHome();ekiHome();marks();musicaEscena(sc);nieblaEscena();revelados()}
+  dark.style.opacity=sc.dark||0;toolsUI();ekiStop();pickClose();st.classList.remove('dogs');LK.getAnimations().forEach(x=>x.cancel());EK.getAnimations().forEach(x=>x.cancel());LK.classList.remove('on','lie','run','sniff');EK.classList.remove('on','lie','run','happy');st.querySelectorAll('.spark,.sello24').forEach(e=>e.remove());placed=false;px=400;py=250;setTool('mano',1);sizeStage();laikaHome();ekiHome();marks();musicaEscena(sc);nieblaEscena();revelados()}
 function marks(){st.querySelectorAll('.spark').forEach(e=>e.remove());if(!SC)return;const k=K();
   (SC.spots||[]).forEach(s=>{if(s.glow&&!(s.glow===true?!found(s.id):s.glow())===false){}
     if(s.glow&&(typeof s.glow==='function'?s.glow():!found(s.id))){const d=document.createElement('div');d.className='spark';d.style.left=s.x*k+'px';d.style.top=s.y*k+'px';st.appendChild(d)}})}
@@ -802,7 +803,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 310';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 312';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
