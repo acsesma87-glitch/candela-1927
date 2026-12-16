@@ -55,7 +55,7 @@ DAYS[17]=[
   {id:'unas17',tool:'linterna',x:450,y:356,w:30,h:26,act:async()=>{await bubble('Las uñas… azuladas. Como los labios de quien se ahoga. Pero Julián no se ahogó.',4200);
     await pista('unas17','Las uñas azules','Las uñas de Julián están azuladas, como de alguien que se quedó sin aire.');await cuerpo17()}},
  ],
- enter:async()=>{setTool('linterna',1);nar('Oscuridad. Solo la llama de la vela. En el suelo, la lápida: «Julián Arrieta». En el ataúd, él, con su traje de los domingos y las manos cruzadas sobre el pecho. Huele a cera y a tierra.<br><br><i>Acerca la vela y mira con calma.</i>');
+ enter:async()=>{nar('Oscuridad. Solo la llama de la vela. En el suelo, la lápida: «Julián Arrieta». En el ataúd, él, con su traje de los domingos y las manos cruzadas sobre el pecho. Huele a cera y a tierra.<br><br><i>Acerca la vela y mira con calma.</i>');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Dejarlo descansar';
    b.onclick=()=>run(async()=>{if(!hasP('antes17')){await bubble('(Todavía no. Este cuerpo tiene algo que contar.)',3000);return}
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},

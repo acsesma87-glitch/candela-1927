@@ -3017,7 +3017,7 @@ DAYS[17]=[
   {id:'unas17',tool:'linterna',x:450,y:356,w:30,h:26,act:async()=>{await bubble('Las uñas… azuladas. Como los labios de quien se ahoga. Pero Julián no se ahogó.',4200);
     await pista('unas17','Las uñas azules','Las uñas de Julián están azuladas, como de alguien que se quedó sin aire.');await cuerpo17()}},
  ],
- enter:async()=>{setTool('linterna',1);nar('Oscuridad. Solo la llama de la vela. En el suelo, la lápida: «Julián Arrieta». En el ataúd, él, con su traje de los domingos y las manos cruzadas sobre el pecho. Huele a cera y a tierra.<br><br><i>Acerca la vela y mira con calma.</i>');
+ enter:async()=>{nar('Oscuridad. Solo la llama de la vela. En el suelo, la lápida: «Julián Arrieta». En el ataúd, él, con su traje de los domingos y las manos cruzadas sobre el pecho. Huele a cera y a tierra.<br><br><i>Acerca la vela y mira con calma.</i>');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Dejarlo descansar';
    b.onclick=()=>run(async()=>{if(!hasP('antes17')){await bubble('(Todavía no. Este cuerpo tiene algo que contar.)',3000);return}
      narPaso('Juanito vuelve a cerrar el nicho sin preguntar. Amanece. Desde el cementerio se ve, abajo, el dispensario del puerto con la luz encendida.');await sleep(5000);goScene(2)});a.appendChild(b)}},
@@ -4368,7 +4368,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 318';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 319';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
