@@ -99,7 +99,7 @@ DAYS[19]=[
     if(f.rasp){await bubble('Debajo del blanco, verde. La Gaviota era blanca y verde.',3000);return}
     await talk('Aitor','Espera. Déjame comprobar una cosa.');endTalk();
     await rasca19();f.rasp=1;save();
-    await talk('Aitor','(De rodillas en el borde del pantalán, rasca el casco con la navaja. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura de un día encima de otra de años.');
+    await talk('Aitor','(De rodillas en el borde del pantalán, rasca el casco con la navaja. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura reciente encima de otra de años.');
     await talk('Candela','Blanca y verde. Como la vio Anselmo la noche del 30. Como la raya de las rocas. La pintaron de blanco al día siguiente.');
     await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();levanta19();
     await pista('casco19','La Gaviota era verde','Bajo la pintura blanca, la Gaviota es verde: era blanca y verde, como la barca que vio Anselmo la noche del 30 y como la raya de las rocas. La pintaron de blanco el 1 de diciembre, el día después.')}},

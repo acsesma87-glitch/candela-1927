@@ -3377,7 +3377,7 @@ DAYS[19]=[
     if(f.rasp){await bubble('Debajo del blanco, verde. La Gaviota era blanca y verde.',3000);return}
     await talk('Aitor','Espera. Déjame comprobar una cosa.');endTalk();
     await rasca19();f.rasp=1;save();
-    await talk('Aitor','(De rodillas en el borde del pantalán, rasca el casco con la navaja. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura de un día encima de otra de años.');
+    await talk('Aitor','(De rodillas en el borde del pantalán, rasca el casco con la navaja. Saltan escamas de pintura blanca… y debajo asoma el verde.) Mira. Pintura reciente encima de otra de años.');
     await talk('Candela','Blanca y verde. Como la vio Anselmo la noche del 30. Como la raya de las rocas. La pintaron de blanco al día siguiente.');
     await talk('Aitor','Y por eso el día 2, en el muelle, te pareció tan bonita. Recién pintada… y ya sin su farol.');endTalk();levanta19();
     await pista('casco19','La Gaviota era verde','Bajo la pintura blanca, la Gaviota es verde: era blanca y verde, como la barca que vio Anselmo la noche del 30 y como la raya de las rocas. La pintaron de blanco el 1 de diciembre, el día después.')}},
@@ -4364,7 +4364,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 323';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 324';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
