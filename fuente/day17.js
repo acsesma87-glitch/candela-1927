@@ -9,16 +9,16 @@ async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('unas17')))return;
   await pista('antes17','Murió antes de caer','En el cuerpo de Julián: un pinchazo de aguja detrás de la oreja, heridas de la caída sin una gota de sangre y las uñas azuladas. Murió antes de caer a las rocas. Lo pincharon.')}
 
 // --- el interrogatorio: el doctor va poniendo excusas y Candela le contradice con lo que tiene en la libreta ---
-const OPS17=['El frasquito de la despensa','La ficha médica de Don Julián','El registro de morfina: la entrada del 29','El impermeable del doctor','El reloj parado a las 4:45','No decir nada… todavía'];
+const OPS17=['La ficha médica de Don Julián','El impermeable del doctor','El reloj parado a las 4:45','El frasquito de la despensa','El registro de morfina: la entrada del 29','No decir nada… todavía'];
 const PASOS17=[
- {dice:'(Mira el registro sin tocarlo.) ¿La hoja del 30? La arranqué yo. Se me cayó el tintero encima y quedó hecha un asco. Nada más.',ok:0,
+ {dice:'(Mira el registro sin tocarlo.) ¿La hoja del 30? La arranqué yo. Se me cayó el tintero encima y quedó hecha un asco. Nada más.',ok:3,
   bien:'En la despensa del palacete había un frasquito suyo: «Sr. Arrieta. Una cucharada si hay dolor. R. S.». Usted le llevaba medicinas a casa.'},
- {dice:'(Deja de secarse las manos.) Le llevaba lo que se le lleva a un paciente. Jarabe para la tos, nada más.',ok:1,
+ {dice:'(Deja de secarse las manos.) Le llevaba lo que se le lleva a un paciente. Jarabe para la tos, nada más.',ok:0,
   bien:'En su cajón secreto estaba la ficha de Don Julián: un tumor de estómago, meses de vida. Para eso no se da jarabe, doctor.'},
- {dice:'(Alza la barbilla.) ¿Morfina? A Don Julián, jamás. Soy médico, no boticario de contrabandistas.',ok:2,
+ {dice:'(Alza la barbilla.) ¿Morfina? A Don Julián, jamás. Soy médico, no boticario de contrabandistas.',ok:4,
   bien:'Aquí está, de su puño y letra: «29-XI · 1 ampolla · J. A. · dolor». El día antes de morir.'},
 ];
-const MAL17=['Un frasquito… ¿Y qué? Ahora no hablábamos de eso, señorita.','No sé qué tiene que ver eso con lo que le digo.','Eso no viene a cuento ahora.','¿Mi impermeable? Llovía, señorita. Como todas las noches de este invierno.','¿Un reloj parado? Será que nadie le dio cuerda.'];
+const MAL17=['No sé qué tiene que ver eso con lo que le digo.','¿Mi impermeable? Llovía, señorita. Como todas las noches de este invierno.','¿Un reloj parado? Será que nadie le dio cuerda.','Un frasquito… ¿Y qué? Ahora no hablábamos de eso, señorita.','Eso no viene a cuento ahora.'];
 async function interroga17(){const f=d17();f.paso=f.paso||0;
   if(!f.inter){f.inter=1;save();await talk('Candela','Al registro de la morfina le falta una hoja, doctor. La del 30.')}
   while(f.paso<PASOS17.length){const P=PASOS17[f.paso];await talk('Dr. Salazar',P.dice);
