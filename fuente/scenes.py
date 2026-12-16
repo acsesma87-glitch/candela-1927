@@ -2328,6 +2328,35 @@ def nicho17():
     return wrap(conluz(b, .93, [], [], tono=.15))
 SVG['nicho17'] = nicho17()
 
+# --- día 17: la pared de nichos, de madrugada; Juanito junto al nicho de Julián, con el cemento aún fresco ---
+def nichos17():
+    import random as r; r.seed(171)
+    b = '<rect width="800" height="500" fill="#0c0e16"/>' + ''.join(f'<circle cx="{(k*157)%800}" cy="{(k*43)%90}" r="1" fill="#cfd6ea" opacity=".5"/>' for k in range(30))
+    # la pared de nichos: tres filas
+    b += '<rect x="0" y="60" width="800" height="330" fill="#3a3a40"/><rect x="0" y="52" width="800" height="12" fill="#4a4a50"/>'
+    for row in range(3):
+        for col in range(7):
+            x = 12 + col*114; y = 76 + row*102
+            if (row, col) == (1, 4): continue
+            b += f'<rect x="{x}" y="{y}" width="102" height="90" fill="#4e4e54" stroke="#26262c" stroke-width="4"/><text x="{x+51}" y="{y+44}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#6a6a70">{r.choice(["R. I. P.","D. E. P.","FAM. ETXEBERRIA","MARÍA LUISA","A. ZABALETA","JOSÉ M.ª","FAM. GOÑI"])}</text>'
+            if r.random() < .3: b += f'<path d="M{x+40} {y+86} q4 -14 10 -2 q6 -12 10 2" fill="#6a2a3a"/>'
+    # el hueco (se ve al abrir) y la lápida de Julián, con la junta de cemento aún fresca
+    b += '<rect class="hueco17" x="468" y="178" width="102" height="90" fill="#050506" style="display:none"/>'
+    b += ('<g class="lap17"><rect x="468" y="178" width="102" height="90" fill="#6a6a70" stroke="#c8c4b8" stroke-width="5"/>'
+          '<text x="519" y="210" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">JULIÁN</text><text x="519" y="224" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">ARRIETA</text>'
+          '<text x="519" y="246" text-anchor="middle" font-family="Georgia" font-size="8" fill="#2a2a2e">30 · XI · 1927</text><path d="M500 262 q8 -16 18 -2 q10 -14 18 2" fill="#8a3a4a"/></g>')
+    b += '<rect y="388" width="800" height="112" fill="#24242a"/>' + ''.join(f'<ellipse cx="{(k*113)%800}" cy="{400+(k*23)%90}" rx="{6+k%4*3}" ry="2" fill="#30303a"/>' for k in range(26))
+    # el cubo, la paleta y el cincel de Juanito
+    b += '<path d="M616 470 l6 -34 h30 l6 34z" fill="#4a4a50" stroke="#1a1a1e" stroke-width="2"/><path d="M620 436 q17 -16 34 0" stroke="#1a1a1e" stroke-width="2" fill="none"/><path d="M664 472 l30 -10 M690 458 l10 -4" stroke="#8a8a8a" stroke-width="4"/>'
+    # las figuras: Aitor con el farol, Candela, y Juanito junto al nicho
+    b += aitor_farol(170, 486, .62) + '<rect x="198" y="380" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="205" cy="389" r="6" fill="#fff4c8"/>'
+    b += fig(CAND_PS, 300, 490, 1.3/1.6, who='Candela')
+    b += fig(PJ.sepulturero(-1), 610, 490, 1.25, True, who='Juanito')
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(conluz(b, .55, [(205, 389, 170, 150, 1), (564, 410, 190, 170, 1), (519, 230, 120, 100, .6)], [(205, 389, 120, 'warm', .35, 0), (564, 410, 130, 'warm', .4, 0)], tono=.12))
+SVG['nichos17'] = nichos17()
+
+
 def libro17():
     """El registro de estupefacientes, abierto: se lee hasta el 29; la hoja del 30 está arrancada (queda el borde roto)."""
     b = '<rect width="800" height="500" fill="#2a1a0e"/>'

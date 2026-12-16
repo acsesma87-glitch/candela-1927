@@ -1,4 +1,10 @@
 // ---------- Día 17: lo que no dijo el muerto ----------
+function abrirBtn17(){if([...document.querySelectorAll('#acts button')].some(b=>b.textContent==='Abrir el nicho'))return;
+  narBtn('Abrir el nicho',()=>run(async()=>{const f=d17();
+    for(let k=0;k<3;k++){AU.sfx('golpe',.5);shake();await sleep(650)}
+    AU.sfx('arrastre');allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='');f.abierto=1;save();
+    await bubble('La lápida cede. Juanito la apoya en el suelo, con cuidado, como si pesara más de lo que pesa.',3600);
+    narPaso('Entre Aitor y Juanito sacan el ataúd y lo dejan en el suelo. Juanito le quita la tapa, nos deja una vela y se va hacia la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)}))}
 const d17=()=>D(17).flags;
 async function cuerpo17(){if(!(hasP('pinchazo17')&&hasP('unas17')))return;
   await sleep(600);
@@ -39,7 +45,7 @@ DAYS[17]=[
   {id:'p17robo',tool:'lupa',x:243,y:250,w:280,h:110,act:async()=>{await bubble('Guirnaldas y bailes de Nochebuena. En el muelle, con la huelga, pocas ganas de fiesta.',4000)}},
  ],
  enter:async()=>{nar('Sábado. Esta madrugada, Juanito nos espera en el cementerio. Ayer Juanito me lo dijo: a Julián lo amortajó él, y no le cuadraba. «Si el comisario no quiere mirar, que mire la señorita».<br><br><i>Nadie ha mirado de verdad el cuerpo de Julián.</i>');
-   narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, en el cementerio de nichos, a oscuras. Juanito saca el ataúd de Julián, le quita la tapa, nos deja una vela y se va a la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)})}},
+   narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, todavía de noche, subimos al cementerio. Juanito nos espera en la puerta con su farol, y nos lleva sin decir nada hasta la pared de los nichos.');await sleep(4600);goScene(6)})}},
 
 // ===== El nicho, a la luz de la vela =====
 {svg:SVG.nicho17,salida:{btn:['Dejarlo descansar'],need:['pinchazo17','unas17','antes17']},dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
@@ -100,5 +106,26 @@ DAYS[17]=[
  enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Aitor, despierto, mira el techo.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===17).length}.<br>Julián no se cayó ni se tiró: lo pincharon y lo dejaron en las rocas. Y estaba enfermo. Iba a morir de todas formas.`);
    await sleep(5000);narAdd('¿Por qué matar a un hombre al que le quedaban meses? Solo si esos meses eran demasiados para alguien.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 17 resuelto. No fue una caída.')})}},
+
+// ===== Los nichos, con Juanito, antes de abrir =====
+{svg:SVG.nichos17,pre:()=>{if(d17().abierto){allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LOS NICHOS DEL CEMENTERIO',
+ spots:[
+  {id:'junta17',tool:'lupa',x:519,y:223,w:110,h:96,when:()=>!d17().abierto,act:async()=>{await bubble('La junta de la lápida de Julián: el cemento todavía está claro, sin coger color. Las de al lado están negras de años.',4200)}},
+  {id:'juanito17',tool:'mano',x:610,y:360,r:60,once:false,act:async()=>{const f=d17();
+    if(f.juanito){await talk('Juanito','Cuando usted diga, señorita.');endTalk();return}
+    await talk('Juanito','(Levanta el farol hacia la lápida.) Aquí lo tienen. Fíjese en la junta: el cemento aún está tierno, que no hace ni tres semanas. Lo saco sin romper nada y lo vuelvo a cerrar, y nadie se entera.');
+    await talk('Candela','Juanito… ¿por qué se arriesga? Si le pillan, se queda sin trabajo. O algo peor.');
+    await talk('Juanito','(Se queda un rato callado.) Cuando el mar se me llevó al chico, en la galerna del diecinueve, nadie en este pueblo me dio un duro. Don Julián me pagó el entierro, y la caja buena. Sin decírselo a nadie. Eso no se olvida, señorita.');
+    await talk('Juanito','Y a este hombre no lo mató el mar. Cuarenta años sacando ahogados de esas rocas: llegan hinchados, con arena en la boca y las uñas rotas de agarrarse a algo. Don Julián llegó entero, sin una gota de agua dentro y con las uñas limpias. Ahogarse, no se ahogó.');
+    await talk('Aitor','Y si no se ahogó…');
+    await talk('Juanito','…alguien lo dejó en las rocas. Eso es lo que quiero saber. Y como el comisario no quiere saberlo… (Coge el cincel y el mazo.) Apártense un poco.');endTalk();
+    f.juanito=1;save();
+    persona('Juanito','El sepulturero. Don Julián le pagó el entierro de su hijo, ahogado en la galerna de 1919. Está seguro de que Julián no se ahogó: llegó sin agua dentro y con las uñas limpias.');
+    abrirBtn17()}},
+ ],
+ enter:async()=>{const f=d17();
+   if(f.abierto){narBtn('Mirar el cuerpo',()=>goScene(1));return}
+   nar('La pared de los nichos, a la luz de dos faroles. Huele a tierra mojada y a flores viejas. Juanito se para delante de una lápida con el nombre de Julián.');
+   if(f.juanito)abrirBtn17()}},
 ];
 
