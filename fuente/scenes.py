@@ -2289,13 +2289,12 @@ SVG['periodico17'] = diario('Sábado, 17 de diciembre de 1927', 'EL PUERTO, PARA
 def nicho17():
     import random as r; r.seed(17)
     b = '<rect width="800" height="500" fill="#1c1c20"/>'
-    # la pared de nichos, al fondo
-    for row in range(2):
-        for col in range(6):
-            x = 20 + col*130; y = 20 + row*100
-            if (row, col) == (1, 3): continue
-            b += f'<rect x="{x}" y="{y}" width="116" height="86" fill="#2e2e32" stroke="#16161a" stroke-width="4"/><text x="{x+58}" y="{y+48}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#5a5a5e">{r.choice(["R. I. P.","D. E. P.","FAM. ARRIETA","ECHEVERRÍA","LASA","GOÑI"])}</text>'
-    b += '<rect x="410" y="120" width="116" height="86" fill="#060608"/>'  # el nicho abierto
+    # de fondo, la noche, los cipreses y la estela de los Arrieta
+    b += '<rect width="800" height="300" fill="#0a0d16"/>' + ''.join(f'<circle cx="{(k*157)%800}" cy="{(k*43)%200}" r="1" fill="#cfd6ea" opacity=".4"/>' for k in range(30))
+    b += '<path d="M0 230 Q200 214 400 224 Q600 234 800 216 V300 H0Z" fill="#141820"/>'
+    b += '<path d="M90 300 q-14 -90 10 -150 q24 60 10 150z M150 300 q-10 -60 6 -100 q16 40 6 100z" fill="#0c0f14"/>'
+    b += '<path d="M400 300 V170 H500 V300Z M392 170 L450 132 L508 170Z" fill="#2a2f3a"/><path d="M450 132 V92 M436 106 H464" stroke="#2a2f3a" stroke-width="9"/><path d="M386 172 H514" stroke="#4a5266" stroke-width="3"/>'
+    b += '<text x="450" y="214" text-anchor="middle" font-family="Georgia" font-size="8" fill="#6a6a70" letter-spacing="1.5">FAMILIA</text><text x="450" y="228" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6a6a70" letter-spacing="1.5">ARRIETA</text>'
     # la lápida de Julián, quitada y apoyada en el suelo
     b += '<g transform="rotate(-6 660 270)"><rect x="590" y="214" width="140" height="96" fill="#5a5a5e" stroke="#2a2a2e" stroke-width="4"/><text x="660" y="246" text-anchor="middle" font-family="Georgia" font-size="13" fill="#1a1a1e">JULIÁN ARRIETA</text><text x="660" y="264" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1e">1871 · 1927</text><text x="660" y="286" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="9" fill="#1a1a1e">Tu esposa y tus hijos no te olvidan</text></g>'
     b += '<rect y="300" width="800" height="200" fill="#26262a"/>'
@@ -2328,37 +2327,44 @@ def nicho17():
     return wrap(conluz(b, .93, [], [], tono=.15))
 SVG['nicho17'] = nicho17()
 
-# --- día 17: la pared de nichos, de madrugada; Juanito junto al nicho de Julián, con el cemento aún fresco ---
-def nichos17():
-    import random as r; r.seed(171)
-    b = '<rect width="800" height="500" fill="#0c0e16"/>' + ''.join(f'<circle cx="{(k*157)%800}" cy="{(k*43)%90}" r="1" fill="#cfd6ea" opacity=".5"/>' for k in range(30))
-    # la pared de nichos: tres filas
-    b += '<rect x="0" y="60" width="800" height="330" fill="#3a3a40"/><rect x="0" y="52" width="800" height="12" fill="#4a4a50"/>'
-    for row in range(3):
-        for col in range(7):
-            x = 12 + col*114; y = 76 + row*102
-            if (row, col) == (1, 4): continue
-            b += f'<rect x="{x}" y="{y}" width="102" height="90" fill="#4e4e54" stroke="#26262c" stroke-width="4"/><text x="{x+51}" y="{y+44}" text-anchor="middle" font-family="Georgia" font-size="8" fill="#6a6a70">{r.choice(["R. I. P.","D. E. P.","FAM. ETXEBERRIA","MARÍA LUISA","A. ZABALETA","JOSÉ M.ª","FAM. GOÑI"])}</text>'
-            if r.random() < .3: b += f'<path d="M{x+40} {y+86} q4 -14 10 -2 q6 -12 10 2" fill="#6a2a3a"/>'
-    # el hueco (se ve al abrir) y la lápida de Julián, con la junta de cemento aún fresca
-    b += '<rect class="hueco17" x="468" y="178" width="102" height="90" fill="#050506" style="display:none"/>'
-    b += ('<g class="lap17"><rect x="468" y="178" width="102" height="90" fill="#6a6a70" stroke="#c8c4b8" stroke-width="5"/>'
-          '<text x="519" y="210" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">JULIÁN</text><text x="519" y="224" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">ARRIETA</text>'
-          '<text x="519" y="246" text-anchor="middle" font-family="Georgia" font-size="8" fill="#2a2a2e">30 · XI · 1927</text><path d="M500 262 q8 -16 18 -2 q10 -14 18 2" fill="#8a3a4a"/></g>')
-    b += '<rect y="388" width="800" height="112" fill="#24242a"/>' + ''.join(f'<ellipse cx="{(k*113)%800}" cy="{400+(k*23)%90}" rx="{6+k%4*3}" ry="2" fill="#30303a"/>' for k in range(26))
-    # la lápida, ya quitada, apoyada contra los nichos (se ve al abrir)
-    b += ('<g class="lapS17" style="display:none"><ellipse cx="438" cy="404" rx="58" ry="5" fill="#000" opacity=".45"/><g transform="translate(438 402) skewX(-8)"><rect x="-51" y="-90" width="102" height="90" fill="#6a6a70" stroke="#3a3a40" stroke-width="3"/>'
-          '<text x="0" y="-58" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">JULIÁN</text><text x="0" y="-44" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">ARRIETA</text>'
-          '<text x="0" y="-22" text-anchor="middle" font-family="Georgia" font-size="8" fill="#2a2a2e">30 · XI · 1927</text><path d="M-51 -90 h102" stroke="#c8c4b8" stroke-width="3"/></g></g>')
-    # el cubo, la paleta y el cincel de Juanito
-    b += '<path d="M616 470 l6 -34 h30 l6 34z" fill="#4a4a50" stroke="#1a1a1e" stroke-width="2"/><path d="M620 436 q17 -16 34 0" stroke="#1a1a1e" stroke-width="2" fill="none"/><path d="M664 472 l30 -10 M690 458 l10 -4" stroke="#8a8a8a" stroke-width="4"/>'
-    # las figuras: Aitor con el farol, Candela, y Juanito junto al nicho
-    b += aitor_farol(170, 486, .62) + '<rect x="198" y="380" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="205" cy="389" r="6" fill="#fff4c8"/>'
-    b += fig(CAND_PS, 300, 490, 1.3/1.6, who='Candela')
-    b += fig(PJ.sepulturero(-1), 610, 490, 1.25, True, who='Juanito')
-    b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .55, [(205, 389, 170, 150, 1), (564, 410, 190, 170, 1), (519, 230, 120, 100, .6)], [(205, 389, 120, 'warm', .35, 0), (564, 410, 130, 'warm', .4, 0)], tono=.12))
-SVG['nichos17'] = nichos17()
+# --- día 17: la tumba de los Arrieta, en el camposanto del día 16, antes de sacar el cuerpo ---
+import inspect as _insp
+_src16 = _insp.getsource(cripta16)
+_ns16 = {}
+exec("def _fondo():\n" + _src16[_src16.index("    b='<defs>"):_src16.index("    for a in ((60,410")] + "    return b, lap\n", globals(), _ns16)
+def tumba17():
+    b,lap=_ns16['_fondo']()
+    for a in ((60,410,34,70,-6),(130,392,26,52,0,False,True),(690,412,24,40,0,True),(740,440,32,64,7,False,True)):
+        b+=lap(*a)
+    # el panteón de los Arrieta: losa grande con zócalo, estela con frontón y cruz, verja baja de hierro
+    g='#2e3440'; c='#59627a'
+    b+=f'<path d="M300 474 L332 436 H548 L580 474Z" fill="{g}"/><path d="M300 474 H580 V484 H300Z" fill="#1c2028"/><path d="M332 436 H548" stroke="{c}" stroke-width="2"/>'
+    b+=f'<path d="M346 466 L368 442 H512 L534 466Z" fill="#363c4a"/><path d="M368 442 H512" stroke="#6a7488" stroke-width="1.5"/>'
+    b+=f'<text x="440" y="458" text-anchor="middle" font-family="Georgia" font-size="7" fill="#c8bca0" letter-spacing="2">R. I. P.</text>'
+    # la estela
+    b+=f'<path d="M392 436 V330 H488 V436Z" fill="{g}"/><path d="M384 330 L440 296 L496 330Z" fill="{g}"/><path d="M380 332 H500" stroke="{c}" stroke-width="3"/><path d="M392 436 H488" stroke="{c}" stroke-width="2"/>'
+    b+=f'<path d="M440 296 V256 M426 270 H454" stroke="{g}" stroke-width="9"/>'
+    b+='<rect x="404" y="344" width="72" height="80" fill="none" stroke="#4a5266" stroke-width="2"/>'
+    b+='<text x="440" y="364" text-anchor="middle" font-family="Georgia" font-size="7" fill="#d8ccb0" letter-spacing="1.5">FAMILIA</text><text x="440" y="376" text-anchor="middle" font-family="Georgia" font-size="8" fill="#d8ccb0" letter-spacing="1.5">ARRIETA</text>'
+    b+='<path d="M416 384 H464" stroke="#8a8270" stroke-width=".8"/><text x="440" y="398" text-anchor="middle" font-family="Georgia" font-size="6" fill="#d8ccb0">D. JULIÁN ARRIETA</text><text x="440" y="408" text-anchor="middle" font-family="Georgia" font-size="5.4" fill="#d8ccb0">1871 · 30-XI-1927</text>'
+    # coronas de flores, todavía frescas, apoyadas en la estela
+    for x,col in ((404,'#7a2a3a'),(476,'#e8e0c8')):
+        b+=f'<circle cx="{x}" cy="420" r="15" fill="none" stroke="#2a3a2a" stroke-width="7"/>'+''.join(f'<circle cx="{x+13*__import__("math").cos(k)}" cy="{420+13*__import__("math").sin(k)}" r="3" fill="{col}"/>' for k in range(0,12))
+        b+=f'<path d="M{x-4} 434 l-6 16 M{x+4} 434 l6 16" stroke="#4a1a2a" stroke-width="3"/>'
+    # verja baja de hierro alrededor
+    b+='<path d="M296 474 H584" stroke="#0e1016" stroke-width="3"/>'+''.join(f'<path d="M{x} 474 V456 l2 -5 l2 5 V474" stroke="#0e1016" stroke-width="2.5" fill="#0e1016"/>' for x in range(300,584,14))
+    b+='<rect width="800" height="500" fill="#000" opacity=".22"/>'
+    b+='<circle cx="205" cy="389" r="120" fill="url(#farolG)"/><circle cx="640" cy="404" r="120" fill="url(#farolG)"/><circle cx="440" cy="390" r="90" fill="url(#farolG)" opacity=".5"/>'
+    aitor=f'<g filter="url(#silu)">{aitor_farol(170,490,.62)}</g>'
+    b+=aitor+'<path d="M205 372 v8" stroke="#111" stroke-width="2"/><rect x="198" y="380" width="14" height="18" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="205" cy="389" r="6" fill="#fff4c8"/>'
+    b+=f'<g filter="url(#silu)">{fig(CAND_PS,260,492,1.3/1.6,who="Candela")}</g>'
+    b+=f'<g filter="url(#silu)">{fig(PJ.sepulturero(-1),660,490,1.25,True,who="Juanito")}</g>'
+    b+='<rect x="606" y="402" width="16" height="20" rx="2" fill="#ffd890" stroke="#111" stroke-width="2"/><circle cx="614" cy="412" r="6" fill="#fff4c8"/>'
+    b+='<path d="M712 490 L730 380" stroke="#05070a" stroke-width="5"/><path d="M724 384 l14 -10 l4 16z" fill="#05070a"/>'  # la pala de Juanito
+    b+='<rect y="488" width="800" height="12" fill="#05070a"/><rect width="800" height="500" fill="url(#vig)"/>'
+    return wrap(b)
+SVG['tumba17'] = tumba17()
+
 
 
 def libro17():
