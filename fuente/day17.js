@@ -116,11 +116,11 @@ DAYS[17]=[
     await talk('Juanito','(Levanta el farol hacia la lápida.) Aquí lo tienen. Fíjese en la junta: el cemento aún está tierno, que no hace ni tres semanas. Lo saco sin romper nada y lo vuelvo a cerrar, y nadie se entera.');
     await talk('Candela','Juanito… ¿por qué se arriesga? Si le pillan, se queda sin trabajo. O algo peor.');
     await talk('Juanito','(Se queda un rato callado.) Cuando el mar se me llevó al chico, en la galerna del diecinueve, nadie en este pueblo me dio un duro. Don Julián me pagó el entierro, y la caja buena. Sin decírselo a nadie. Eso no se olvida, señorita.');
-    await talk('Juanito','Y a este hombre no lo mató el mar. Cuarenta años sacando ahogados de esas rocas: llegan hinchados, con arena en la boca y las uñas rotas de agarrarse a algo. Don Julián llegó entero, sin una gota de agua dentro y con las uñas limpias. Ahogarse, no se ahogó.');
+    await talk('Juanito','Y ya se lo dije: ahogarse, no se ahogó.');
     await talk('Aitor','Y si no se ahogó…');
     await talk('Juanito','…alguien lo dejó en las rocas. Eso es lo que quiero saber. Y como el comisario no quiere saberlo… (Coge el cincel y el mazo.) Apártense un poco.');endTalk();
     f.juanito=1;save();
-    persona('Juanito','El sepulturero. Don Julián le pagó el entierro de su hijo, ahogado en la galerna de 1919. Está seguro de que Julián no se ahogó: llegó sin agua dentro y con las uñas limpias.');
+    persona('Juanito','El sepulturero. Don Julián le pagó el entierro de su hijo, ahogado en la galerna de 1919. Está seguro de que Julián no se ahogó.');
     abrirBtn17()}},
  ],
  enter:async()=>{const f=d17();
