@@ -713,7 +713,9 @@ $('#clue').addEventListener('pointerdown',e=>{e.stopPropagation();$('#clue').cla
 function objeto(o){if(!S.objetos.find(x=>x.id===o.id)){o.day=curDay;S.objetos.push(o);save()}}
 let badgeN=-1;function badge(){const n=S.pistas.length-S.leidas,b=$('#badge');b.textContent=n;b.classList.toggle('on',n>0);if(badgeN>=0&&n>badgeN){b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta')}badgeN=n}
 let bubExtra=0;
-let bubN=0;async function bubble(t,ms=3200){const b=$('#bub'),n=++bubN;b.innerHTML=t;b.classList.add('on');setTimeout(()=>{if(n===bubN)b.classList.remove('on')},8000);await sleep(4000)} // se lee 8 s: los 4 primeros bloquea, los otros 4 ya se puede jugar
+// las notificaciones: los 4 primeros segundos bloquean; las de hasta 2 líneas duran 8 s en total, las más largas 10 s
+function bubLineas(b){const cs=getComputedStyle(b);let lh=parseFloat(cs.lineHeight);if(!lh)lh=parseFloat(cs.fontSize)*1.25;const pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);return Math.round((b.scrollHeight-pad)/lh)}
+let bubN=0;async function bubble(t,ms=3200){const b=$('#bub'),n=++bubN;b.innerHTML=t;b.classList.add('on');const dura=bubLineas(b)>2?10000:8000;setTimeout(()=>{if(n===bubN)b.classList.remove('on')},dura);await sleep(4000)}
 async function cartel(t){$('#cartelT').innerHTML=t;$('#cartel').classList.add('on');await sleep(1900);}
 async function cartelOff(){$('#cartel').classList.remove('on');await sleep(600)}
 function docShow(html){AU.sfx('papel');return new Promise(r=>{$('#docP').innerHTML=html;$('#doc').classList.add('on');$('#doc').onclick=()=>{$('#doc').classList.remove('on');r()}})}
@@ -803,7 +805,7 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 322';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 323';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
