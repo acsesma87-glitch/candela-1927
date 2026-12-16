@@ -48,7 +48,7 @@ DAYS[17]=[
    narBtn('Ir al cementerio',async()=>{narPaso('A las cinco, todavía de noche, subimos al cementerio. Juanito nos espera en la puerta con su farol, y nos lleva sin decir nada hasta la pared de los nichos.');await sleep(4600);goScene(6)})}},
 
 // ===== El nicho, a la luz de la vela =====
-{svg:SVG.nicho17,salida:{btn:['Dejarlo descansar'],need:['pinchazo17','unas17','antes17']},dark:0,tools:['linterna'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
+{svg:SVG.nicho17,salida:{btn:['Dejarlo descansar'],need:['pinchazo17','unas17','antes17']},dark:0,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL NICHO DE DON JULIÁN',
  spots:[
   {id:'pinchazo17',tool:'linterna',x:154,y:368,w:44,h:56,act:async()=>{await bubble('Detrás de la oreja, bajo el pelo: un puntito oscuro. Un pinchazo de aguja. Y la herida de la frente, de la caída… está limpia, ni una gota de sangre. Igual que el arañazo de la mano.',5600);
     await pista('pinchazo17','El pinchazo y las heridas sin sangre','Detrás de la oreja izquierda de Julián, bajo el pelo, un pinchazo de aguja. Y las heridas de la caída, en la frente y en la mano, no sangraron: los muertos no sangran.');await cuerpo17()}},
