@@ -2346,6 +2346,10 @@ def nichos17():
           '<text x="519" y="210" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">JULIÁN</text><text x="519" y="224" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">ARRIETA</text>'
           '<text x="519" y="246" text-anchor="middle" font-family="Georgia" font-size="8" fill="#2a2a2e">30 · XI · 1927</text><path d="M500 262 q8 -16 18 -2 q10 -14 18 2" fill="#8a3a4a"/></g>')
     b += '<rect y="388" width="800" height="112" fill="#24242a"/>' + ''.join(f'<ellipse cx="{(k*113)%800}" cy="{400+(k*23)%90}" rx="{6+k%4*3}" ry="2" fill="#30303a"/>' for k in range(26))
+    # la lápida, ya quitada, apoyada contra los nichos (se ve al abrir)
+    b += ('<g class="lapS17" style="display:none"><ellipse cx="438" cy="404" rx="58" ry="5" fill="#000" opacity=".45"/><g transform="translate(438 402) skewX(-8)"><rect x="-51" y="-90" width="102" height="90" fill="#6a6a70" stroke="#3a3a40" stroke-width="3"/>'
+          '<text x="0" y="-58" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">JULIÁN</text><text x="0" y="-44" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1e1e22" letter-spacing="1">ARRIETA</text>'
+          '<text x="0" y="-22" text-anchor="middle" font-family="Georgia" font-size="8" fill="#2a2a2e">30 · XI · 1927</text><path d="M-51 -90 h102" stroke="#c8c4b8" stroke-width="3"/></g></g>')
     # el cubo, la paleta y el cincel de Juanito
     b += '<path d="M616 470 l6 -34 h30 l6 34z" fill="#4a4a50" stroke="#1a1a1e" stroke-width="2"/><path d="M620 436 q17 -16 34 0" stroke="#1a1a1e" stroke-width="2" fill="none"/><path d="M664 472 l30 -10 M690 458 l10 -4" stroke="#8a8a8a" stroke-width="4"/>'
     # las figuras: Aitor con el farol, Candela, y Juanito junto al nicho

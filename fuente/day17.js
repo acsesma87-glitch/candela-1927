@@ -2,7 +2,7 @@
 function abrirBtn17(){if([...document.querySelectorAll('#acts button')].some(b=>b.textContent==='Abrir el nicho'))return;
   narBtn('Abrir el nicho',()=>run(async()=>{const f=d17();
     for(let k=0;k<3;k++){AU.sfx('golpe',.5);shake();await sleep(650)}
-    AU.sfx('arrastre');allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='');f.abierto=1;save();
+    AU.sfx('arrastre');allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='');allSel('.lapS17',g=>g.style.display='');f.abierto=1;save();
     await bubble('La lápida cede. Juanito la apoya en el suelo, con cuidado, como si pesara más de lo que pesa.',3600);
     narPaso('Entre Aitor y Juanito sacan el ataúd y lo dejan en el suelo. Juanito le quita la tapa, nos deja una vela y se va hacia la puerta: «Yo no he visto nada».');await sleep(5200);goScene(1)}))}
 const d17=()=>D(17).flags;
@@ -108,7 +108,7 @@ DAYS[17]=[
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 17 resuelto. No fue una caída.')})}},
 
 // ===== Los nichos, con Juanito, antes de abrir =====
-{svg:SVG.nichos17,pre:()=>{if(d17().abierto){allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LOS NICHOS DEL CEMENTERIO',
+{svg:SVG.nichos17,pre:()=>{if(d17().abierto){allSel('.lap17',g=>g.style.display='none');allSel('.hueco17',g=>g.style.display='');allSel('.lapS17',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LOS NICHOS DEL CEMENTERIO',
  spots:[
   {id:'junta17',tool:'lupa',x:519,y:223,w:110,h:96,when:()=>!d17().abierto,act:async()=>{await bubble('La junta de la lápida de Julián: el cemento todavía está claro, sin coger color. Las de al lado están negras de años.',4200)}},
   {id:'juanito17',tool:'mano',x:610,y:360,r:60,once:false,act:async()=>{const f=d17();
