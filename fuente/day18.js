@@ -41,6 +41,7 @@ function sigue18(now){if(!S18.run||SC!==DAYS[18][3])return;const dt=Math.min(.05
   sigue18Pinta();
   const gap=S18.mx-S18.nx;
   if(gap<120){pillado18('<b>Mateo:</b> (Se gira de golpe.) ¿Quién anda ahí? … (Nos ha oído. Demasiado cerca.)');return}
+  if(S18.st==='mira'&&gap<200){pillado18('<b>Mateo:</b> (Mira hacia atrás.) … ¿Quién va? (Nos ha visto: estábamos tan cerca que ni la oscuridad nos tapaba.)');return}
   if(S18.st==='mira'&&(S18.walk||luz18(S18.nx))){pillado18(S18.walk?'<b>Mateo:</b> (Mira hacia atrás.) ¿Eh? ¿Quién va? … (Nos ha visto moverse.)':'<b>Mateo:</b> (Mira hacia atrás.) … (Nos ha visto, plantados a la luz de la farola.)');return}
   if(gap>560){pillado18('(Se nos ha ido demasiado lejos. Aitor: «¡Que lo perdemos!».)');return}
   if(S18.mx>=M18.puerta){S18.run=false;S18.walk=false;sigue18Pinta();d18().sigue=1;save();AU.sfx('toc');

@@ -3131,6 +3131,7 @@ function sigue18(now){if(!S18.run||SC!==DAYS[18][3])return;const dt=Math.min(.05
   sigue18Pinta();
   const gap=S18.mx-S18.nx;
   if(gap<120){pillado18('<b>Mateo:</b> (Se gira de golpe.) ¿Quién anda ahí? … (Nos ha oído. Demasiado cerca.)');return}
+  if(S18.st==='mira'&&gap<200){pillado18('<b>Mateo:</b> (Mira hacia atrás.) … ¿Quién va? (Nos ha visto: estábamos tan cerca que ni la oscuridad nos tapaba.)');return}
   if(S18.st==='mira'&&(S18.walk||luz18(S18.nx))){pillado18(S18.walk?'<b>Mateo:</b> (Mira hacia atrás.) ¿Eh? ¿Quién va? … (Nos ha visto moverse.)':'<b>Mateo:</b> (Mira hacia atrás.) … (Nos ha visto, plantados a la luz de la farola.)');return}
   if(gap>560){pillado18('(Se nos ha ido demasiado lejos. Aitor: «¡Que lo perdemos!».)');return}
   if(S18.mx>=M18.puerta){S18.run=false;S18.walk=false;sigue18Pinta();d18().sigue=1;save();AU.sfx('toc');
@@ -4364,7 +4365,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 325';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 326';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
