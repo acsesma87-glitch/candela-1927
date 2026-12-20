@@ -166,9 +166,11 @@ DAYS[21]=[
    b.onclick=()=>run(async()=>{narPaso('A las once, con la conservera ya a oscuras, salimos por la calle de atrás, sin farol.');await sleep(3600);goScene(7)});a.appendChild(b)}},
 
 // ===== La tapia de la conservera =====
-{svg:SVG.tapia21,dark:0,tools:['mano','linterna','lupa'],cartel:'LA CONSERVERA<br>LA TAPIA DE LA VÍA',
+{svg:SVG.tapia21,pre:()=>{if(d21().guarda)allSel('.guarda21',g=>{g.style.transition='none';g.style.transform='translate(170px,-14px)';g.style.opacity=0})},dark:0,tools:['mano','linterna','lupa'],cartel:'LA CONSERVERA<br>LA TAPIA DE LA VÍA',
  spots:[
-  {id:'guarda21',tool:'lupa',x:612,y:240,w:50,h:50,once:false,act:async()=>{d21().guarda=1;save();await bubble('El guarda, con su farol, se aleja hacia los almacenes. Tarda un buen rato en dar la vuelta entera.',4000)}},
+  {id:'guarda21',tool:'lupa',x:612,y:240,w:50,h:50,once:false,when:()=>!d21().guarda,act:async()=>{d21().guarda=1;save();
+    allSel('.guarda21',g=>{g.style.transform='translate(170px,-14px)';g.style.opacity=0});
+    await bubble('El guarda, con su farol, se aleja hacia los almacenes… y dobla la esquina. Tarda un buen rato en dar la vuelta entera.',4400)}},
   {id:'porton21',tool:'mano',x:400,y:350,w:140,h:110,once:false,act:async()=>{AU.sfx('cerradura');await bubble('El portón de la vía, con cadena y candado. Por aquí no.',2800)}},
   {id:'cajas21',tool:'mano',x:600,y:375,w:90,h:100,once:false,act:async()=>{if(!d21().guarda){await bubble('(Antes de saltar, ver dónde anda el guarda.)',2800);return}
     AU.sfx('paso');await bubble('Aitor sube a las cajas, me da la mano y saltamos la tapia. Al otro lado, la vía muerta.',4000);

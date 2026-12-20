@@ -2969,9 +2969,9 @@ def tapia21():
     b += '<path d="M0 250 V170 h160 l40 -30 l40 30 h120 V250Z" fill="#161a24"/><rect x="420" y="110" width="22" height="140" fill="#161a24"/><path d="M380 250 V160 h300 V250Z" fill="#1a1e28"/>'
     b += '<text x="530" y="200" text-anchor="middle" font-family="Georgia" font-size="16" fill="#3a4050" letter-spacing="4">CONSERVAS ARRIETA</text>'
     # el guarda, lejos, con el farol, de espaldas, yéndose hacia los almacenes
-    b += '<g class="guarda21" transform="translate(600 262)"><ellipse cy="2" rx="10" ry="2" fill="#000" opacity=".5"/><path d="M-6 0 l2 -20 h8 l2 20z" fill="#2a2e3a"/><rect x="-7" y="-40" width="14" height="22" rx="3" fill="#323646"/><circle cy="-45" r="5" fill="#323646"/><path d="M-8 -48 h16 v-3 h-16z" fill="#2a2e3a"/>'
+    b += '<g class="guarda21" style="transition:transform 5s linear,opacity 1.2s ease 3.8s"><g transform="translate(600 262)"><ellipse cy="2" rx="10" ry="2" fill="#000" opacity=".5"/><path d="M-6 0 l2 -20 h8 l2 20z" fill="#2a2e3a"/><rect x="-7" y="-40" width="14" height="22" rx="3" fill="#323646"/><circle cy="-45" r="5" fill="#323646"/><path d="M-8 -48 h16 v-3 h-16z" fill="#2a2e3a"/>'
     b += '<path d="M7 -28 l4 8" stroke="#0c0e14" stroke-width="2"/><rect x="8" y="-22" width="6" height="8" fill="#ffcf6a"/></g>'
-    b += '<g class="a-brillo"><circle cx="611" cy="244" r="40" fill="url(#warm)" opacity=".5"/></g>'
+    b += '<g class="a-brillo"><circle cx="611" cy="244" r="70" fill="url(#warm)" opacity=".7"/></g></g>'
     # el suelo y la vía que entra por el portón
     b += '<rect y="250" width="800" height="250" fill="#1c1a18"/>'
     # la tapia, de ladrillo, con el portón de la vía cerrado con cadena
@@ -2986,7 +2986,7 @@ def tapia21():
     b += ''.join(f'<rect x="{400-(60+(y-410)*.9)}" y="{y}" width="{2*(60+(y-410)*.9)}" height="{6+(y-410)/12:.1f}" fill="#4a3a2a"/>' for y in (418, 440, 466))
     b += '<path d="M352 410 L300 500 M448 410 L500 500" stroke="#9a9a92" stroke-width="5"/>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .15, [(611, 244, 160, 120, .8), (660, 70, 300, 200, .4)], [(611, 244, 80, 'warm', .4, 0)], tono=.1))
+    return wrap(conluz(b, .15, [(660, 70, 300, 200, .4)], [], tono=.1))
 SVG['tapia21'] = tapia21()
 
 
