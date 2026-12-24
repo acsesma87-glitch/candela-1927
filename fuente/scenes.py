@@ -3192,12 +3192,14 @@ def cueva23():
     b = '<rect width="800" height="500" fill="#0e0c0a"/><path d="M0 0 H800 V60 Q600 20 400 40 Q200 20 0 70Z" fill="#1e1a16"/><path d="M0 500 V430 Q200 410 400 420 Q600 410 800 440 V500Z" fill="#2a2420"/>'
     b += '<path d="M640 60 Q760 120 780 260 Q790 380 700 430 L800 430 V0 H620Z" fill="#26221e"/>'
     # la boca de la cueva, a la izquierda: el mar de noche y, al otro lado de la bahía, el faro
-    b += '<defs><clipPath id="boca23"><path d="M10 430 Q0 300 30 210 Q60 120 130 110 Q200 120 220 220 Q240 330 210 430Z"/></clipPath></defs>'
+    b += '<defs><clipPath id="boca23"><path d="M0 432 L6 396 L-4 352 L14 318 L6 284 L28 246 L22 214 L44 186 L52 150 L78 138 L92 112 L118 120 L136 98 L158 118 L184 116 L190 148 L214 170 L206 204 L228 236 L218 268 L236 300 L224 336 L240 372 L222 404 L230 432Z"/></clipPath></defs>'
     b += ('<g clip-path="url(#boca23)"><rect x="0" y="100" width="240" height="340" fill="#16203a"/>'
           + ''.join(f'<circle cx="{20+(k*37)%200}" cy="{120+(k*23)%120}" r="1" fill="#e8eef8" opacity=".7"/>' for k in range(16))
           + '<rect x="0" y="300" width="240" height="140" fill="#0e1828"/>' + ''.join(f'<path d="M{10+(k*41)%210} {312+(k*13)%110} h{14+k%3*6}" stroke="#4a6080" stroke-width="1.5" opacity=".6"/>' for k in range(14))
           + '<path d="M30 300 Q60 270 90 282 Q110 272 130 300Z" fill="#0a0e16"/>' + faro_lejos(78, 284, .9, 'c23') + '</g>')
-    b += '<path d="M10 430 Q0 300 30 210 Q60 120 130 110 Q200 120 220 220 Q240 330 210 430" fill="none" stroke="#0e0c0a" stroke-width="14"/>'
+    b += '<path d="M0 432 L6 396 L-4 352 L14 318 L6 284 L28 246 L22 214 L44 186 L52 150 L78 138 L92 112 L118 120 L136 98 L158 118 L184 116 L190 148 L214 170 L206 204 L228 236 L218 268 L236 300 L224 336 L240 372 L222 404 L230 432" fill="none" stroke="#0e0c0a" stroke-width="14"/>'
+    b += '<path d="M60 128 l8 30 l6 -24 l10 18 l4 -26z M150 108 l6 22 l8 -18 l6 26 l6 -28z M196 160 l-6 20 l14 -6z" fill="#0e0c0a"/>'
+    b += '<path d="M-4 432 Q30 400 70 418 Q96 400 120 424 L120 440 H-4Z M170 440 Q190 410 222 416 Q236 420 244 440Z" fill="#1a1612"/><path d="M8 428 Q34 408 64 420" stroke="#2a2420" stroke-width="3" fill="none"/>'
     # cajas vacías y redes: lo que queda del alijo
     for x, y, t in ((420, 380, 'ENVASES VACÍOS'), (500, 392, 'CONSERVAS ARRIETA'), (460, 330, '')):
         b += f'<rect x="{x}" y="{y}" width="90" height="46" fill="#6a5030" stroke="#3a2a1a" stroke-width="2"/><path d="M{x} {y+16}h90M{x} {y+32}h90" stroke="#4a3820" stroke-width="2"/>'
