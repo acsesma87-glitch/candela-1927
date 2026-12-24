@@ -3065,7 +3065,6 @@ def capitania22():
           + ''.join(f'<circle cx="{-54+c*12+r*4}" cy="{-24+r*9}" r="4.4" fill="#2a2a2c" stroke="#5a5a5e"/>' for r in range(3) for c in range(9)) + '</g>')
     # la nota de Anselmo, del expediente, encima de la mesa
     b += '<g transform="rotate(4 615 320)"><rect x="545" y="276" width="140" height="78" fill="#ece4d2"/>' + tinta18.usa('nota', 'No puedo vivir', 552, 300) + tinta18.usa('nota', 'con esta culpa.', 552, 318) + tinta18.usa('nota', 'Yo empujé a', 552, 336) + '</g>'
-    b += '<text x="615" y="398" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c8bca0">la nota de Anselmo</text>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     return wrap(conluz(b, .2, [(430, 290, 280, 200, 1), (655, 120, 140, 100, .8), (205, 300, 120, 140, .6)], [(430, 270, 220, 'warm', .3, 0)], tono=.08), tinta18.defs(('nota', 'olaso')))
 SVG['capitania22'] = capitania22()

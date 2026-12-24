@@ -75,6 +75,9 @@ async function persecucion22(){const f=d22();if(f.persec)return;
 // --- la Underwood de Capitanía: se escribe la frase de la nota y se compara ---
 function tipo22JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
   id='g18ou'+c.toString(16).padStart(4,'0')+v;s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
+async function aPapel22(){await bubble('Las «a» de la máquina de Olaso salen limpias. Sin la motita de arriba a la derecha que llevan todas las de la nota.',4200);
+    await talk('Aitor','(Mirando por encima de tu hombro.) Misma marca, otra máquina. La nota de Anselmo no salió de aquí.');endTalk();
+    await pista('underwood22','La Underwood de Capitanía','La Underwood de Olaso, en Capitanía, escribe las «a» limpias, sin la motita de la nota de Anselmo. La nota falsa no salió de aquí. En Altamar hay otra Underwood.')}
 function papel22(){const f=d22();if(!f.escrito)return;
   allSel('.papel22',g=>g.innerHTML=tipo22JS('No puedo vivir',-60,-128)+tipo22JS('con esta culpa.',-60,-110)+tipo22JS('Yo empujé a',-60,-92))}
 
@@ -131,9 +134,9 @@ DAYS[22]=[
     if(f.escrito){await bubble('Ya está escrita. Ahora, a comparar.',2200);return}
     f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel22();
     await bubble('Escribo la misma frase de la nota de Anselmo en la Underwood de Olaso.',3200)}},
-  {id:'papel22l',tool:'lupa',x:430,y:266,w:120,h:110,when:()=>!!d22().escrito,act:async()=>{await bubble('Las «a» de la máquina de Olaso salen limpias. Sin la motita de arriba a la derecha que llevan todas las de la nota.',4200);
-    await talk('Aitor','(Mirando por encima de tu hombro.) Misma marca, otra máquina. La nota de Anselmo no salió de aquí.');endTalk();
-    await pista('underwood22','La Underwood de Capitanía','La Underwood de Olaso, en Capitanía, escribe las «a» limpias, sin la motita de la nota de Anselmo. La nota falsa no salió de aquí. En Altamar hay otra Underwood.')}},
+  // solo salta al pasar la lupa justo por encima de una «a» del papel (la de «culpa» o la de «empujé a»)
+  {id:'papel22a',tool:'lupa',x:475,y:251,w:12,h:14,when:()=>!!d22().escrito&&!hasP('underwood22'),act:aPapel22},
+  {id:'papel22b',tool:'lupa',x:452,y:269,w:12,h:14,when:()=>!!d22().escrito&&!hasP('underwood22'),act:aPapel22},
   {id:'nota22l',tool:'lupa',x:615,y:316,w:140,h:80,act:async()=>{await bubble('La nota de Anselmo, del expediente de Ibarra. Todas sus «a» con la misma motita pegada arriba a la derecha.',3800)}},
  ],
  enter:async()=>{nar('Capitanía, patas arriba. Ibarra abre cajones y lee papeles con cara de fastidio. Sobre la mesa de Olaso, una Underwood.');
