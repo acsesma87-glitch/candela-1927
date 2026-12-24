@@ -3033,7 +3033,7 @@ def camerino22():
     b += '<g class="lolaT22">' + fig(LOLA_T, 190, 378, 1.0, who='Lola') + '</g>'
     b += '<g class="lolaS22" style="display:none">' + fig(LOLA_S, 110, 444, 1.1, who='Lola') + '</g>'
     # el pañuelo en el suelo
-    b += '<path d="M300 458 q14 -10 30 -2 q8 8 -4 12 q-14 6 -26 -2z" fill="#f2ece0"/><path d="M306 456 q10 -4 18 0" stroke="#d8cfc0" stroke-width="1.4" fill="none"/>'
+    b += '<path d="M300 458 q14 -10 30 -2 q8 8 -4 12 q-14 6 -26 -2z" fill="#f2ece0"/><path d="M306 456 q10 -4 18 0" stroke="#d8cfc0" stroke-width="1.4" fill="none"/><text x="322" y="467" font-size="9" font-family="serif" fill="#6a2a30">A</text>'
     # el doctor (llega luego), arrodillado junto al diván
     b += '<g class="doc22" style="display:none">' + fig(SALAZAR, 390, 472, 1.0, who='Dr. Salazar') + '</g>'
     c = c.replace(frente, b)

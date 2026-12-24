@@ -10,7 +10,7 @@ const IB24=[
  {q:'Lola ya me dijo que no le vio la cara a nadie. Ni en las rocas ni en el camerino.',
   ops:['Ya se acordará, con un par de copas de vino','Se lo sacaré yo durante la cena','Por eso mismo: el que la pinchó no sabe lo que vio. Si la ve viva, sentada enfrente, se le notará'],ok:2,
   mal:['Con «ya se acordará» no voy yo a ningún sitio, señora.','¿Un interrogatorio en el palacete, entre el besugo y el turrón? No.',''],
-  bien:'El que la pinchó cree que Lola le vio. Que la vea sentada a la mesa, tan tranquila. A ver qué cara pone.'},
+  bien:'El que quiso ahogarla cree que Lola le vio. Que la vea sentada a la mesa, tan tranquila. A ver qué cara pone.'},
  {q:'¿Y si se equivoca? Me pongo en ridículo delante de medio Altamar.',
   ops:['No me equivoco nunca','Si me equivoco, el caso sigue cerrado y el mérito sigue siendo suyo','Más ridículo fue lo de Tomás, comisario'],ok:1,
   mal:['Eso dicen todos los que se equivocan.','','(Se le pone la cara roja.) Fuera de mi despacho.'],
@@ -38,7 +38,7 @@ const ACU24=[
   mal:[['Doña Leonor','(Deja la copa, muy despacio.) Si mi marido se tira por las rocas, el seguro no paga ni un real. Usted misma lo sabe, señora.'],
        ['Clara Arrieta','(Se levanta de golpe.) ¡Odiaba a mi padre, sí! Pero no sé remar, no sé pinchar a nadie, y la llave de la Gaviota solo se la dan a los socios del club. Yo no lo soy.'],
        ['Íñigo Arrieta','(Ríe, sin ganas.) A las dos y diez estaba en El Monte empeñando el reloj de mi padre. Zubeldia lo tiene apuntado en su libro. Y la barca volvió a las dos y cuarto.'],
-       ['Lola','(Pálida.) ¿Yo, Argentina? A mí me pincharon detrás de la oreja. ¿Me pinché yo sola?'],
+       ['Lola','(Pálida.) ¿Yo, Argentina? A mí quisieron ahogarme. ¿Me apreté yo sola el cojín?'],
        ['Comisario Ibarra','Olaso estaba en la Punta con el carabinero, de una a dos y media. Y cuando atacaron a Lola, en mi calabozo. Usted misma me lo contó.'],
        ['Comisario Ibarra','Mateo estaba con Olaso en la Punta. Y cuando atacaron a Lola, también en mi calabozo.'],null]},
  {q:'¿Cómo lo mató?',ops:['Con matarratas en la copa','Lo empujó desde lo alto de las rocas','Le pinchó detrás de la oreja, y luego lo dejó en las rocas','Lo ahogó en el mar'],ok:2,
@@ -113,7 +113,7 @@ async function cierra24(){const f=d24();if(f.cierre||!f.papel||!f.armario)return
   await talk('Candela','Hasta que le vieron. Anselmo, desde el faro. Josefa Goñi, desde su ventana. Lola, desde las rocas.');
   await talk('Dr. Salazar','(Se encoge de hombros.) Los testigos son como las heridas, señora. Hay que cerrarlas.');
   await talk('Comisario Ibarra','Cierre usted la boca, doctor. (A Candela, sin mirarla.) …Buen trabajo, señora. Muy buen trabajo.');endTalk();
-  persona('Dr. Salazar','Detenido en Nochebuena. Confiesa: compraba morfina en Francia y la vendía aquí («M.»); mató a Julián para que no llevara el libro a la Guardia Civil, y después a Anselmo, y quiso matar a los Goñi y a Lola.');
+  persona('Dr. Salazar','Detenido en Nochebuena. Confiesa: compraba morfina en Francia y la vendía aquí («M.»); mató a Julián para que no llevara el libro a la Guardia Civil, y después a Anselmo, y quiso matar a los Goñi y a Lola. El pañuelo con la «A» lo cogió en casa de los Arrieta.');
   await pista('confesion24','La confesión del doctor','El doctor Salazar compraba morfina en Francia y la vendía aquí a quien pagara y callara: la «entrega de M.» era su morfina. Julián iba a llevar el libro a la Guardia Civil. La noche del 30 cogió la Gaviota con el chaquetón y la gorra de Olaso, le pinchó detrás de la oreja y lo dejó en las rocas; firmó «suicidio, hacia las tres», la hora de su parto. Después mató a Anselmo y quiso callar a los Goñi y a Lola.');
   narBtn('Volver a casa',()=>run(async()=>{narPaso('Ibarra se lleva al doctor. Lola se despide en la puerta con un abrazo que casi me tira al suelo. Volvemos a casa despacio, por la playa, con las perras delante y la nieve cayendo sobre el mar.');await sleep(5600);goScene(4)}))}
 
@@ -181,9 +181,9 @@ DAYS[24]=[
     await pista('underwood24','La Underwood del dispensario','La Underwood del dispensario del doctor Salazar escribe todas las «a» con la misma motita arriba a la derecha: la nota falsa de Anselmo salió de esta máquina, delante del comisario Ibarra.');
     if(!f.armario)await bubble('(Y el armario. Ese olor dulzón…)',2600);await cierra24()}},
   {id:'armario24',tool:'lupa',x:125,y:250,w:170,h:300,act:async()=>{const f=d24();if(f.armario){await bubble('El éter y las cajitas con el sello francés.',2200);return}
-    await bubble('En el armario de cristal, un frasco ámbar: «Éter sulfúrico». Huele dulzón, como el pañuelo de Lola. Y detrás, una caja llena de cajitas de ampollas con un sello francés: «Morphine».',5200);
+    await bubble('En el armario de cristal, un frasco ámbar: «Éter sulfúrico». Huele dulzón, como la ampolla de las rocas. Y detrás, una caja llena de cajitas de ampollas con un sello francés: «Morphine».',5200);
     f.armario=1;save();
-    await pista('eter24','El armario del dispensario','En el armario del dispensario: éter sulfúrico, el olor dulzón del pañuelo de Lola y de la ampolla rota de las rocas; y una caja de cajitas de ampollas de morfina con un sello francés. Las «cajitas pequeñas» de la lancha francesa.');
+    await pista('eter24','El armario del dispensario','En el armario del dispensario: éter sulfúrico, el olor dulzón de la ampolla rota de las rocas; y una caja de cajitas de ampollas de morfina con un sello francés. Las «cajitas pequeñas» de la lancha francesa.');
     if(!f.papel)await bubble('(Ahora, la máquina de escribir.)',2400);await cierra24()}},
  ],
  enter:async()=>{const f=d24();

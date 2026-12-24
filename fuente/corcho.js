@@ -36,7 +36,7 @@ const CORCHO={
   ['c','Estuvo en la imprenta con Clara de 0:00 a 1:00.',()=>cP('clara18')],
   ['o','De 1:00 a las 2:30 se fue «a por una cosa». No dice adónde.',()=>cP('mateo18')],
   ['m','Sale en el libro del contrabando (carga las latas), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')],
-  ['c','Cuando atacaron a Lola, igual que a Julián, estaba en el calabozo.',()=>cP('mismo22')],
+  ['c','Cuando atacaron a Lola estaba en el calabozo.',()=>cP('mismo22')],
   ['c','La noche del 30, de 1:00 a 2:30, estaba en la cueva de la Punta con Olaso y el carabinero.',()=>cP('carabinero23')]]},
  'Lola':{f:FACE_LOLA,n:[
   ['m','Don Julián le escribió para despedirse: «esta noche se acaba todo».',()=>cP('cartaLola')],
@@ -60,7 +60,7 @@ const CORCHO={
   ['o','Josefa Goñi vio la noche del 30 a un hombre con chaquetón y gorra bajar un bulto de la barca del farol verde en las rocas: cree que era él.',()=>cP('testigo20')],
   ['o','En el umbral de los Goñi, después del fuego, un botón dorado con un ancla, como los de su chaquetón.',()=>cP('boton20')],
   ['m','Sale en el libro del contrabando (pone la Gaviota), y Julián iba a entregarlo a la Guardia Civil el 1 de diciembre.',()=>cP('libro21')],
-  ['c','Cuando atacaron a Lola, igual que a Julián, estaba en el calabozo.',()=>cP('mismo22')],
+  ['c','Cuando atacaron a Lola estaba en el calabozo.',()=>cP('mismo22')],
   ['c','Su Underwood escribe las «a» limpias: la nota falsa de Anselmo no salió de Capitanía.',()=>cP('underwood22')],
   ['c','La noche del 30, de 1:00 a 2:30, estaba en la cueva de la Punta con el carabinero.',()=>cP('carabinero23')]]},
  'Benigna':{f:FACE_BENIGNA,n:[

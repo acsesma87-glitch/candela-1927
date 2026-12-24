@@ -6,18 +6,18 @@ const PREG22=[
  {q:'¿Por dónde entró?',ops:['Por la puerta del cabaret','Por el ventanuco del callejón','Ya estaba dentro, escondido tras el biombo'],ok:1,
   mal:['El portero no se movió de la puerta en toda la noche. Por ahí no entró nadie.','','Detrás del biombo solo hay vestidos… y el suelo, limpio. El barro está en otro sitio.'],
   bien:'Por el ventanuco: barro en el alféizar y una pisada debajo, en el suelo.'},
- {q:'¿Cómo la dejó sin sentido?',ops:['De un golpe en la cabeza','Con un pañuelo empapado en algo','Con algo en la copa'],ok:1,
+ {q:'¿Cómo la dejó sin sentido?',ops:['De un golpe en la cabeza','Le apretó el cojín contra la cara','Con algo en la copa'],ok:1,
   mal:['No tiene ni un chichón. Y Lola no recuerda ningún golpe.','','En el tocador no hay ninguna copa. Ni un vaso.'],
-  bien:'Con el pañuelo del suelo: huele dulzón, como la ampolla rota de las rocas del faro.'},
- {q:'¿Y después?',ops:['Intentó ahogarla con el cojín','Le pinchó detrás de la oreja','Le robó y se fue'],ok:1,
-  mal:['El cojín está en su sitio y ella respira bien.','','No falta nada: las joyas siguen en el tocador.'],
-  bien:'Un pinchazo detrás de la oreja. Como a Julián.'},
- {q:'¿Por qué sigue viva?',ops:['Se equivocó de dosis','Lo interrumpieron','Nunca quiso matarla, solo asustarla'],ok:1,
-  mal:['Quien sabe pinchar detrás de la oreja sabe cuánto poner.','','Nadie se cuela por una ventana con un pañuelo y una aguja para asustar.'],
-  bien:'El portero llamó a la puerta con el carbón a las cinco, oyó la ventana y entró. El que fuera no pudo acabar: se llevó la jeringa y salió por donde había venido.'},
+  bien:'Con el cojín: está arrugado, con el carmín de Lola marcado. Quiso ahogarla.'},
+ {q:'¿Qué se dejó atrás?',ops:['Una colilla','Un pañuelo con una «A» bordada','Las joyas revueltas'],ok:1,
+  mal:['En el suelo no hay ni ceniza.','','Las joyas siguen en el tocador, en su sitio.'],
+  bien:'Un pañuelo con una «A» bordada. La «A» de los Arrieta.'},
+ {q:'¿Por qué sigue viva?',ops:['Se arrepintió','Lo interrumpieron','Nunca quiso matarla, solo asustarla'],ok:1,
+  mal:['Quien se cuela por una ventana no se arrepiente a medias: huye deprisa, y sin su pañuelo.','','Nadie aprieta un cojín contra una cara solo para asustar.'],
+  bien:'El portero llamó a la puerta con el carbón a las cinco, oyó la ventana y entró. El que fuera no pudo acabar y salió por donde había venido.'},
  {q:'Entonces, ¿quién ha sido?',ops:['Olaso, que tiene amigos en el muelle','Mateo, que conoce el callejón','El mismo que mató a Julián… y no son ellos'],ok:2,
   mal:['Olaso está en el calabozo desde anoche, con dos guardias en la puerta.','Mateo también está en el calabozo, con Olaso.',''],
-  bien:'El mismo método que con Julián: el mismo asesino. Y Olaso y Mateo llevan toda la noche en el calabozo.'},
+  bien:'Lola vio la barca, como Anselmo y como Josefa. Alguien está callando a los testigos. Y Olaso y Mateo llevan toda la noche en el calabozo.'},
 ];
 async function deduce22(){const f=d22();f.paso=f.paso||0;
   if(!f.paso){await talk('Candela','(Me siento en el taburete del tocador.) A ver. Vamos por partes, Aitor.');endTalk()}
@@ -25,22 +25,22 @@ async function deduce22(){const f=d22();f.paso=f.paso||0;
     if(c!==P.ok){await talk('Aitor',P.mal[c]);await talk('Candela','(No. Eso no cuadra. Lo pienso otra vez.)');endTalk();return}
     await talk('Candela',P.bien);f.paso++;save()}
   endTalk();f.deduce=1;save();
-  await pista('mismo22','El mismo asesino','A Lola la atacaron de madrugada en su camerino: entró por el ventanuco, la durmió con un pañuelo dulzón y le pinchó detrás de la oreja, como a Julián. La salvó el portero, que llamó a las cinco. Es el mismo asesino… y no pueden ser Olaso ni Mateo: llevan toda la noche en el calabozo.');
+  await pista('mismo22','El mismo asesino','A Lola la atacaron de madrugada en su camerino: entró por el ventanuco y quiso ahogarla con el cojín. La salvó el portero, que llamó a las cinco. Se dejó un pañuelo con una «A». Lola vio la barca, como Anselmo y Josefa: es el mismo asesino… y no pueden ser Olaso ni Mateo.');
   persona('Olaso','Cuando atacaron a Lola, estaba en el calabozo: no pudo ser él.');
   persona('Mateo «el Rubio»','Cuando atacaron a Lola, estaba en el calabozo: no pudo ser él.');
   await despierta22()}
 async function despierta22(){const f=d22();if(f.despierta)return;f.despierta=1;save();await sleep(500);
   allSel('.lolaT22',g=>g.style.display='none');allSel('.lolaS22',g=>g.style.display='');AU.sfx('paso',.3);
-  await talk('Lola','(Abre los ojos. Se lleva la mano a la nuca.) ¿Argentina…? Ay, la cabeza.');
+  await talk('Lola','(Abre los ojos. Tose.) ¿Argentina…? Ay, me falta el aire.');
   await talk('Candela','Lola, ¿viste quién era?');
-  await talk('Lola','Nada. Estaba de espaldas, quitándome el maquillaje. Un trapo en la cara, un olor dulce… y ya está. (Tiembla.) ¿Por qué a mí? Yo no le he hecho nada a nadie.');
+  await talk('Lola','Nada. Estaba de espaldas, quitándome el maquillaje. Se apagó la luz, algo blando en la cara… y ya está. (Tiembla.) ¿Por qué a mí? Yo no le he hecho nada a nadie.');
   await talk('Candela','(Despacio.) Porque la noche del 30 estabas en las rocas, Lola. Viste la barca. Como Anselmo. Como Josefa Goñi.');
   await talk('Lola','(Se tapa la boca.) Anselmo…');endTalk();
-  persona('Lola','La atacaron de madrugada en su camerino. No vio nada: un trapo con olor dulce en la cara. La noche del 30 vio la barca desde las rocas, como Anselmo y como Josefa Goñi.');
+  persona('Lola','La atacaron de madrugada en su camerino. No vio nada: le apretaron el cojín contra la cara. La noche del 30 vio la barca desde las rocas, como Anselmo y como Josefa Goñi.');
   await sleep(500);allSel('.doc22',g=>g.style.display='');AU.sfx('paso');
   await talk('Dr. Salazar','(Entra con el maletín, sin aliento.) Me ha avisado el portero. A ver, Lola, mírame. (Le toma el pulso.) Bien. Un buen susto, nada más.');
-  await talk('Candela','Tiene un pinchazo detrás de la oreja, doctor.');
-  await talk('Dr. Salazar','(Le aparta el pelo un segundo.) Un alfiler del moño, señorita. En los camerinos pasa cada día. (Cierra el maletín.) Que descanse y que coma algo.');endTalk()}
+  await talk('Candela','¿Cómo está, doctor?');
+  await talk('Dr. Salazar','(Le afloja el cuello de la bata y le acerca un vaso de agua.) Respira bien. Unos segundos más y no lo cuenta. Ese portero le ha salvado la vida. Que no se quede sola.');endTalk()}
 
 // --- la Underwood de Capitanía: se escribe la frase de la nota y se compara ---
 function tipo22JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
@@ -68,10 +68,10 @@ DAYS[22]=[
   {id:'lola22',tool:'mano',x:170,y:360,r:60,once:false,act:async()=>{const f=d22();
     if(!f.despierta){await bubble('Lola respira, despacio. No se despierta. Antes de nada, quiero entender qué ha pasado aquí.',3600);return}
     await talk('Lola','(Abrazándose.) Esta noche no canto, argentina. Ni esta ni en mucho tiempo.');endTalk()}},
-  {id:'pinchazo22',tool:'lupa',x:66,y:340,w:56,h:46,when:()=>!d22().despierta,act:async()=>{await bubble('Detrás de la oreja de Lola, bajo el pelo, un pinchazo de aguja. Como el de Julián. Y aquí no hay ninguna jeringa.',4400);
-    await pista('pinchazo22','Un pinchazo detrás de la oreja','Lola tiene un pinchazo de aguja detrás de la oreja, bajo el pelo, como el de Julián. En el camerino no hay ninguna jeringa: se la llevó.')}},
-  {id:'panuelo22',tool:'lupa',x:316,y:460,w:60,h:30,act:async()=>{await bubble('Un pañuelo blanco en el suelo. Huele dulzón, mareante… como la ampolla rota que encontró Laika en las rocas del faro el primer día.',4600);
-    await pista('panuelo22','El pañuelo dulzón','En el suelo del camerino, un pañuelo blanco que huele dulzón y mareante, como la ampolla rota de las rocas del faro. Con él la dejaron sin sentido.')}},
+  {id:'cojin22',tool:'lupa',x:56,y:360,w:70,h:40,act:async()=>{await bubble('El cojín, arrugado, con el carmín de Lola marcado en medio de la tela. Alguien se lo apretó contra la cara.',4200);
+    await pista('cojin22','El cojín','El cojín del diván está arrugado y tiene marcado el carmín de Lola: intentaron ahogarla con él.')}},
+  {id:'panuelo22',tool:'lupa',x:316,y:460,w:60,h:30,act:async()=>{await bubble('Un pañuelo de hombre en el suelo, de hilo bueno. En una esquina, bordada, una «A».',4200);
+    await pista('panuelo22','El pañuelo con la «A»','En el suelo del camerino, un pañuelo de hombre de hilo bueno, con una «A» bordada como la de los Arrieta.')}},
   {id:'ventana22',tool:'lupa',x:552,y:150,w:100,h:160,act:async()=>{await bubble('El ventanuco del callejón, abierto. En el alféizar, barro fresco. Y en el suelo, debajo, la pisada de una bota.',4200);
     await pista('ventana22','El ventanuco','El ventanuco del camerino, que da al callejón, estaba abierto: barro fresco en el alféizar y la pisada de una bota en el suelo. Entró y salió por ahí.')}},
   {id:'tocador22',tool:'lupa',x:370,y:250,w:260,h:40,act:async()=>{await bubble('Las joyas de Lola, en el tocador, donde siempre. No falta nada. Ni una copa, ni un vaso.',3400)}},
@@ -83,7 +83,7 @@ DAYS[22]=[
    else nar(f.deduce?'Lola, sentada en el diván, con una manta por los hombros.':'El camerino de Lola. Ella sigue sin sentido.');
    const a=$('#acts');
    if(!f.deduce){const b=document.createElement('button');b.className='go';b.textContent='Pensar qué ha pasado';
-     b.onclick=()=>run(async()=>{if(!(hasP('pinchazo22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
+     b.onclick=()=>run(async()=>{if(!(hasP('cojin22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
    const c=document.createElement('button');c.className='go';c.textContent='Ir a Capitanía';
    c.onclick=()=>run(async()=>{if(!hasP('mismo22')){await bubble('(Antes quiero entender qué ha pasado aquí.)',2600);return}narPaso('Si no son Olaso ni Mateo… Vamos a Capitanía. Ibarra la está registrando, y allí está la Underwood de Olaso.');await sleep(4200);goScene(2)});a.appendChild(c)}},
 
@@ -112,7 +112,7 @@ DAYS[22]=[
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===22).length}.<br>A Lola la atacaron como a Julián: un pañuelo dulzón y un pinchazo detrás de la oreja. Olaso y Mateo estaban en el calabozo. Y la nota de Anselmo no salió de la máquina de Olaso.`);
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===22).length}.<br>A Lola intentaron ahogarla. En el suelo, un pañuelo con una «A». Olaso y Mateo estaban en el calabozo. Y la nota de Anselmo no salió de la máquina de Olaso.`);
    await sleep(5200);narAdd('Ibarra ha detenido a dos contrabandistas. El asesino sigue suelto.<br><br>Mañana, la noche del 30, minuto a minuto. Alguien tiene que haber mentido.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 22 resuelto. El asesino sigue suelto.')})}},
 ];
