@@ -32,6 +32,46 @@ async function despierta22(){const f=d22();if(f.despierta)return;f.despierta=1;s
   await talk('Candela','¿Cómo está, doctor?');
   await talk('Dr. Salazar','(Le afloja el cuello de la bata y le acerca un vaso de agua.) Respira bien. Unos segundos más y no lo cuenta. Ese portero le ha salvado la vida. Que no se quede sola.');endTalk()}
 
+// --- apagón y persecución entre los decorados ---
+async function persecucion22(){const f=d22();if(f.persec)return;
+  AU.sfx('golpe');await shake();
+  const H=[[150,430],[285,400],[420,425],[560,392],[690,420]];
+  const o=document.createElement('div');o.id='pers22';o.style.cssText='position:absolute;inset:0;z-index:60;background:#000;touch-action:none';
+  o.innerHTML=`<style>#pers22 .som{animation:som22 1.6s linear forwards}@keyframes som22{from{transform:translateX(-160px)}to{transform:translateX(900px)}}#pers22 .cae{transition:transform .35s ease-in;transform-origin:660px 400px}#pers22 .lk{transition:transform 1.5s linear}</style>
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%">
+  <defs><radialGradient id="luz22"><stop offset="55%" stop-color="#000"/><stop offset="100%" stop-color="#fff"/></radialGradient><mask id="m22"><rect width="800" height="500" fill="#fff"/><circle class="foco" cx="90" cy="420" r="95" fill="url(#luz22)"/></mask></defs>
+  <rect width="800" height="500" fill="#3a1c22"/><rect y="370" width="800" height="130" fill="#4a3022"/>
+  <path d="M60 0q50 180 0 370h90q-40-190 10-370zM330 0q40 200-10 370h100q-30-180 10-370z" fill="#6a1e2a"/>
+  <g class="cae"><path d="M660 400V190m-34 20h68m-60 190h52" stroke="#1a100a" stroke-width="10" fill="none"/><path d="M630 210q30 40 0 120h60q-25-80 4-120z" fill="#7a5a70"/></g>
+  <rect class="trampa" x="705" y="432" width="80" height="34" fill="#050302" stroke="#8a6a40" stroke-width="3"/>
+  ${H.map((p,k)=>`<g class="h${k}" style="display:none" transform="translate(${p[0]} ${p[1]}) rotate(${k%2?80:100})"><ellipse rx="11" ry="20" fill="#d8c8a0"/><ellipse cy="30" rx="9" ry="9" fill="#d8c8a0"/></g>`).join('')}
+  <rect width="800" height="500" fill="#000" opacity=".94" mask="url(#m22)" pointer-events="none"/>
+  <g class="sombra"></g><g class="perra"></g><g class="boton" style="display:none"><circle cx="680" cy="455" r="13" fill="#d8b34a" stroke="#6a5010" stroke-width="3"/><text x="680" y="461" font-size="17" text-anchor="middle" fill="#3a2a08">⚓</text></g></svg>
+  <div class="txt" style="position:absolute;left:5%;right:5%;top:6%;text-align:center;font:19px Georgia,serif;color:#e8dcc8;text-shadow:0 1px 4px #000;pointer-events:none"></div>
+  <button class="go" style="position:absolute;right:4%;bottom:5%;width:auto;display:none">¡Laika, a por él!</button>`;
+  st.appendChild(o);
+  const q=s=>o.querySelector(s),svg=q('svg'),di=t=>q('.txt').textContent=t;
+  di('Se apaga la luz. Alguien sigue aquí dentro. Mueve la linterna y sigue sus pisadas.');
+  await new Promise(fin=>{let n=0,perra=false,boton=false;
+    const luz=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const c=p.matrixTransform(svg.getScreenCTM().inverse());
+      q('.foco').setAttribute('cx',c.x);q('.foco').setAttribute('cy',c.y);
+      if(n<H.length&&Math.hypot(c.x-H[n][0],c.y-H[n][1])<55){q('.h'+n).style.display='';n++;AU.sfx('paso',.4);
+        if(n===3){q('.sombra').innerHTML='<g class="som" fill="#050505"><ellipse cx="60" cy="195" rx="24" ry="28"/><path d="M28 180h66l-8-16H38zM20 225q40-22 80 0l18 140H4z"/></g>';AU.sfx('golpe');di('¡Una sombra! Un chaquetón de marino, de espaldas.')}
+        if(n===H.length){q('.cae').style.transform='rotate(-70deg)';AU.sfx('golpe');shake();di('Ha tirado el perchero. ¡Va hacia la trampilla!');q('button').style.display=''}}
+      if(boton&&Math.hypot(c.x-680,c.y-455)<45){boton=false;AU.sfx('pista');fin()}};
+    o.addEventListener('pointerdown',luz);o.addEventListener('pointermove',luz);
+    q('button').onclick=async()=>{if(perra)return;perra=true;q('button').style.display='none';
+      const l=document.querySelector('svg[viewBox="0 0 124 86"]');
+      q('.perra').innerHTML=`<g class="lk" style="transform:translateX(-140px)"><svg x="0" y="370" width="124" height="86" viewBox="0 0 124 86">${l?l.innerHTML:''}</svg></g>`;
+      await sleep(60);q('.lk').style.transform='translateX(580px)';AU.sfx('paso');await sleep(1600);
+      AU.sfx('golpe');shake();q('.trampa').setAttribute('fill','#3a2416');q('.boton').style.display='';boton=true;
+      di('¡Blam! La trampilla se cierra en sus narices. Laika ladra. En el suelo brilla algo: tócalo.')}});
+  o.remove();
+  await talk('Aitor','(Levanta el quinqué.) Un botón dorado, con un ancla. Se lo ha dejado al escapar.');
+  await talk('Candela','Todavía estaba aquí. Nos ha estado mirando.');endTalk();
+  f.persec=1;save();
+  await pista('boton22','El botón del ancla','Mientras mirábamos el camerino se apagó la luz: alguien con un chaquetón de marino huyó por la trampilla del escenario y perdió un botón dorado con un ancla.')}
+
 // --- la Underwood de Capitanía: se escribe la frase de la nota y se compara ---
 function tipo22JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
   id='g18ou'+c.toString(16).padStart(4,'0')+v;s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
@@ -73,7 +113,7 @@ DAYS[22]=[
    else nar(f.deduce?'Lola, sentada en el diván, con una manta por los hombros.':'El camerino de Lola. Ella sigue sin sentido.');
    const a=$('#acts');
    if(!f.deduce){const b=document.createElement('button');b.className='go';b.textContent='Pensar qué ha pasado';
-     b.onclick=()=>run(async()=>{if(!(hasP('cojin22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
+     b.onclick=()=>run(async()=>{if(!(hasP('cojin22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await persecucion22();await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
    const c=document.createElement('button');c.className='go';c.textContent='Ir a Capitanía';
    c.onclick=()=>run(async()=>{if(!hasP('mismo22')){await bubble('(Antes quiero entender qué ha pasado aquí.)',2600);return}narPaso('Si no son Olaso ni Mateo… Vamos a Capitanía. Ibarra la está registrando, y allí está la Underwood de Olaso.');await sleep(4200);goScene(2)});a.appendChild(c)}},
 
