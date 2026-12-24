@@ -20,7 +20,7 @@ const spots23=[
  {id:'cierre23',tool:'mano',x:640,y:391,r:36,once:false,act:async()=>{const f=d23();
    if(!f.abierto){if(!c23().every((v,k)=>v===SOL23[k])){AU.sfx('toc');f.c=[0,0,0];save();pinta23();await bubble('Un chasquido seco, y las tres ruedas vuelven a cero. Así no.',3000);return}f.abierto=1;save();AU.sfx('clic')}
    await talk('Candela','El doble fondo. Hay una nota, con la letra de Clara, del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche».');
-   await talk('Aitor','(Bajito.) «No me preguntes dónde estuve esa noche.» ¿Y dónde estuvo, Candela? Sola, de una a cuatro. Y nadie la vio.');endTalk();
+   await talk('Aitor','(Bajito.) «No me preguntes dónde estuve esa noche.» Clara nos dijo que de una a cuatro estuvo sola en la imprenta, sin nadie que la viera. ¿Y si no estaba allí?');endTalk();
    await pista('notaClara23','La nota de Clara','En el doble fondo del costurero de Doña Leonor, una nota de Clara del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche». La noche del 30, Clara estuvo sola de una a cuatro, y no quiere que su madre sepa dónde.')}},
 ];
 async function ibarraPanuelo23(){AU.sfx('paso',.4);allSel('.ib23f',g=>g.style.transform='scaleX(-1)');await sleep(350);
@@ -32,7 +32,9 @@ async function confiesa23(){const f=d23();if(f.conf)return;
   await talk('Comisario Ibarra','(Deja el pañuelo sobre el velador y se vuelve hacia Leonor.) En el camerino de la cupletista, señora. Con su «A».');
   await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
-  await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es la cena de mi marido. Déjeme presidirla, comisario, y después haga conmigo lo que quiera.');
+  await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto, el alcalde… y a usted. Siempre a usted.');
+  await talk('Doña Leonor','Este año la cena la daré yo, por él. Déjeme presidirla. Después del postre, haga conmigo lo que quiera.');
+  await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré sentado a su lado, y en la puerta habrá un guardia toda la noche.');
   allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
   await talk('Comisario Ibarra','(Recoge el pañuelo y se lo guarda.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
   f.conf=1;save();
