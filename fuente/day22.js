@@ -46,7 +46,7 @@ async function persecucion22(){const f=d22();if(f.persec)return;
   <rect class="trampa" x="705" y="432" width="80" height="34" fill="#050302" stroke="#8a6a40" stroke-width="3"/>
   ${H.map((p,k)=>`<g class="h${k}" style="display:none" transform="translate(${p[0]} ${p[1]}) rotate(${k%2?80:100})"><ellipse rx="11" ry="20" fill="#d8c8a0"/><ellipse cy="30" rx="9" ry="9" fill="#d8c8a0"/></g>`).join('')}
   <rect width="800" height="500" fill="#000" opacity=".94" mask="url(#m22)" pointer-events="none"/>
-  <g class="sombra"></g><g class="perra"></g><g class="boton" style="display:none"><circle cx="680" cy="455" r="13" fill="#d8b34a" stroke="#6a5010" stroke-width="3"/><text x="680" y="461" font-size="17" text-anchor="middle" fill="#3a2a08">⚓</text></g></svg>
+  <g class="sombra"></g><g class="perra"></g></svg>
   <div class="txt" style="position:absolute;left:5%;right:5%;top:6%;text-align:center;font:19px Georgia,serif;color:#e8dcc8;text-shadow:0 1px 4px #000;pointer-events:none"></div>
   <button class="go" style="position:absolute;right:4%;bottom:5%;width:auto;display:none">¡Laika, a por él!</button>`;
   st.appendChild(o);
@@ -64,7 +64,7 @@ async function persecucion22(){const f=d22();if(f.persec)return;
       const l=document.querySelector('svg[viewBox="0 0 124 86"]');
       q('.perra').innerHTML=`<g class="lk" style="transform:translateX(-140px)"><svg x="0" y="370" width="124" height="86" viewBox="0 0 124 86">${l?l.innerHTML:''}</svg></g>`;
       await sleep(60);q('.lk').style.transform='translateX(580px)';AU.sfx('paso');await sleep(1600);
-      AU.sfx('golpe');shake();q('.trampa').setAttribute('fill','#3a2416');q('.boton').style.display='';boton=true;
+      AU.sfx('golpe');shake();q('.trampa').setAttribute('fill','#3a2416');
       di('¡Blam! La trampilla se cierra en sus narices. Laika ladra.');await sleep(2600);fin()}});
   o.remove();
   await talk('Aitor','(Levanta el quinqué.) Se nos ha escapado por la trampilla.');
