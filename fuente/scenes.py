@@ -884,7 +884,7 @@ def salon23():
     b += '<ellipse cx="610" cy="474" rx="34" ry="5" fill="#000" opacity=".45"/><path d="M604 384 V468 h12 V384z" fill="#3a2010"/><path d="M586 472 q24 -12 48 0" stroke="#3a2010" stroke-width="6" fill="none"/><ellipse cx="610" cy="380" rx="42" ry="9" fill="#5a3018"/><ellipse cx="610" cy="377" rx="42" ry="9" fill="#6a3a1e"/>'
     b += '<g class="panuelo23" style="display:none"><path d="M596 376 q10 -6 22 -2 q4 4 -2 7 q-12 3 -20 -1z" fill="#efe8d8"/><text x="607" y="379" font-family="Georgia" font-size="5" fill="#8a2a20">A</text></g>'
     # Ibarra: camina hasta el velador, deja el pañuelo y se vuelve hacia Leonor
-    b += '<g class="ib23" style="transition:transform 1.6s ease-in-out"><g class="ib23f" style="transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s">' + fig(IBARRA, 470, 474, 1.02, True, who='Comisario Ibarra') + '</g></g>'
+    b += '<g class="ib23" style="transition:transform 1.6s ease-in-out"><g class="ib23f" style="transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s">' + fig(IBARRA.replace('<rect x="28" y="-70" width="12" height="16" fill="#e9dfc7" transform="rotate(8 34 -62)"/>', ''), 470, 474, 1.02, True, who='Comisario Ibarra') + '</g></g>'
     b += f'<g transform="translate({735-205*.78} {478-462*.78}) scale(.78)">{resp(tAit(AITOR_CASA), "Aitor", 735)}</g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
     b = conluz(b, .5, [(300,330,170,220,1),(520,330,170,220,.9),(735,340,120,180,.8),(700,150,100,140,.5),(120,400,90,90,.6)], [(420,120,240,'warm',.35,0)], tono=.08)
