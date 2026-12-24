@@ -879,11 +879,15 @@ def salon23():
     b += '<rect y="330" width="800" height="170" fill="#2a1a12"/><path d="M120 360h560l40 140H80z" fill="#4a1a1e"/><path d="M140 372h520l34 120H106z" fill="none" stroke="#8a6a2a" stroke-width="2"/>'
     # una butaca junto a la pared (ahí dejará Leonor su costurero)
     b += '<path d="M60 470 V380 q0 -26 26 -26 h60 q26 0 26 26 V470" fill="#4a1a22"/><rect x="52" y="410" width="128" height="40" rx="10" fill="#5a2228"/><rect x="58" y="450" width="10" height="24" fill="#2a1410"/><rect x="164" y="450" width="10" height="24" fill="#2a1410"/>'
-    b += fig(LEONOR, 360, 470, 1.05, who='Doña Leonor')
-    b += fig(IBARRA, 540, 474, 1.02, True, who='Comisario Ibarra')
-    b += f'<g transform="translate({690-205*.78} {478-462*.78}) scale(.78)">{resp(tAit(AITOR_CASA), "Aitor", 690)}</g>'
+    b += fig(LEONOR, 300, 470, 1.05, who='Doña Leonor')
+    # el velador, a la derecha, donde Ibarra deja el pañuelo
+    b += '<ellipse cx="610" cy="474" rx="34" ry="5" fill="#000" opacity=".45"/><path d="M604 384 V468 h12 V384z" fill="#3a2010"/><path d="M586 472 q24 -12 48 0" stroke="#3a2010" stroke-width="6" fill="none"/><ellipse cx="610" cy="380" rx="42" ry="9" fill="#5a3018"/><ellipse cx="610" cy="377" rx="42" ry="9" fill="#6a3a1e"/>'
+    b += '<g class="panuelo23" style="display:none"><path d="M596 376 q10 -6 22 -2 q4 4 -2 7 q-12 3 -20 -1z" fill="#efe8d8"/><text x="607" y="379" font-family="Georgia" font-size="5" fill="#8a2a20">A</text></g>'
+    # Ibarra: camina hasta el velador, deja el pañuelo y se vuelve hacia Leonor
+    b += '<g class="ib23" style="transition:transform 1.6s ease-in-out"><g class="ib23f" style="transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s">' + fig(IBARRA, 470, 474, 1.02, True, who='Comisario Ibarra') + '</g></g>'
+    b += f'<g transform="translate({735-205*.78} {478-462*.78}) scale(.78)">{resp(tAit(AITOR_CASA), "Aitor", 735)}</g>'
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    b = conluz(b, .5, [(360,330,170,220,1),(540,330,150,220,.9),(690,340,120,180,.8),(700,150,100,140,.5),(120,400,90,90,.6)], [(420,120,240,'warm',.35,0)], tono=.08)
+    b = conluz(b, .5, [(300,330,170,220,1),(520,330,170,220,.9),(735,340,120,180,.8),(700,150,100,140,.5),(120,400,90,90,.6)], [(420,120,240,'warm',.35,0)], tono=.08)
     return wrap(b)
 SVG['salon23'] = salon23()
 

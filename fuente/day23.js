@@ -20,15 +20,21 @@ const spots23=[
  {id:'cierre23',tool:'mano',x:640,y:391,r:36,once:false,act:async()=>{const f=d23();
    if(!f.abierto){if(!c23().every((v,k)=>v===SOL23[k])){AU.sfx('toc');f.c=[0,0,0];save();pinta23();await bubble('Un chasquido seco, y las tres ruedas vuelven a cero. Así no.',3000);return}f.abierto=1;save();AU.sfx('clic')}
    await talk('Candela','El doble fondo. Hay una nota, con la letra de Clara, del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche».');
-   await talk('Aitor','Por eso ha confesado. Cree que fue Clara.');endTalk();
-   await pista('notaClara23','La nota de Clara','En el doble fondo del costurero de Doña Leonor, una nota de Clara del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche». Leonor confiesa porque cree que fue su hija.')}},
+   await talk('Aitor','(Bajito.) «No me preguntes dónde estuve esa noche.» ¿Y dónde estuvo, Candela? Sola, de una a cuatro. Y nadie la vio.');endTalk();
+   await pista('notaClara23','La nota de Clara','En el doble fondo del costurero de Doña Leonor, una nota de Clara del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche». La noche del 30, Clara estuvo sola de una a cuatro, y no quiere que su madre sepa dónde.')}},
 ];
+async function ibarraPanuelo23(){AU.sfx('paso',.4);allSel('.ib23f',g=>g.style.transform='scaleX(-1)');await sleep(350);
+  allSel('.ib23',g=>g.style.transform='translateX(45px)');for(let k=0;k<4;k++){AU.sfx('paso',.3);await sleep(400)}
+  allSel('.panuelo23',g=>g.style.display='');AU.sfx('papel',.4);await sleep(700);
+  allSel('.ib23f',g=>g.style.transform='');await sleep(600)}
 async function confiesa23(){const f=d23();if(f.conf)return;
-  await talk('Comisario Ibarra','(Deja el pañuelo sobre la mesa.) En el camerino de la cupletista, señora. Con su «A».');
+  await ibarraPanuelo23();
+  await talk('Comisario Ibarra','(Deja el pañuelo sobre el velador y se vuelve hacia Leonor.) En el camerino de la cupletista, señora. Con su «A».');
   await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
   await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es la cena de mi marido. Déjeme presidirla, comisario, y después haga conmigo lo que quiera.');
-  await talk('Comisario Ibarra','(Se guarda el pañuelo.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
+  allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
+  await talk('Comisario Ibarra','(Recoge el pañuelo y se lo guarda.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
   f.conf=1;save();
   persona('Doña Leonor','El 23 de diciembre confiesa que empujó a Julián. Ibarra la detendrá después de la cena. Algo no encaja.');
   await pista('confiesa23','Doña Leonor confiesa','Ante el pañuelo con la «A», Doña Leonor dice que ella empujó a Julián. Ibarra la detendrá después de la cena de Nochebuena.')}
@@ -94,7 +100,7 @@ DAYS[23]=[
    b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(4)});a.appendChild(b)}},
 
 // ===== El palacete: la confesión =====
-{svg:SVG.salon23,dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
+{svg:SVG.salon23,pre:()=>{if(d23().conf)allSel('.ib23',g=>{g.style.transition='none';g.style.transform='translateX(45px)'})},dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
  enter:async()=>{nar('El salón de los Arrieta. Ibarra ha venido con el pañuelo en el bolsillo. Doña Leonor nos recibe de pie.');
    const sigue=()=>narBtn('Mirar su costurero',()=>run(async()=>{narPaso('Leonor sube a su cuarto. Sobre la butaca deja el costurero, cerrado. Nadie confiesa así sin un motivo.');await sleep(4200);goScene(5)}));
    if(d23().conf){sigue();return}
@@ -104,12 +110,29 @@ DAYS[23]=[
 {svg:SVG.costurero23,pre:()=>pinta23(),salida:{btn:['Volver a casa'],need:['notaClara23']},dark:0,tools:['mano','lupa'],cartel:'EL COSTURERO<br>DE DOÑA LEONOR',spots:spots23,
  enter:async()=>{pinta23();nar('El costurero tiene tres ruedas y un cierre. Todo lo que hace falta está aquí dentro.');
    const a=$('#acts');a.innerHTML='';const b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('notaClara23')){await bubble('(Antes, el costurero.)',2200);return}narPaso('Volvemos a casa sin hablar. Ya es de noche.');await sleep(3400);goScene(6)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('notaClara23')){await bubble('(Antes, el costurero.)',2200);return}narPaso('Volvemos a casa sin hablar. Ya es de noche.');await sleep(3400);goScene(7)});a.appendChild(b)}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Doña Leonor dice que fue ella. Yo creo que protege a Clara.`);
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Doña Leonor dice que fue ella. ¿Por proteger a Clara… o porque es verdad?`);
    await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana tengo que decirlo yo.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 23 resuelto. Mañana, Nochebuena.')})}},
+
+// ===== En casa, a la mesa: las dudas =====
+{svg:SVG.cocinaMesa,dark:.05,tools:['mano'],cartel:'ALTAMAR<br>CASA DEL SERENO',
+ enter:async()=>{const f=d23();
+   if(f.mesa){narBtn('Irse a dormir',()=>goScene(6));return}
+   nar('La cocina. Aitor pone dos tazas de caldo en la mesa y se sienta enfrente. Ninguno de los dos tiene hambre.');
+   await sleep(2600);
+   await talk('Aitor','Leonor ha confesado. Ibarra ya está contento. ¿Y tú?');
+   await talk('Candela','Dice que lo empujó. A Julián no lo empujaron: lo pincharon detrás de la oreja.');
+   await talk('Aitor','Una aguja… En ese costurero había agujas de sobra. Y a la una estaba en el camposanto, a cinco minutos de las rocas, con el sepulturero dormido. «Ese año fui menos rato», ha dicho.');
+   await talk('Candela','¿Y por qué iba a confesar lo que no ha hecho?');
+   await talk('Aitor','Por Clara. O porque lo hizo. (Remueve el caldo.) Clara odiaba a su padre; lo dejó escrito en sus hojas. El matarratas era suyo. Esa noche, sola de una a cuatro. Y le pide a su madre que no pregunte.');
+   await talk('Candela','…O las dos. Una se queda en el camposanto para que la vean, y la otra…');
+   await talk('Aitor','Las dos mujeres de la casa, la misma noche en que Julián iba a irse a la Guardia Civil. (Se queda callado un rato.) No sé, Candela. Ya no sé nada.');
+   await talk('Candela','(Mañana estarán todos en la misma mesa. Si me equivoco, no habrá otra.)');endTalk();
+   f.mesa=1;save();
+   narBtn('Irse a dormir',()=>run(async()=>{narPaso('Aitor recoge las tazas. Yo me quedo un rato más, mirando la libreta.');await sleep(3400);goScene(6)}))}},
 ];
 FACES['Koldo']=FACE_EST;FACES['El carabinero']=FACE_GUARDIA;FACES['El secretario de la cofradía']=FACE_VECINO;
