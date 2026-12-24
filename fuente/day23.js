@@ -1,54 +1,37 @@
 // ---------- Día 23: caen las coartadas ----------
 const d23=()=>D(23).flags;
 
-// --- la Punta con la marea: cada paso de Candela (o quedarse quieta) hace avanzar la marea.
-// Una roca está seca si es más alta que el nivel del agua. Si después del paso estás en una roca cubierta, te moja una ola: vuelta a la orilla.
-// El borde de espuma punteado marca las rocas que se cubren en el paso siguiente.
-const M23={C:7,R:4,x0:130,y0:170,dx:88,dy:82,ciclo:[0,1,2,3,2,1],
-  H:[[2,2,4,1,4,1,3],[3,4,1,1,1,4,1],[2,2,1,2,2,2,1],[2,2,1,3,1,1,2]],meta:[[1,6],[2,6]],orilla:[60,300]};
-const m23XY=(r,c)=>[M23.x0+c*M23.dx+(r%2)*30,M23.y0+r*M23.dy];
-const m23Vec=(a,b)=>{const[x1,y1]=m23XY(a[0],a[1]),[x2,y2]=m23XY(b[0],b[1]);return Math.hypot(x1-x2,y1-y2)<=125};
-function m23(){const f=d23();if(!f.m)f.m={p:null,t:0};return f.m}// p: null = en la orilla; t: paso de la marea
-const m23Lv=t=>M23.ciclo[t%6];
-function m23Roca(r,c,h,lv,nlv){const[x,y]=m23XY(r,c),rr=16+h*5,seca=h>lv,cubre=seca&&h<=nlv;let s='';
-  const pts=[...Array(10)].map((_,k)=>{const a=k*Math.PI/5,w=1+.16*Math.sin(r*7+c*3+k*2.3);return`${(x+rr*Math.cos(a)*w).toFixed(0)},${(y+rr*.7*Math.sin(a)*w).toFixed(0)}`}).join(' ');
-  s+=`<polygon points="${pts}" fill="${seca?'#6a6458':'#3e5a66'}" stroke="${seca?'#2a2622':'#2a4652'}" stroke-width="2" opacity="${seca?1:.55}"/>`;
-  if(seca)s+=`<ellipse cx="${x-rr*.25}" cy="${y-rr*.25}" rx="${rr*.35}" ry="${rr*.18}" fill="#8a8476" opacity=".6"/><path d="M${x-rr*.8} ${y+rr*.45} q${rr*.8} 6 ${rr*1.6} 0" stroke="#4a5a3a" stroke-width="3" fill="none" opacity=".7"/>`;
-  else s+=`<ellipse cx="${x}" cy="${y}" rx="${rr+8}" ry="${(rr+8)*.7}" fill="none" stroke="#e8f4f8" stroke-width="1.4" opacity=".5"/>`;
-  if(cubre)s+=`<ellipse class="a-parpadeo" cx="${x}" cy="${y}" rx="${rr+6}" ry="${(rr+6)*.7}" fill="none" stroke="#e8f4f8" stroke-width="2.5" stroke-dasharray="4 4"/>`;
-  return s}
-function m23Pinta(){const s=m23(),lv=m23Lv(s.t),nlv=m23Lv(s.t+1);let a='',r='';
-  a+=`<rect x="0" y="118" width="800" height="382" fill="#3a6a80" opacity="${(.22+lv*.12).toFixed(2)}"/><g class="a-agua">`+[...Array(13)].map((_,k)=>`<path d="M${-80+(k%2)*40} ${140+k*28}q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#e8f0f0" stroke-width="1.4" opacity=".35" fill="none"/>`).join('')+'</g>';
-  for(let i=0;i<M23.R;i++)for(let j=0;j<M23.C;j++)r+=m23Roca(i,j,M23.H[i][j],lv,nlv);
-  // Candela (en su roca o en la orilla) y Aitor, en la orilla, mirando
-  const[cx,cy]=s.p?m23XY(s.p[0],s.p[1]):M23.orilla;
-  r+=`<use href="#cand23" x="${cx}" y="${cy-2}"/>`;
-  const nom=['bajamar','subiendo','subiendo','pleamar','bajando','bajando'][s.t%6],cajas=[0,1,2,3].map(k=>`<rect x="${120+k*18}" y="12" width="14" height="14" fill="${k<lv?'#5a8aa0':'none'}" stroke="#efe6d0" stroke-width="1.4"/>`).join('');
-  r+=`<g transform="translate(540 34)"><rect width="230" height="38" rx="6" fill="#1e1a16" opacity=".78"/><text x="12" y="24" font-family="Georgia" font-size="13" fill="#efe6d0">Marea: ${nom}</text>${cajas}</g>`;
-  allSel('.agua23',g=>g.innerHTML=a);allSel('.rocas23',g=>g.innerHTML=r)}
-async function m23Toca(x,y){const s=m23();
-  // ¿qué toca? una roca, la orilla o la cueva
-  let dest;if(x<95)dest='o';else{let best=null;for(let i=0;i<M23.R;i++)for(let j=0;j<M23.C;j++){const[px,py]=m23XY(i,j),d=Math.hypot(px-x,(py-y)/.8);if(d<40&&(!best||d<best[0]))best=[d,[i,j]]}if(!best)return;dest=best[1]}
-  // ¿se puede ir? (a la de al lado, a la misma para esperar, o a la orilla desde la primera columna)
-  if(dest==='o'){if(s.p&&s.p[1]!==0)return}
-  else if(s.p===null){if(dest[1]!==0){await bubble('(Desde la orilla solo llego a las rocas de la primera fila.)',2600);return}}
-  else if(!(dest[0]===s.p[0]&&dest[1]===s.p[1])&&!m23Vec(s.p,dest)){await bubble('(Esa queda demasiado lejos para un salto.)',2400);return}
-  s.t++;const lv=m23Lv(s.t);s.p=dest==='o'?null:dest;AU.sfx('paso',.4);
-  if(s.p&&M23.H[s.p[0]][s.p[1]]<=lv){m23Pinta();st.classList.add('shake');setTimeout(()=>st.classList.remove('shake'),500);AU.sfx('arrastre');AU.sfx('golpe');
-    await talk('Aitor','(Entra en el agua hasta la cintura y te saca de un brazo.) ¡Te ha cubierto! Esa roca se la come la marea en este paso. A la orilla, y otra vez.');endTalk();
-    d23().m={p:null,t:0};save();m23Pinta();return}
-  save();m23Pinta();
-  if(s.p&&M23.meta.some(([i,j])=>i===s.p[0]&&j===s.p[1]))await llega23()}
-async function llega23(){const f=d23();if(f.cueva)return;f.cueva=1;save();await sleep(400);
-  await bubble('Salto a la última roca y entro en la boca de la cueva. Aitor viene detrás, pisando donde yo he pisado.',4200);goScene(3)}
-document.addEventListener('pointerdown',e=>{if(!SC||SC.svg!==SVG.punta23||busy||tool!=='mano'||d23().cueva)return;if(!st.contains(e.target)&&e.target!==st)return;
-  const[x,y]=rel(e);run(()=>m23Toca(x,y))},true);
-
-// --- la Underwood del dispensario ---
-function tipo23JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
-  id='g18nu'+c.toString(16).padStart(4,'0')+v;s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
-function papel23(){if(!d23().escrito)return;allSel('.papel23',g=>g.innerHTML=tipo23JS('No puedo vivir',-60,-96)+tipo23JS('con esta culpa.',-60,-78)+tipo23JS('Yo empujé a',-60,-60))}
-
+// --- el costurero de Doña Leonor: bordado (orden), carretes (números) y cinta («dos de más») ---
+const COL23=[['blanco','#e8e0d0',0],['verde','#3f7a4a',7],['negro','#222',0],['azul','#35589a',4],['amarillo','#c9a23a',0],['rojo','#a8342c',2]];
+const SOL23=[6,4,9]; // azul 4, rojo 2, verde 7, y dos de más
+const c23=()=>{const f=d23();if(!f.c)f.c=[0,0,0];return f.c};
+const flor23=(x,col)=>`<g transform="translate(${x} 92)">`+[0,72,144,216,288].map(a=>`<ellipse cy="-13" rx="8" ry="13" fill="${col}" transform="rotate(${a})"/>`).join('')+'<circle r="6" fill="#d8c080"/></g>';
+SVG['costurero23']='<svg viewBox="0 0 800 500"><rect width="800" height="500" fill="#2a1a16"/><rect x="90" y="30" width="620" height="440" rx="18" fill="#5a3424" stroke="#2a140c" stroke-width="8"/><rect x="180" y="50" width="440" height="84" rx="8" fill="#d8ccb0"/>'+flor23(270,'#35589a')+flor23(400,'#a8342c')+flor23(530,'#3f7a4a')
+ +COL23.map((c,k)=>`<g><rect x="${140+k*94}" y="175" width="50" height="78" fill="${c[1]}" stroke="#1a100a" stroke-width="3"/><rect x="${132+k*94}" y="165" width="66" height="12" fill="#a8865a"/><rect x="${132+k*94}" y="251" width="66" height="12" fill="#a8865a"/></g>`).join('')
+ +'<rect x="140" y="290" width="520" height="38" fill="#e0d090"/>'+[...Array(27)].map((_,k)=>`<path d="M${150+k*19} 290v${k%2?9:16}" stroke="#3a2a10" stroke-width="2"/>`).join('')
+ +[0,1,2].map(k=>`<circle cx="${280+k*120}" cy="390" r="36" fill="#b89a5a" stroke="#3a2410" stroke-width="5"/><text class="dial${k}" x="${280+k*120}" y="403" font-size="36" text-anchor="middle" font-family="serif" fill="#1a100a">0</text>`).join('')
+ +'<rect x="612" y="370" width="56" height="42" rx="8" fill="#8a7040"/></svg>';
+const pinta23=()=>c23().forEach((v,k)=>allSel('.dial'+k,g=>g.textContent=v));
+const spots23=[
+ {id:'bordado23',tool:'mano',x:400,y:92,w:440,h:84,once:false,act:async()=>{await bubble('En la tapa, un bordado a medio hacer. Tres flores, de izquierda a derecha: azul, roja y verde.',3800)}},
+ ...COL23.map((c,k)=>({id:'carrete23'+k,tool:'mano',x:165+k*94,y:214,r:40,once:false,act:async()=>{AU.sfx('tic');await bubble(c[2]?`Giro el carrete ${c[0]}. En la base, a punta de alfiler: un ${c[2]}.`:`Giro el carrete ${c[0]}. En la base no hay nada.`,2800)}})),
+ {id:'cinta23',tool:'mano',x:400,y:309,w:520,h:40,once:false,act:async()=>{await bubble('La cinta métrica. Por detrás, con la letra de Leonor: «Para Clara: al cortar, siempre dos dedos de más».',4400)}},
+ ...[0,1,2].map(k=>({id:'dial23'+k,tool:'mano',x:280+k*120,y:390,r:40,once:false,act:async()=>{if(d23().abierto)return;c23()[k]=(c23()[k]+1)%10;AU.sfx('tic');save();pinta23()}})),
+ {id:'cierre23',tool:'mano',x:640,y:391,r:36,once:false,act:async()=>{const f=d23();
+   if(!f.abierto){if(!c23().every((v,k)=>v===SOL23[k])){AU.sfx('toc');f.c=[0,0,0];save();pinta23();await bubble('Un chasquido seco, y las tres ruedas vuelven a cero. Así no.',3000);return}f.abierto=1;save();AU.sfx('clic')}
+   await talk('Candela','El doble fondo. Hay una nota, con la letra de Clara, del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche».');
+   await talk('Aitor','Por eso ha confesado. Cree que fue Clara.');endTalk();
+   await pista('notaClara23','La nota de Clara','En el doble fondo del costurero de Doña Leonor, una nota de Clara del 1 de diciembre: «Mamá, no me preguntes dónde estuve esa noche». Leonor confiesa porque cree que fue su hija.')}},
+];
+async function confiesa23(){const f=d23();if(f.conf)return;
+  await talk('Comisario Ibarra','(Deja el pañuelo sobre la mesa.) En el camerino de la cupletista, señora. Con su «A».');
+  await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
+  await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
+  await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es la cena de mi marido. Déjeme presidirla, comisario, y después haga conmigo lo que quiera.');
+  await talk('Comisario Ibarra','(Se guarda el pañuelo.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
+  f.conf=1;save();
+  persona('Doña Leonor','El 23 de diciembre confiesa que empujó a Julián. Ibarra la detendrá después de la cena. Algo no encaja.');
+  await pista('confiesa23','Doña Leonor confiesa','Ante el pañuelo con la «A», Doña Leonor dice que ella empujó a Julián. Ibarra la detendrá después de la cena de Nochebuena.')}
 DAYS[23]=[
 // ===== Periódico =====
 {svg:SVG.periodico23,dark:0,tools:['mano','linterna','lupa'],cartel:'VIERNES<br>23 DE DICIEMBRE DE 1927',
@@ -78,13 +61,6 @@ DAYS[23]=[
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la Punta';
    b.onclick=()=>run(async()=>{if(!hasP('koldo23')){await bubble('(Primero, Koldo.)',2200);return}narPaso('A la Punta, con la bajamar. Desde la orilla, la cueva de los contrabandistas se ve al otro lado de las rocas.');await sleep(4200);goScene(2)});a.appendChild(b)}},
 
-// ===== La Punta (puzle de la marea) =====
-{svg:SVG.punta23,pre:()=>m23Pinta(),dark:0,tools:['mano'],
- enter:async()=>{m23Pinta();
-   nar('Para llegar a la cueva hay que cruzar las rocas. Con cada paso, la marea avanza: sube hasta la pleamar y vuelve a bajar.<br><br>Las rocas altas casi nunca se cubren; las bajas, solo asoman con la bajamar. Si me quedo en una roca que se cubre, me moja una ola.<br><br><i>Toca una roca de al lado para saltar, o la tuya para esperar. El borde de espuma punteado avisa de las rocas que se cubren en el siguiente paso.</i>');
-   const a=$('#acts');a.innerHTML='';
-   [['Volver a la orilla',()=>{if(busy)return;d23().m={p:null,t:0};save();m23Pinta();AU.sfx('paso',.3)}]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=fn;a.appendChild(b)})}},
-
 // ===== La cueva: el carabinero =====
 {svg:SVG.cueva23,salida:{btn:['Volver por las rocas'],need:['carabinero23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'LA PUNTA<br>LA CUEVA',
  spots:[
@@ -106,7 +82,7 @@ DAYS[23]=[
    b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
 
 // ===== La cofradía de pescadores =====
-{svg:SVG.cofradia23,salida:{btn:['Volver a casa'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
+{svg:SVG.cofradia23,salida:{btn:['Seguir'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
  spots:[
   {id:'secretario23',tool:'mano',x:640,y:380,r:50,once:false,act:async()=>{await talk('El secretario de la cofradía','Aquí se apunta todo, señorita: quién sale, quién vuelve y quién se hace daño. Por el seguro de la cofradía. Mírelo usted misma, que está abierto.');endTalk()}},
   {id:'cofradia23',tool:'lupa',x:450,y:288,w:220,h:80,act:async()=>{await bubble('«30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos.»',3800);
@@ -114,12 +90,25 @@ DAYS[23]=[
     await pista('cofradia23','El libro de la cofradía','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». Esa noche nadie del puerto salió a faenar ni se hizo daño.')}},
  ],
  enter:async()=>{nar('La cofradía de pescadores, junto a la lonja. En el atril, el libro grande, abierto.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
-   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Volvemos a casa por la calle del Puerto. Ya anochece.');await sleep(3600);goScene(5)});a.appendChild(b)}},
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Seguir';
+   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(5)});a.appendChild(b)}},
+
+// ===== El palacete: la confesión =====
+{svg:SVG.salon,dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
+ enter:async()=>{nar('El salón de los Arrieta. Ibarra ha venido con el pañuelo en el bolsillo. Doña Leonor nos recibe de pie.');
+   const sigue=()=>narBtn('Mirar su costurero',()=>run(async()=>{narPaso('Leonor sube a su cuarto. Sobre la butaca deja el costurero, cerrado. Nadie confiesa así sin un motivo.');await sleep(4200);goScene(5)}));
+   if(d23().conf){sigue();return}
+   narBtn('Escuchar',()=>run(async()=>{await confiesa23();sigue()}))}},
+
+// ===== El costurero =====
+{svg:SVG.costurero23,pre:()=>pinta23(),salida:{btn:['Volver a casa'],need:['notaClara23']},dark:0,tools:['mano','lupa'],cartel:'EL COSTURERO<br>DE DOÑA LEONOR',spots:spots23,
+ enter:async()=>{pinta23();nar('El costurero tiene tres ruedas y un cierre. Todo lo que hace falta está aquí dentro.');
+   const a=$('#acts');a.innerHTML='';const b=document.createElement('button');b.className='go';b.textContent='Volver a casa';
+   b.onclick=()=>run(async()=>{if(!hasP('notaClara23')){await bubble('(Antes, el costurero.)',2200);return}narPaso('Volvemos a casa sin hablar. Ya es de noche.');await sleep(3400);goScene(6)});a.appendChild(b)}},
 
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
- enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Entonces, ¿quién?`);
+ enter:async()=>{nar(`Laika y Eki duermen junto al fogón. Yo no.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===23).length}.<br>Olaso y Mateo estaban en la Punta con el carabinero. El que remaba en la Gaviota no era Olaso. Y esa noche no salió ni una trainera ni hubo heridos.<br><br>Doña Leonor dice que fue ella. Yo creo que protege a Clara.`);
    await sleep(5200);narAdd('Mañana es Nochebuena. Se acaba el plazo de Ibarra.<br><br>Mañana tengo que decirlo yo.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 23 resuelto. Mañana, Nochebuena.')})}},
 ];

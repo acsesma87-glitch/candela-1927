@@ -35,8 +35,8 @@ async function ibarra24(){const f=d24();f.ib=f.ib||0;
 // --- la acusación: quién, cómo, en qué y por qué; y luego, romper su coartada ---
 const ACU24=[
  {q:'¿Quién mató a Don Julián?',ops:['Doña Leonor','Clara Arrieta','Íñigo Arrieta','Lola','Olaso','Mateo «el Rubio»','El doctor Salazar'],ok:6,
-  mal:[['Doña Leonor','(Deja la copa, muy despacio.) Si mi marido se tira por las rocas, el seguro no paga ni un real. Usted misma lo sabe, señora.'],
-       ['Clara Arrieta','(Se levanta de golpe.) ¡Odiaba a mi padre, sí! Pero no sé remar, no sé pinchar a nadie, y la llave de la Gaviota solo se la dan a los socios del club. Yo no lo soy.'],
+  mal:[['Doña Leonor','(Sin mirar a nadie.) Lo empujé desde las rocas. Ya lo he confesado.'],
+       ['Clara Arrieta','(Se levanta de golpe.) ¡Esa noche estuve en el sótano, imprimiendo contra él! Mamá, ¿creías que había sido yo?'],
        ['Íñigo Arrieta','(Ríe, sin ganas.) A las dos y diez estaba en El Monte empeñando el reloj de mi padre. Zubeldia lo tiene apuntado en su libro. Y la barca volvió a las dos y cuarto.'],
        ['Lola','(Pálida.) ¿Yo, Argentina? A mí quisieron ahogarme. ¿Me apreté yo sola el cojín?'],
        ['Comisario Ibarra','Olaso estaba en la Punta con el carabinero, de una a dos y media. Y cuando atacaron a Lola, en mi calabozo. Usted misma me lo contó.'],
