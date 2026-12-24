@@ -62,7 +62,7 @@ DAYS[23]=[
    b.onclick=()=>run(async()=>{if(!hasP('koldo23')){await bubble('(Primero, Koldo.)',2200);return}narPaso('A la Punta, con la bajamar. Desde la orilla, la cueva de los contrabandistas se ve al otro lado de las rocas.');await sleep(4200);goScene(2)});a.appendChild(b)}},
 
 // ===== La cueva: el carabinero =====
-{svg:SVG.cueva23,salida:{btn:['Volver por las rocas'],need:['carabinero23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'LA PUNTA<br>LA CUEVA',
+{svg:SVG.cueva23,salida:{btn:['Ir a la cofradía'],need:['carabinero23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'LA PUNTA<br>LA CUEVA',
  spots:[
   {id:'carabinero23',tool:'mano',x:330,y:370,r:60,once:false,act:async()=>{const f=d23();
     if(f.cara){await talk('El carabinero','Ya lo sabe todo. Haga con ello lo que quiera… pero yo pierdo el uniforme.');endTalk();return}
@@ -78,8 +78,8 @@ DAYS[23]=[
   {id:'cajas23',tool:'lupa',x:505,y:395,w:180,h:90,act:async()=>{await bubble('«Envases vacíos · Conservas Arrieta». Estas sí están vacías de verdad.',3400)}},
  ],
  enter:async()=>{nar('La cueva de la Punta. Huele a algas y a petróleo de farol. Al fondo, una caseta de tablas con luz: el puesto del carabinero.');
-   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Volver por las rocas';
-   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Volvemos por las rocas antes de que suba la marea. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
+   const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la cofradía';
+   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Dejamos al carabinero con su farol. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
 
 // ===== La cofradía de pescadores =====
 {svg:SVG.cofradia23,salida:{btn:['Seguir'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
