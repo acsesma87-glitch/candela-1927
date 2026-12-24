@@ -216,6 +216,15 @@ DAYS[24]=[
    if(f.fin){narBtn('Cerrar el caso',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Caso cerrado.')});return}
    nar('Casa. Una vela en la mesa, el besugo que ha sobrado de la pescadería, turrón y un poco de vino. Laika y Eki, tumbadas junto a la estufa, por fin. Fuera nieva sobre el mar.');
    await sleep(4200);
+   await talk('Aitor','(Sirve un poco de vino.) El doctor Salazar… Todavía no me lo creo. El que firmó el informe, el que nos curaba a todos. El que vino a atender a Lola en el camerino.');
+   await talk('Candela','El primer día estaba allí, en las rocas, al lado del cuerpo. Escribió «suicidio, hacia las tres» delante de nuestras narices. Y nadie le miró dos veces.');
+   await talk('Aitor','Menos Eki. (La mira, dormida junto a la estufa.) No se le acercó ni una vez en todo el mes.');
+   await talk('Candela','Por su morfina. Por una «M.» en un libro de cuentas. Mató a Julián, y luego a Anselmo, y le colgó aquella nota falsa.');
+   await talk('Aitor','Y quemó la casa de los Goñi con el crío dentro. Si no llega a ser por la polea… (Se le quiebra la voz.) Y a Lola, con un cojín, en su propio camerino.');
+   await talk('Candela','Todos los que vieron el farol verde esa noche. Uno detrás de otro.');
+   await talk('Aitor','Y Leonor, confesando un asesinato para tapar a su hija. Y Clara, que solo estaba llevándole dinero a Josefa.');
+   await talk('Candela','(Suspiro.) Lo que hace la gente por los suyos.');
+   await sleep(600);
    await talk('Aitor','(Le da vueltas a la copa.) Candela… igual te parece una locura. Nos conocemos hace nada.');
    await talk('Aitor','Pero me gustaría que te quedaras a vivir aquí. Conmigo. Es que… las perras se han llevado tan bien que no quiero separarlas.');
    await talk('Candela','(Le miro por encima de la copa.) Ya… claro… por las perras.');
