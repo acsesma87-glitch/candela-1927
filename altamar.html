@@ -4221,6 +4221,18 @@ function sello24(anim){if(st.querySelector('.sello24'))return;const d=document.c
   if(anim){d.animate([{transform:'translate(-50%,-50%) rotate(-11deg) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) rotate(-11deg) scale(1)',opacity:.95}],{duration:260,easing:'ease-in',fill:'forwards'});
     setTimeout(()=>{AU.sfx('golpe');shake()},240)}}
 
+// --- ¡Feliz Navidad, Candela!: después del sello, como los carteles de Altamar, con nieve ---
+function feliz24(anim){if(st.querySelector('.feliz24'))return;const o=document.createElement('div');o.className='feliz24 sello24';
+  o.style.cssText='position:absolute;inset:0;z-index:35;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:'+(anim?0:1)+';transition:opacity 2.2s';
+  let nieve='';for(let k=0;k<60;k++){const x=(k*37)%100,dur=6+(k*7)%6,del=-((k*13)%11),r=1.5+(k%4)*.7;
+    nieve+=`<i style="position:absolute;left:${x}%;top:-4%;width:${r*2}px;height:${r*2}px;border-radius:50%;background:#eef2f8;opacity:${.35+(k%5)*.12};animation:fel24 ${dur}s linear ${del}s infinite"></i>`}
+  o.innerHTML='<style>@keyframes fel24{to{transform:translate(18px,110vh)}}</style>'+nieve+
+   '<div style="position:relative;border:2px solid #b8a888;outline:1px solid #b8a888;outline-offset:6px;padding:22px 40px;font-family:Limelight,Georgia,serif;color:#e9dfc7;letter-spacing:.22em;text-align:center;background:#000">'+
+   '<div style="font-size:clamp(14px,2.6vh,20px);letter-spacing:.35em;color:#b8a888">ALTAMAR · 1927</div>'+
+   '<div style="margin:14px 0;font-size:clamp(22px,5.4vh,44px)">¡FELIZ NAVIDAD,<br>CANDELA!</div>'+
+   '<div style="font-size:clamp(14px,2.4vh,18px);color:#b8a888">✦ &nbsp;24 DE DICIEMBRE&nbsp; ✦</div></div>';
+  st.appendChild(o);if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>o.style.opacity=1))}
+
 DAYS[24]=[
 // ===== Periódico =====
 {svg:SVG.periodico24,dark:0,tools:['mano','linterna','lupa'],cartel:'SÁBADO<br>24 DE DICIEMBRE DE 1927',
@@ -4289,7 +4301,7 @@ DAYS[24]=[
 
 // ===== En casa: la cena de Nochebuena =====
 {svg:SVG.cocina24,dark:.1,tools:['mano'],sleep:1,laikaHome:150,ekiHome:620,cartel:'ALTAMAR<br>NOCHEBUENA, EN CASA',
- pre:()=>{if(d24().fin){allSel('.rubor24',g=>g.style.opacity=1);sello24(false)}},
+ pre:()=>{if(d24().fin){allSel('.rubor24',g=>g.style.opacity=1);sello24(false);feliz24(false)}},
  enter:async()=>{const f=d24();
    if(f.fin){narBtn('Cerrar el caso',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Caso cerrado.')});return}
    nar('Casa. Una vela en la mesa, el besugo que ha sobrado de la pescadería, turrón y un poco de vino. Laika y Eki, tumbadas junto a la estufa, por fin. Fuera nieva sobre el mar.');
@@ -4310,8 +4322,9 @@ DAYS[24]=[
    await bubble('Aitor se pone rojo hasta las orejas.',2600);
    await talk('Candela','(Sonrío.) Sí, Aitor. Me quedo.');endTalk();
    f.fin=1;save();await sleep(900);
-   sello24(true);await sleep(1800);
-   narAdd('<b>Caso cerrado.</b>');
+   sello24(true);await sleep(3600);
+   feliz24(true);await sleep(2600);
+   narAdd('<b>Caso cerrado.</b><br><br>¡Feliz Navidad, Candela!');
    narBtn('Cerrar el caso',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Caso cerrado.')})}},
 ];
 
@@ -4450,7 +4463,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 354';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 355';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
