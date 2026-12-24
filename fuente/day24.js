@@ -18,7 +18,7 @@ const IB24=[
 ];
 async function ibarra24(){const f=d24();f.ib=f.ib||0;
   if(!f.ib){await talk('Candela','Comisario. Quiero hablar esta noche en la cena de Doña Leonor. Delante de todos.');
-    await talk('Comisario Ibarra','(Sin levantar la vista de los papeles.) Usted y su guardia pueden venir conmigo: Doña Leonor me dijo que trajera a quien quisiera. Hablar, ya veremos.');
+    await talk('Comisario Ibarra','(Sin levantar la vista de los papeles.) Doña Leonor ha confesado, señora. Después del postre me la llevo, y se acabó. Usted y su guardia pueden venir conmigo a la cena; Doña Leonor me dijo que trajera a quien quisiera. Hablar, ya veremos.');
     await talk('Candela','Y quiero que traiga a Lola.');
     await talk('Comisario Ibarra','(Ahora sí levanta la vista.) ¿A Lola? ¿La del Café Royal?')}
   while(f.ib<IB24.length){const P=IB24[f.ib];const c=await choose('Comisario Ibarra',P.q,P.ops);
@@ -35,8 +35,8 @@ async function ibarra24(){const f=d24();f.ib=f.ib||0;
 // --- la acusación: quién, cómo, en qué y por qué; y luego, romper su coartada ---
 const ACU24=[
  {q:'¿Quién mató a Don Julián?',ops:['Doña Leonor','Clara Arrieta','Íñigo Arrieta','Lola','Olaso','Mateo «el Rubio»','El doctor Salazar'],ok:6,
-  mal:[['Doña Leonor','(Sin mirar a nadie.) Lo empujé desde las rocas. Ya lo he confesado.'],
-       ['Clara Arrieta','(Se levanta de golpe.) ¡Esa noche estuve en el sótano, imprimiendo contra él! Mamá, ¿creías que había sido yo?'],
+  mal:[[['Doña Leonor','(Sin mirar a nadie.) Lo empujé desde las rocas. Ya lo he confesado.'],['Aitor','(Bajito.) Dice que lo empujó. A Julián no lo empujó nadie: lo pincharon.']],
+       [['Clara Arrieta','(Se levanta de golpe.) ¡Esa noche no estaba en la imprenta! Estaba en casa de los Goñi, llevándole a Josefa el dinero que mi padre nunca le pagó por su hijo. (A su madre.) Por eso te pedí que no preguntaras.'],['Clara Arrieta','Casi a las dos, desde su ventana, Josefa y yo vimos cómo dejaban un bulto en las rocas. Pregúntele a ella.']],
        ['Íñigo Arrieta','(Ríe, sin ganas.) A las dos y diez estaba en El Monte empeñando el reloj de mi padre. Zubeldia lo tiene apuntado en su libro. Y la barca volvió a las dos y cuarto.'],
        ['Lola','(Pálida.) ¿Yo, Argentina? A mí quisieron ahogarme. ¿Me apreté yo sola el cojín?'],
        ['Comisario Ibarra','Olaso estaba en la Punta con el carabinero, de una a dos y media. Y cuando atacaron a Lola, en mi calabozo. Usted misma me lo contó.'],
@@ -48,6 +48,10 @@ const ACU24=[
  {q:'¿Y por qué?',ops:['Por la herencia','Por celos de Lola','Por las deudas del Casino','Está relacionado con la «entrega de M.» del libro de cuentas'],ok:3,
   mal:[['Aitor','(Bajito.) Él no hereda nada de Julián.'],['Aitor','(Bajito.) Los celos no explican por qué ha ido callando a los que vieron la barca.'],['Aitor','(Bajito.) Las deudas eran de Íñigo, no suyas.'],null]},
 ];
+const SITIO24={'Doña Leonor':'c24leonor','Clara Arrieta':'c24clara','Íñigo Arrieta':'c24inigo','Lola':'c24lola','Comisario Ibarra':'c24ibarra','Dr. Salazar':'doc24s'};
+const pie24=(who,y)=>{const c=SITIO24[who];if(c)allSel('.'+c,g=>g.style.transform=y?`translateY(${y}px)`:'')};
+async function dice24(lineas){if(!Array.isArray(lineas[0]))lineas=[lineas];const w=lineas[0][0];pie24(w,-24);if(SITIO24[w])await sleep(500);
+  for(const[q,t]of lineas)await talk(q,t);endTalk();pie24(w,0);await sleep(300)}
 const BIEN24=[
  'El doctor Salazar.',
  'Un pinchazo detrás de la oreja. Por eso las heridas de la caída no sangraron y las uñas estaban azules: ya estaba muerto cuando lo dejó en las rocas.',
@@ -59,8 +63,10 @@ const PAR24=[['antes17','informe'],['cuco15','cofradia23']];
 function pac24(){const f=d24();return f.pac==null?3:f.pac}
 async function fallo24(){const f=d24();f.pac=pac24()-1;save();
   if(f.pac>0){await talk('Comisario Ibarra',f.pac===2?'(Mira el reloj.) Señora, se me enfría el besugo.':'(Golpea la mesa con el dedo.) Última oportunidad, señora.');endTalk();return}
-  await talk('Comisario Ibarra','(Se levanta y se pone la servilleta en la mesa.) Basta. Feliz Nochebuena a todos.');
+  allSel('.c24ibarra',g=>g.style.transform='translate(70px,-24px)');AU.sfx('paso',.4);await sleep(700);
+  await talk('Comisario Ibarra','(Se levanta y deja la servilleta en la mesa.) Basta. Feliz Nochebuena a todos.');
   await talk('Aitor','(Le coge del brazo, sin apretar.) Comisario. Cinco minutos más. Por favor.');
+  allSel('.c24ibarra',g=>g.style.transform='');AU.sfx('paso',.3);
   await talk('Comisario Ibarra','(Resopla y vuelve a sentarse.) …Cinco. Y desde el principio, que me he perdido.');
   await talk('Aitor','(A Candela, muy bajito.) Respira. Lo tienes. Despacio, desde el principio.');endTalk();
   f.pac=3;f.acu=0;f.pru=null;save()}
@@ -70,7 +76,7 @@ async function acusa24(){const f=d24();f.acu=f.acu||0;
     await talk('Doña Leonor','(Sin inmutarse.) Siga.');
     await talk('Candela','Y quien lo hizo está cenando esta noche en esta mesa.')}
   while(f.acu<ACU24.length){const P=ACU24[f.acu];const c=await choose('Candela',P.q,P.ops);
-    if(c!==P.ok){const m=P.mal[c];await talk(m[0],m[1]);endTalk();await fallo24();narBtn('Volver a hablar',()=>run(acusa24));return}
+    if(c!==P.ok){await dice24(P.mal[c]);await fallo24();narBtn('Volver a hablar',()=>run(acusa24));return}
     if(f.acu===0){await talk('Candela',BIEN24[0]);await talk('Dr. Salazar','(Sonríe. Se limpia la boca con la servilleta.) ¿Yo? Qué cosas tiene, señora. Siga, siga: esto es mejor que el folletín.')}
     else await talk('Candela',BIEN24[f.acu]);
     f.acu++;save()}
@@ -87,7 +93,13 @@ async function coartada24(){const f=d24();
   if(par[0]==='antes17'){
     await talk('Candela','Julián murió antes de caer: lo pincharon, y las heridas de la caída no sangraron. ¿Y quién escribió la hora de la muerte? Usted: «suicidio, hacia las tres». Justo la hora de su parto. La hora la puso usted.')}
   else{await talk('Candela','Usted llegó al parto calado y oliendo a puerto, y dijo que venía de curar a un pescador que se había abierto la mano con un anzuelo. Esa noche no salió ni una trainera ni hubo ni un herido: está en el libro de la cofradía. ¿De dónde venía usted calado, doctor?')}
-  await talk('Lola','(Muy bajito, mirándole.) Venía de las rocas.');
+  pie24('Lola',-26);AU.sfx('tic',.4);shake();await sleep(600);
+  await talk('Lola','(Se levanta despacio, sin dejar de mirarle.) Venía de las rocas.');endTalk();pie24('Lola',0);
+  await talk('Doña Leonor','(Se vuelve hacia su hija, muy despacio.) Clara… ¿entonces tú…?');
+  pie24('Clara Arrieta',-24);
+  await talk('Clara Arrieta','(Con los ojos llenos de lágrimas.) Estaba con Josefa Goñi, mamá. Llevándole el dinero que papá nunca le pagó por su hijo. Casi a las dos vimos desde su ventana cómo dejaban a papá en las rocas.');endTalk();pie24('Clara Arrieta',0);
+  await talk('Doña Leonor','(Se tapa la cara con las manos.) Y yo creyendo… Comisario, retiro lo que dije. Yo no empujé a nadie.');
+  await talk('Comisario Ibarra','(Muy serio.) Ya lo veo, señora.');
   await talk('Dr. Salazar','(Deja la servilleta. Ya no sonríe.) Bonitas palabras. Pruebas, ninguna.');
   await talk('Candela','(Saco del bolsillo la nota de Anselmo, la que llevo encima desde el día doce.) Esta nota la escribió una Underwood con la «a» mellada. Ni la de la imprenta, ni la de Capitanía. Vamos a ver la de su dispensario.');
   await talk('Comisario Ibarra','(Se levanta y se pone el gabán.) Todos al dispensario. Ahora. (A Doña Leonor.) Usted perdone, señora.');endTalk();
@@ -97,11 +109,13 @@ async function coartada24(){const f=d24();
   narBtn('Ir al dispensario',()=>run(async()=>{narPaso('Bajamos todos por la calle del Puerto, bajo la nieve, en silencio. El doctor delante, con Ibarra al lado. Abre la puerta del dispensario con su propia llave.');await sleep(5000);goScene(3)}))}
 
 // --- la Underwood del dispensario ---
-function papel24(){if(!d24().escrito)return;allSel('.papel23',g=>g.innerHTML=tipo23JS('No puedo vivir',-60,-96)+tipo23JS('con esta culpa.',-60,-78)+tipo23JS('Yo empujé a',-60,-60))}
+function tipo24JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
+  id='g18nu'+c.toString(16).padStart(4,'0')+v;s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
+function papel24(){if(!d24().escrito)return;allSel('.papel23',g=>g.innerHTML=tipo24JS('No puedo vivir',-60,-96)+tipo24JS('con esta culpa.',-60,-78)+tipo24JS('Yo empujé a',-60,-60))}
 async function cierra24(){const f=d24();if(f.cierre||!f.papel||!f.armario)return;f.cierre=1;save();await sleep(500);
   AU.sfx('paso');allSel('.doc24',g=>g.style.transform='translateX(150px)');
   await bubble('El doctor da un paso atrás… y echa a correr hacia la puerta de la trastienda.',3000);
-  AU.sfx('guau');shake();
+  allSel('.eki24',g=>g.style.display='');AU.sfx('guau');shake();
   await bubble('Eki se le planta delante, con el lomo erizado, enseñando los dientes. El doctor se queda clavado.',3800);
   allSel('.doc24',g=>g.style.transform='translateX(90px)');AU.sfx('paso');
   await talk('Aitor','(Le cierra el paso.) Quieto, doctor. Que la perra no muerde… casi nunca.');
@@ -147,7 +161,7 @@ DAYS[24]=[
    await sleep(1600);await ibarra24()}},
 
 // ===== La cena de Nochebuena =====
-{svg:SVG.salon24,dark:.05,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:420,cartel:'ALTAMAR<br>NOCHEBUENA EN EL PALACETE ARRIETA',
+{svg:SVG.salon24,pre:()=>{if(!d24().llegada)allSel('.c24lola',g=>g.style.opacity=0)},dark:.05,tools:['mano','linterna','lupa','laika','eki'],laikaHome:300,ekiHome:420,cartel:'ALTAMAR<br>NOCHEBUENA EN EL PALACETE',
  laika:()=>({x:300,act:async()=>{await bubble('Laika se sienta muy formal junto a la chimenea, mirando el besugo. No pide. Solo mira.',3800)}}),
  ekiSpots:[
   {who:'Doña Leonor',x:168,y:330,act:async()=>{await bubble('Eki olfatea el borde del vestido negro de Doña Leonor y se va, sin más.',3400);ekiLog('Doña Leonor','la olfatea y se va, sin más.')}},
@@ -167,11 +181,14 @@ DAYS[24]=[
  ],
  enter:async()=>{const f=d24();
    if(f.coartada){narBtn('Ir al dispensario',()=>run(async()=>{goScene(3)}));return}
+   if(!f.llegada){allSel('.c24lola',g=>g.style.opacity=0);nar('El comedor del palacete. En la puerta se queda un guardia de Ibarra.');await sleep(2400);
+     AU.sfx('paso',.4);await sleep(500);AU.sfx('paso',.4);await bubble('Ibarra entra con Lola del brazo y la acompaña hasta su silla. Doña Leonor no mueve ni una ceja. El doctor, sí.',3600);
+     allSel('.c24lola',g=>g.style.opacity=1);f.llegada=1;save();await sleep(1200)}
    nar('La mesa del palacete, con mantel de hilo, candelabro de plata y besugo. Doña Leonor en la cabecera; el comisario en la otra punta. Clara, Íñigo, Lola y el doctor Salazar, enfrente. El retrato de Don Julián, con crespón negro, preside la sala.<br><br><i>Puedo hablar con cada uno antes. Cuando esté lista, me pongo en pie.</i>');
    narBtn('Ponerse en pie y hablar',()=>run(acusa24))}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario24,pre:()=>{papel24();if(d24().cierre)allSel('.doc24',g=>g.style.transform='translateX(90px)')},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario24,pre:()=>{papel24();if(d24().cierre){allSel('.doc24',g=>g.style.transform='translateX(90px)');allSel('.eki24',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  spots:[
   {id:'maquina24',tool:'mano',x:430,y:420,r:50,once:false,act:async()=>{const f=d24();if(f.escrito){await bubble('Ya está escrita. Ahora, a mirarla bien.',2200);return}
     f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel24();await bubble('Escribo en su Underwood la frase de la nota de Anselmo: «No puedo vivir con esta culpa. Yo empujé a…»',3600)}},

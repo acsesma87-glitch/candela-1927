@@ -3218,8 +3218,8 @@ SVG['dispensario23'] = dispensario23()
 SVG['periodico24'] = diario('Sábado, 24 de diciembre de 1927', 'NOCHEBUENA EN EL PALACETE ARRIETA',
   'Doña Leonor mantiene la cena', G_VELA,
   ['Como cada año hacía Don Julián, la','viuda reúne esta noche a la mesa a las','personalidades de Altamar: el doctor','Salazar, el comisario Ibarra y la','familia. «Él lo habría querido así.»'],
-  'El caso Arrieta, a San Sebastián', G_ESPOSAS,
-  ['Olaso y Mateo pasarán las fiestas en el','calabozo. Después de Reyes serán','trasladados a San Sebastián. El','comisario Ibarra: «Para mí, el caso','está cerrado. Feliz Navidad.»'],
+  'Ibarra: «Mañana, novedades»', G_ESPOSAS,
+  ['El comisario Ibarra no suelta prenda:','«Mañana habrá novedades. Esta noche,','Nochebuena». Olaso y Mateo pasarán','las fiestas en el calabozo, a la','espera de su traslado.'],
   [('CONFITERÍA ECHEVERRÍA', ['Turrón, mazapán y','castañas de Nochebuena.']),
    ('PESCADERÍA LA BAHÍA', ['Besugo fresco del día.','Se reserva por encargo.'])],
   'ECOS DEL PUERTO',
@@ -3253,14 +3253,14 @@ def salon24():
     b += '<path d="M635 50V240M560 145H710" stroke="#2a1a10" stroke-width="7"/><rect x="552" y="44" width="166" height="202" fill="none" stroke="#2a1a10" stroke-width="9"/>'
     b += '<path d="M540 40 q20 120 0 220 h30 q-10 -110 0 -220z M730 40 q-20 120 0 220 h-30 q10 -110 0 -220z" fill="#5a1a1a"/>'
     # comensales al otro lado de la mesa (sentados; la mesa los tapa de cintura para abajo)
-    b += fig(PJ.NF(PJ.clara, 1), 262, 430, 1/1.6, who='Clara Arrieta')
-    b += fig(PJ.NF(PJ.inigo, 1), 344, 430, 1/1.6, who='Íñigo Arrieta')
-    b += fig(PJ.NF(PJ.lola, 1), 428, 432, 1/1.6, who='Lola')
+    b += fig(PJ.NF(PJ.clara, 1), 262, 430, 1/1.6, who='Clara Arrieta', cls='c24clara" style="transition:transform .6s ease,opacity 1s')
+    b += fig(PJ.NF(PJ.inigo, 1), 344, 430, 1/1.6, who='Íñigo Arrieta', cls='c24inigo" style="transition:transform .6s ease,opacity 1s')
+    b += fig(PJ.NF(PJ.lola, 1), 428, 432, 1/1.6, who='Lola', cls='c24lola" style="transition:transform .6s ease,opacity 1s')
     _sal = PJ.salazar(1); _sal = _sal[:_sal.index('<ellipse cx="0" cy="-138"')] + '<path d="M-13 -132 Q-12 -145 0 -144 Q12 -145 13 -132 Q6 -138 0 -137 Q-6 -138 -13 -132Z" fill="#b8b4ac"/>'
-    b += fig(f'<g transform="scale(1.6)">{_sal}</g>', 512, 446, 1/1.6, who='Dr. Salazar', cls='doc24s')
+    b += fig(f'<g transform="scale(1.6)">{_sal}</g>', 512, 446, 1/1.6, who='Dr. Salazar', cls='doc24s" style="transition:transform .6s ease,opacity 1s')
     # Leonor, en la cabecera (izquierda), de perfil; Ibarra en la otra punta
-    b += fig(PJ.NF(LEONOR_S, 1), 168, 468, 1.15/1.6, who='Doña Leonor')
-    b += fig(PJ.NF(IBARRA_S, 1), 604, 468, 1.15/1.6, True, who='Comisario Ibarra')
+    b += fig(PJ.NF(LEONOR_S, 1), 168, 468, 1.15/1.6, who='Doña Leonor', cls='c24leonor" style="transition:transform .6s ease,opacity 1s')
+    b += fig(PJ.NF(IBARRA_S, 1), 604, 468, 1.15/1.6, True, who='Comisario Ibarra', cls='c24ibarra" style="transition:transform .6s ease,opacity 1s')
     # la mesa, con el mantel
     b += '<path d="M196 352 H574 L584 392 H186Z" fill="#e8e2d2"/><path d="M186 392 H584 V448 H186Z" fill="#d8d0bc"/>' + ''.join(f'<path d="M{x} 392 q4 28 0 56" stroke="#bfb6a0" stroke-width="2" fill="none"/>' for x in range(204, 584, 26))
     b += '<path d="M186 448 q14 6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t26 0" stroke="#bfb6a0" stroke-width="2" fill="none"/>'
@@ -3299,13 +3299,25 @@ SVG['comisaria24'] = comisaria24()
 
 def dispensario24():  # el dispensario de noche, con todos dentro; la Underwood en el mostrador
     d = SVG['dispensario23']
+    import os as _o; eki = open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'eki.svgfrag')).read().replace('<svg viewBox="0 -18 124 110" aria-hidden="true">', '<svg x="-60" y="-96" width="120" height="106" viewBox="0 -18 124 110" overflow="visible">', 1)
     gente = fig(IBARRA, 730, 480, .9, True, who='Comisario Ibarra') + f'<g class="doc24" style="transition:transform 1.4s ease-in">{fig(PJ.NF(PJ.salazar), 610, 474, .95, who="Dr. Salazar")}</g>'
-    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
+    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + f'<g class="eki24" style="display:none"><g transform="translate(690 492) scale(-1.35 1.35)">{eki}</g></g>' + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
 SVG['dispensario24'] = dispensario24()
 
 def cocina24():  # la cocina de casa, Nochebuena: velas, guirnalda y la cena
     c = cocina(mesa=True)
-    nav = ('<path d="M0 30 q25 16 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#2e5a2e" stroke-width="9" fill="none"/>'
+    import random as _r; _r.seed(24)
+    nieve = ('<defs><clipPath id="vent24"><rect x="556" y="68" width="154" height="154"/></clipPath></defs><style>@keyframes nieve24{from{transform:translateY(-20px)}to{transform:translateY(175px)}}</style>'
+             '<rect x="556" y="68" width="154" height="154" fill="#1c2836"/><g clip-path="url(#vent24)">'
+             + ''.join(f'<circle cx="{_r.uniform(558,708):.0f}" cy="{_r.uniform(48,70):.0f}" r="{_r.uniform(1.2,2.6):.1f}" fill="#eef2f8" opacity="{_r.uniform(.5,.95):.2f}" style="animation:nieve24 {_r.uniform(5,9):.1f}s linear {-_r.uniform(0,9):.1f}s infinite"/>' for _ in range(46))
+             + '</g><path d="M556 145H710M633 68V222" stroke="#0e0907" stroke-width="5"/><rect x="552" y="64" width="162" height="162" fill="none" stroke="#0e0907" stroke-width="8"/>'
+             + '<rect x="552" y="224" width="162" height="8" fill="#2a1a10"/><path d="M558 222 h150" stroke="#eef2f8" stroke-width="3" opacity=".7"/>')
+    arbol = ('<g transform="translate(633 488) scale(1.42) translate(-633 -488)"><rect x="626" y="430" width="14" height="40" fill="#3a2414"/><path d="M596 470 h74 l-6 18 h-62z" fill="#6a2a20"/>'
+             + ''.join(f'<path d="M{633-w} {y} L633 {y-62} L{633+w} {y}Z" fill="#1e4a2a" stroke="#143820" stroke-width="2"/>' for w, y in ((58, 440), (48, 388), (38, 338), (28, 292)))
+             + '<path d="M633 222 l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1z" fill="#e8c24a"/>'
+             + ''.join(f'<circle class="a-parpadeo" cx="{x}" cy="{y}" r="3.4" fill="{c}" style="animation-delay:{d}s"/>' for x, y, c, d in ((610, 420, '#ffd27a', 0), (652, 410, '#e05040', .4), (624, 372, '#ffd27a', .8), (648, 352, '#6ab0e0', .2), (618, 318, '#e05040', .6), (640, 300, '#ffd27a', 1), (600, 432, '#6ab0e0', .3), (664, 432, '#ffd27a', .7)))
+             + '<path d="M590 428 q43 16 86 0 M602 380 q31 12 62 0 M612 332 q21 8 42 0" stroke="#c9a24a" stroke-width="1.6" fill="none" opacity=".8"/></g>')
+    nav = nieve + arbol + ('<path d="M0 30 q25 16 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#2e5a2e" stroke-width="9" fill="none"/>'
            + ''.join(f'<circle cx="{x}" cy="40" r="4" fill="#b02020"/>' for x in range(25, 800, 50))
            + '<g transform="translate(376 330)"><rect x="-5" y="-26" width="10" height="26" fill="#f0e8d0"/><path class="a-parpadeo" d="M0 -28 q-4 -9 0 -16 q4 7 0 16z" fill="#ffd070"/><circle cy="-34" r="40" fill="url(#warm)" opacity=".35"/></g>'
            + '<g transform="translate(300 330)"><ellipse rx="26" ry="5" fill="#e8e8e4" stroke="#a8a8a0"/><path d="M-18 -2 q14 -8 32 0 l6 -5 v10 l-6 -5 q-18 8 -32 0z" fill="#d07a5a"/></g>'

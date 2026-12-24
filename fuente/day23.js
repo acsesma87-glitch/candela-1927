@@ -34,7 +34,7 @@ async function confiesa23(){const f=d23();if(f.conf)return;
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
   await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
   await talk('Doña Leonor','Este año la cena la daré yo, por él. Déjeme presidirla. Después del postre, haga conmigo lo que quiera.');
-  await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré sentado a su lado, y en la puerta habrá un guardia toda la noche.');
+  await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré en esa mesa, y en la puerta habrá un guardia toda la noche.');
   allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
   await talk('Comisario Ibarra','(Recoge el pañuelo y se lo guarda.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
   f.conf=1;save();
