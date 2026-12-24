@@ -3176,10 +3176,28 @@ def punta23():
     return wrap(b, '<g id="cand23">' + fig(CAND_PS, 0, 0, .3, who='Candela') + '</g>')
 SVG['punta23'] = punta23()
 
+
+def faro_lejos(x, y, k=1, id='f'):
+    """Un faro pequeño, lejos, de noche, con el haz girando (se estrecha y se ensancha) y el destello cuando apunta hacia aquí."""
+    st = (f'<style>@keyframes hz{id}{{0%{{transform:scaleX(1)}}25%{{transform:scaleX(.04)}}50%{{transform:scaleX(-1)}}75%{{transform:scaleX(.04)}}100%{{transform:scaleX(1)}}}}'
+          f'@keyframes fl{id}{{0%,18%,32%,68%,82%,100%{{opacity:.15}}25%,75%{{opacity:1}}}}'
+          f'.hz{id}{{transform-box:view-box;transform-origin:{x}px {y-34*k}px;animation:hz{id} 8s linear infinite}}.fl{id}{{animation:fl{id} 8s linear infinite}}</style>')
+    t = (f'<path d="M{x-6*k} {y} L{x-4*k} {y-30*k} H{x+4*k} L{x+6*k} {y}Z" fill="#d8d2c4"/><path d="M{x-4.6*k} {y-12*k} h{9.2*k} v{4*k} h{-9.2*k}z M{x-5.4*k} {y-4*k} h{10.8*k} v{3*k} h{-10.8*k}z" fill="#8a2a2a"/>'
+         f'<rect x="{x-4*k}" y="{y-38*k}" width="{8*k}" height="{8*k}" fill="#fff4c8"/><path d="M{x-5*k} {y-38*k} L{x} {y-44*k} L{x+5*k} {y-38*k}Z" fill="#2a2a2e"/>')
+    haz = f'<g class="hz{id}"><path d="M{x} {y-34*k} L{x+260*k} {y-58*k} L{x+260*k} {y-10*k}Z" fill="#fff4c8" opacity=".28"/><path d="M{x} {y-34*k} L{x+180*k} {y-44*k} L{x+180*k} {y-24*k}Z" fill="#fff8e0" opacity=".25"/></g>'
+    fl = f'<circle class="fl{id}" cx="{x}" cy="{y-34*k}" r="{16*k}" fill="url(#warm)"/><circle class="fl{id}" cx="{x}" cy="{y-34*k}" r="{4*k}" fill="#fffbe8"/>'
+    return st + haz + t + fl
+
 def cueva23():
     b = '<rect width="800" height="500" fill="#0e0c0a"/><path d="M0 0 H800 V60 Q600 20 400 40 Q200 20 0 70Z" fill="#1e1a16"/><path d="M0 500 V430 Q200 410 400 420 Q600 410 800 440 V500Z" fill="#2a2420"/>'
     b += '<path d="M640 60 Q760 120 780 260 Q790 380 700 430 L800 430 V0 H620Z" fill="#26221e"/>'
-    b += '<ellipse cx="90" cy="240" rx="70" ry="120" fill="#8aa0a8" opacity=".35"/>'  # la boca, con la luz de fuera
+    # la boca de la cueva, a la izquierda: el mar de noche y, al otro lado de la bahía, el faro
+    b += '<defs><clipPath id="boca23"><path d="M10 430 Q0 300 30 210 Q60 120 130 110 Q200 120 220 220 Q240 330 210 430Z"/></clipPath></defs>'
+    b += ('<g clip-path="url(#boca23)"><rect x="0" y="100" width="240" height="340" fill="#16203a"/>'
+          + ''.join(f'<circle cx="{20+(k*37)%200}" cy="{120+(k*23)%120}" r="1" fill="#e8eef8" opacity=".7"/>' for k in range(16))
+          + '<rect x="0" y="300" width="240" height="140" fill="#0e1828"/>' + ''.join(f'<path d="M{10+(k*41)%210} {312+(k*13)%110} h{14+k%3*6}" stroke="#4a6080" stroke-width="1.5" opacity=".6"/>' for k in range(14))
+          + '<path d="M30 300 Q60 270 90 282 Q110 272 130 300Z" fill="#0a0e16"/>' + faro_lejos(78, 284, .9, 'c23') + '</g>')
+    b += '<path d="M10 430 Q0 300 30 210 Q60 120 130 110 Q200 120 220 220 Q240 330 210 430" fill="none" stroke="#0e0c0a" stroke-width="14"/>'
     # cajas vacías y redes: lo que queda del alijo
     for x, y, t in ((420, 380, 'ENVASES VACÍOS'), (500, 392, 'CONSERVAS ARRIETA'), (460, 330, '')):
         b += f'<rect x="{x}" y="{y}" width="90" height="46" fill="#6a5030" stroke="#3a2a1a" stroke-width="2"/><path d="M{x} {y+16}h90M{x} {y+32}h90" stroke="#4a3820" stroke-width="2"/>'
@@ -3191,24 +3209,40 @@ def cueva23():
     b += fig(GUARDIA, 330, 440, .66, True, who='El carabinero')
     b += fig(CAND_PS, 560, 452, .62, True, who='Candela') + aitor_vuelto(640, 456, .48)
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .25, [(290, 360, 260, 220, 1), (90, 240, 120, 160, .8)], [(290, 380, 200, 'warm', .4, 0)], tono=.1))
+    return wrap(conluz(b, .25, [(290, 360, 260, 220, 1), (120, 280, 140, 190, .85)], [(290, 380, 200, 'warm', .4, 0)], tono=.1))
 SVG['cueva23'] = cueva23()
 
 def cofradia23():
-    b = '<rect width="800" height="500" fill="#2a2420"/><rect width="800" height="330" fill="#3a332c"/>'
-    b += '<rect x="80" y="60" width="200" height="120" fill="#d8ccb0"/><text x="180" y="90" text-anchor="middle" font-family="Georgia" font-size="13" fill="#3a2a1a" letter-spacing="2">COFRADÍA</text><text x="180" y="108" text-anchor="middle" font-family="Georgia" font-size="10" fill="#3a2a1a">DE PESCADORES · ALTAMAR</text><path d="M110 150 q70 -30 140 0" stroke="#5a7488" stroke-width="4" fill="none"/>'
-    b += ''.join(f'<path d="M{x} 60 V200" stroke="#2a2420" stroke-width="2"/>' for x in ())
-    b += '<rect x="560" y="70" width="160" height="110" fill="#8aa0b0"/><path d="M560 70h160v110h-160z M640 70v110" stroke="#1e1a16" stroke-width="6" fill="none"/>'
-    b += '<path d="M330 330 h240 l-20 -10 h-200z" fill="#4a3424"/><rect x="420" y="330" width="60" height="120" fill="#3a2818"/>'  # el atril
-    # el libro de la cofradía, abierto en el atril
-    b += '<path d="M340 324 L450 330 L560 324 L556 250 L450 256 L344 250Z" fill="#ece4d0" stroke="#a89a7a"/><path d="M450 256 V330" stroke="#a89a7a"/>'
-    for k, l in enumerate(['29-XI · Mar de fondo.', 'No sale nadie.', '30-XI · Niebla cerrada.', 'No sale ni una trainera.', 'Sin heridos. Sin novedad.']):
-        b += f'<text x="{360 if k<3 else 456}" y="{272+ (k if k<3 else k-3)*16}" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">{l}</text>' if False else ''
-    b += '<text x="352" y="272" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">29-XI · Mar de fondo.</text><text x="352" y="288" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">No sale nadie.</text>'
-    b += '<text x="458" y="272" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">30-XI · Niebla cerrada.</text><text x="458" y="288" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">No sale ni una trainera.</text><text x="458" y="304" font-family="Georgia" font-style="italic" font-size="9" fill="#3a2a1a">Sin heridos.</text>'
-    b += fig(PJ.NF(PJ.depie('#2a2e36', True)), 640, 460, .7, True, who='El secretario de la cofradía')
+    # la sala de la cofradía: tablones, redes con corchos, remos, barriles; al fondo, el portón abierto al puerto y el faro girando
+    b = '<rect width="800" height="500" fill="#241c16"/><rect width="800" height="360" fill="#3a2c20"/>' + ''.join(f'<path d="M{x} 0V360" stroke="#2e2218" stroke-width="3"/>' for x in range(0, 800, 38))
+    b += '<rect y="356" width="800" height="144" fill="#2a2018"/>' + ''.join(f'<path d="M0 {y}H800" stroke="#201810" stroke-width="2"/>' for y in range(372, 500, 20))
+    # el portón grande, abierto: la noche, el puerto, las barcas amarradas y el faro
+    b += '<defs><clipPath id="porton23"><rect x="520" y="104" width="92" height="258"/></clipPath></defs><g clip-path="url(#porton23)">'
+    b += '<rect x="470" y="100" width="190" height="262" fill="#141c30"/>' + ''.join(f'<circle cx="{478+(k*29)%176}" cy="{110+(k*17)%110}" r="1" fill="#e8eef8" opacity=".7"/>' for k in range(18))
+    b += '<rect x="470" y="262" width="190" height="100" fill="#0c1424"/>' + ''.join(f'<path d="M{476+(k*37)%170} {272+(k*11)%80} h{12+k%3*6}" stroke="#4a6080" stroke-width="1.4" opacity=".6"/>' for k in range(12))
+    b += '<path d="M540 262 Q566 240 600 250 V262Z" fill="#080c14"/>' + faro_lejos(568, 252, .9, 'k23')
+    b += '<path d="M490 300 q22 10 44 0 l-4 10 h-36z M548 318 q18 8 36 0 l-3 8 h-30z" fill="#06080e"/><path d="M512 300 V270 M566 318 V292" stroke="#06080e" stroke-width="2"/></g>'
+    b += '<rect x="458" y="88" width="214" height="16" fill="#4a3424"/><rect x="458" y="100" width="14" height="262" fill="#4a3424"/><rect x="658" y="100" width="14" height="262" fill="#4a3424"/>'
+    b += '<path d="M472 104 L520 116 V350 L472 362Z" fill="#3a2818" stroke="#2a1c10" stroke-width="2"/><path d="M658 104 L612 116 V350 L658 362Z" fill="#3a2818" stroke="#2a1c10" stroke-width="2"/>'
+    b += '<rect x="470" y="56" width="190" height="26" fill="#d8ccb0"/><text x="565" y="74" text-anchor="middle" font-family="Georgia" font-size="10" fill="#3a2a1a" letter-spacing="2">COFRADÍA · ALTAMAR</text>'
+    # las redes colgadas con sus corchos, a la izquierda
+    red = ''.join(f'<path d="M{x} 60 Q{x+10} 180 {x-6} 300" stroke="#8a7a5a" stroke-width="1.2" fill="none" opacity=".8"/>' for x in range(40, 260, 14))
+    red += ''.join(f'<path d="M30 {y} Q150 {y+18} 270 {y}" stroke="#8a7a5a" stroke-width="1.2" fill="none" opacity=".8"/>' for y in range(70, 300, 16))
+    b += '<path d="M24 56 H276" stroke="#4a3424" stroke-width="6"/>' + red + ''.join(f'<ellipse cx="{36+k*30}" cy="{60+(k%2)*6}" rx="7" ry="5" fill="#c8a060"/>' for k in range(9))
+    # remos cruzados y un salvavidas, a la derecha
+    b += '<path d="M700 70 L780 300 M780 70 L700 300" stroke="#8a6a3a" stroke-width="7"/><path d="M692 50 l16 30 l-10 4z M788 50 l-16 30 l10 4z" fill="#8a6a3a"/>'
+    b += '<circle cx="740" cy="200" r="26" fill="none" stroke="#e8e0d0" stroke-width="12"/><path d="M740 174 v10 M740 216 v10 M714 200 h10 M756 200 h10" stroke="#a83030" stroke-width="12"/>'
+    # barriles y un rollo de cabo
+    for x, y in ((70, 470), (140, 476), (104, 404)):
+        b += f'<ellipse cx="{x}" cy="{y}" rx="34" ry="8" fill="#000" opacity=".35"/><path d="M{x-30} {y} Q{x-36} {y-36} {x-30} {y-72} H{x+30} Q{x+36} {y-36} {x+30} {y}Z" fill="#6a4426" stroke="#3a2412" stroke-width="2"/><path d="M{x-33} {y-18} H{x+33} M{x-33} {y-54} H{x+33}" stroke="#2a2a2a" stroke-width="4"/><ellipse cx="{x}" cy="{y-72}" rx="30" ry="6" fill="#7a5030"/>'
+    b += ''.join(f'<ellipse cx="720" cy="{470-k*5}" rx="{40-k*3}" ry="{9-k*.6:.1f}" fill="none" stroke="#a89060" stroke-width="4"/>' for k in range(5))
+    # la mesa del secretario, con el libro de la cofradía abierto (pequeño) y un quinqué
+    b += '<rect x="230" y="356" width="200" height="12" fill="#5a3a20"/><rect x="240" y="368" width="10" height="100" fill="#3a2414"/><rect x="410" y="368" width="10" height="100" fill="#3a2414"/>'
+    b += '<path d="M276 354 L320 357 L364 354 L362 330 L320 333 L278 330Z" fill="#ece4d0" stroke="#a89a7a"/><path d="M320 333 V357" stroke="#a89a7a"/>' + ''.join(f'<path d="M{284+(k%2)*42} {338+(k//2)*5} h{28-(k%3)*4}" stroke="#6a5a44" stroke-width="1"/>' for k in range(8))
+    b += '<g transform="translate(400 356)"><path d="M-8 0 h16 l-3 -12 h-10z" fill="#6a5030"/><path class="a-parpadeo" d="M0 -15 q-3 -7 0 -14 q3 7 0 14z" fill="#ffd070"/></g>'
+    b += fig(PJ.NF(PJ.depie('#2a2e36', True)), 450, 466, .7, True, who='El secretario de la cofradía')
     b += '<rect width="800" height="500" fill="url(#vig)"/>'
-    return wrap(conluz(b, .2, [(450, 290, 220, 160, 1), (640, 130, 160, 120, .8)], [(450, 260, 200, 'warm', .3, 0)], tono=.08))
+    return wrap(conluz(b, .22, [(330, 340, 220, 160, 1), (565, 230, 150, 180, .9), (150, 200, 180, 200, .5), (740, 200, 100, 140, .5)], [(400, 330, 170, 'warm', .3, 0)], tono=.08))
 SVG['cofradia23'] = cofradia23()
 
 def dispensario23():  # el dispensario sin el doctor; en el mostrador, su Underwood

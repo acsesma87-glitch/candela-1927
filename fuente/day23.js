@@ -92,8 +92,8 @@ DAYS[23]=[
 // ===== La cofradía de pescadores =====
 {svg:SVG.cofradia23,salida:{btn:['Seguir'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
  spots:[
-  {id:'secretario23',tool:'mano',x:640,y:380,r:50,once:false,act:async()=>{await talk('El secretario de la cofradía','Aquí se apunta todo, señorita: quién sale, quién vuelve y quién se hace daño. Por el seguro de la cofradía. Mírelo usted misma, que está abierto.');endTalk()}},
-  {id:'cofradia23',tool:'lupa',x:450,y:288,w:220,h:80,act:async()=>{await bubble('«30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos.»',3800);
+  {id:'secretario23',tool:'mano',x:450,y:380,r:50,once:false,act:async()=>{await talk('El secretario de la cofradía','Aquí se apunta todo, señorita: quién sale, quién vuelve y quién se hace daño. Por el seguro de la cofradía. Mírelo usted misma, que está abierto.');endTalk()}},
+  {id:'cofradia23',tool:'lupa',x:320,y:344,w:90,h:30,act:async()=>{await bubble('«30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos.»',3800);
     await talk('Candela','Esa noche no salió nadie, y nadie se hizo daño.');endTalk();
     await pista('cofradia23','El libro de la cofradía','En el libro de la cofradía de pescadores: «30-XI · Niebla cerrada. No sale ni una trainera. Sin heridos». Esa noche nadie del puerto salió a faenar ni se hizo daño.')}},
  ],
