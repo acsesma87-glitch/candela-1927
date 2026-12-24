@@ -65,12 +65,12 @@ async function persecucion22(){const f=d22();if(f.persec)return;
       q('.perra').innerHTML=`<g class="lk" style="transform:translateX(-140px)"><svg x="0" y="370" width="124" height="86" viewBox="0 0 124 86">${l?l.innerHTML:''}</svg></g>`;
       await sleep(60);q('.lk').style.transform='translateX(580px)';AU.sfx('paso');await sleep(1600);
       AU.sfx('golpe');shake();q('.trampa').setAttribute('fill','#3a2416');q('.boton').style.display='';boton=true;
-      di('¡Blam! La trampilla se cierra en sus narices. Laika ladra. En el suelo brilla algo: tócalo.')}});
+      di('¡Blam! La trampilla se cierra en sus narices. Laika ladra.');await sleep(2600);fin()}});
   o.remove();
-  await talk('Aitor','(Levanta el quinqué.) Un botón dorado, con un ancla. Se lo ha dejado al escapar.');
+  await talk('Aitor','(Levanta el quinqué.) Se nos ha escapado por la trampilla.');
   await talk('Candela','Todavía estaba aquí. Nos ha estado mirando.');endTalk();
-  f.persec=1;save();
-  await pista('boton22','El botón del ancla','Mientras mirábamos el camerino se apagó la luz: alguien con un chaquetón de marino huyó por la trampilla del escenario y perdió un botón dorado con un ancla.')}
+  f.persec=1;save();allSel('.boton22',g=>g.style.display='');
+  await bubble('(Ha pasado corriendo junto a la trampilla. Mejor mirar bien por ahí.)',3200)}
 
 // --- la Underwood de Capitanía: se escribe la frase de la nota y se compara ---
 function tipo22JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')return;const c=ch.codePointAt(0),v=((i*7+Math.trunc(y)*3+c)%3+3)%3,
@@ -95,19 +95,22 @@ DAYS[22]=[
    narBtn('Ir al Café Royal',async()=>{narPaso('La calle del Farol, a primera hora. El portero del Café Royal nos espera en la puerta, blanco como la cal.');await sleep(4200);goScene(1)})}},
 
 // ===== El camerino =====
-{svg:SVG.camerino22,pre:()=>{const f=d22();if(f.despierta){allSel('.lolaT22',g=>g.style.display='none');allSel('.lolaS22',g=>g.style.display='')}if(f.despierta)allSel('.doc22',g=>g.style.display='')},
+{svg:SVG.camerino22,pre:()=>{const f=d22();if(f.despierta){allSel('.lolaT22',g=>g.style.display='none');allSel('.lolaS22',g=>g.style.display='')}if(f.despierta)allSel('.doc22',g=>g.style.display='');if(f.persec&&!hasP('boton22'))allSel('.boton22',g=>g.style.display='')},
  salida:{btn:['Ir a Capitanía'],need:['mismo22']},dark:.1,tools:['mano','linterna','lupa'],cartel:'CAFÉ ROYAL<br>EL CAMERINO DE LOLA',
  spots:[
   {id:'lola22',tool:'mano',x:170,y:360,r:60,once:false,act:async()=>{const f=d22();
     if(!f.despierta){await bubble('Lola respira, despacio. No se despierta. Antes de nada, quiero entender qué ha pasado aquí.',3600);return}
     await talk('Lola','(Abrazándose.) Esta noche no canto, argentina. Ni esta ni en mucho tiempo.');endTalk()}},
+  {id:'boton22',tool:'lupa',x:688,y:470,w:16,h:16,when:()=>!!d22().persec,act:async()=>{await bubble('Junto a la trampilla, en el suelo, un botón dorado. Lleva un ancla grabada.',3600);
+    await talk('Aitor','Se le ha caído al escapar.');endTalk();allSel('.boton22',g=>g.style.display='none');
+    await pista('boton22','El botón del ancla','Mientras mirábamos el camerino se apagó la luz: alguien con un chaquetón de marino huyó por la trampilla del escenario. Junto a la trampilla se le cayó un botón dorado con un ancla.')}},
   {id:'cojin22',tool:'lupa',x:56,y:360,w:70,h:40,act:async()=>{await bubble('El cojín, arrugado, con el carmín de Lola marcado en medio de la tela. Alguien se lo apretó contra la cara.',4200);
     await pista('cojin22','El cojín','El cojín del diván está arrugado y tiene marcado el carmín de Lola: intentaron ahogarla con él.')}},
   {id:'panuelo22',tool:'lupa',x:316,y:460,w:60,h:30,act:async()=>{await bubble('Un pañuelo de hombre en el suelo, de hilo bueno. En una esquina, bordada, una «A».',4200);
     await pista('panuelo22','El pañuelo con la «A»','En el suelo del camerino, un pañuelo de hombre de hilo bueno, con una «A» bordada como la de los Arrieta.')}},
   {id:'ventana22',tool:'lupa',x:552,y:150,w:100,h:160,act:async()=>{await bubble('El ventanuco del callejón, abierto. En el alféizar, barro fresco. Y en el suelo, debajo, la pisada de una bota.',4200);
     await pista('ventana22','El ventanuco','El ventanuco del camerino, que da al callejón, estaba abierto: barro fresco en el alféizar y la pisada de una bota en el suelo. Entró y salió por ahí.')}},
-  {id:'tocador22',tool:'lupa',x:370,y:250,w:260,h:40,act:async()=>{await bubble('Las joyas de Lola, en el tocador, donde siempre. No falta nada. Ni una copa, ni un vaso.',3400)}},
+  {id:'tocador22',tool:'lupa',x:305,y:250,w:100,h:22,act:async()=>{await bubble('Las joyas de Lola, en el tocador, donde siempre. No falta nada. Ni una copa, ni un vaso.',3400)}},
  ],
  enter:async()=>{const f=d22();
    if(!f.dentro){f.dentro=1;save();nar('El camerino de Lola. Ella, tumbada en el diván, sin sentido; respira. El portero no se atreve a entrar.');await sleep(1800);
@@ -116,7 +119,7 @@ DAYS[22]=[
    else nar(f.deduce?'Lola, sentada en el diván, con una manta por los hombros.':'El camerino de Lola. Ella sigue sin sentido.');
    const a=$('#acts');
    if(!f.deduce){const b=document.createElement('button');b.className='go';b.textContent='Pensar qué ha pasado';
-     b.onclick=()=>run(async()=>{if(!(hasP('cojin22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await persecucion22();await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
+     b.onclick=()=>run(async()=>{if(!(hasP('cojin22')&&hasP('panuelo22')&&hasP('ventana22'))){await bubble('(Todavía no he mirado bien el cuarto.)',2600);return}await persecucion22();if(!hasP('boton22'))return;await deduce22();if(d22().deduce)b.remove()});a.appendChild(b)}
    const c=document.createElement('button');c.className='go';c.textContent='Ir a Capitanía';
    c.onclick=()=>run(async()=>{if(!hasP('mismo22')){await bubble('(Antes quiero entender qué ha pasado aquí.)',2600);return}narPaso('Si no son Olaso ni Mateo… Vamos a Capitanía. Ibarra la está registrando, y allí está la Underwood de Olaso.');await sleep(4200);goScene(2)});a.appendChild(c)}},
 

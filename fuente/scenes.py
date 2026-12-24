@@ -3076,6 +3076,10 @@ def camerino22():
          '<rect x="506" y="212" width="90" height="10" fill="#3a2420"/><path d="M520 212 q8 -6 16 0 q6 -4 12 0" fill="#4a3a26"/><path d="M552 214 q6 -4 12 0" fill="#4a3a26"/>'
          '<path d="M548 446 q-12 -2 -12 8 q0 10 14 8 q10 -1 8 -9 q-1 -6 -10 -7z" fill="#3a2e20" opacity=".8"/>' + ''.join(f'<circle cx="{540+(k%3)*6}" cy="{450+(k//3)*5}" r="1.4" fill="#1a140c"/>' for k in range(6)))
     c = c.replace('<rect y="430" width="800" height="70" fill="#1e0e10"/>', '<rect y="430" width="800" height="70" fill="#1e0e10"/>' + v, 1) if '<rect y="430" width="800" height="70" fill="#1e0e10"/>' in c else c
+    # la trampilla del escenario y, junto a ella, el botón que se le cae al escapar (se ve después del apagón)
+    tr = ('<rect x="705" y="436" width="80" height="30" fill="#140a08" stroke="#5a4028" stroke-width="3"/><path d="M712 451 h66" stroke="#2a1a10" stroke-width="2"/><circle cx="772" cy="451" r="2.4" fill="#8a6a40"/>'
+          '<g class="boton22" style="display:none"><circle cx="688" cy="470" r="4.6" fill="#c9a24a" stroke="#6a5010" stroke-width="1.4"/><path d="M688 467 v6 M686 468.5 h4 M685.5 471.5 q2.5 2.5 5 0" stroke="#6a5010" stroke-width=".9" fill="none"/></g>')
+    c = c[:c.rindex('</svg>')] + tr + '</svg>' if False else c.replace('<rect y="430" width="800" height="70" fill="#1e0e10"/>', '<rect y="430" width="800" height="70" fill="#1e0e10"/>' + tr, 1)
     return c
 SVG['camerino22'] = camerino22()
 
