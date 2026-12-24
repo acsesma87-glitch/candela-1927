@@ -79,7 +79,7 @@ DAYS[23]=[
  ],
  enter:async()=>{nar('La cueva de la Punta. Huele a algas y a petróleo de farol. Al fondo, una caseta de tablas con luz: el puesto del carabinero.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Ir a la cofradía';
-   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Dejamos al carabinero con su farol. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(4)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('carabinero23')){await bubble('(Primero, el carabinero.)',2200);return}narPaso('Dejamos al carabinero con su farol. Si Olaso y Mateo estaban aquí… el del farol verde era otro. En la cofradía apuntan todo lo que sale del puerto. A la cofradía.');await sleep(5600);goScene(3)});a.appendChild(b)}},
 
 // ===== La cofradía de pescadores =====
 {svg:SVG.cofradia23,salida:{btn:['Seguir'],need:['cofradia23']},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>LA COFRADÍA DE PESCADORES',
@@ -91,7 +91,7 @@ DAYS[23]=[
  ],
  enter:async()=>{nar('La cofradía de pescadores, junto a la lonja. En el atril, el libro grande, abierto.');
    const a=$('#acts'),b=document.createElement('button');b.className='go';b.textContent='Seguir';
-   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(5)});a.appendChild(b)}},
+   b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(4)});a.appendChild(b)}},
 
 // ===== El palacete: la confesión =====
 {svg:SVG.salon,dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',

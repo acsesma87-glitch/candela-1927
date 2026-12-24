@@ -146,6 +146,6 @@ DAYS[22]=[
 // ===== Esa noche =====
 {svg:SVG.noche,dark:.35,tools:['mano','linterna','lupa'],sleep:1,laikaHome:120,ekiHome:215,cartel:'ALTAMAR<br>ESA NOCHE',
  enter:async()=>{nar(`Laika y Eki duermen junto al fogón.<br><br>Pistas de hoy: ${S.pistas.filter(p=>p.day===22).length}.<br>A Lola intentaron ahogarla. En el suelo, un pañuelo con una «A». Olaso y Mateo estaban en el calabozo. Y la nota de Anselmo no salió de la máquina de Olaso.`);
-   await sleep(5200);narAdd('Ibarra ha detenido a dos contrabandistas. El asesino sigue suelto.<br><br>Mañana, la noche del 30, minuto a minuto. Alguien tiene que haber mentido.');
+   await sleep(5200);narAdd('Ibarra ha detenido a dos contrabandistas. El asesino sigue suelto.<br><br>Mañana repaso la noche del 30 hora por hora: dónde estaba cada uno. Alguien me ha mentido.');
    narBtn('Cerrar el día',()=>{endDay();SC=null;drawCal();show('cal');bubCal('Día 22 resuelto. El asesino sigue suelto.')})}},
 ];
