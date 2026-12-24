@@ -3,21 +3,11 @@ const d22=()=>D(22).flags;
 
 // --- la deducción del camerino: cinco preguntas; cada respuesta tiene que salir de lo que hemos visto ---
 const PREG22=[
- {q:'¿Por dónde entró?',ops:['Por la puerta del cabaret','Por el ventanuco del callejón','Ya estaba dentro, escondido tras el biombo'],ok:1,
-  mal:['El portero no se movió de la puerta en toda la noche. Por ahí no entró nadie.','','Detrás del biombo solo hay vestidos… y el suelo, limpio. El barro está en otro sitio.'],
-  bien:'Por el ventanuco: barro en el alféizar y una pisada debajo, en el suelo.'},
- {q:'¿Cómo la dejó sin sentido?',ops:['De un golpe en la cabeza','Le apretó el cojín contra la cara','Con algo en la copa'],ok:1,
-  mal:['No tiene ni un chichón. Y Lola no recuerda ningún golpe.','','En el tocador no hay ninguna copa. Ni un vaso.'],
-  bien:'Con el cojín: está arrugado, con el carmín de Lola marcado. Quiso ahogarla.'},
- {q:'¿Qué se dejó atrás?',ops:['Una colilla','Un pañuelo con una «A» bordada','Las joyas revueltas'],ok:1,
-  mal:['En el suelo no hay ni ceniza.','','Las joyas siguen en el tocador, en su sitio.'],
-  bien:'Un pañuelo con una «A» bordada. La «A» de los Arrieta.'},
- {q:'¿Por qué sigue viva?',ops:['Se arrepintió','Lo interrumpieron','Nunca quiso matarla, solo asustarla'],ok:1,
-  mal:['Quien se cuela por una ventana no se arrepiente a medias: huye deprisa, y sin su pañuelo.','','Nadie aprieta un cojín contra una cara solo para asustar.'],
-  bien:'El portero llamó a la puerta con el carbón a las cinco, oyó la ventana y entró. El que fuera no pudo acabar y salió por donde había venido.'},
- {q:'Entonces, ¿quién ha sido?',ops:['Olaso, que tiene amigos en el muelle','Mateo, que conoce el callejón','El mismo que mató a Julián… y no son ellos'],ok:2,
-  mal:['Olaso está en el calabozo desde anoche, con dos guardias en la puerta.','Mateo también está en el calabozo, con Olaso.',''],
-  bien:'Lola vio la barca, como Anselmo y como Josefa. Alguien está callando a los testigos. Y Olaso y Mateo llevan toda la noche en el calabozo.'},
+ {"q":"¿Por dónde entró?","ops":["Por la puerta del cabaret","Ya estaba dentro, escondido tras el biombo","Por el ventanuco del callejón"],"ok":2,"mal":["El portero no se movió de la puerta en toda la noche. Por ahí no entró nadie.","Detrás del biombo solo hay vestidos… y el suelo, limpio. El barro está en otro sitio.",""],"bien":"Por el ventanuco: barro en el alféizar y una pisada debajo, en el suelo."},
+ {"q":"¿Cómo la dejó sin sentido?","ops":["Le apretó el cojín contra la cara","De un golpe en la cabeza","Con algo en la copa"],"ok":0,"mal":["","No tiene ni un chichón. Y Lola no recuerda ningún golpe.","En el tocador no hay ninguna copa. Ni un vaso."],"bien":"Con el cojín: está arrugado, con el carmín de Lola marcado. Quiso ahogarla."},
+ {"q":"¿Qué se dejó atrás?","ops":["Una colilla","Un pañuelo con una «A» bordada","Las joyas revueltas"],"ok":1,"mal":["En el suelo no hay ni ceniza.","","Las joyas siguen en el tocador, en su sitio."],"bien":"Un pañuelo con una «A» bordada. La «A» de los Arrieta."},
+ {"q":"¿Por qué sigue viva?","ops":["Se arrepintió","Nunca quiso matarla, solo asustarla","Lo interrumpieron"],"ok":2,"mal":["Quien se cuela por una ventana no se arrepiente a medias: huye deprisa, y sin su pañuelo.","Nadie aprieta un cojín contra una cara solo para asustar.",""],"bien":"El portero llamó a la puerta con el carbón a las cinco, oyó la ventana y entró. El que fuera no pudo acabar y salió por donde había venido."},
+ {"q":"Entonces, ¿quién ha sido?","ops":["El mismo que mató a Julián… y no son ellos","Olaso, que tiene amigos en el muelle","Mateo, que conoce el callejón"],"ok":0,"mal":["","Olaso está en el calabozo desde anoche, con dos guardias en la puerta.","Mateo también está en el calabozo, con Olaso."],"bien":"Lola vio la barca, como Anselmo y como Josefa. Alguien está callando a los testigos. Y Olaso y Mateo llevan toda la noche en el calabozo."},
 ];
 async function deduce22(){const f=d22();f.paso=f.paso||0;
   if(!f.paso){await talk('Candela','(Me siento en el taburete del tocador.) A ver. Vamos por partes, Aitor.');endTalk()}
