@@ -32,11 +32,16 @@ async function confiesa23(){const f=d23();if(f.conf)return;
   await talk('Comisario Ibarra','(Deja el pañuelo sobre el velador y se vuelve hacia Leonor.) En el camerino de la cupletista, señora. Con su «A».');
   await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
+  await bubble('(Doña Leonor no mira a Ibarra. Mira la butaca, donde está su costurero.)',3400);
   await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
   await talk('Doña Leonor','Este año la cena la daré yo, por él. Déjeme presidirla. Después del postre, haga conmigo lo que quiera.');
   await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré en esa mesa, y en la puerta habrá un guardia toda la noche.');
   allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
-  await talk('Comisario Ibarra','(Recoge el pañuelo y se lo guarda.) Después del postre. Caso cerrado, señorita. Otra vez.');endTalk();
+  await talk('Comisario Ibarra','(Recoge el pañuelo y se lo guarda.) Después del postre. Caso cerrado, señorita. Otra vez.');
+  await talk('Doña Leonor','Si me disculpan, subo a descansar.');endTalk();
+  allSel('.leo23',g=>{g.style.transform='translateX(-90px)';g.style.opacity=0});AU.sfx('paso',.4);await sleep(900);AU.sfx('paso',.3);await sleep(1800);AU.sfx('cerradura',.3);
+  await talk('Aitor','(Bajito.) Se ha dejado el costurero.');
+  await talk('Candela','Mientras confesaba no ha mirado ni una vez a Ibarra. Miraba eso.');endTalk();
   f.conf=1;save();
   persona('Doña Leonor','El 23 de diciembre confiesa que empujó a Julián. Ibarra la detendrá después de la cena. Algo no encaja.');
   await pista('confiesa23','Doña Leonor confiesa','Ante el pañuelo con la «A», Doña Leonor dice que ella empujó a Julián. Ibarra la detendrá después de la cena de Nochebuena.')}
@@ -102,9 +107,9 @@ DAYS[23]=[
    b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(4)});a.appendChild(b)}},
 
 // ===== El palacete: la confesión =====
-{svg:SVG.salon23,pre:()=>{if(d23().conf)allSel('.ib23',g=>{g.style.transition='none';g.style.transform='translateX(45px)'})},dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
+{svg:SVG.salon23,pre:()=>{if(d23().conf){allSel('.ib23',g=>{g.style.transition='none';g.style.transform='translateX(45px)'});allSel('.leo23',g=>{g.style.transition='none';g.style.opacity=0})}},dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
  enter:async()=>{nar('El salón de los Arrieta. Ibarra ha venido con el pañuelo en el bolsillo. Doña Leonor nos recibe de pie.');
-   const sigue=()=>narBtn('Mirar su costurero',()=>run(async()=>{narPaso('Leonor sube a su cuarto. Sobre la butaca deja el costurero, cerrado. Nadie confiesa así sin un motivo.');await sleep(4200);goScene(5)}));
+   const sigue=()=>narBtn('Mirar su costurero',()=>run(async()=>{narPaso('Ibarra sale al vestíbulo a dar órdenes al guardia. Me siento en la butaca y cojo el costurero. Nadie confiesa así sin un motivo.');await sleep(4200);goScene(5)}));
    if(d23().conf){sigue();return}
    narBtn('Escuchar',()=>run(async()=>{await confiesa23();sigue()}))}},
 

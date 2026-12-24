@@ -877,9 +877,10 @@ def salon23():
     b += '<path d="M420 0V40" stroke="#0a0a0a" stroke-width="2"/><path d="M380 40h80l-10 16h-60z" fill="#3a2a10"/>' + ''.join(f'<path d="M{x} 56 q0 14 -6 18" stroke="#3a2a10" stroke-width="2" fill="none"/><rect x="{x-9}" y="70" width="6" height="10" fill="#cfc4a8" opacity=".6"/>' for x in (396,420,444))
     # alfombra y suelo
     b += '<rect y="330" width="800" height="170" fill="#2a1a12"/><path d="M120 360h560l40 140H80z" fill="#4a1a1e"/><path d="M140 372h520l34 120H106z" fill="none" stroke="#8a6a2a" stroke-width="2"/>'
-    # una butaca junto a la pared (ahí dejará Leonor su costurero)
+    # una butaca junto a la pared, con el costurero de Leonor
     b += '<path d="M60 470 V380 q0 -26 26 -26 h60 q26 0 26 26 V470" fill="#4a1a22"/><rect x="52" y="410" width="128" height="40" rx="10" fill="#5a2228"/><rect x="58" y="450" width="10" height="24" fill="#2a1410"/><rect x="164" y="450" width="10" height="24" fill="#2a1410"/>'
-    b += fig(LEONOR, 300, 470, 1.05, who='Doña Leonor')
+    b += '<g class="cost23"><rect x="96" y="396" width="44" height="18" rx="3" fill="#6a4a2a" stroke="#3a2412" stroke-width="2"/><path d="M96 402 h44" stroke="#c9a24a" stroke-width="1.5"/><circle cx="118" cy="405" r="2.4" fill="#c9a24a"/></g>'
+    b += '<g class="leo23" style="transition:transform 2.6s ease-in-out,opacity 1s ease 2s">' + fig(LEONOR, 300, 470, 1.05, who='Doña Leonor') + '</g>'
     # el velador, a la derecha, donde Ibarra deja el pañuelo
     b += '<ellipse cx="610" cy="474" rx="34" ry="5" fill="#000" opacity=".45"/><path d="M604 384 V468 h12 V384z" fill="#3a2010"/><path d="M586 472 q24 -12 48 0" stroke="#3a2010" stroke-width="6" fill="none"/><ellipse cx="610" cy="380" rx="42" ry="9" fill="#5a3018"/><ellipse cx="610" cy="377" rx="42" ry="9" fill="#6a3a1e"/>'
     b += '<g class="panuelo23" style="display:none"><path d="M596 376 q10 -6 22 -2 q4 4 -2 7 q-12 3 -20 -1z" fill="#efe8d8"/><text x="607" y="379" font-family="Georgia" font-size="5" fill="#8a2a20">A</text></g>'
