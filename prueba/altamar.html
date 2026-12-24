@@ -3870,7 +3870,7 @@ DAYS[22]=[
   {id:'ibarra22',tool:'mano',x:205,y:300,r:55,once:false,act:async()=>{const f=d22();
     if(!f.ibarra){f.ibarra=1;save();
       await talk('Comisario Ibarra','(Cerrando un cajón de golpe.) ¿Usted otra vez? Lo de la cupletista es otra cosa, señorita: un cliente celoso. Esta ciudad está llena.');
-      await talk('Candela','El mismo pinchazo que Julián, comisario. Y sus dos detenidos, en su calabozo. Déjeme probar la máquina de Olaso.');
+      await talk('Candela','Lola vio la barca, comisario, como Anselmo. No es un cliente celoso. Y sus dos detenidos, en su calabozo. Déjeme probar la máquina de Olaso.');
       await talk('Comisario Ibarra','(Resopla.) Pruebe. Y luego se va. Que tengo mucho que registrar.');endTalk();return}
     await talk('Comisario Ibarra','Pruebe lo que quiera, pero no me desordene más los cajones.');endTalk()}},
   {id:'maquina22',tool:'mano',x:430,y:336,r:70,once:false,act:async()=>{const f=d22();
@@ -4031,7 +4031,7 @@ const IB24=[
   mal:['Muy graciosa. Ya tengo bastante con aguantar al doctor y a los Arrieta.','','¿Quiere usted un escándalo en el palacete en plena Nochebuena? Ni hablar.'],
   bien:'Vio la barca. Como Anselmo, como Josefa Goñi. Y a los dos los ha callado alguien.'},
  {q:'Lola ya me dijo que no le vio la cara a nadie. Ni en las rocas ni en el camerino.',
-  ops:['Ya se acordará, con un par de copas de vino','Se lo sacaré yo durante la cena','Por eso mismo: el que la pinchó no sabe lo que vio. Si la ve viva, sentada enfrente, se le notará'],ok:2,
+  ops:['Ya se acordará, con un par de copas de vino','Se lo sacaré yo durante la cena','Por eso mismo: el que quiso ahogarla no sabe lo que vio. Si la ve viva, sentada enfrente, se le notará'],ok:2,
   mal:['Con «ya se acordará» no voy yo a ningún sitio, señora.','¿Un interrogatorio en el palacete, entre el besugo y el turrón? No.',''],
   bien:'El que quiso ahogarla cree que Lola le vio. Que la vea sentada a la mesa, tan tranquila. A ver qué cara pone.'},
  {q:'¿Y si se equivoca? Me pongo en ridículo delante de medio Altamar.',
@@ -4367,7 +4367,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 329';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 330';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

@@ -8,7 +8,7 @@ const IB24=[
   mal:['Muy graciosa. Ya tengo bastante con aguantar al doctor y a los Arrieta.','','¿Quiere usted un escándalo en el palacete en plena Nochebuena? Ni hablar.'],
   bien:'Vio la barca. Como Anselmo, como Josefa Goñi. Y a los dos los ha callado alguien.'},
  {q:'Lola ya me dijo que no le vio la cara a nadie. Ni en las rocas ni en el camerino.',
-  ops:['Ya se acordará, con un par de copas de vino','Se lo sacaré yo durante la cena','Por eso mismo: el que la pinchó no sabe lo que vio. Si la ve viva, sentada enfrente, se le notará'],ok:2,
+  ops:['Ya se acordará, con un par de copas de vino','Se lo sacaré yo durante la cena','Por eso mismo: el que quiso ahogarla no sabe lo que vio. Si la ve viva, sentada enfrente, se le notará'],ok:2,
   mal:['Con «ya se acordará» no voy yo a ningún sitio, señora.','¿Un interrogatorio en el palacete, entre el besugo y el turrón? No.',''],
   bien:'El que quiso ahogarla cree que Lola le vio. Que la vea sentada a la mesa, tan tranquila. A ver qué cara pone.'},
  {q:'¿Y si se equivoca? Me pongo en ridículo delante de medio Altamar.',

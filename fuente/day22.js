@@ -93,7 +93,7 @@ DAYS[22]=[
   {id:'ibarra22',tool:'mano',x:205,y:300,r:55,once:false,act:async()=>{const f=d22();
     if(!f.ibarra){f.ibarra=1;save();
       await talk('Comisario Ibarra','(Cerrando un cajón de golpe.) ¿Usted otra vez? Lo de la cupletista es otra cosa, señorita: un cliente celoso. Esta ciudad está llena.');
-      await talk('Candela','El mismo pinchazo que Julián, comisario. Y sus dos detenidos, en su calabozo. Déjeme probar la máquina de Olaso.');
+      await talk('Candela','Lola vio la barca, comisario, como Anselmo. No es un cliente celoso. Y sus dos detenidos, en su calabozo. Déjeme probar la máquina de Olaso.');
       await talk('Comisario Ibarra','(Resopla.) Pruebe. Y luego se va. Que tengo mucho que registrar.');endTalk();return}
     await talk('Comisario Ibarra','Pruebe lo que quiera, pero no me desordene más los cajones.');endTalk()}},
   {id:'maquina22',tool:'mano',x:430,y:336,r:70,once:false,act:async()=>{const f=d22();
