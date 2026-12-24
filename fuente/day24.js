@@ -84,7 +84,9 @@ async function acusa24(){const f=d24();f.acu=f.acu||0;
   await final24()}
 async function coartada24(){const f=d24();
   await talk('Dr. Salazar','(Sin perder la sonrisa.) Todo muy bonito. Pero a las tres en punto yo estaba trayendo un niño al mundo en la calle del Farol. Lo vio una escalera entera. Y con eso, señora, se le cae a usted el cuento.');
-  const ids=PRU24.filter(hasP),tit=ids.map(id=>S.pistas.find(p=>p.id===id).t);
+  // las cuatro pistas que rompen la coartada salen siempre (aunque falte alguna en la libreta); las demás, si las tiene
+  const T24={antes17:'Murió antes de caer',informe:'El informe del doctor',cuco15:'El pescador herido',cofradia23:'El libro de la cofradía'};
+  const ids=PRU24.filter(id=>T24[id]||hasP(id)),tit=ids.map(id=>{const q=S.pistas.find(p=>p.id===id);return q?q.t:T24[id]});
   const a=await choose('Candela','(Saco la libreta. ¿Qué prueba le pongo delante?)',tit);
   const par=PAR24.find(p=>p.includes(ids[a]));
   if(!par){await talk('Dr. Salazar','(Se ríe.) ¿Y eso qué demuestra? Nada.');endTalk();await fallo24();narBtn('Volver a hablar',()=>run(acusa24));return}
