@@ -94,7 +94,7 @@ DAYS[23]=[
    b.onclick=()=>run(async()=>{if(!hasP('cofradia23')){await bubble('(Antes, el libro.)',2200);return}narPaso('Txomin nos corta el paso: Ibarra ha ido al palacete con el pañuelo. Vamos.');await sleep(3600);goScene(4)});a.appendChild(b)}},
 
 // ===== El palacete: la confesión =====
-{svg:SVG.salon,dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
+{svg:SVG.salon23,dark:0,tools:['mano','linterna','lupa'],cartel:'EL PALACETE<br>ARRIETA',
  enter:async()=>{nar('El salón de los Arrieta. Ibarra ha venido con el pañuelo en el bolsillo. Doña Leonor nos recibe de pie.');
    const sigue=()=>narBtn('Mirar su costurero',()=>run(async()=>{narPaso('Leonor sube a su cuarto. Sobre la butaca deja el costurero, cerrado. Nadie confiesa así sin un motivo.');await sleep(4200);goScene(5)}));
    if(d23().conf){sigue();return}

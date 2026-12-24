@@ -859,6 +859,34 @@ def salon(caida=0):  # 0: Benigna con la bandeja · 1: bandeja en el suelo · 2:
     return wrap(b)
 SVG['salon'] = salon(); SVG['salonC'] = salon(1); SVG['salonCa'] = salon(2)
 
+# --- día 23: el mismo salón de los Arrieta, sin el ataúd: Doña Leonor de pie, Ibarra con el pañuelo, Aitor ---
+def salon23():
+    b = '<rect width="800" height="500" fill="#2a1418"/>'
+    b += '<rect width="800" height="330" fill="#2a1218"/>'
+    for k in range(0, 800, 60): b += f'<path d="M{k} 0V330" stroke="#30161c" stroke-width="18" opacity=".5"/>'
+    b += '<path d="M0 330H800" stroke="#1a0c0e" stroke-width="6"/>'
+    # retratos
+    for (x, w) in [(60, 70), (560, 60)]:
+        b += f'<rect x="{x}" y="60" width="{w}" height="{w*1.3}" fill="#2a1a0e" stroke="#8a6a2a" stroke-width="5"/><ellipse cx="{x+w/2}" cy="{60+w*.55}" rx="{w*.25}" ry="{w*.32}" fill="#4a3a2a"/>'
+    # ventana con cortinas
+    b += '<rect x="640" y="50" width="120" height="200" fill="#5a6a72"/><rect x="640" y="50" width="120" height="200" filter="url(#fog)" opacity=".7"/><path d="M630 40q30 120 10 220h-14V40zM770 40q-30 120-10 220h14V40z" fill="#5a1a22"/>'
+    # puerta del despacho (izquierda, entreabierta)
+    b += '<rect x="170" y="110" width="80" height="220" fill="#1a0e08" stroke="#4a2a14" stroke-width="5"/><circle cx="240" cy="230" r="3" fill="#c9a24a"/><text x="210" y="102" text-anchor="middle" font-size="7" fill="#8a7a5a" font-family="Georgia">DESPACHO</text>'
+    b += ''.join(f'<rect x="{x}" y="0" width="14" height="330" fill="#1e0c10" opacity=".6"/>' for x in range(0,800,40))
+    b += '<rect y="290" width="800" height="40" fill="#1a0c0a"/><path d="M0 290H800" stroke="#3a2014" stroke-width="3"/>'
+    b += '<path d="M420 0V40" stroke="#0a0a0a" stroke-width="2"/><path d="M380 40h80l-10 16h-60z" fill="#3a2a10"/>' + ''.join(f'<path d="M{x} 56 q0 14 -6 18" stroke="#3a2a10" stroke-width="2" fill="none"/><rect x="{x-9}" y="70" width="6" height="10" fill="#cfc4a8" opacity=".6"/>' for x in (396,420,444))
+    # alfombra y suelo
+    b += '<rect y="330" width="800" height="170" fill="#2a1a12"/><path d="M120 360h560l40 140H80z" fill="#4a1a1e"/><path d="M140 372h520l34 120H106z" fill="none" stroke="#8a6a2a" stroke-width="2"/>'
+    # una butaca junto a la pared (ahí dejará Leonor su costurero)
+    b += '<path d="M60 470 V380 q0 -26 26 -26 h60 q26 0 26 26 V470" fill="#4a1a22"/><rect x="52" y="410" width="128" height="40" rx="10" fill="#5a2228"/><rect x="58" y="450" width="10" height="24" fill="#2a1410"/><rect x="164" y="450" width="10" height="24" fill="#2a1410"/>'
+    b += fig(LEONOR, 360, 470, 1.05, who='Doña Leonor')
+    b += fig(IBARRA, 540, 474, 1.02, True, who='Comisario Ibarra')
+    b += f'<g transform="translate({690-205*.78} {478-462*.78}) scale(.78)">{resp(tAit(AITOR_CASA), "Aitor", 690)}</g>'
+    b += '<rect width="800" height="500" fill="url(#vig)"/>'
+    b = conluz(b, .5, [(360,330,170,220,1),(540,330,150,220,.9),(690,340,120,180,.8),(700,150,100,140,.5),(120,400,90,90,.6)], [(420,120,240,'warm',.35,0)], tono=.08)
+    return wrap(b)
+SVG['salon23'] = salon23()
+
 def despacho(leonor=False, noche=False, inigo=False, abrigo=False):
     b = '<rect width="800" height="500" fill="#20140c"/>'
     b += '<rect width="800" height="320" fill="url(#plkC)"/>'
