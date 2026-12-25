@@ -33,7 +33,7 @@ async function confiesa23(){const f=d23();if(f.conf)return;
   await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
   await bubble('(Doña Leonor no mira a Ibarra. Mira la butaca, donde está su costurero.)',3400);
-  await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
+  await talk('Doña Leonor','Este año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
   await talk('Doña Leonor','Este año la cena la daré yo, por él. Déjeme presidirla. Después del postre, haga conmigo lo que quiera.');
   await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré en esa mesa, y en la puerta habrá un guardia toda la noche.');
   allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
@@ -133,7 +133,7 @@ DAYS[23]=[
    await sleep(2600);
    await talk('Aitor','Leonor ha confesado. Ibarra ya está contento. ¿Y tú?');
    await talk('Candela','Dice que lo empujó. A Julián no lo empujaron: lo pincharon detrás de la oreja.');
-   await talk('Aitor','Una aguja… En ese costurero había agujas de sobra. Y a la una estaba en el camposanto, a cinco minutos de las rocas, con el sepulturero dormido. «Ese año fui menos rato», ha dicho.');
+   await talk('Aitor','Una aguja… En ese costurero había agujas de sobra. Y a la una estaba en el camposanto, a cinco minutos de las rocas, con el sepulturero dormido. «Este año fui menos rato», ha dicho.');
    await talk('Candela','¿Y por qué iba a confesar lo que no ha hecho?');
    await talk('Aitor','Por Clara. O porque lo hizo. (Remueve el caldo.) Clara odiaba a su padre; lo dejó escrito en sus hojas. El matarratas era suyo. Esa noche, sola de una a cuatro. Y le pide a su madre que no pregunte.');
    await talk('Candela','…O las dos. Una se queda en el camposanto para que la vean, y la otra…');

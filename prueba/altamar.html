@@ -3965,7 +3965,7 @@ async function confiesa23(){const f=d23();if(f.conf)return;
   await talk('Doña Leonor','(No lo toca. Tarda en hablar.) Fui yo. Yo maté a mi marido. Lo empujé desde las rocas del faro.');
   await talk('Candela','El 30 de noviembre usted va a la tumba de su hijo, señora. El sepulturero la ha visto.');
   await bubble('(Doña Leonor no mira a Ibarra. Mira la butaca, donde está su costurero.)',3400);
-  await talk('Doña Leonor','Ese año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
+  await talk('Doña Leonor','Este año fui menos rato. (Se levanta.) Mañana es Nochebuena, comisario. Desde hace treinta años, mi marido sentaba esa noche a su mesa a las personalidades de Altamar: el doctor, el capitán del puerto… y a usted. Siempre a usted.');
   await talk('Doña Leonor','Este año la cena la daré yo, por él. Déjeme presidirla. Después del postre, haga conmigo lo que quiera.');
   await talk('Comisario Ibarra','(Mira el pañuelo un rato largo.) Treinta Nochebuenas en esa mesa, señora… (Suspira.) Está bien. Por la memoria de Don Julián. Pero yo estaré en esa mesa, y en la puerta habrá un guardia toda la noche.');
   allSel('.panuelo23',g=>g.style.display='none');AU.sfx('papel',.3);
@@ -4065,7 +4065,7 @@ DAYS[23]=[
    await sleep(2600);
    await talk('Aitor','Leonor ha confesado. Ibarra ya está contento. ¿Y tú?');
    await talk('Candela','Dice que lo empujó. A Julián no lo empujaron: lo pincharon detrás de la oreja.');
-   await talk('Aitor','Una aguja… En ese costurero había agujas de sobra. Y a la una estaba en el camposanto, a cinco minutos de las rocas, con el sepulturero dormido. «Ese año fui menos rato», ha dicho.');
+   await talk('Aitor','Una aguja… En ese costurero había agujas de sobra. Y a la una estaba en el camposanto, a cinco minutos de las rocas, con el sepulturero dormido. «Este año fui menos rato», ha dicho.');
    await talk('Candela','¿Y por qué iba a confesar lo que no ha hecho?');
    await talk('Aitor','Por Clara. O porque lo hizo. (Remueve el caldo.) Clara odiaba a su padre; lo dejó escrito en sus hojas. El matarratas era suyo. Esa noche, sola de una a cuatro. Y le pide a su madre que no pregunte.');
    await talk('Candela','…O las dos. Una se queda en el camposanto para que la vean, y la otra…');
@@ -4463,7 +4463,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 355';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 356';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
