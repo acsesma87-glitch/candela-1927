@@ -72,7 +72,7 @@ async function fallo24(){const f=d24();f.pac=pac24()-1;save();
   f.pac=3;f.acu=0;f.pru=null;save()}
 async function acusa24(){const f=d24();f.acu=f.acu||0;
   if(!f.acu&&!f.empezada){f.empezada=1;save();AU.sfx('cristales',.3);
-    await talk('Candela','(Me pongo en pie y doy dos golpecitos en la copa.) Perdonen. Don Julián no se tiró a las rocas. Lo mataron.');
+    await talk('Candela','(Doy dos golpecitos en una copa.) Perdonen. Don Julián no se tiró a las rocas. Lo mataron.');
     await talk('Doña Leonor','(Sin inmutarse.) Siga.');
     await talk('Candela','Y quien lo hizo está cenando esta noche en esta mesa.')}
   while(f.acu<ACU24.length){const P=ACU24[f.acu];const c=await choose('Candela',P.q,P.ops);
@@ -198,8 +198,8 @@ DAYS[24]=[
    if(!f.llegada){allSel('.c24lola',g=>g.style.opacity=0);nar('El comedor del palacete. En la puerta se queda un guardia de Ibarra.');await sleep(2400);
      AU.sfx('paso',.4);await sleep(500);AU.sfx('paso',.4);await bubble('Ibarra entra con Lola del brazo y la acompaña hasta su silla. Doña Leonor no mueve ni una ceja. El doctor, sí.',3600);
      allSel('.c24lola',g=>g.style.opacity=1);f.llegada=1;save();await sleep(1200)}
-   nar('La mesa del palacete, con mantel de hilo, candelabro de plata y besugo. Doña Leonor en la cabecera; el comisario en la otra punta. Clara, Íñigo, Lola y el doctor Salazar, enfrente. El retrato de Don Julián, con crespón negro, preside la sala.<br><br><i>Puedo hablar con cada uno antes. Cuando esté lista, me pongo en pie.</i>');
-   narBtn('Ponerse en pie y hablar',()=>run(acusa24))}},
+   nar('La mesa del palacete, con mantel de hilo, candelabro de plata y besugo. Doña Leonor en la cabecera; el comisario en la otra punta. Clara, Íñigo, Lola y el doctor Salazar, enfrente. El retrato de Don Julián, con crespón negro, preside la sala.<br><br><i>Puedo hablar con cada uno antes. Cuando esté lista, me dirijo a todos.</i>');
+   narBtn('Dirigirse a los comensales',()=>run(acusa24))}},
 
 // ===== El dispensario =====
 {svg:SVG.dispensario24,pre:()=>{papel24();if(d24().cierre){allSel('.doc24',g=>g.style.transform='translateX(90px)');allSel('.eki24',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
