@@ -212,7 +212,7 @@ DAYS[24]=[
     await bubble('Todas las «a», con la misma motita pegada arriba a la derecha. Igual que en la nota de Anselmo.',4200);
     await talk('Comisario Ibarra','(Pone la nota al lado del papel. Las mira un buen rato.) …La misma máquina.');endTalk();f.papel=1;save();
     await pista('underwood24','La Underwood del dispensario','La Underwood del dispensario del doctor Salazar escribe todas las «a» con la misma motita arriba a la derecha: la nota falsa de Anselmo salió de esta máquina, delante del comisario Ibarra.');
-    if(!f.armario)await bubble('(Y el armario. Ese olor dulzón…)',2600);await cierra24()}},
+    if(!f.armario){await talk('Comisario Ibarra','(Mira alrededor, al armario de cristal.) ¿Y qué más guarda usted aquí, doctor? Señora, mire en ese armario.');endTalk()}await cierra24()}},
   {id:'armario24',tool:'lupa',x:125,y:250,w:170,h:300,act:async()=>{const f=d24();if(f.armario){await bubble('El éter y las cajitas con el sello francés.',2200);return}
     await bubble('En el armario de cristal, un frasco ámbar: «Éter sulfúrico». Huele dulzón, como la ampolla de las rocas. Y detrás, una caja llena de cajitas de ampollas con un sello francés: «Morphine».',5200);
     f.armario=1;save();

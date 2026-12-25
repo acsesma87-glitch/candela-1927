@@ -3349,7 +3349,7 @@ def dispensario24():  # el dispensario de noche, con todos dentro; la Underwood 
     d = d[:i0] + um + d[i1:]
     import os as _o, re as _re; laika = _re.sub(r'^<svg[^>]*>|</svg>\s*$', '', open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'laika.svgfrag')).read().strip()); eki = open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'eki.svgfrag')).read().replace('<svg viewBox="0 -18 124 110" aria-hidden="true">', '<svg x="-60" y="-96" width="120" height="106" viewBox="0 -18 124 110" overflow="visible">', 1)
     gente = fig(IBARRA, 722, 452, .78, True, who='Comisario Ibarra') + f'<g class="doc24" style="transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s ease-in">{fig(PJ.NF(PJ.salazar), 600, 448, .82, who="Dr. Salazar")}</g>'
-    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + f'<g class="eki24"><g transform="translate(684 452) scale(-.7 .7)"><svg x="-62" y="-86" width="124" height="86" viewBox="0 0 124 86" overflow="visible">{laika}</svg></g></g>' + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
+    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + f'<g class="eki24"><ellipse cx="684" cy="466" rx="40" ry="5" fill="#000" opacity=".45"/><g transform="translate(684 474) scale(-.7 .7)"><svg x="-62" y="-86" width="124" height="86" viewBox="0 0 124 86" overflow="visible">{laika}</svg></g></g>' + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
 def _alejar24(svg, k=.85):
     # la cámara un poco más atrás: se ven los pies de todos (los puntos de day24.js van con la misma cuenta)
     dx, dy = 400*(1-k), 250*(1-k)
