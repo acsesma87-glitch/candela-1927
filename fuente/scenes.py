@@ -3340,9 +3340,22 @@ SVG['comisaria24'] = comisaria24()
 
 def dispensario24():  # el dispensario de noche, con todos dentro; la Underwood en el mostrador
     d = SVG['dispensario23']
-    import os as _o; eki = open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'eki.svgfrag')).read().replace('<svg viewBox="0 -18 124 110" aria-hidden="true">', '<svg x="-60" y="-96" width="120" height="106" viewBox="0 -18 124 110" overflow="visible">', 1)
-    gente = fig(IBARRA, 730, 480, .9, True, who='Comisario Ibarra') + f'<g class="doc24" style="transition:transform 1.4s ease-in">{fig(PJ.NF(PJ.salazar), 610, 474, .95, who="Dr. Salazar")}</g>'
-    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + f'<g class="eki24" style="display:none"><g transform="translate(690 492) scale(-1.35 1.35)">{eki}</g></g>' + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
+    # la Underwood, más pequeña y con su teclado, como en Capitanía y en la imprenta
+    i0 = d.index('<g transform="translate(430 440)">'); i1 = d.index('</defs></g>', i0) + len('</defs></g>')
+    um = ('<g transform="translate(430 452) scale(.72)"><path d="M-70 0 L-62 -38 H62 L70 0Z" fill="#1c1c1e"/><rect x="-80" y="-56" width="160" height="20" rx="8" fill="#141416"/>'
+          '<rect x="-66" y="-152" width="132" height="100" fill="#f2ecdc"/><g transform="translate(0 -32)"><g class="papel23"></g></g>'
+          + ''.join(f'<circle cx="{-54+c*12+r*4}" cy="{-24+r*9}" r="4.4" fill="#2a2a2c" stroke="#5a5a5e"/>' for r in range(3) for c in range(9))
+          + '<defs>' + tinta18.defs(('nota',)) + '</defs></g>')
+    d = d[:i0] + um + d[i1:]
+    import os as _o, re as _re; laika = _re.sub(r'^<svg[^>]*>|</svg>\s*$', '', open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'laika.svgfrag')).read().strip()); eki = open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'eki.svgfrag')).read().replace('<svg viewBox="0 -18 124 110" aria-hidden="true">', '<svg x="-60" y="-96" width="120" height="106" viewBox="0 -18 124 110" overflow="visible">', 1)
+    gente = fig(IBARRA, 722, 452, .78, True, who='Comisario Ibarra') + f'<g class="doc24" style="transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s ease-in">{fig(PJ.NF(PJ.salazar), 600, 448, .82, who="Dr. Salazar")}</g>'
+    return d.replace('<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', gente + f'<g class="eki24"><g transform="translate(684 452) scale(-.7 .7)"><svg x="-62" y="-86" width="124" height="86" viewBox="0 0 124 86" overflow="visible">{laika}</svg></g></g>' + '<rect width="800" height="500" fill="url(#vig)" opacity=".7"/>', 1)
+def _alejar24(svg, k=.85):
+    # la cámara un poco más atrás: se ven los pies de todos (los puntos de day24.js van con la misma cuenta)
+    dx, dy = 400*(1-k), 250*(1-k)
+    i = svg.index('</defs>') + len('</defs>'); j = svg.rindex('</svg>')
+    fondo = '<rect width="800" height="500" fill="#1c2024"/><rect y="320" width="800" height="180" fill="#16110c"/>'
+    return svg[:i] + fondo + f'<g transform="translate({dx:.1f} {dy:.1f}) scale({k})">' + svg[i:j] + '</g>' + svg[j:]
 SVG['dispensario24'] = dispensario24()
 
 def cocina24():  # la cocina de casa, Nochebuena: velas, guirnalda y la cena

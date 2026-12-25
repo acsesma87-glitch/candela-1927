@@ -48,7 +48,7 @@ async function persecucion22(){const f=d22();if(f.persec)return;
   <rect width="800" height="500" fill="#000" opacity=".94" mask="url(#m22)" pointer-events="none"/>
   <g class="sombra"></g><g class="perra"></g></svg>
   <div class="txt" style="position:absolute;left:5%;right:5%;top:6%;text-align:center;font:19px Georgia,serif;color:#e8dcc8;text-shadow:0 1px 4px #000;pointer-events:none"></div>
-  <button class="go" style="position:absolute;right:4%;bottom:5%;width:auto;display:none">¡Laika, a por él!</button>`;
+  <button class="go" style="position:absolute;right:4%;bottom:5%;width:auto;display:none">¡Eki, a por él!</button>`;
   st.appendChild(o);
   const q=s=>o.querySelector(s),svg=q('svg'),di=t=>q('.txt').textContent=t;
   di('Se apaga la luz. Alguien sigue aquí dentro. Mueve la linterna y sigue sus pisadas.');
@@ -61,11 +61,11 @@ async function persecucion22(){const f=d22();if(f.persec)return;
       if(boton&&Math.hypot(c.x-680,c.y-455)<45){boton=false;AU.sfx('pista');fin()}};
     o.addEventListener('pointerdown',luz);o.addEventListener('pointermove',luz);
     q('button').onclick=async()=>{if(perra)return;perra=true;q('button').style.display='none';
-      const l=document.querySelector('svg[viewBox="0 0 124 86"]');
-      q('.perra').innerHTML=`<g class="lk" style="transform:translateX(-140px)"><svg x="0" y="370" width="124" height="86" viewBox="0 0 124 86">${l?l.innerHTML:''}</svg></g>`;
+      const l=document.querySelector('#flipE svg');
+      q('.perra').innerHTML=`<g class="lk" style="transform:translateX(-140px)"><svg x="0" y="352" width="124" height="110" viewBox="0 -18 124 110">${l?l.innerHTML:''}</svg></g>`;AU.sfx('guau');
       await sleep(60);q('.lk').style.transform='translateX(580px)';AU.sfx('paso');await sleep(1600);
       AU.sfx('golpe');shake();q('.trampa').setAttribute('fill','#3a2416');
-      di('¡Blam! La trampilla se cierra en sus narices. Laika ladra.');await sleep(2600);fin()}});
+      di('¡Blam! La trampilla se cierra en sus narices. Eki ladra.');await sleep(2600);fin()}});
   o.remove();
   await talk('Aitor','(Levanta el quinqué.) Se nos ha escapado por la trampilla.');
   await talk('Candela','Todavía estaba aquí. Nos ha estado mirando.');endTalk();
@@ -136,7 +136,7 @@ DAYS[22]=[
     if(!f.ibarra){await bubble('(Mejor pedirle permiso a Ibarra antes de tocar nada.)',2600);return}
     if(f.escrito){await bubble('Ya está escrita. Ahora, a comparar.',2200);return}
     f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel22();
-    await bubble('Escribo la misma frase de la nota de Anselmo en la Underwood de Olaso.',3200)}},
+    await bubble('Escribo la misma frase de la nota de Anselmo en la Underwood de Olaso. Ahora, con la lupa, a mirar bien las letras.',4200)}},
   // solo salta al pasar la lupa justo por encima de una «a» del papel (la de «culpa» o la de «empujé a»)
   {id:'papel22a',tool:'lupa',x:475,y:251,w:12,h:14,when:()=>!!d22().escrito&&!hasP('underwood22'),act:aPapel22},
   {id:'papel22b',tool:'lupa',x:452,y:269,w:12,h:14,when:()=>!!d22().escrito&&!hasP('underwood22'),act:aPapel22},

@@ -115,15 +115,14 @@ function tipo24JS(txt,x0,y){let s='';[...txt].forEach((ch,i)=>{if(ch===' ')retur
   id='g18nu'+c.toString(16).padStart(4,'0')+v;s+=`<use href="#${id}" x="${(x0+i*7.8-2.2).toFixed(1)}" y="${(y-12.5).toFixed(1)}"/>`});return s}
 function papel24(){if(!d24().escrito)return;allSel('.papel23',g=>g.innerHTML=tipo24JS('No puedo vivir',-60,-96)+tipo24JS('con esta culpa.',-60,-78)+tipo24JS('Yo empujé a',-60,-60))}
 async function cierra24(){const f=d24();if(f.cierre||!f.papel||!f.armario)return;f.cierre=1;save();await sleep(500);
-  AU.sfx('paso');allSel('.doc24',g=>g.style.transform='translateX(150px)');
-  await bubble('El doctor da un paso atrás… y echa a correr hacia la puerta de la trastienda.',3000);
-  allSel('.eki24',g=>g.style.display='');AU.sfx('guau');shake();
-  await bubble('Eki se le planta delante, con el lomo erizado, enseñando los dientes. El doctor se queda clavado.',3800);
-  allSel('.doc24',g=>g.style.transform='translateX(90px)');AU.sfx('paso');
-  await talk('Aitor','(Le cierra el paso.) Quieto, doctor. Que la perra no muerde… casi nunca.');
+  AU.sfx('paso');allSel('.doc24',g=>g.style.transform='translateX(70px)');
+  await bubble('El doctor da un paso atrás… y echa a correr hacia la puerta de la trastienda.',2400);
+  allSel('.doc24',g=>g.style.transform='translate(110px,8px) rotate(78deg)');await sleep(700);AU.sfx('golpe');AU.sfx('guau');shake();
+  await bubble('Para no variar, Laika estaba en medio. El doctor tropieza con ella y cae de bruces contra el suelo.',4200);
+  await talk('Aitor','(Le pone la rodilla en la espalda.) Quieto, doctor. Esta perra tiene un don: siempre está donde no tiene que estar.');
   AU.sfx('cerradura');
   await talk('Comisario Ibarra','(Le pone las esposas.) Ramón Salazar, queda usted detenido.');
-  await talk('Dr. Salazar','(Se deja caer en su taburete. Ya no sonríe.) La morfina. En Francia la compro a peso; aquí la vendo a precio de oro. Al Casino, a San Sebastián… a gente que paga y calla. La «entrega de M.» era mía. Mi morfina.');
+  await talk('Dr. Salazar','(Desde el suelo, esposado. Ya no sonríe.) La morfina. En Francia la compro a peso; aquí la vendo a precio de oro. Al Casino, a San Sebastián… a gente que paga y calla. La «entrega de M.» era mía. Mi morfina.');
   await talk('Dr. Salazar','Julián iba a llevar su libro a la Guardia Civil. Me lo dijo él mismo en mi consulta, con su diagnóstico en la mano: «Yo ya no pierdo nada, doctor». Yo sí.');
   await talk('Dr. Salazar','La noche del 30, Olaso y Mateo estaban en la Punta esperando mis cajitas. La Gaviota, sola en el muelle chico. El chaquetón y la gorra de Olaso, a bordo. Un pinchazo detrás de la oreja… y a las rocas. Después, «suicidio, hacia las tres». A las tres yo estaba en un parto. Era perfecto.');
   await talk('Candela','Hasta que le vieron. Anselmo, desde el faro. Josefa Goñi, desde su ventana. Lola, desde las rocas.');
@@ -202,11 +201,11 @@ DAYS[24]=[
    narBtn('Dirigirse a los comensales',()=>run(acusa24))}},
 
 // ===== El dispensario =====
-{svg:SVG.dispensario24,pre:()=>{papel24();if(d24().cierre){allSel('.doc24',g=>g.style.transform='translateX(90px)');allSel('.eki24',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
+{svg:SVG.dispensario24,pre:()=>{papel24();if(d24().cierre){allSel('.doc24',g=>{g.style.transition='none';g.style.transform='translate(110px,8px) rotate(78deg)'});allSel('.eki24',g=>g.style.display='')}},dark:.05,tools:['mano','linterna','lupa'],cartel:'ALTAMAR<br>EL DISPENSARIO DEL PUERTO',
  spots:[
-  {id:'maquina24',tool:'mano',x:430,y:420,r:50,once:false,act:async()=>{const f=d24();if(f.escrito){await bubble('Ya está escrita. Ahora, a mirarla bien.',2200);return}
-    f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel24();await bubble('Escribo en su Underwood la frase de la nota de Anselmo: «No puedo vivir con esta culpa. Yo empujé a…»',3600)}},
-  {id:'papel24l',tool:'lupa',x:430,y:360,w:130,h:80,when:()=>!!d24().escrito,act:async()=>{const f=d24();if(f.papel){await bubble('La misma motita en todas las «a».',2200);return}
+  {id:'maquina24',tool:'mano',x:430,y:420,r:45,once:false,act:async()=>{const f=d24();if(f.escrito){await bubble('Ya está escrita. Ahora, a mirarla bien.',2200);return}
+    f.escrito=1;save();for(let k=0;k<14;k++){AU.sfx('tic');await sleep(90)}AU.sfx('clic');papel24();await bubble('Escribo en su Underwood la frase de la nota de Anselmo: «No puedo vivir con esta culpa. Yo empujé a…». Ahora, con la lupa, a mirar bien las letras.',4600)}},
+  {id:'papel24l',tool:'lupa',x:430,y:375,w:96,h:56,when:()=>!!d24().escrito,act:async()=>{const f=d24();if(f.papel){await bubble('La misma motita en todas las «a».',2200);return}
     await bubble('Todas las «a», con la misma motita pegada arriba a la derecha. Igual que en la nota de Anselmo.',4200);
     await talk('Comisario Ibarra','(Pone la nota al lado del papel. Las mira un buen rato.) …La misma máquina.');endTalk();f.papel=1;save();
     await pista('underwood24','La Underwood del dispensario','La Underwood del dispensario del doctor Salazar escribe todas las «a» con la misma motita arriba a la derecha: la nota falsa de Anselmo salió de esta máquina, delante del comisario Ibarra.');
