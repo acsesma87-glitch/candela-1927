@@ -4195,7 +4195,10 @@ function papel24(){if(!d24().escrito)return;allSel('.papel23',g=>g.innerHTML=tip
 async function cierra24(){const f=d24();if(f.cierre||!f.papel||!f.armario)return;f.cierre=1;save();await sleep(500);
   AU.sfx('paso');allSel('.doc24',g=>g.style.transform='translateX(70px)');
   await bubble('El doctor da un paso atrás… y echa a correr hacia la puerta de la trastienda.',2400);
-  allSel('.doc24',g=>g.style.transform='translate(110px,8px) rotate(78deg)');await sleep(700);AU.sfx('golpe');AU.sfx('guau');shake();
+  allSel('.doc24',g=>g.style.transform='translate(110px,8px) rotate(78deg)');
+  await sleep(250);allSel('.eki24',g=>g.animate([{transform:'translateY(0)'},{transform:'translateY(-28px)'},{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:620,easing:'ease-out'}));AU.sfx('guau');
+  await sleep(450);AU.sfx('golpe');shake();
+  allSel('.doc24',g=>g.animate([{transform:'translate(110px,8px) rotate(78deg)'},{transform:'translate(112px,-6px) rotate(72deg)'},{transform:'translate(110px,8px) rotate(78deg)'}],{duration:380,easing:'ease-out'}));await sleep(400);
   await bubble('Para no variar, Laika estaba en medio. El doctor tropieza con ella y cae de bruces contra el suelo.',4200);
   await talk('Aitor','(Le pone la rodilla en la espalda.) Quieto, doctor. Esta perra tiene un don: siempre está donde no tiene que estar.');
   AU.sfx('cerradura');
@@ -4462,7 +4465,7 @@ function corchoWire(){const P=$('#pages');
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 360';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+const VERS='versión de prueba 361';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
 if(ALL){const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;

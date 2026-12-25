@@ -117,7 +117,10 @@ function papel24(){if(!d24().escrito)return;allSel('.papel23',g=>g.innerHTML=tip
 async function cierra24(){const f=d24();if(f.cierre||!f.papel||!f.armario)return;f.cierre=1;save();await sleep(500);
   AU.sfx('paso');allSel('.doc24',g=>g.style.transform='translateX(70px)');
   await bubble('El doctor da un paso atrás… y echa a correr hacia la puerta de la trastienda.',2400);
-  allSel('.doc24',g=>g.style.transform='translate(110px,8px) rotate(78deg)');await sleep(700);AU.sfx('golpe');AU.sfx('guau');shake();
+  allSel('.doc24',g=>g.style.transform='translate(110px,8px) rotate(78deg)');
+  await sleep(250);allSel('.eki24',g=>g.animate([{transform:'translateY(0)'},{transform:'translateY(-28px)'},{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:620,easing:'ease-out'}));AU.sfx('guau');
+  await sleep(450);AU.sfx('golpe');shake();
+  allSel('.doc24',g=>g.animate([{transform:'translate(110px,8px) rotate(78deg)'},{transform:'translate(112px,-6px) rotate(72deg)'},{transform:'translate(110px,8px) rotate(78deg)'}],{duration:380,easing:'ease-out'}));await sleep(400);
   await bubble('Para no variar, Laika estaba en medio. El doctor tropieza con ella y cae de bruces contra el suelo.',4200);
   await talk('Aitor','(Le pone la rodilla en la espalda.) Quieto, doctor. Esta perra tiene un don: siempre está donde no tiene que estar.');
   AU.sfx('cerradura');
