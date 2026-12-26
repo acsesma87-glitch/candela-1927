@@ -80,7 +80,7 @@ aside li .tg{display:inline-block;font-size:13px;padding:0 8px;border-radius:10p
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="viaje.html">‹ Volver al viaje</a><a class="back" id="toAlt" href="altamar.html" hidden style="float:right;color:#c9a24a">Altamar ›</a><script>if(Date.now()>=new Date(2026,11,1).getTime())document.getElementById("toAlt").hidden=false</script>
+<a class="back" href="viaje.html">‹ Volver al viaje</a><a class="back" id="toAlt" href="altamar.html" hidden style="float:right;color:#c9a24a">Altamar ›</a><script>try{if(localStorage.getItem("candela-listo")==="1")document.getElementById("toAlt").hidden=false}catch(e){}</script>
 <h1>Noche en el hostal</h1>
 <p class="intro">Hostal Itsaso, Hondarribia. 30 de noviembre, de noche. Antes de dormir voy a probar mis herramientas, que mañana no puede fallar nada.</p>
 <div class="grid">
@@ -124,6 +124,8 @@ const ITEMS=[
 const FUN=['Laika se ha subido a la cama. Dice que es suya.','Laika ha encontrado una galleta debajo de la mesilla. Para ella, caso resuelto.','Laika está chupando la alfombra. Muy concentrada.','Laika olfatea la zapatilla de debajo de la cama… y estornuda.','Laika quiere volver a casa.','Laika le ladra a la telaraña. La araña ni se inmuta.'];
 let fi=Math.floor(Math.random()*FUN.length),busy=false;
 let found=[];try{found=JSON.parse(localStorage.getItem('hostal-herramientas'))||[]}catch(e){}
+function listo(){try{localStorage.setItem('candela-listo','1')}catch(e){}const a=document.getElementById('toAlt');if(a){a.hidden=false;a.textContent='Abrir el calendario de Altamar ›'}}
+if(found.length&&typeof ITEMS!=='undefined'&&found.length>=ITEMS.length)setTimeout(listo,0);
 let tool='linterna',px=400,py=260,dwell={},touch=false,q=[],showing=false;
 function list(){
   $('#cnt').textContent=`${found.length} de ${ITEMS.length} cosas revisadas`;
@@ -173,7 +175,7 @@ function tick(now){const dt=now-last;last=now;
   if(!busy)for(const c of ITEMS){if(found.includes(c.id)||c.tool==='laika')continue;const[fx,fy]=focus();const near=c.tool===tool&&Math.hypot(fx-c.x,fy-c.y)<reach();dwell[c.id]=near?(dwell[c.id]||0)+dt:0;
     if(dwell[c.id]>450){found.push(c.id);try{localStorage.setItem('hostal-herramientas',JSON.stringify(found))}catch(e){}list();toast('<b>'+c.t+':</b> '+c.d);
       const k=st.clientWidth/800,p=document.createElement('div');p.className='found';p.style.left=c.x*k+'px';p.style.top=c.y*k+'px';st.appendChild(p);setTimeout(()=>p.remove(),1300);
-      if(found.length===ITEMS.length)toast('Todo en orden y las herramientas funcionan. A dormir, que mañana empieza lo bueno.')}}
+      if(found.length===ITEMS.length){toast('Todo en orden y las herramientas funcionan. A dormir, que mañana empieza lo bueno.');listo()}}}
   requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 const ICON={horquilla:'<svg viewBox="0 0 40 20"><path d="M2 10 H36 Q39 10 36 13 H6 Q4 14 6 15 H34" stroke="#2a2420" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
@@ -191,7 +193,7 @@ async function laika(){
   DOG.classList.remove('run');DOG.classList.add('sniff');await new Promise(r=>setTimeout(r,reduce?10:1200));DOG.classList.remove('sniff');
   if(c&&!found.includes(c.id)){found.push(c.id);try{localStorage.setItem('hostal-herramientas',JSON.stringify(found))}catch(e){}
     BUB.innerHTML='<b>¡Guau! ¡Guau!</b> '+c.d;showItem(c);list();
-    if(found.length===ITEMS.length)toast('Todo en orden y las herramientas funcionan. A dormir, que mañana empieza lo bueno.')}
+    if(found.length===ITEMS.length){toast('Todo en orden y las herramientas funcionan. A dormir, que mañana empieza lo bueno.');listo()}}
   else if(plan==='tumbarse'){DOG.classList.add('lie');BUB.textContent='Laika olfatea, olfatea… no encuentra nada y se tumba en la alfombra. Fin del turno.'}
   else BUB.textContent=FUN[fi++%FUN.length];
   BUB.classList.add('on');await new Promise(r=>setTimeout(r,3400));BUB.classList.remove('on');DOG.classList.remove('lie');

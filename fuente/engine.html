@@ -505,7 +505,8 @@ addEventListener('resize',layout);addEventListener('orientationchange',()=>setTi
 
 // ================= calendario =================
 // sin fechas: cada noche se abre en cuanto se resuelve la anterior (se pueden jugar varias el mismo día, en cualquier época del año)
-const OPEN=d=>ALL||d===1||!!(S.days[d-1]&&S.days[d-1].done);
+const VIAJE=()=>{try{return localStorage.getItem('candela-listo')==='1'}catch(e){return true}};
+const OPEN=d=>ALL||(d===1?VIAJE():!!(S.days[d-1]&&S.days[d-1].done));
 const LONG=[6,12,18,24];
 function countdown(d){return'';if(!S.trato)return'';if(!d){d=0;for(let i=1;i<=24;i++)if(OPEN(i))d=i}const q=24-Math.max(1,d);return q>1?`Quedan ${q} días para Nochebuena`:q===1?'Queda 1 día para Nochebuena':'Hoy es Nochebuena'}
 function drawCal(){
@@ -519,7 +520,7 @@ function drawCal(){
     if(pickReset){if(!S.days[d]){bubCal(`El día ${d} todavía no se ha empezado.`);return}
       if(pickReset!==d){pickReset=d;bubCal(`¿Reiniciar el día ${d}? Se borra lo encontrado ese día. Toca la puerta otra vez.`);return}
       resetDay(d);pickReset=0;try{sessionStorage.setItem('altamar-reset',d)}catch(e){}location.reload();return}
-    if(!OPEN(d)){bubCal(`Antes hay que resolver la noche ${d-1}.`);return}
+    if(!OPEN(d)){bubCal(d===1?'Primero, el viaje de Candela: las postales y la noche en el hostal.':`Antes hay que resolver la noche ${d-1}.`);return}
     if(!DAYS[d]){bubCal('Esta noche todavía no ha llegado a Altamar.');return}
     playDay(d)});
 }
@@ -806,8 +807,8 @@ function polvo(x,y){const k=K();for(let i=0;i<7;i++){const d=document.createElem
 $('#calDay').onclick=()=>{if(pickReset){pickReset=0;$('#calDay').textContent='↺ Reiniciar un día';bubCal('Vale, no se reinicia nada.');return}
   pickReset=-1;$('#calDay').textContent='✕ Cancelar';bubCal('Toca la puerta del día que quieres reiniciar.')};
 try{const r=sessionStorage.getItem('altamar-reset');if(r){sessionStorage.removeItem('altamar-reset');setTimeout(()=>bubCal(`Día ${r} reiniciado. Puedes volver a jugarlo desde el principio.`),400)}}catch(e){}
-const VERS='versión de prueba 364';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
-{const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
+const VERS='versión de prueba 365';$('#ver').textContent=ALL?' · '+VERS:' · '+VERS.match(/\d+$/)[0];
+{const r=$('#calReset');r.style.display='';r.onclick=()=>{if(r.dataset.ok){try{['altamar-partida-2','candela-viaje','candela-listo','hostal-herramientas','hostal-laika'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.href='index.html'}else{r.dataset.ok=1;r.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete r.dataset.ok;r.textContent='↺ Empezar desde cero'},3000)}}}
 // arrastrar con el dedo para leer (funciona también con la pantalla girada)
 document.querySelectorAll('.scr').forEach(el=>{let last=null,id=null,vel=0,raf=0;
   el.addEventListener('pointerdown',e=>{last=toApp(e.clientX,e.clientY)[1];id=e.pointerId;vel=0;cancelAnimationFrame(raf)});
